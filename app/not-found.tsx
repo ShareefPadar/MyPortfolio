@@ -1,26 +1,24 @@
 import Link from "next/link";
-import { ArrowLeft } from "lucide-react";
 
 export default function NotFound() {
   return (
-    <div className="flex flex-col items-center justify-center min-h-[calc(100vh-200px)] px-6 text-center">
+    <div className="flex flex-col items-center justify-center min-h-[60vh] px-6 text-center grain bg-creme">
       <div className="space-y-6 max-w-lg">
-        <span className="text-accent text-xs font-bold uppercase tracking-widest block font-sans">
-          404 ERROR
+        <span className="font-typewriter text-[10px] uppercase tracking-[0.15em] text-peach block">
+          Page Not Found · Erratum
         </span>
-        <h1 className="text-5xl md:text-7xl font-bold font-serif leading-tight text-neutral-950">
-          Oops! You&apos;ve drifted off the grid.
+        <h1 className="font-display text-5xl md:text-6xl font-bold leading-tight text-coffee">
+          This spread was <em className="italic">removed.</em>
         </h1>
-        <p className="text-lg md:text-xl text-neutral-600 font-sans leading-relaxed">
-          The page you are looking for doesn&apos;t exist or has been moved. Let&apos;s get you back to familiar territory.
+        <p className="font-sans text-sm md:text-base font-light text-leather leading-relaxed">
+          The page you&apos;re looking for doesn&apos;t exist or has moved to a future issue. Return to the cover to find your way.
         </p>
-        <div className="pt-8">
-          <Link 
-            href="/" 
-            className="inline-flex justify-center items-center gap-3 bg-neutral-950 text-white px-8 py-4 rounded-full font-bold text-sm md:text-base hover:bg-accent transition-colors shadow-lg group"
+        <div className="pt-6">
+          <Link
+            href="/"
+            className="inline-block bg-coffee text-creme font-sans text-[10px] font-medium uppercase tracking-[0.18em] px-6 py-3 hover:bg-maroon transition-colors"
           >
-            <ArrowLeft className="w-5 h-5 transform group-hover:-translate-x-1 transition-transform" /> 
-            Back to Home
+            ← Back to Cover
           </Link>
         </div>
       </div>

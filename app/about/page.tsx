@@ -1,83 +1,107 @@
-"use client";
+import {
+  EditorsDesk,
+  PullQuote,
+  Subscribe,
+  Colophon,
+  Rule,
+} from "@/components/magazine";
+import { PULL_QUOTE } from "@/lib/magazine";
 
-import { motion } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
-import ParallaxSection from "@/components/ParallaxSection";
-import RevealText from "@/components/RevealText";
+const timeline = [
+  { period: "2025–2026", title: "Founding Engineer", org: "Roomy & Form — shipped solo" },
+  { period: "2019–2025", title: "Product Designer", org: "B2B SaaS · Travel · AI" },
+  { period: "2018", title: "Computer Science", org: "Engineering foundations" },
+];
 
 export default function About() {
   return (
-    <div className="container-wide py-12 md:py-24 max-w-4xl">
-      {/* Intro Section */}
-      <section className="space-y-16">
-        <ParallaxSection priority={true}>
-          <div className="pt-4">
-            <span className="text-xs font-bold text-neutral-900/40 uppercase tracking-widest mb-8 block font-sans">About Me</span>
-            <RevealText
-              text="The Bridge Between Engineering and Empathy."
-              tag="h1"
-              className="text-4xl md:text-6xl font-bold font-serif leading-tight tracking-tight mb-12"
+    <div className="flex flex-col w-full">
+      <section className="grain bg-creme">
+        <div className="magazine-container py-10 md:py-14">
+          <EditorsDesk>
+            <p>
+              I&apos;m a computer science engineer who spent six years in B2B SaaS — writing PRDs, running research, and designing systems that had to survive real business logic. Then AI changed the math. I stopped handing off mockups and started shipping the products myself.
+            </p>
+            <p>
+              This portfolio isn&apos;t a résumé dressed up as a website. It&apos;s Issue Nº06 of a quarterly I publish whenever something ships — case studies written like feature articles, not pitch decks. Every project here I designed and built, usually solo, always with the same goal: fewer assumptions between the drawing and the deploy.
+            </p>
+            <p>
+              I work best where UX strategy meets production code — mobile-first systems, local-first architecture, privacy as a product feature. If you need someone who can research a problem on Monday and have a working prototype by Friday, we should talk.
+            </p>
+          </EditorsDesk>
+        </div>
+      </section>
+
+      <section className="bg-coffee text-creme">
+        <div className="magazine-container py-10 md:py-12">
+          <p className="font-typewriter text-[10px] uppercase tracking-[0.15em] text-golden mb-8 text-center">
+            Currently
+          </p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+            <CurrentlyBlock
+              label="Building"
+              value="Roomy v2 — multi-property bedspace management with cloud sync"
+            />
+            <CurrentlyBlock
+              label="Reading"
+              value="Local-first software patterns & the Buttondown newsletter playbook"
+            />
+            <CurrentlyBlock
+              label="Writing"
+              value="Issue Nº07 — a quarterly dispatch on design engineering"
             />
           </div>
-        </ParallaxSection>
+        </div>
+      </section>
 
-        <ParallaxSection delay={0.2}>
-          <div className="space-y-8 text-base md:text-lg text-neutral-600 leading-relaxed font-sans">
-            <p>
-              I am a <span className="font-bold text-neutral-900">Computer Science Engineer</span> who spent the last 6 years specializing in the complex world of B2B SaaS. My career has been defined by a deep understanding of user psychology and business logic — and in today&apos;s AI-driven world, I&apos;ve evolved.
-            </p>
-            <p>
-              <span className="font-bold text-neutral-900 border-b-2 border-neutral-900">From Strategy to Shipping:</span> I don&apos;t just stop at the mockup. I believe that in the age of vibe coding, the gap between a designer and an engineer should be zero. Leveraging tools like Cursor and AI-assisted development, I now execute the work of an entire product team solo.
-            </p>
-            <div className="pt-8">
-              <h2 className="text-xl md:text-2xl font-bold font-serif mb-6 italic leading-snug text-neutral-950">What I Bring to the Table.</h2>
-              <ul className="list-none space-y-6">
-                <li>
-                  <span className="font-bold text-neutral-900 block mb-1">B2B Specialisation</span>
-                  I thrive in complexity. I recently took a B2B product from zero to launch — handling everything from market research and competitor analysis to the final UI and UX strategy.
-                </li>
-                <li>
-                  <span className="font-bold text-neutral-900 block mb-1">Full-Cycle Building</span>
-                  I&apos;ve moved beyond static handoffs. I build what I design.
-                </li>
-                <li>
-                  <span className="font-bold text-neutral-900 block mb-1">Shipped Products</span>
-                  I&apos;ve recently designed and coded two functional applications from scratch: <span className="italic">Roomy</span> (a Bedspace &amp; Room Management OS) and <span className="italic">Form</span> (a privacy-first, offline-ready health tracker).
-                </li>
-              </ul>
-            </div>
-          </div>
-        </ParallaxSection>
+      <section className="grain bg-creme">
+        <div className="magazine-container py-10 md:py-14">
+          <Rule label="Past Issues / Past Lives" className="mb-10" />
+          <ul className="space-y-6 max-w-2xl">
+            {timeline.map((item) => (
+              <li key={item.period} className="flex gap-6 items-baseline border-b border-clay/40 pb-6">
+                <span className="font-typewriter text-[10px] uppercase tracking-[0.12em] text-peach shrink-0 w-24">
+                  {item.period}
+                </span>
+                <div>
+                  <p className="font-display text-xl font-bold text-coffee">{item.title}</p>
+                  <p className="font-sans text-sm font-light text-leather mt-1">{item.org}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
 
-        <ParallaxSection delay={0.4}>
-          <div className="pt-8 flex flex-wrap gap-4">
+          <div className="mt-12 flex flex-wrap gap-4">
             <a
               href="/assets/Shareef_Padar_Design_Engineer.pdf"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-3 bg-neutral-950 text-white px-8 py-4 font-bold hover:bg-neutral-800 transition-all duration-300 rounded-full font-sans text-sm md:text-base"
+              className="inline-block bg-coffee text-creme font-sans text-[10px] font-medium uppercase tracking-[0.18em] px-6 py-3 hover:bg-maroon transition-colors"
             >
-              Download Resume <Download className="w-4 h-4" />
+              Download Résumé
             </a>
             <a
               href="mailto:shareefpadar@gmail.com"
-              className="inline-flex items-center gap-3 border border-neutral-200 text-neutral-950 px-8 py-4 font-bold hover:border-neutral-950 transition-all duration-300 rounded-full font-sans text-sm md:text-base"
+              className="inline-block border border-coffee text-coffee font-sans text-[10px] font-medium uppercase tracking-[0.18em] px-6 py-3 hover:bg-coffee hover:text-creme transition-colors"
             >
-              Get in Touch <ArrowRight className="w-4 h-4" />
+              Get in Touch
             </a>
           </div>
-        </ParallaxSection>
+        </div>
       </section>
 
-      {/* Philosophy */}
-      <ParallaxSection className="mt-16 md:mt-32">
-        <section className="bg-surface-peach -mx-4 md:-mx-12 lg:-mx-20 px-8 md:px-24 py-14 md:py-32 rounded-3xl text-center mb-16 md:mb-32">
-          <p className="text-2xl md:text-4xl font-serif font-bold mb-8 italic leading-snug text-neutral-950">
-            &quot;AI makes life easier, but only for those who know how to steer it. I use my engineering roots and design seniority to build software that is technically sound, commercially viable, and a joy to use.&quot;
-          </p>
-          <span className="text-xs font-bold uppercase tracking-widest text-neutral-900/40 font-sans">— My Philosophy</span>
-        </section>
-      </ParallaxSection>
+      <PullQuote quote={PULL_QUOTE.quote} attribution={PULL_QUOTE.attribution} />
+      <Subscribe />
+      <Colophon />
+    </div>
+  );
+}
+
+function CurrentlyBlock({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="text-center md:text-left space-y-3">
+      <p className="font-script text-2xl text-golden">currently {label.toLowerCase()}</p>
+      <p className="font-sans text-sm font-light text-creme/80 leading-relaxed">{value}</p>
     </div>
   );
 }

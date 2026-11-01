@@ -8,35 +8,25 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        accent: {
-          DEFAULT: "#E21D70",
-          hover: "#C21861",
-        },
-        surface: {
-          peach: "#FFF0EB",
-          lavender: "#F5F3FF",
-          mint: "#ECFDF5",
-          sky: "#F0F9FF",
-          amber: "#FFFBEB",
-        },
-        neutral: {
-          950: "#1A1A1A",
-        },
-        form: {
-          bg: "#0A0C14",
-          cyan: "#00c8dc",
-        },
-      },
-      borderRadius: {
-        device: "2.5rem",
-        "device-lg": "3.5rem",
+        coffee: "#371E13",
+        maroon: "#5E2A25",
+        leather: "#734F31",
+        clay: "#C0AA8A",
+        creme: "#E8DFC8",
+        peach: "#A85530",
+        "deep-peach": "#C4622D",
+        golden: "#FACA78",
+        teal: "#68C7C1",
       },
       fontFamily: {
-        sans: ["Inter", "sans-serif"],
-        serif: ["Playfair Display", "serif"],
+        display: ["var(--font-cormorant)", "Cormorant", "Georgia", "serif"],
+        script: ["var(--font-pacifico)", "Pacifico", "cursive"],
+        typewriter: ["var(--font-special-elite)", "Special Elite", "monospace"],
+        sans: ["var(--font-dm-sans)", "DM Sans", "ui-sans-serif", "system-ui", "sans-serif"],
       },
     },
   },
   plugins: [],
 };
+
 export default config;

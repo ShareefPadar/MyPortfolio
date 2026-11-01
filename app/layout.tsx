@@ -1,49 +1,68 @@
 import type { Metadata } from "next";
-import Script from 'next/script';
-import dynamic from "next/dynamic";
-import { Inter, Playfair_Display } from "next/font/google";
+import Script from "next/script";
+import { Cormorant, Pacifico, Special_Elite, DM_Sans } from "next/font/google";
 import "./globals.css";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import PageTransition from "@/components/PageTransition";
-
-const CustomCursor = dynamic(() => import("@/components/CustomCursor"));
-const Noise = dynamic(() => import("@/components/Noise"));
+import { Masthead } from "@/components/magazine";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 
-
-const inter = Inter({ 
+const cormorant = Cormorant({
   subsets: ["latin"],
-  variable: "--font-inter",
+  weight: ["400", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-cormorant",
+  display: "swap",
 });
 
-const playfair = Playfair_Display({ 
+const pacifico = Pacifico({
   subsets: ["latin"],
-  variable: "--font-serif",
+  weight: ["400"],
+  variable: "--font-pacifico",
+  display: "swap",
+});
+
+const specialElite = Special_Elite({
+  subsets: ["latin"],
+  weight: ["400"],
+  variable: "--font-special-elite",
+  display: "swap",
+});
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500"],
+  variable: "--font-dm-sans",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://www.shareefpadar.com'),
-  title: 'Shareef Padar | Design Engineer | UX Strategy & Code',
-  description: 'Specializing in B2B SaaS, mobile-first systems, and AI-assisted development.',
+  metadataBase: new URL("https://www.shareefpadar.com"),
+  title: "Shareef Padar | Design that actually ships.",
+  description:
+    "Most designers hand off to developers. I do both — fewer assumptions, faster iterations, products built the way they were drawn.",
   icons: {
     icon: "/assets/logo.svg",
   },
   openGraph: {
-    title: 'Shareef Padar | Design Engineer',
-    description: 'Bridging the gap between UX strategy and production-ready code.',
-    url: 'https://www.shareefpadar.com', 
-    siteName: 'Shareef Padar Portfolio',
+    title: "Shareef Padar | The Portfolio Edition",
+    description:
+      "Vol. VI · Issue Nº06 — A vintage editorial portfolio where every project is a magazine feature.",
+    url: "https://www.shareefpadar.com",
+    siteName: "Shareef Padar",
     images: [
       {
-        url: '/og-image.png', 
+        url: "/og-image.png",
         width: 1200,
         height: 630,
       },
     ],
-    locale: 'en_US',
-    type: 'website',
+    locale: "en_US",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Shareef Padar | The Portfolio Edition",
+    description: "Design that actually ships. Every project, a magazine feature.",
   },
 };
 
@@ -53,19 +72,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
+    <html
+      lang="en"
+      className={`${cormorant.variable} ${pacifico.variable} ${specialElite.variable} ${dmSans.variable}`}
+    >
       <body className="flex flex-col min-h-screen font-sans">
-        <CustomCursor />
-        <Noise />
-        <Navbar />
-        <main className="flex-grow pt-28 md:pt-32 pb-12 relative z-10">
-          <PageTransition>{children}</PageTransition>
-        </main>
-        <Footer />
-        {/* Google Analytics (Manually Deferred) */}
-        <Script 
-          src="https://www.googletagmanager.com/gtag/js?id=G-FH9B5ZDHV0" 
-          strategy="lazyOnload" 
+        <Masthead />
+        <main className="flex-grow relative z-10">{children}</main>
+
+        <Script
+          src="https://www.googletagmanager.com/gtag/js?id=G-FH9B5ZDHV0"
+          strategy="lazyOnload"
         />
         <Script id="google-analytics" strategy="lazyOnload">
           {`
@@ -79,7 +96,6 @@ export default function RootLayout({
         </Script>
         <Analytics />
         <SpeedInsights />
-        {/* Microsoft Clarity */}
         <Script id="microsoft-clarity" strategy="lazyOnload">
           {`
             (function(c,l,a,r,i,t,y){
@@ -93,4 +109,3 @@ export default function RootLayout({
     </html>
   );
 }
-
