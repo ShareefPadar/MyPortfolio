@@ -18,7 +18,8 @@ export type Domain =
   | "SOCIAL"
   | "MARKETING"
   | "CO-LIVING"
-  | "HEALTH";
+  | "HEALTH"
+  | "MARKETPLACE";
 
 /** Work index tiering (spec §7.2). Tier 1 is the "START HERE" pair. */
 export type Tier = 1 | 2;
@@ -83,6 +84,8 @@ export interface CaseStudy {
   tier: Tier;
   /** Display order in the grids. */
   order: number;
+  /** Homepage selected work. Absent studies stay on /work. */
+  showOnHome?: boolean;
   /**
    * Legacy next-story order, preserved from the old data.ts key order so this
    * refactor changes nothing. It is deliberately NOT the same as `order`.
@@ -93,6 +96,42 @@ export interface CaseStudy {
 }
 
 export const CASE_STUDIES: CaseStudy[] = [
+  {
+    slug: "property-finder",
+    title: "Trust the listing before you enquire",
+    headline: "Trust the listing before you enquire",
+    description:
+      "I audited the live English and Arabic product on 1 December 2026, then designed search, the listing, the enquiry, reporting, and a weekly agent check-in so seekers can use trust, not only see badges.",
+    metaTitle: "Trust the listing before you enquire | Property Finder concept",
+    metaDescription:
+      "An unsolicited concept for Property Finder. Search, the listing, the enquiry, reporting, and a weekly agent check-in, in English and Arabic. Not client work.",
+    role: "Product Designer",
+    type: "Unsolicited concept",
+    duration: "2026",
+    outcome:
+      "A clickable prototype of both sides, in English and Arabic. Not shipped, and not tested with renters or agents.",
+    quote:
+      "An unsolicited concept for Property Finder. Not affiliated with Property Finder. Not client work.",
+    stack: "Next.js · React",
+    imageUrl: "/assets/work/property-finder-cover.png",
+    bgColor: "#F8F9FA",
+    liveUrl: "/prototypes/property-finder",
+    liveLabel: "Open the prototype",
+    card: {
+      headline: "Trust the listing before you enquire",
+      title: "Property Finder · trust before you enquire",
+      category: "Marketplace",
+      badge: "Concept",
+      description:
+        "An unsolicited concept. Verified and SuperAgent were already on the page. Seekers still could not tell if the home was free.",
+      thumbnail: "/assets/work/property-finder-cover.png",
+    },
+    domain: "MARKETPLACE",
+    tier: 1,
+    order: 0,
+    nextOrder: 10,
+    showOnHome: true,
+  },
   {
     slug: "freelax",
     title: "Freelax: Tax That Stops Being a Surprise",
@@ -127,6 +166,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     tier: 1,
     order: 1,
     nextOrder: 9,
+    showOnHome: true,
   },
   {
     slug: "sanad",
@@ -400,11 +440,10 @@ export const slugs = byOrder.map((s) => s.slug);
 export const getStudy = (slug: string): CaseStudy | undefined =>
   CASE_STUDIES.find((s) => s.slug === slug);
 
-/** Homepage: the four featured case studies, then the two live side projects. */
-export const featuredSlugs = ["freelax", "sanad", "wio", "almosafer-audit"];
+/** Homepage selected work. Studies without showOnHome stay on /work. */
 export const sideProjectSlugs = ["roomy", "form"];
 
-export const featured = featuredSlugs.map((s) => getStudy(s)!).filter(Boolean);
+export const featured = CASE_STUDIES.filter((s) => s.showOnHome).sort((a, b) => a.order - b.order);
 export const sideProjects = sideProjectSlugs.map((s) => getStudy(s)!).filter(Boolean);
 
 /**
