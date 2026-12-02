@@ -284,6 +284,7 @@ export default function PropertyFinderPrototype({ fontClassName }: { fontClassNa
         <div className="pf-top" ref={barRef}>
           <p className="pf-disclaimer">{t.concept}</p>
           <header className="pf-header">
+            <div className="pf-header-inner">
             <div className="pf-header-start">
               <button type="button" className="pf-wordmark" onClick={value.goHome}>
                 Property Finder
@@ -317,6 +318,7 @@ export default function PropertyFinderPrototype({ fontClassName }: { fontClassNa
                   العربية
                 </button>
               </div>
+            </div>
             </div>
           </header>
         </div>

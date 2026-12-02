@@ -88,6 +88,7 @@ export default function DetailView() {
           <div className="pf-mosaic-badges">
             {listing.verified && (
               <button type="button" className="pf-photo-pill" aria-pressed={trustOpen === "verified"} onClick={() => pf.openTrust(listing.id, "verified")}>
+                <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.2 6.2 4.7 8.7 9.8 3.4" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" /></svg>
                 {t.badgeVerified}
               </button>
             )}

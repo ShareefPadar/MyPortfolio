@@ -90,30 +90,34 @@ export default function SearchView() {
             </span>
           </div>
           <div className="pf-pillrow">
-            <span className="pf-pill pf-pill-static">{ar ? "إيجار" : "Rent"} ▾</span>
-            <span className="pf-pill pf-pill-static">{ar ? "شقة" : "Apartment"} ▾</span>
-            <span className="pf-pill pf-pill-static">{ar ? "غرف وحمامات" : "Beds & Baths"} ▾</span>
-            <span className="pf-pill pf-pill-static">{ar ? "السعر" : "Price"} ▾</span>
-            <button type="button" className="pf-pill" aria-pressed={verifiedOnly} onClick={() => pf.setVerifiedOnly(!verifiedOnly)}>
-              {t.verifiedOnly}
-            </button>
-            <button type="button" className="pf-pill" aria-pressed={confirmedWeek} onClick={() => pf.setConfirmedWeek(!confirmedWeek)}>
-              {t.confirmedWeek}
-            </button>
-            <button type="button" className="pf-pill" aria-pressed={superOnly} onClick={() => pf.setSuperOnly(!superOnly)}>
-              {t.superAgent}
-            </button>
-            <div className="pf-seg pf-seg-sort" role="group" aria-label={t.sortLabel}>
-              <button type="button" aria-pressed={sort === "confirmed"} onClick={() => pf.setSort("confirmed")}>
-                {t.sortConfirmed}
+            <div className="pf-pill-cluster">
+              <span className="pf-pill pf-pill-static">{ar ? "إيجار" : "Rent"} ▾</span>
+              <span className="pf-pill pf-pill-static">{ar ? "شقة" : "Apartment"} ▾</span>
+              <span className="pf-pill pf-pill-static">{ar ? "غرف وحمامات" : "Beds & Baths"} ▾</span>
+              <span className="pf-pill pf-pill-static">{ar ? "السعر" : "Price"} ▾</span>
+              <button type="button" className="pf-pill" aria-pressed={verifiedOnly} onClick={() => pf.setVerifiedOnly(!verifiedOnly)}>
+                {t.verifiedOnly}
               </button>
-              <button type="button" aria-pressed={sort === "price"} onClick={() => pf.setSort("price")}>
-                {t.sortPrice}
+              <button type="button" className="pf-pill" aria-pressed={confirmedWeek} onClick={() => pf.setConfirmedWeek(!confirmedWeek)}>
+                {t.confirmedWeek}
+              </button>
+              <button type="button" className="pf-pill" aria-pressed={superOnly} onClick={() => pf.setSuperOnly(!superOnly)}>
+                {t.superAgent}
               </button>
             </div>
-            <button type="button" className="pf-map">
-              {ar ? "الخريطة" : "Map"}
-            </button>
+            <div className="pf-pill-tools">
+              <div className="pf-seg pf-seg-sort" role="group" aria-label={t.sortLabel}>
+                <button type="button" aria-pressed={sort === "confirmed"} onClick={() => pf.setSort("confirmed")}>
+                  {t.sortConfirmed}
+                </button>
+                <button type="button" aria-pressed={sort === "price"} onClick={() => pf.setSort("price")}>
+                  {t.sortPrice}
+                </button>
+              </div>
+              <button type="button" className="pf-map">
+                {ar ? "الخريطة" : "Map"}
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -199,6 +203,7 @@ function Card({ listing }: { listing: Listing }) {
         <div className="pf-photo-badges">
           {listing.verified && (
             <button type="button" className="pf-photo-pill" aria-pressed={trustOpen === "verified"} onClick={() => pf.openTrust(listing.id, "verified")}>
+              <CheckIcon />
               {t.badgeVerified}
             </button>
           )}
@@ -208,6 +213,7 @@ function Card({ listing }: { listing: Listing }) {
           ♡
         </button>
         <button type="button" className="pf-floor-tag" onClick={() => pf.openFloor(listing.id)}>
+          <PlanIcon />
           {t.floorPlan}
         </button>
         <div className="pf-dots" aria-hidden="true">
@@ -219,8 +225,10 @@ function Card({ listing }: { listing: Listing }) {
       <div className="pf-body">
         <div className="pf-card-top">
           <span className="pf-listed">{listedLabel(listing.listedDaysAgo, lang)}</span>
-          <span className="pf-agency">{agencyName(listing.agentId, lang)}</span>
-          {listing.premium ? <span className="pf-premium">{t.badgePremium}</span> : <span />}
+          <span className="pf-card-top-end">
+            <span className="pf-agency">{agencyName(listing.agentId, lang)}</span>
+            {listing.premium ? <span className="pf-premium">{t.badgePremium}</span> : null}
+          </span>
         </div>
         <button type="button" className="pf-open" onClick={() => pf.openListing(listing.id)}>
           <p className="pf-price">
@@ -288,6 +296,23 @@ function matchesQuery(listing: Listing, query: string): boolean {
     .join("\n")
     .toLowerCase()
     .includes(q);
+}
+
+function CheckIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <path d="M2.2 6.2 4.7 8.7 9.8 3.4" fill="none" stroke="#fff" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function PlanIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true">
+      <rect x="1.5" y="1.5" width="9" height="9" rx="1" fill="none" stroke="#fff" strokeWidth="1.2" />
+      <path d="M1.5 5h9M5 1.5v9" stroke="#fff" strokeWidth="1.2" />
+    </svg>
+  );
 }
 
 function SearchIcon() {
