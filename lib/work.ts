@@ -101,7 +101,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Trust the listing before you enquire",
     headline: "Trust the listing before you enquire",
     description:
-      "An unsolicited concept for Property Finder. Not affiliated with Property Finder. Not client work. I audited the live English and Arabic product on 1 December 2026, then designed search, the listing, the enquiry, reporting, and a weekly agent check-in so seekers can use trust, not only see badges.",
+      "I audited the live English and Arabic product on 1 December 2026, then designed search, the listing, the enquiry, reporting, and a weekly agent check-in so seekers can use trust, not only see badges.",
     metaTitle: "Trust the listing before you enquire | Property Finder concept",
     metaDescription:
       "An unsolicited concept for Property Finder. Search, the listing, the enquiry, reporting, and a weekly agent check-in, in English and Arabic. Not client work.",
