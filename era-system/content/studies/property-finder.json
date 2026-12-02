@@ -36,7 +36,7 @@
     },
     {
       "type": "p",
-      "html": "The product already shows a Verified badge, a SuperAgent tag, a first-listed date, an agent rating, and “Usually responds within 5 minutes.” Those marks are not the gap. The gap is that seekers cannot use them."
+      "html": "The product already shows a Verified badge, a SuperAgent tag, a first-listed date, an agent rating, and “Usually responds within 5 minutes.” Those marks are not the gap. The gap is supply the seeker cannot judge, and a marketplace that stops seeing the deal the moment the enquiry leaves."
     },
     {
       "type": "p",
@@ -49,11 +49,11 @@
     { "type": "hr" },
     { "type": "h2", "text": "Why Property Finder, not Noon or Dubizzle" },
     { "type": "p", "html": "I opened Noon and Dubizzle the same day. Noon is a stronger study of seller identity and the buy box. Dubizzle also loses the deal off-platform, and several of its trust ticks are self-declared." },
-    { "type": "p", "html": "Property Finder is the study because the flow has two sides, the language bugs were on the live product, and the trust gap opens at the first tap." },
+    { "type": "p", "html": "Property Finder is the study because both sides are real. Seekers enquire. Agencies pay for placement. The language bugs were on the live product, and the trust gap opens at the first tap, which is where the marketplace loses the outcome." },
     { "type": "hr" },
     { "type": "h2", "text": "Six decisions" },
     { "type": "h3", "text": "1. Trust filters, with paid ads kept in their own tray" },
-    { "type": "p", "html": "I added filters for Verified, SuperAgent, and confirmed this week, plus a sort by last confirmation or by price. Spotlight stays in a labelled paid tray. A stale paid ad can still be seen. It cannot pretend to be fresh." },
+    { "type": "p", "html": "I added filters for Verified, SuperAgent, and confirmed this week, plus a sort by last confirmation or by price. Spotlight stays in a labelled paid tray. A stale paid ad can still be seen. It cannot pretend to be fresh. That first slot is what agencies pay for. If it can be a month old, seekers learn to skip it." },
     {
       "type": "figure",
       "images": [{ "src": "/assets/work/pf-search.png", "alt": "Concept search with trust filters and a separate Spotlight tray" }],
@@ -88,6 +88,26 @@
       "type": "figure",
       "images": [{ "src": "/assets/work/pf-arabic.png", "alt": "The same search in Arabic, right to left" }],
       "caption": "Arabic is the same product, mirrored."
+    },
+    { "type": "hr" },
+    { "type": "h2", "text": "What this would move" },
+    { "type": "p", "html": "This has not shipped. Nothing below is a result. These are the numbers I would write down before a test, and the ones I would refuse to treat as success." },
+    { "type": "p", "html": "The marketplace keeps agencies when the leads are worth paying for. It keeps seekers when the first homes they ask about are actually free. A stale paid slot helps the first and hurts the second." },
+    { "type": "h3", "text": "Marketplace health" },
+    { "type": "p", "html": "<strong>Dead-lead rate is the primary number.</strong> Of the enquiries that get an answer on the check after WhatsApp, what share come back as already rented, or as a price that was not the one advertised. A rollout would try to bring that share down. A skipped check is a missing answer, not a clean lead." },
+    { "type": "p", "html": "<strong>How much of the book is actually confirmed.</strong> The share of active listings confirmed within 7 days, and the median time to take a rented home off search. The target is a larger confirmed share, and a shorter wait before a dead home disappears." },
+    { "type": "p", "html": "<strong>A qualified enquiry, not the tap.</strong> Count an enquiry only when it has passed the handshake and the agent has replied within 24 hours. The prototype records the handshake. It cannot see the reply. A rollout would have to log the reply." },
+    { "type": "p", "html": "<strong>How fast a flag becomes a decision.</strong> Time from a report to the listing being confirmed or paused, and how many reports arrive once the login wall is gone. More reports at the start would be the point. The target is a shorter path to a decision." },
+    { "type": "p", "html": "<strong>Arabic sessions against English sessions.</strong> Search-to-enquiry, and use of the trust filters, compared across the two languages. The target is to close that gap. I do not have the baseline. The audit only showed that Arabic was not the same product." },
+    { "type": "h3", "text": "What the business would watch" },
+    { "type": "p", "html": "<strong>Whether agencies renew, and whether they keep Spotlight.</strong> A separate tray, and a boost that pauses when the listing goes stale, can cut impressions before it helps anyone. The hypothesis is that a lead which becomes a viewing is what earns the renewal. Watch renewal and Spotlight retention. Do not call the first dip a failure." },
+    { "type": "p", "html": "<strong>Whether seekers come back.</strong> Two dead listings and a renter goes to a rival. If the first week is more trustworthy, they return without a new campaign. The measure is return rate and repeat sessions. I have not measured it." },
+    { "type": "p", "html": "<strong>What review costs per thousand listings.</strong> A 7-day check-in, plus a flag with a reason, should take work off the people who check listings by hand. The target is manual reviews per thousand active listings, not a claim that the queue goes to zero." },
+    {
+      "type": "callout",
+      "rule": "lime",
+      "label": "Guardrail",
+      "paras": ["In a test, Spotlight impressions and short-term clicks from agencies can fall first. That tension is the thing to watch. The test succeeds if qualified leads turn into viewings and agencies renew. It does not succeed because click volume held."]
     },
     { "type": "hr" },
     { "type": "h2", "text": "Auditing the concept: four limits" },
