@@ -325,7 +325,7 @@ export default function PropertyFinderPrototype({ fontClassName }: { fontClassNa
 function Mark() {
   return (
     <svg className="pf-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-      <rect x="1" y="1" width="26" height="26" rx="8" fill="#0E6B56" />
+      <rect x="1" y="1" width="26" height="26" rx="8" fill="#1A1A1A" />
       <path d="M8 20.5V12.2L14 8l6 4.2v8.3" fill="none" stroke="#F3F0E8" strokeWidth="1.6" strokeLinejoin="round" />
       <path d="M12.2 20.5v-4.4h3.6v4.4" fill="none" stroke="#F3F0E8" strokeWidth="1.6" />
     </svg>

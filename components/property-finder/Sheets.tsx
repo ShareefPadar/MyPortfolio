@@ -207,7 +207,11 @@ function EnquireBody({ listing, channel }: { listing: Listing; channel: "whatsap
               ))}
             </div>
           </fieldset>
-          <button type="button" className="pf-btn pf-btn-primary pf-btn-block" onClick={pf.lockEnquiry}>
+          <button
+            type="button"
+            className={`pf-btn pf-btn-block ${channel === "whatsapp" ? "pf-btn-wa" : "pf-btn-primary"}`}
+            onClick={pf.lockEnquiry}
+          >
             {channel === "whatsapp" ? t.lockWa : t.lockCall}
           </button>
         </>

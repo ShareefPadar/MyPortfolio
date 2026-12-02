@@ -191,13 +191,12 @@ function Card({ listing }: { listing: Listing }) {
 
   return (
     <article className="pf-card">
-      <button type="button" className="pf-media" onClick={() => pf.openListing(listing.id)} aria-label={t.openListing(building, listing.ref)}>
-        <ListingArt scene={SCENES[listing.tone % 3]} tone={listing.tone} />
-      </button>
-      <div className="pf-body">
-        <div className="pf-badges">
+      <div className="pf-media-wrap">
+        <button type="button" className="pf-media" onClick={() => pf.openListing(listing.id)} aria-label={t.openListing(building, listing.ref)}>
+          <ListingArt scene={SCENES[listing.tone % 3]} tone={listing.tone} fit="meet" />
+        </button>
+        <div className="pf-photo-badges">
           {listing.placement === "spotlight" && <span className="pf-badge pf-badge-paid">{t.badgePaid}</span>}
-          {listing.premium && <span className="pf-badge pf-badge-premium">{t.badgePremium}</span>}
           {listing.verified && (
             <button
               type="button"
@@ -208,18 +207,17 @@ function Card({ listing }: { listing: Listing }) {
               {t.badgeVerified}
             </button>
           )}
-          {agent.superAgent && (
-            <button
-              type="button"
-              className="pf-badge pf-badge-super"
-              aria-pressed={trustOpen === "super"}
-              onClick={() => pf.openTrust(listing.id, "super")}
-            >
-              {t.badgeSuper}
-            </button>
-          )}
         </div>
+      </div>
+      <div className="pf-body">
         <button type="button" className="pf-open" onClick={() => pf.openListing(listing.id)}>
+          <p className="pf-dates">
+            <span className="pf-date-stack">
+              <span className="pf-listed">{listedLabel(listing.listedDaysAgo, lang)}</span>
+              <span className={confirmed.tone === "warn" ? "pf-date-warn" : "pf-date-ok"}>{confirmed.text}</span>
+            </span>
+            {listing.premium ? <span className="pf-badge pf-badge-premium">{t.badgePremium}</span> : null}
+          </p>
           <p className="pf-price">
             <Price amount={listing.price} />
           </p>
@@ -238,23 +236,31 @@ function Card({ listing }: { listing: Listing }) {
           <p className="pf-place">
             {building} · {communityName(listing.community, lang)} · <bdi dir="ltr">{listing.ref}</bdi>
           </p>
-          <p className="pf-agent-line">
-            {agentName(listing.agentId, lang)} · {agencyName(listing.agentId, lang)}
-          </p>
-          <p className="pf-dates">
-            <span>{listedLabel(listing.listedDaysAgo, lang)}</span>
-            <span className={confirmed.tone === "warn" ? "pf-date-warn" : "pf-date-ok"}>{confirmed.text}</span>
-          </p>
         </button>
+        <div className="pf-agent-line">
+          <span>
+            {agentName(listing.agentId, lang)} · {agencyName(listing.agentId, lang)}
+          </span>
+          {agent.superAgent && (
+            <button
+              type="button"
+              className="pf-badge pf-badge-super"
+              aria-pressed={trustOpen === "super"}
+              onClick={() => pf.openTrust(listing.id, "super")}
+            >
+              {t.badgeSuper}
+            </button>
+          )}
+        </div>
         <div className="pf-card-actions">
-          <button type="button" className="pf-btn pf-btn-ghost" onClick={() => pf.openFloor(listing.id)}>
+          <button type="button" className="pf-btn pf-btn-text" onClick={() => pf.openFloor(listing.id)}>
             {t.floorPlan}
           </button>
-          <button type="button" className="pf-btn pf-btn-ghost" onClick={() => pf.openEnquire(listing.id, "call")}>
+          <button type="button" className="pf-btn pf-btn-call" onClick={() => pf.openEnquire(listing.id, "call")}>
             {t.call}
           </button>
           <button type="button" className="pf-btn pf-btn-wa" onClick={() => pf.openEnquire(listing.id, "whatsapp")}>
-            {t.enquireWa}
+            {t.whatsapp}
           </button>
         </div>
       </div>

@@ -271,7 +271,7 @@ export default function DetailView() {
             </p>
             <p className="pf-muted">{replyLabel(agent.replyMin, lang)}</p>
             <div className="pf-aside-actions">
-              <button type="button" className="pf-btn pf-btn-ghost pf-btn-block" onClick={() => pf.openEnquire(listing.id, "call")}>
+              <button type="button" className="pf-btn pf-btn-call pf-btn-block" onClick={() => pf.openEnquire(listing.id, "call")}>
                 {t.call}
               </button>
               <button type="button" className="pf-btn pf-btn-wa pf-btn-block" onClick={() => pf.openEnquire(listing.id, "whatsapp")}>
@@ -283,7 +283,7 @@ export default function DetailView() {
       </div>
 
       <div className="pf-mobile-actions">
-        <button type="button" className="pf-btn pf-btn-ghost pf-btn-block" onClick={() => pf.openEnquire(listing.id, "call")}>
+        <button type="button" className="pf-btn pf-btn-call pf-btn-block" onClick={() => pf.openEnquire(listing.id, "call")}>
           {t.call}
         </button>
         <button type="button" className="pf-btn pf-btn-wa pf-btn-block" onClick={() => pf.openEnquire(listing.id, "whatsapp")}>
