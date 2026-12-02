@@ -113,7 +113,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     quote:
       "An unsolicited concept for Property Finder. Not affiliated with Property Finder. Not client work.",
     stack: "Next.js · React",
-    imageUrl: "/assets/work/property-finder-thumb.png",
+    imageUrl: "/assets/work/property-finder-cover.png",
     bgColor: "#F8F9FA",
     liveUrl: "/prototypes/property-finder",
     liveLabel: "Open the prototype",
@@ -124,7 +124,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       badge: "Concept",
       description:
         "An unsolicited concept. Verified and SuperAgent were already on the page. Seekers still could not tell if the home was free.",
-      thumbnail: "/assets/work/property-finder-thumb.png",
+      thumbnail: "/assets/work/property-finder-cover.png",
     },
     domain: "MARKETPLACE",
     tier: 1,
