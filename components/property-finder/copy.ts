@@ -36,7 +36,7 @@ export function ui(lang: Lang) {
       ? "المنازل نفسها، الأقل إيجاراً سنوياً أولاً. الإعلانات المدفوعة تبقى في الشريط أعلاه."
       : "The same homes, lowest yearly rent first. Paid placements stay in the tray above.",
     badgeVerified: ar ? "موثّق" : "Verified",
-    badgeSuper: ar ? "وكيل مميز" : "SuperAgent",
+    badgeSuper: ar ? "وكيل مميز" : "SUPERAGENT",
     badgePaid: ar ? "مدفوع" : "Spotlight",
     badgePremium: ar ? "مميّز" : "Premium",
     floorPlan: ar ? "مخطط الطابق" : "Floor plan",

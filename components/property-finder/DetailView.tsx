@@ -18,12 +18,9 @@ import {
   replyLabel,
   shortAgo,
 } from "./format";
-import { ListingArt } from "./illustrations";
 import { usePf } from "./pf-context";
+import { FACES, galleryFor } from "./photos";
 import { Tracker } from "./Sheets";
-import type { Scene } from "./types";
-
-const SCENES: Scene[] = ["living", "bed", "skyline"];
 
 export default function DetailView() {
   const pf = usePf();
@@ -53,57 +50,62 @@ export default function DetailView() {
 
   const agent = AGENTS[listing.agentId];
   const building = buildingName(listing, lang);
-  const scenes = [0, 1, 2].map((step) => SCENES[(listing.tone + step) % 3]);
+  const photos = galleryFor(listing.ref);
   const confirmed = confirmedRelative(listing.confirmedHoursAgo, lang);
   const trustOpen = sheet?.kind === "trust" && sheet.id === listing.id ? sheet.badge : null;
   const inactive = listing.status !== "active";
 
   return (
     <div>
-      <button type="button" className="pf-back" onClick={pf.backToSearch}>
-        <span className="pf-dir" aria-hidden="true">
-          ←
-        </span>
-        {t.backToSearch}
-      </button>
+      <div className="pf-crumbrow">
+        <button type="button" className="pf-back" onClick={pf.backToSearch}>
+          <span className="pf-dir" aria-hidden="true">
+            ←
+          </span>
+          {lang === "ar" ? `شقق · ${communityName(listing.community, lang)} · ${building}` : `Apartments · ${communityName(listing.community, lang)} · ${building}`}
+        </button>
+        <div className="pf-crumb-actions">
+          <span>{lang === "ar" ? "حفظ" : "Save"}</span>
+          <span>{lang === "ar" ? "مشاركة" : "Share"}</span>
+          {!inactive && (
+            <button type="button" onClick={() => pf.openReport(listing.id)}>
+              {t.report}
+            </button>
+          )}
+        </div>
+      </div>
       <div className="pf-detail">
-        <div className="pf-gallery">
-          <div className="pf-gallery-frame">
-            <ListingArt scene={scenes[photo]} tone={listing.tone} fit="meet" />
-            <span className="pf-illus-tag">{t.illustration}</span>
+        <div className="pf-mosaic">
+          <button type="button" className="pf-mosaic-main" onClick={() => setPhoto(0)} aria-label={t.photoCount(1, 3)}>
+            <img src={photos[0]} alt="" />
+          </button>
+          <button type="button" onClick={() => setPhoto(1)} aria-label={t.photoCount(2, 3)}>
+            <img src={photos[1]} alt="" />
+          </button>
+          <button type="button" onClick={() => setPhoto(2)} aria-label={t.photoCount(3, 3)}>
+            <img src={photos[photo === 0 ? 2 : photo]} alt="" />
+          </button>
+          <div className="pf-mosaic-badges">
+            {listing.verified && (
+              <button type="button" className="pf-photo-pill" aria-pressed={trustOpen === "verified"} onClick={() => pf.openTrust(listing.id, "verified")}>
+                {t.badgeVerified}
+              </button>
+            )}
+            {agent.superAgent && (
+              <button type="button" className="pf-photo-pill" aria-pressed={trustOpen === "super"} onClick={() => pf.openTrust(listing.id, "super")}>
+                {t.badgeSuper}
+              </button>
+            )}
           </div>
-          <div className="pf-gallery-nav">
-            <button type="button" className="pf-icon-btn" onClick={() => setPhoto((n) => (n + 2) % 3)} aria-label={t.photoPrev}>
-              <span className="pf-dir" aria-hidden="true">
-                ‹
-              </span>
-            </button>
-            <span>
-              {lang === "ar" ? (
-                <>
-                  صورة <bdi dir="ltr">{photo + 1}</bdi> من <bdi dir="ltr">3</bdi>
-                </>
-              ) : (
-                <>
-                  Photo {photo + 1} of 3
-                </>
-              )}
-            </span>
-            <button type="button" className="pf-icon-btn" onClick={() => setPhoto((n) => (n + 1) % 3)} aria-label={t.photoNext}>
-              <span className="pf-dir" aria-hidden="true">
-                ›
-              </span>
-            </button>
-          </div>
+          <span className="pf-mosaic-count">
+            <bdi dir="ltr">3</bdi>
+          </span>
         </div>
 
         <div className="pf-detail-main">
-          <h1 id="pf-title" className="pf-h1" tabIndex={-1}>
+          <h1 id="pf-title" className="pf-sr" tabIndex={-1}>
             {building}
           </h1>
-          <p className="pf-place">
-            {communityName(listing.community, lang)} · <bdi dir="ltr">{listing.ref}</bdi>
-          </p>
           <p className="pf-price">
             {lang === "ar" ? (
               <>
@@ -116,6 +118,12 @@ export default function DetailView() {
             )}
           </p>
           {listing.priceDrop ? <p className="pf-drop">{t.priceDrop(listing.priceDrop)}</p> : null}
+          <div className="pf-quick">
+            <span>{lang === "ar" ? "التكاليف المقدمة" : "Estimated upfront costs"}</span>
+            <span>{lang === "ar" ? "قارن الإيجار بالشراء" : "Compare rent vs buy"}</span>
+            <span>{lang === "ar" ? "عرض على الخريطة" : "View on map"}</span>
+            <span>{lang === "ar" ? "جولة 360" : "360 tour"}</span>
+          </div>
           {inactive && <p className="pf-banner">{listing.status === "rented" ? t.removedBanner : t.pausedBanner}</p>}
 
           <section className="pf-panel">
@@ -252,9 +260,7 @@ export default function DetailView() {
         <aside className="pf-aside">
           <section className="pf-panel pf-agent">
             <div className="pf-agent-head">
-              <span className="pf-avatar" style={{ background: agent.color }} aria-hidden="true">
-                {agent.initials}
-              </span>
+              <img className="pf-face lg" src={FACES[listing.agentId]} alt="" />
               <div>
                 <p className="pf-agent-name">{agentName(listing.agentId, lang)}</p>
                 <p className="pf-muted">{agencyName(listing.agentId, lang)}</p>

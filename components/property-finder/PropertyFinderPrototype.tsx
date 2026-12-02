@@ -281,34 +281,46 @@ export default function PropertyFinderPrototype({ fontClassName }: { fontClassNa
     <PfContext.Provider value={value}>
       <div ref={rootRef} className={`pf ${fontClassName}`} dir={lang === "ar" ? "rtl" : "ltr"} lang={lang}>
         <style>{prototypeCss}</style>
-        <div className="pf-bar" ref={barRef}>
+        <div className="pf-top" ref={barRef}>
           <p className="pf-disclaimer">{t.concept}</p>
-          <div className="pf-controls">
-            <div className="pf-seg" role="group" aria-label={t.roleLabel}>
-              <button type="button" aria-pressed={role === "seeker"} onClick={() => value.setRole("seeker")}>
-                {t.seeker}
+          <header className="pf-header">
+            <div className="pf-header-start">
+              <button type="button" className="pf-wordmark" onClick={value.goHome}>
+                Property Finder
               </button>
-              <button type="button" aria-pressed={role === "agent"} onClick={() => value.setRole("agent")}>
-                {t.agent}
-              </button>
+              <nav className="pf-nav" aria-label={lang === "ar" ? "الأقسام" : "Sections"}>
+                <button type="button">{lang === "ar" ? "شراء" : "Buy"}</button>
+                <button type="button" className="on" aria-current="page">
+                  {lang === "ar" ? "إيجار" : "Rent"}
+                </button>
+                <button type="button">{lang === "ar" ? "مشاريع جديدة" : "New projects"}</button>
+              </nav>
             </div>
-            <div className="pf-seg" role="group" aria-label={t.languageLabel}>
-              <button type="button" aria-pressed={lang === "en"} onClick={() => setLangState("en")}>
-                EN
-              </button>
-              <button type="button" aria-pressed={lang === "ar"} onClick={() => setLangState("ar")}>
-                العربية
-              </button>
+            <div className="pf-header-end">
+              <nav className="pf-nav pf-nav-quiet" aria-label={lang === "ar" ? "المزيد" : "More"}>
+                <button type="button">{lang === "ar" ? "الوسطاء" : "Find agents"}</button>
+                <button type="button">{lang === "ar" ? "المعاملات" : "Transactions"}</button>
+              </nav>
+              <div className="pf-seg" role="group" aria-label={t.roleLabel}>
+                <button type="button" aria-pressed={role === "seeker"} onClick={() => value.setRole("seeker")}>
+                  {lang === "ar" ? "باحث" : "Seeker"}
+                </button>
+                <button type="button" aria-pressed={role === "agent"} onClick={() => value.setRole("agent")}>
+                  {lang === "ar" ? "وسيط" : "Agent"}
+                </button>
+              </div>
+              <div className="pf-seg" role="group" aria-label={t.languageLabel}>
+                <button type="button" aria-pressed={lang === "en"} onClick={() => setLangState("en")}>
+                  EN
+                </button>
+                <button type="button" aria-pressed={lang === "ar"} onClick={() => setLangState("ar")}>
+                  العربية
+                </button>
+              </div>
             </div>
-          </div>
+          </header>
         </div>
         <div className={`pf-stage ${detail ? "pf-stage-detail" : ""}`}>
-          <div className="pf-product">
-            <button type="button" className="pf-brand" onClick={value.goHome}>
-              <Mark />
-              <span className="pf-brand-name">{t.brand}</span>
-            </button>
-          </div>
           {role === "agent" ? <AgentView /> : detail ? <DetailView /> : <SearchView />}
         </div>
         <Sheets />
@@ -322,12 +334,3 @@ export default function PropertyFinderPrototype({ fontClassName }: { fontClassNa
   );
 }
 
-function Mark() {
-  return (
-    <svg className="pf-mark" width="28" height="28" viewBox="0 0 28 28" aria-hidden="true">
-      <rect x="1" y="1" width="26" height="26" rx="8" fill="#1A1A1A" />
-      <path d="M8 20.5V12.2L14 8l6 4.2v8.3" fill="none" stroke="#F3F0E8" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d="M12.2 20.5v-4.4h3.6v4.4" fill="none" stroke="#F3F0E8" strokeWidth="1.6" />
-    </svg>
-  );
-}

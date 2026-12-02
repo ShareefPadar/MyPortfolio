@@ -1,8 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import { AGENTS, COMMUNITIES, agencyName, agentName, buildingName, communityName } from "./data";
 import {
-  areaLabel,
   bathsLabel,
   bedsLabel,
   confirmedRelative,
@@ -10,24 +10,33 @@ import {
   homesLabel,
   listedLabel,
 } from "./format";
-import { ListingArt } from "./illustrations";
 import { usePf } from "./pf-context";
+import { BANNER, FACES, galleryFor } from "./photos";
 import type { Community, Listing } from "./types";
 
 const WEEK = 24 * 7;
+
+const MARKET: Record<Community, number> = {
+  jvc: 14365,
+  "business-bay": 8416,
+  downtown: 6969,
+  marina: 5631,
+};
+
+const CHIP_ORDER: Community[] = ["jvc", "business-bay", "downtown", "marina"];
 
 function Price({ amount }: { amount: number }) {
   const { lang, t } = usePf();
   const n = formatNumber(amount);
   if (lang === "ar") {
     return (
-      <span>
+      <span className="pf-price-row">
         <bdi dir="ltr">{n}</bdi> {t.yearly}
       </span>
     );
   }
   return (
-    <span>
+    <span className="pf-price-row">
       {t.aed} <bdi dir="ltr">{n}</bdi> {t.yearly}
     </span>
   );
@@ -36,6 +45,7 @@ function Price({ amount }: { amount: number }) {
 export default function SearchView() {
   const pf = usePf();
   const { t, lang, listings, community, query, verifiedOnly, confirmedWeek, superOnly, sort } = pf;
+  const ar = lang === "ar";
 
   const base = listings.filter((listing) => {
     if (listing.status !== "active") return false;
@@ -49,84 +59,75 @@ export default function SearchView() {
   const inCommunity = base.filter((listing) => community === "all" || listing.community === community);
   const spotlight = inCommunity.filter((listing) => listing.placement === "spotlight").sort(bySort(sort));
   const organic = inCommunity.filter((listing) => listing.placement === "organic").sort(bySort(sort));
-  const title = community === "all" ? t.rentDubai : t.rentIn(communityName(community, lang));
-
-  const countFor = (id: Community | "all") =>
-    base.filter((listing) => id === "all" || listing.community === id).length;
+  const untouched = !query && !verifiedOnly && !confirmedWeek && !superOnly && community === "all";
+  const title = community === "all" ? (ar ? "شقق للإيجار في دبي" : "Apartments & Flats for rent in Dubai") : t.rentIn(communityName(community, lang));
+  const countText = untouched ? (ar ? "91,969 عقاراً" : "91,969 properties") : homesLabel(inCommunity.length, lang);
 
   return (
     <div>
-      <h1 id="pf-title" className="pf-h1" tabIndex={-1}>
-        {title}
-      </h1>
-      <p className="pf-sub">
-        <span className="pf-live" aria-live="polite">
-          {homesLabel(inCommunity.length, lang)}
-        </span>
-      </p>
-
-      <div className="pf-search-wrap">
-        <span className="pf-search-ico" aria-hidden="true">
-          <SearchIcon />
-        </span>
-        <label className="pf-sr" htmlFor="pf-q">
-          {t.searchLabel}
-        </label>
-        <input
-          id="pf-q"
-          className="pf-search"
-          value={query}
-          placeholder={t.searchPlaceholder}
-          onChange={(event) => pf.setQuery(event.target.value)}
-        />
-        {query && (
-          <button type="button" className="pf-search-clear" onClick={() => pf.setQuery("")} aria-label={t.clearSearch}>
-            ×
-          </button>
-        )}
-      </div>
-
-      <div className="pf-chips" role="group" aria-label={t.allAreas}>
-        <button type="button" className="pf-chip" aria-pressed={community === "all"} onClick={() => pf.setCommunity("all")}>
-          {t.allAreas}
-          <span className="pf-chip-count">
-            <bdi dir="ltr">{countFor("all")}</bdi>
-          </span>
-        </button>
-        {COMMUNITIES.map((row) => (
-          <button
-            key={row.id}
-            type="button"
-            className="pf-chip"
-            aria-pressed={community === row.id}
-            onClick={() => pf.setCommunity(row.id)}
-          >
-            {lang === "ar" ? row.shortAr : row.shortEn}
-            <span className="pf-chip-count">
-              <bdi dir="ltr">{countFor(row.id)}</bdi>
+      <div className="pf-hero">
+        <img className="pf-hero-photo" src={BANNER} alt="" />
+        <div className="pf-searchcard">
+          <h1 id="pf-title" className="pf-search-title" tabIndex={-1}>
+            {title}
+            <span className="pf-search-count" aria-live="polite">
+              {countText}
             </span>
-          </button>
-        ))}
+          </h1>
+          <div className="pf-searchbox">
+            <span className="pf-loc-chip">
+              {ar ? "دبي" : "Dubai"}
+              <button type="button" aria-label={t.clearSearch} onClick={() => pf.setQuery("")}>
+                ×
+              </button>
+            </span>
+            <label className="pf-sr" htmlFor="pf-q">
+              {t.searchLabel}
+            </label>
+            <input id="pf-q" value={query} placeholder={t.searchPlaceholder} onChange={(event) => pf.setQuery(event.target.value)} />
+            <span className="pf-search-ico" aria-hidden="true">
+              <SearchIcon />
+            </span>
+          </div>
+          <div className="pf-pillrow">
+            <span className="pf-pill pf-pill-static">{ar ? "إيجار" : "Rent"} ▾</span>
+            <span className="pf-pill pf-pill-static">{ar ? "شقة" : "Apartment"} ▾</span>
+            <span className="pf-pill pf-pill-static">{ar ? "غرف وحمامات" : "Beds & Baths"} ▾</span>
+            <span className="pf-pill pf-pill-static">{ar ? "السعر" : "Price"} ▾</span>
+            <button type="button" className="pf-pill" aria-pressed={verifiedOnly} onClick={() => pf.setVerifiedOnly(!verifiedOnly)}>
+              {t.verifiedOnly}
+            </button>
+            <button type="button" className="pf-pill" aria-pressed={confirmedWeek} onClick={() => pf.setConfirmedWeek(!confirmedWeek)}>
+              {t.confirmedWeek}
+            </button>
+            <button type="button" className="pf-pill" aria-pressed={superOnly} onClick={() => pf.setSuperOnly(!superOnly)}>
+              {t.superAgent}
+            </button>
+            <div className="pf-seg pf-seg-sort" role="group" aria-label={t.sortLabel}>
+              <button type="button" aria-pressed={sort === "confirmed"} onClick={() => pf.setSort("confirmed")}>
+                {t.sortConfirmed}
+              </button>
+              <button type="button" aria-pressed={sort === "price"} onClick={() => pf.setSort("price")}>
+                {t.sortPrice}
+              </button>
+            </div>
+            <button type="button" className="pf-map">
+              {ar ? "الخريطة" : "Map"}
+            </button>
+          </div>
+        </div>
       </div>
 
-      <div className="pf-filters">
-        <button type="button" className="pf-chip" aria-pressed={verifiedOnly} onClick={() => pf.setVerifiedOnly(!verifiedOnly)}>
-          {t.verifiedOnly}
-        </button>
-        <button type="button" className="pf-chip" aria-pressed={confirmedWeek} onClick={() => pf.setConfirmedWeek(!confirmedWeek)}>
-          {t.confirmedWeek}
-        </button>
-        <button type="button" className="pf-chip" aria-pressed={superOnly} onClick={() => pf.setSuperOnly(!superOnly)}>
-          {t.superAgent}
-        </button>
-        <div className="pf-seg" role="group" aria-label={t.sortLabel}>
-          <button type="button" aria-pressed={sort === "confirmed"} onClick={() => pf.setSort("confirmed")}>
-            {t.sortConfirmed}
-          </button>
-          <button type="button" aria-pressed={sort === "price"} onClick={() => pf.setSort("price")}>
-            {t.sortPrice}
-          </button>
-        </div>
+      <div className="pf-areas" role="group" aria-label={t.allAreas}>
+        {CHIP_ORDER.map((id) => {
+          const row = COMMUNITIES.find((item) => item.id === id)!;
+          return (
+            <button key={id} type="button" className="pf-area" aria-pressed={community === id} onClick={() => pf.setCommunity(community === id ? "all" : id)}>
+              {ar ? row.ar : row.en}
+              <bdi dir="ltr">{formatNumber(MARKET[id])}</bdi>
+            </button>
+          );
+        })}
       </div>
 
       {inCommunity.length === 0 ? (
@@ -141,10 +142,7 @@ export default function SearchView() {
         <>
           {spotlight.length > 0 && (
             <section className="pf-section pf-section-paid" aria-label={t.paidTitle}>
-              <h2 className="pf-kicker">
-                <span className="pf-paid-dot" aria-hidden="true" />
-                {t.paidTitle}
-              </h2>
+              <h2 className="pf-kicker">{t.paidTitle}</h2>
               <p className="pf-help">{t.paidHelp}</p>
               <ul className="pf-list">
                 {spotlight.map((listing) => (
@@ -156,10 +154,7 @@ export default function SearchView() {
             </section>
           )}
           <section className="pf-section" aria-label={sort === "price" ? t.organicPriceTitle : t.organicTitle}>
-            <h2 className="pf-kicker">
-              <span className="pf-fresh-dot" aria-hidden="true" />
-              {sort === "price" ? t.organicPriceTitle : t.organicTitle}
-            </h2>
+            <h2 className="pf-kicker">{sort === "price" ? t.organicPriceTitle : t.organicTitle}</h2>
             <p className="pf-help">{sort === "price" ? t.organicPriceHelp : t.organicHelp}</p>
             {organic.length === 0 ? (
               <p className="pf-help">{t.noOrganic}</p>
@@ -179,89 +174,98 @@ export default function SearchView() {
   );
 }
 
-const SCENES = ["living", "bed", "skyline"] as const;
-
 function Card({ listing }: { listing: Listing }) {
   const pf = usePf();
   const { t, lang, sheet } = pf;
+  const ar = lang === "ar";
   const agent = AGENTS[listing.agentId];
   const confirmed = confirmedRelative(listing.confirmedHoursAgo, lang);
   const building = buildingName(listing, lang);
+  const photos = galleryFor(listing.ref);
+  const [frame, setFrame] = useState(0);
   const trustOpen = sheet?.kind === "trust" && sheet.id === listing.id ? sheet.badge : null;
+  const facts = [
+    listing.furnished ? (ar ? "مفروش بالكامل" : "Fully Furnished") : ar ? "غير مفروش" : "Unfurnished",
+    listing.parking ? (ar ? "مع موقف" : "w/ Parking") : null,
+    ar ? "دفع مرن" : "Flexible payment",
+  ].filter(Boolean);
 
   return (
     <article className="pf-card">
       <div className="pf-media-wrap">
         <button type="button" className="pf-media" onClick={() => pf.openListing(listing.id)} aria-label={t.openListing(building, listing.ref)}>
-          <ListingArt scene={SCENES[listing.tone % 3]} tone={listing.tone} fit="meet" />
+          <img src={photos[frame]} alt="" />
         </button>
         <div className="pf-photo-badges">
-          {listing.placement === "spotlight" && <span className="pf-badge pf-badge-paid">{t.badgePaid}</span>}
           {listing.verified && (
-            <button
-              type="button"
-              className="pf-badge pf-badge-verified"
-              aria-pressed={trustOpen === "verified"}
-              onClick={() => pf.openTrust(listing.id, "verified")}
-            >
+            <button type="button" className="pf-photo-pill" aria-pressed={trustOpen === "verified"} onClick={() => pf.openTrust(listing.id, "verified")}>
               {t.badgeVerified}
             </button>
           )}
+          {listing.placement === "spotlight" && <span className="pf-photo-pill dark">{t.badgePaid}</span>}
+        </div>
+        <button type="button" className="pf-heart" aria-label={ar ? "حفظ" : "Save"}>
+          ♡
+        </button>
+        <button type="button" className="pf-floor-tag" onClick={() => pf.openFloor(listing.id)}>
+          {t.floorPlan}
+        </button>
+        <div className="pf-dots" aria-hidden="true">
+          {photos.map((_, index) => (
+            <button key={index} type="button" className={index === frame ? "on" : ""} onClick={() => setFrame(index)} />
+          ))}
         </div>
       </div>
       <div className="pf-body">
+        <div className="pf-card-top">
+          <span className="pf-listed">{listedLabel(listing.listedDaysAgo, lang)}</span>
+          <span className="pf-agency">{agencyName(listing.agentId, lang)}</span>
+          {listing.premium ? <span className="pf-premium">{t.badgePremium}</span> : <span />}
+        </div>
         <button type="button" className="pf-open" onClick={() => pf.openListing(listing.id)}>
-          <p className="pf-dates">
-            <span className="pf-date-stack">
-              <span className="pf-listed">{listedLabel(listing.listedDaysAgo, lang)}</span>
-              <span className={confirmed.tone === "warn" ? "pf-date-warn" : "pf-date-ok"}>{confirmed.text}</span>
-            </span>
-            {listing.premium ? <span className="pf-badge pf-badge-premium">{t.badgePremium}</span> : null}
-          </p>
           <p className="pf-price">
             <Price amount={listing.price} />
           </p>
-          {listing.priceDrop ? <p className="pf-drop">{t.priceDrop(listing.priceDrop)}</p> : null}
+          <p className="pf-facts">{facts.join(ar ? " | " : " | ")}</p>
+          <p className="pf-statusline">
+            {listing.priceDrop ? <span className="pf-drop">{t.priceDrop(listing.priceDrop)}</span> : null}
+            <span className={confirmed.tone === "warn" ? "pf-date-warn" : "pf-date-ok"}>{confirmed.text}</span>
+          </p>
           <p className="pf-specs">
             <span>{bedsLabel(listing.beds, lang)}</span>
-            <span aria-hidden="true">·</span>
+            <span className="pf-dotsep" aria-hidden="true" />
             <span>{bathsLabel(listing.baths, lang)}</span>
-            <span aria-hidden="true">·</span>
+            <span className="pf-dotsep" aria-hidden="true" />
             <span>
-              <bdi dir="ltr">{areaLabel(listing.sqft, lang)}</bdi>
+              {ar ? "المساحة" : "Area"}: <bdi dir="ltr">{formatNumber(listing.sqft)} {ar ? "قدم²" : "ft²"}</bdi>
             </span>
-            <span aria-hidden="true">·</span>
-            <span>{listing.furnished ? t.furnished : t.unfurnished}</span>
+            <span className="pf-dotsep" aria-hidden="true" />
+            <span>{t.apartment}</span>
           </p>
           <p className="pf-place">
-            {building} · {communityName(listing.community, lang)} · <bdi dir="ltr">{listing.ref}</bdi>
+            {building}, {communityName(listing.community, lang)} · <bdi dir="ltr">{listing.ref}</bdi>
           </p>
         </button>
-        <div className="pf-agent-line">
-          <span>
-            {agentName(listing.agentId, lang)} · {agencyName(listing.agentId, lang)}
-          </span>
-          {agent.superAgent && (
-            <button
-              type="button"
-              className="pf-badge pf-badge-super"
-              aria-pressed={trustOpen === "super"}
-              onClick={() => pf.openTrust(listing.id, "super")}
-            >
-              {t.badgeSuper}
+        <div className="pf-card-foot">
+          <div className="pf-agent-line">
+            <img className="pf-face" src={FACES[listing.agentId]} alt="" />
+            <div>
+              {agent.superAgent && (
+                <button type="button" className="pf-super" aria-pressed={trustOpen === "super"} onClick={() => pf.openTrust(listing.id, "super")}>
+                  {t.badgeSuper}
+                </button>
+              )}
+              <span className="pf-agent-name">{agentName(listing.agentId, lang)}</span>
+            </div>
+          </div>
+          <div className="pf-card-actions">
+            <button type="button" className="pf-btn pf-btn-call" onClick={() => pf.openEnquire(listing.id, "call")}>
+              {t.call}
             </button>
-          )}
-        </div>
-        <div className="pf-card-actions">
-          <button type="button" className="pf-btn pf-btn-text" onClick={() => pf.openFloor(listing.id)}>
-            {t.floorPlan}
-          </button>
-          <button type="button" className="pf-btn pf-btn-call" onClick={() => pf.openEnquire(listing.id, "call")}>
-            {t.call}
-          </button>
-          <button type="button" className="pf-btn pf-btn-wa" onClick={() => pf.openEnquire(listing.id, "whatsapp")}>
-            {t.whatsapp}
-          </button>
+            <button type="button" className="pf-btn pf-btn-wa" onClick={() => pf.openEnquire(listing.id, "whatsapp")}>
+              {t.whatsapp}
+            </button>
+          </div>
         </div>
       </div>
     </article>
@@ -280,28 +284,15 @@ function matchesQuery(listing: Listing, query: string): boolean {
   if (!q) return true;
   const agent = AGENTS[listing.agentId];
   const community = COMMUNITIES.find((row) => row.id === listing.community);
-  const hay = [
-    listing.ref,
-    listing.buildingEn,
-    listing.buildingAr,
-    listing.permit,
-    agent.nameEn,
-    agent.nameAr,
-    agent.agencyEn,
-    agent.agencyAr,
-    community?.en,
-    community?.ar,
-    community?.shortEn,
-    community?.shortAr,
-  ]
+  return [listing.ref, listing.buildingEn, listing.buildingAr, listing.permit, agent.nameEn, agent.nameAr, agent.agencyEn, agent.agencyAr, community?.en, community?.ar]
     .join("\n")
-    .toLowerCase();
-  return hay.includes(q);
+    .toLowerCase()
+    .includes(q);
 }
 
 function SearchIcon() {
   return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
       <circle cx="8" cy="8" r="5.25" stroke="currentColor" strokeWidth="1.6" />
       <path d="M12 12.5L15.5 16" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" />
     </svg>

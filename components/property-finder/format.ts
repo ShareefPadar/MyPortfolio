@@ -98,7 +98,7 @@ export function confirmedRelative(hours: number, lang: Lang): { tone: "ok" | "wa
       text:
         lang === "en"
           ? `Not re-confirmed for ${dayCountPhrase(days, lang)}`
-          : `لم يُعاد تأكيده منذ ${arDays(days)}`,
+          : `لم يتم تأكيده منذ ${arDays(days)}`,
     };
   }
   if (hours < 24) {
