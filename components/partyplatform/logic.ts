@@ -55,26 +55,31 @@ export function packagePrice(pkg: Package): string {
   return priceLabel(pkg.price, pkg.unit);
 }
 
-export function formatDay(iso: string): string {
-  const [year, month, day] = iso.split("-").map(Number);
-  const date = new Date(Date.UTC(year, month - 1, day));
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
-    year: "numeric",
-    timeZone: "UTC",
-  }).format(date);
+function pad2(n: number): string {
+  return String(n).padStart(2, "0");
 }
 
+/** UAE day-first date: 06/02/2027. */
+export function formatDay(iso: string): string {
+  const [year, month, day] = iso.split("-");
+  if (!year || !month || !day) return iso;
+  return `${pad2(Number(day))}/${pad2(Number(month))}/${year}`;
+}
+
+/** UAE day-first date with a Dubai time: 06/12/2026, 9:00 pm. */
 export function formatWhen(ms: number): string {
-  return new Intl.DateTimeFormat("en-GB", {
-    day: "numeric",
-    month: "short",
+  const parts = new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Asia/Dubai",
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
     hour: "numeric",
     minute: "2-digit",
     hour12: true,
-    timeZone: "Asia/Dubai",
-  }).format(ms);
+  }).formatToParts(new Date(ms));
+  const get = (type: string) => parts.find((part) => part.type === type)?.value ?? "";
+  const minute = get("minute").padStart(2, "0");
+  return `${get("day")}/${get("month")}/${get("year")}, ${get("hour")}:${minute} ${get("dayPeriod").toLowerCase()}`;
 }
 
 export function budgetById(id: BudgetId) {

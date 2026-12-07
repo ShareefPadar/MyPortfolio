@@ -20,6 +20,7 @@ const mdxMap: Record<string, React.ComponentType> = {
   "wio": dynamic(() => import("@/content/work/wio.mdx")),
   "instagram-local": dynamic(() => import("@/content/work/instagram-local.mdx")),
   "property-finder": dynamic(() => import("@/content/work/property-finder.mdx")),
+  partyplatform: dynamic(() => import("@/content/work/partyplatform.mdx")),
 };
 
 export function generateStaticParams() {
@@ -88,6 +89,7 @@ const HEADER: Record<string, HeaderShape> = {
   "omni-cast-ai": { layout: "grid", fields: ["role", "duration", "type"], outcome: "plain" },
   "instagram-local": { layout: "grid", fields: ["type", "role", "duration"], outcome: "plain" },
   "property-finder": { layout: "grid", fields: ["type", "duration", "role"], outcome: "plain" },
+  partyplatform: { layout: "grid", fields: ["type", "duration", "role"], outcome: "plain" },
 };
 
 const DEFAULT_HEADER: HeaderShape = {

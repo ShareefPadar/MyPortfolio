@@ -1,0 +1,199 @@
+import PartyPlatformEmbed from "@/components/partyplatform/PartyPlatformEmbed";
+import Shot from "@/components/Shot";
+import Callout from "@/components/Callout";
+import Summary from "@/components/Summary";
+
+
+<Summary
+  title="The gap"
+  rows={[
+    {
+      label: "What I audited",
+      text: "The PartyPlatform on 7 December 2026, on desktop and on a phone. I walked it as a personal host, as an office organiser, and as a small vendor, using only public pages. Nothing was submitted. No account was created.",
+    },
+    {
+      label: "What I designed",
+      text: "A concept for honest browse, a listing you can decide from, a shorter quote request that names the vendor and states a reply promise, an after-send status, and a vendor view. Both sides.",
+    },
+  ]}
+/>
+
+<Callout label="Unsolicited concept" tone="flag">
+
+The name is used only to say which product I audited. The screens are mine.
+
+</Callout>
+
+I audited The PartyPlatform on 7 December 2026. The product already has a three-step quote that can go to up to five vendors, a WhatsApp concierge, a free event page with RSVPs, and a rule that keeps a host’s number private until they accept a quote. Those are not the gap.
+
+The gap is a directory a host cannot decide from, and a marketplace that asks vendors to pay for leads that may never be a fit — then loses sight of the request the moment it is sent.
+
+I did not interview users. I built three proto-personas from what the site itself says it is for, then walked the live product as each of them. Feelings and next steps below are expected behaviour, not watched sessions.
+
+A personal host looking for a venue for about 30 guests in Dubai, mid-range budget, next month, lands on a Venues list titled “128 Verified Options.” The page says they can “check capacity, pricing, and included services before you book.” The only filter is occasion. The first cards are pub crawls, not halls or villas. There is no filter for guests, date, area, or budget, and no sort. Search ignores the number in a query like “venue for 200 guests,” and a nonsense query still returns the full list with no empty state.
+
+On a package page the facts are often missing. Of nine package pages I opened, only two showed a price. None showed capacity, what is included, a calendar, or cancellation. Location is usually just “Dubai.” The quote panel says “Fill out this form to request pricing and availability.” A wedding venue package showed dinner-visit reviews. A Valentine’s yacht offer was still on the page on 7 December.
+
+The quote itself is heavy. Step 1 has nine required fields and does not name the vendor. Continue stays disabled with no message about the missing field. Step 3 asks for a phone number and a WhatsApp code, and says only that “vendors will reply to this event with their quote.” No time. No fallback. The Terms say the date, time, duration, and emirate cannot be changed after send, but the form does not say so. Browse tiles say “Replies within 24h.” The Terms say they do not guarantee a reply.
+
+This is also the business problem. Hosts use the product for free. Vendors are asked to pay. The public plans page sells Premium at AED 1,500 a year for unlimited leads, app placement, and a Verified badge, and Ultra from AED 4,500 a year for homepage placement. Free listings are AED 0, with a 10% referral fee, and they exclude the quote requests system — but every card still says “Request quote.” The vendor FAQ says they aim to send “high quality leads that will cover the cost of your subscription fee.” A host who cannot compare price, capacity, or inclusions either leaves, or sends a request that wastes a paying vendor’s time.
+
+Verified is part of that tension. Customer-facing copy says “Every vendor is verified.” The Verified badge is also listed as a Premium feature. I saw no “Featured” or “Sponsored” label on cards, so I cannot tell which listings are paid. The agency that writes an honest listing, and the one that occupies five of the first twelve venue cards, are sold the same promise.
+
+---
+
+## Why The PartyPlatform
+
+I looked for a smaller, live UAE events marketplace. A large brand often already has a design team, and fewer gaps you can see from the outside.
+
+The PartyPlatform is the study because both sides are real. Hosts request quotes. Vendors pay for those leads. The product already has the brief, the multi-vendor request, and the concierge. The gaps sit before the quote and after it is sent, which is also where the marketplace earns, or loses, the next year of Premium.
+
+---
+
+## Who I walked it as
+
+These are proto-personas. They are assumptions, tied to what the site shows, not to interviews.
+
+**The personal host.** The site markets birthdays, kids’ parties and social events, offers a mid-range budget band of AED 2,500–10,000, and is built around a phone: a free app, WhatsApp RSVPs, and a WhatsApp code at send. Their question: which of these can host about 30 people in Dubai, on my date, in my budget, and how do I get two or three quotes to compare?
+
+**The office organiser.** Corporate Event is a first-class occasion, with its own package tab, venue and catering filters, and a live “Corporate Catering” package. The vendor FAQ says they attract private and corporate clients. Their question: can I get three comparable quotes I can take to my manager?
+
+**The small vendor.** The plans page is written for event businesses that want leads in Dubai. Premium sells unlimited leads and a Verified badge. Listing updates, the FAQ says, are done by WhatsApp-ing the team. Their question: if I pay AED 1,500 a year, will the right customers find an honest listing and send me leads I can win?
+
+An office organiser hits the same browse and quote problems, with a sharper cost. A corporate catering page showed “From AED 999” with no unit in the header, and reviews about a birthday cake. The date they send may still need approval, and Terms 4.1 will lock it.
+
+---
+
+## Five decisions
+
+I designed both sides. Hosts and organisers get browse, the listing, the quote request, and a status after send. Vendors get a view of plans, placement, and how their listing appears. This is a concept. It has not shipped.
+
+### 1. Honest browse
+
+The list promised 128 venues and the facts you need to choose. It delivered repeating cards, package counts, and one occasion filter.
+
+I would group by business, show a true count (“95 venues, 123 packages”), and add a small, real filter set: date, guests, area, and budget, with sort by price or reply time. Search would show what it understood and what it ignored, and an empty state when it found nothing. Paid placement would sit in a labelled Featured slot. It can still be seen. It cannot pretend to be an organic top result.
+
+<Shot src="/assets/work/pp-browse.png" alt="Concept browse for event venues, one card per business, with a true count, guest and budget filters, and a labelled Sponsored slot" caption="One card is one business. The count is the businesses and packages on the page. Paid placement is labelled Sponsored." />
+
+**Product metric to measure:** browse-to-quote rate, list-to-detail rate, distinct vendors seen per session, useful-result rate for search.
+
+**Business metric to measure:** requests per visitor; how evenly leads spread across vendors; concierge share of sessions (the escape hatch when the list fails).
+
+**Trade-off.** Grouping by business, and labelling Featured, can cut page-one impressions for a vendor who today has many cards, or who paid for a silent top slot. The short-term cost is fewer card views. The long-term bet is that a host who can actually filter will send a request that is worth a reply, and that placement is still worth buying when the rule is visible.
+
+### 2. A listing you can decide from
+
+Most package pages could not answer price, capacity, what is included, or whether the date is free. Reviews were often for another service. Seasonal copy could go stale.
+
+I would use one fact sheet for package and business pages: price with a unit, or a clear “Price on request”; capacity; what is included; area; cancellation; and a date check before the full brief. Reviews would be tagged by occasion. Verified would show what was checked and when. A seasonal line would expire, or carry a last-updated date.
+
+<Shot src="/assets/work/pp-listing.png" alt="Concept yacht listing with price per hour, capacity, a current weekday offer, and a date check" caption="Price has a unit. A date check sits on the page. A seasonal line that has ended is not offered." />
+
+**Product metric to measure:** detail-to-quote rate; back-to-list right after a detail view; review-tab clicks; share of listings with a complete fact sheet.
+
+**Business metric to measure:** lead quality (whether the request matches what the vendor offers); quote-to-booking; Premium vendor retention.
+
+**Trade-off.** Showing a price with a unit, and a deliberate “Price on request,” may cut raw quote volume at first. Some hosts will self-filter out. That is the point. Vendors are already promised leads that cover the fee. Measure quote-to-booking and renewal, not only quotes sent. Vendors will also have to fill a schema. That is work. It is better than a stale Valentine’s line that can only be fixed by WhatsApp-ing the team.
+
+### 3. A shorter request that names the vendor, with a real reply promise
+
+The wizard can already send one brief to several vendors. That stays. What I would change is the cost of starting, and the silence about what happens next.
+
+Step 1 would show the vendor and the item, and start with date and guests. The rest of the brief would come in pieces, with a short “why we ask” next to each field, and a clear note about anything that will lock after send. At the last step, a reply-time promise would sit above the phone number, with consent in one place. The number can still stay private until a quote is accepted. That part of the product is already right.
+
+<Shot src="/assets/work/pp-quote.png" alt="Concept quote step naming Marsa Hour, asking for date, guests, area, and budget, and saying the date and emirate lock after send" caption="The request names the vendor. Date, guests, area, and budget are the first ask. The lock is on the form." />
+
+**Product metric to measure:** step 1 to step 2; step 3 to code-sent; quotes submitted per detail view; time to complete the brief.
+
+**Business metric to measure:** quotes sent per 100 sessions; share of quotes that get a vendor reply; time to first reply.
+
+**Trade-off.** A shorter first step can raise completion and thin out the first brief. The balance is to name the vendor, collect the rest in pieces, and only lock what the vendor has already quoted against. Do not trade a finished form for a request the vendor cannot use. For the office organiser, the date warning matters as much as the field count. A locked date they cannot stand behind becomes a dead request, or a side-channel chat the platform never sees.
+
+### 4. Status after you send
+
+Once a request leaves, I could not see a status screen. I did not submit, so this is unchecked on the live product. What I can say: the wizard promises a reply, the Terms do not guarantee one, and there is no stated fallback.
+
+I would add a simple status per vendor: sent, seen, replied. If the public tile keeps saying “Replies within 24h,” a missed reply would trigger a nudge, or a concierge fallback the host can see. Quotes would sit side by side on the same fact sheet as the listing, so an organiser has something they can take to a manager.
+
+<Shot src="/assets/work/pp-status.png" alt="Concept request status with a nudge, two quotes side by side, and a tracker from sent to expires" caption="Quotes sit side by side. A missed reply window offers a nudge. The tracker shows sent, seen, quote received, and expires." />
+
+**Product metric to measure:** replies per quote; time to first reply; follow-up contacts to the concierge; repeat quote sends.
+
+**Business metric to measure:** quote-to-booking; repeat bookings; concierge load after send.
+
+**Trade-off.** A 24-hour fallback costs operations time. It is also how the public reply tile can be made honest. Without it, the host waits on WhatsApp, the concierge is used as a patch, and the host may not come back. I have not seen today’s vendor reply tools. This needs a real test with vendors.
+
+### 5. A vendor view that can sell Premium without fighting trust
+
+From the public plans page, Premium mixes leads, silent placement, and a Verified badge that the homepage already claims is true for everyone. Free listings exclude the quote system, but the customer card still says “Request quote.” Listing edits go through WhatsApp. “Cancel any time” sits next to Terms that say annual plans are not refunded mid-year.
+
+The vendor view would make the paid value clear and fair: labelled Featured placement, a Verified state with a date for any live listing, a visible path for Free versus paid quote requests, self-serve listing edits, and a simple read on lead quality and reply time. Ultra can still sell homepage reach. It should not have to hide the rank rule.
+
+<Shot src="/assets/work/pp-vendor.png" alt="Concept vendor view with the event brief and a one-tap quote of AED 18,000 per event" caption="The vendor sees the brief, including what is locked, and can send the package rate in one tap." />
+
+**Product metric to measure:** time to update a listing; reply rate by plan; lead-to-booking by plan.
+
+**Business metric to measure:** Free-to-Premium conversion; Premium vendor retention; revenue per vendor; lead distribution across vendors.
+
+**Trade-off.** Taking Verified off the paid perk list, and labelling Featured, can make Premium look like it offers less on day one. The balance is to sell the plan on better, labelled reach and on leads a host could actually decide on — not on a badge the browse page already promised, and not on a silent slot that other vendors cannot see. If paying vendors do not keep the plan, the marketplace does not have a business, however pretty the host flow is.
+
+---
+
+## What this would move
+
+This has not shipped. Nothing below is a result. These are the numbers I would write down before a test, and the ones I would refuse to treat as success.
+
+The marketplace keeps vendors when the leads are worth the fee. It keeps hosts when the first packages they ask about can actually be compared, and when a reply comes. A long form that produces a poor-fit request helps neither side. The split below is how I would tell those apart.
+
+### Marketplace health
+
+**Browse-to-quote quality is the primary host number.** Not raw taps on Request quote. A request that names a date, a guest count, and a package the host could already see a price or a “price on request” for. The target is a higher share of those, and a lower back-to-list rate right after a detail view.
+
+**Quote completion, without starving the brief.** Step 1 to submit, and time to complete. The target is less drop-off, especially on a phone, without a rise in unusable notes. A finished form with no date the vendor can trust is not a win.
+
+**Replies per request, and time to first reply.** This is the number that makes “Replies within 24h” true or false. I could not measure it. A rollout would have to log it, including requests that go to a Free listing.
+
+**How fairly leads are spread.** Distinct vendors who receive a request, against vendors who occupy many cards today. The target is a wider spread, not a higher count of cards on page one.
+
+### What the business would watch
+
+**Whether Premium vendors renew.** Honest prices and labelled placement can cut raw lead volume, and cut impressions in a paid slot, before they help anyone. The hypothesis is that a lead a vendor can win is what earns the renewal, not the enquiry count they were sold. Watch Premium retention and revenue per vendor. Do not call the first dip a failure.
+
+**Whether hosts come back and book again.** Two dead ends — a list they cannot filter, a request with no reply — and they will plan the next party in a chat thread, or on another site. The measure is repeat bookings and return sessions. I have not measured them.
+
+**What the concierge is absorbing.** “Let us choose for you” is a real strength. If it is also the only way to finish a search, the business is paying chat to cover a product gap. The target is concierge load as a share of sessions, and as a share of after-send chases. A fall there, with reply rates holding, would be a healthy sign.
+
+**Guardrail.** In a test, quote volume and paid-slot clicks can fall first. That tension is the thing to watch. The test succeeds if a higher share of requests get a useful reply, and if paying vendors renew. It does not succeed because more forms were submitted.
+
+---
+
+## What I didn’t check, and how I would validate
+
+This has not shipped. I have not tested it with hosts, office organisers, or vendors. I am not claiming any change in quotes, replies, bookings, or renewals.
+
+**I did not interview anyone.** The proto-personas come from the site’s own occasions, wizard fields, and vendor pages. The first validation is short, structured talks: five to eight personal hosts who recently planned a UAE event, three to five office organisers who had to get quotes approved, and five vendors (Free and Premium, if they will talk). I would walk the live site with them, then the concept, and listen for whether “I could not tell if this fits” and “these leads are not worth the fee” are real, or only my reading.
+
+**I could not see after send, the vendor dashboard, or checkout.** I did not submit a quote, create an account, or message the concierge. The Free-plan “Request quote” path, reply tools, and whether any card order is paid, are all unchecked. A validation plan starts with one consented test request and a vendor willing to show their inbox, before any claim about status or lead quality.
+
+**I have no product analytics.** I would ask, or instrument, for the metrics above: browse-to-quote, step drop-off, replies per request, time to first reply, lead spread, Premium retention, concierge share. Until those baselines exist, every target is a hypothesis.
+
+**How I would test the concept, once a prototype is in front of people.**
+
+- Task tests, not opinions: “Find a venue for 30 guests in Dubai next month, mid-range budget, and send two quotes.” Same task for a corporate catering shortlist. A vendor task: “Tell me what Premium buys, and fix a stale line on your listing.”
+- A/B on the live product, if a test were ever allowed, would be small and sequential, not a redesign in one shot. First, fact sheet and price unit on listings that already have the data. Then, date and guests first in the quote, with the vendor named. Then, a labelled Featured slot. Watch quote-to-booking and vendor reply rate beside raw volume. A fall in volume with a rise in replies is not a failure.
+- The 24-hour fallback should not be A/B’d as a promise until someone can keep it. An unkept reply tile is how trust was already stretched.
+
+**Four limits already visible from the concept itself.**
+
+Honest prices can reduce lead volume before they improve lead quality. A shorter brief can be completed and still be thin. A reply promise the operations team cannot keep would make the trust problem worse. And nobody outside this concept has used it. Until hosts and vendors try the tasks, the decisions above are hypotheses.
+
+---
+
+## Try both sides
+
+The prototype is a drawing of the flows. It is not The PartyPlatform’s product. Switch between the host path and the vendor view. Filter a list, open a listing with a fact sheet, start a short request that names the vendor, and see a status after send.
+
+Open it on its own page: [the full prototype](/prototypes/partyplatform).
+
+<PartyPlatformEmbed />

@@ -27,7 +27,13 @@ import VendorView from "./VendorView";
  * request list, so a quote sent on the vendor side shows on the seeker side
  * immediately. Not affiliated with The PartyPlatform. Not client work.
  */
-export default function PartyPlatformPrototype({ fontClassName }: { fontClassName: string }) {
+export default function PartyPlatformPrototype({
+  fontClassName,
+  showDisclaimer = true,
+}: {
+  fontClassName: string;
+  showDisclaimer?: boolean;
+}) {
   const [role, setRoleState] = useState<Role>("seeker");
   const [view, setView] = useState<SeekerView>({ name: "browse" });
   const [filters, setFilters] = useState<Filters>(defaultFilters);
@@ -285,7 +291,9 @@ export default function PartyPlatformPrototype({ fontClassName }: { fontClassNam
       <div className={`pp ${fontClassName}`}>
         <style>{prototypeCss}</style>
         <div className="pp-top">
-          <p className="pp-disclaimer">Unsolicited UX concept · Not affiliated with The PartyPlatform · Not client work</p>
+          {showDisclaimer && (
+            <p className="pp-disclaimer">Unsolicited UX concept · Not affiliated with The PartyPlatform · Not client work</p>
+          )}
           <header className="pp-header">
             <div className="pp-header-inner">
               <button type="button" className="pp-brand" onClick={value.goHome}>
