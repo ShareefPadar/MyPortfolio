@@ -1,5 +1,6 @@
 "use client";
 
+import DateField from "./DateField";
 import { BUDGETS, CLOCK_DATE, EMIRATES } from "./data";
 import { budgetById, fitsGuests, formatDay, packageOf, packagePrice, phoneOk, similarPackages, vendorOf } from "./logic";
 import { usePp } from "./pp-context";
@@ -53,7 +54,7 @@ export default function QuoteView() {
           <div className="pp-form-grid">
             <label className="pp-field">
               <span>Date</span>
-              <input type="date" value={draft.date} min={CLOCK_DATE} onChange={(event) => pp.patchDraft({ date: event.target.value })} />
+              <DateField value={draft.date} min={CLOCK_DATE} onChange={(iso) => pp.patchDraft({ date: iso })} />
             </label>
             <label className="pp-field">
               <span>Guests</span>

@@ -259,7 +259,29 @@ export const prototypeCss = `
 .pp-side { position: sticky; top: 92px; display: flex; flex-direction: column; gap: 10px; }
 .pp-side-price { font-size: 28px; font-weight: 800; letter-spacing: -0.03em; line-height: 1.1; }
 .pp-check { display: flex; gap: 8px; }
-.pp-check input { flex: 1; height: 44px; border-radius: 12px; border: 1px solid var(--line); padding: 0 10px; }
+.pp-check .pp-date { flex: 1; min-width: 0; }
+.pp-date { position: relative; width: 100%; }
+.pp-date input { width: 100%; padding-right: 40px; }
+.pp-date-btn {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border: 0; background: none; color: var(--muted);
+  display: grid; place-items: center;
+}
+.pp-cal {
+  position: absolute; top: calc(100% + 6px); left: 0; z-index: 30; width: 268px;
+  background: #fff; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 12px 32px rgba(21, 22, 26, .12); padding: 10px;
+}
+.pp-cal-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.pp-cal-head button { width: 32px; height: 32px; border: 0; background: var(--mist); border-radius: 8px; font-size: 18px; }
+.pp-cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 2px; margin-top: 8px; }
+.pp-cal-dow { text-align: center; font-size: 11px; color: var(--faint); padding: 4px 0; }
+.pp-cal-grid button {
+  height: 32px; border: 0; background: none; border-radius: 8px; font-size: 13px;
+}
+.pp-cal-grid button[aria-pressed="true"] { background: var(--violet); color: #fff; }
+.pp-cal-grid button:disabled { color: var(--faint); }
+.pp-check .pp-date input { height: 44px; border-radius: 12px; border: 1px solid var(--line); padding: 0 40px 0 12px; }
 .pp-ok { background: #e7f8f4; color: #0e7568; border-radius: 10px; padding: 8px 10px; font-weight: 650; font-size: 14px; }
 .pp-warn { background: #fff1f1; color: #9f1239; border-radius: 10px; padding: 8px 10px; font-weight: 650; font-size: 14px; }
 .pp-map { margin-top: 12px; border-radius: 12px; overflow: hidden; border: 1px solid var(--line); }

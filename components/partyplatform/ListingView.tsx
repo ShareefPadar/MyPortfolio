@@ -1,10 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import DateField from "./DateField";
 import { CLOCK_DATE } from "./data";
 import {
   currentOffers,
-  expiredOffers,
   formatDay,
   packageOf,
   packagePrice,
@@ -35,7 +35,6 @@ export default function ListingView() {
   if (!pkg || pp.view.name !== "listing") return null;
   const vendor = vendorOf(pkg.vendorId);
   const live = currentOffers(pkg.offers);
-  const old = expiredOffers(pkg.offers);
   const pin = PINS[pkg.area] ?? [160, 100];
   const saved = pp.saved.includes(vendor.id);
 
@@ -72,12 +71,6 @@ export default function ListingView() {
           {offer.text}. Ends {formatDay(offer.ends)}.
         </p>
       ))}
-      {old.length > 0 && (
-        <p className="pp-fresh">
-          Checked against {formatDay(CLOCK_DATE)}. {old.map((offer) => `${offer.text} ended on ${formatDay(offer.ends)}`).join(" ")}{" "}
-          It is not shown as a current offer.
-        </p>
-      )}
 
       <ul className="pp-strip">
         <li>{packagePrice(pkg)}</li>
@@ -198,7 +191,7 @@ export default function ListingView() {
           <div>
             <p className="pp-label">Is this date free?</p>
             <div className="pp-check">
-              <input type="date" value={date} onChange={(event) => { setDate(event.target.value); setChecked(null); }} />
+              <DateField value={date} onChange={(iso) => { setDate(iso); setChecked(null); }} />
               <button type="button" className="pp-btn" onClick={() => setChecked(date || "none")}>
                 Check
               </button>

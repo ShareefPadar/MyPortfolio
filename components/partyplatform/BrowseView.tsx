@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { HeartIcon, WhatsAppIcon } from "./bits";
+import DateField from "./DateField";
 import { BUDGETS } from "./data";
 import { areasFor, categoryLabel, collect, countLine, formatDay, packagePrice, spendMatchesBand } from "./logic";
 import { usePp } from "./pp-context";
@@ -129,7 +130,7 @@ export default function BrowseView() {
         </label>
         <label className="pp-field">
           <span>Date</span>
-          <input type="date" value={filters.date ?? ""} onChange={(event) => pp.patchFilters({ date: event.target.value || null })} />
+          <DateField value={filters.date ?? ""} onChange={(iso) => pp.patchFilters({ date: iso || null })} />
         </label>
         <label className="pp-field pp-tools">
           <span>Sort</span>

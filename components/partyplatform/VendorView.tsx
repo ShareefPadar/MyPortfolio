@@ -125,10 +125,13 @@ export default function VendorView() {
                   <label className="pp-price-edit">
                     <span className="pp-sr">Price</span>
                     <input
-                      type="number"
-                      min={1}
-                      value={price}
-                      onChange={(event) => setPrice(Number(event.target.value))}
+                      inputMode="numeric"
+                      aria-label="Price in AED"
+                      value={price > 0 ? price.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",") : ""}
+                      onChange={(event) => {
+                        const digits = event.target.value.replace(/\D/g, "");
+                        setPrice(digits ? Number(digits) : 0);
+                      }}
                     />
                     <strong>{pkg.quoteUnit === "person" ? "per person" : pkg.quoteUnit === "hour" ? "per hour" : "per event"}</strong>
                   </label>
