@@ -21,6 +21,7 @@ const mdxMap: Record<string, React.ComponentType> = {
   "instagram-local": dynamic(() => import("@/content/work/instagram-local.mdx")),
   "roomy": dynamic(() => import("@/content/work/roomy.mdx")),
   "form": dynamic(() => import("@/content/work/form.mdx")),
+  "property-finder": dynamic(() => import("@/content/work/property-finder.mdx")),
 };
 
 export function generateStaticParams() {
@@ -90,6 +91,7 @@ const HEADER: Record<string, HeaderShape> = {
   "google-maps-route-pass": { layout: "line", fields: ["duration", "role", "type"], outcome: "plain" },
   "omni-cast-ai": { layout: "grid", fields: ["role", "duration", "type"], outcome: "plain" },
   "instagram-local": { layout: "grid", fields: ["type", "role", "duration"], outcome: "plain" },
+  "property-finder": { layout: "grid", fields: ["type", "duration", "role"], outcome: "plain" },
 };
 
 const DEFAULT_HEADER: HeaderShape = {

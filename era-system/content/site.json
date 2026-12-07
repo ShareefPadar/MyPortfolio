@@ -145,6 +145,17 @@
   }
  },
  "projects": {
+  "property-finder": {
+   "id": "property-finder",
+   "domain": "Marketplace",
+   "relevant": true,
+   "status": "Marketplace · Concept",
+   "title": "Trust the listing before you enquire",
+   "meta": "Property Finder · trust before you enquire",
+   "href": "/work/property-finder",
+   "image": "/assets/work/property-finder-cover.png",
+   "summary": "An unsolicited concept. Verified and SuperAgent were already on the page. Seekers still could not tell if the home was free."
+  },
   "freelax": {
    "id": "freelax",
    "domain": "Billing",
@@ -241,10 +252,8 @@
  "selectedWork": {
   "heading": "Selected work",
   "ids": [
-   "freelax",
-   "sanad",
-   "wio",
-   "almosafer"
+   "property-finder",
+   "freelax"
   ]
  },
  "nda": {
@@ -405,6 +414,7 @@
    {
     "heading": "Start here",
     "ids": [
+     "property-finder",
      "freelax",
      "sanad",
      "wio"

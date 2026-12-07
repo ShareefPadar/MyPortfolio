@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Silkscreen } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import ChromeGate from "@/components/ChromeGate";
 import PixelCursor from "@/components/px/PixelCursor";
 import PixelGuide from "@/components/px/PixelGuide";
 import EraRail from "@/components/px/EraRail";
@@ -139,22 +140,16 @@ export default function RootLayout({
           SKIP TO CONTENT
         </a>
         <div className="arrive" aria-hidden="true" />
-        <Navbar />
-        <EraRail label={eras.label} items={eras.items} />
-        <EraSwitch label={eras.label} items={eras.items} shake={site.eras.shake} />
-        {/* Site-wide, so the guide's cursor on the homepage has a peer that is
-            drawn the same way. Self-suppresses on touch and reduced motion. */}
-        <PixelCursor />
-        {/* Clippy, site-wide. He followed you between Word documents; he
-            follows you between routes. On pages with no data-guide-id anchors
-            he still roams and still interrupts — only the contextual lines
-            need a section to point at. */}
-        <PixelGuide />
-        {/* Offset clears the nav plate. Both values are on the 4px ramp. */}
-        <main id="main" className="relative z-10 flex-grow pt-96 md:pt-128">
+        <ChromeGate
+          navbar={<Navbar />}
+          rail={<EraRail label={eras.label} items={eras.items} />}
+          eraSwitch={<EraSwitch label={eras.label} items={eras.items} shake={site.eras.shake} />}
+          cursor={<PixelCursor />}
+          guide={<PixelGuide />}
+          footer={<Footer />}
+        >
           {children}
-        </main>
-        <Footer />
+        </ChromeGate>
         {/* Google Analytics (Manually Deferred) */}
         <Script 
           src="https://www.googletagmanager.com/gtag/js?id=G-FH9B5ZDHV0" 

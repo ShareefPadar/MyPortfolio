@@ -1,0 +1,167 @@
+import PropertyFinderEmbed from "@/components/property-finder/PropertyFinderEmbed";
+import Shot from "@/components/Shot";
+import Callout from "@/components/Callout";
+import Summary from "@/components/Summary";
+
+
+<Summary
+  title="The gap"
+  rows={[
+    {
+      label: "What I audited",
+      text: "Property Finder in English and Arabic, plus Noon and Dubizzle, on 1 December 2026. The marks were already there. Seekers could not use them.",
+    },
+    {
+      label: "What I built",
+      text: "A clickable concept for search, the listing, the enquiry, reporting, and a weekly agent check-in. Both languages. Both sides.",
+    },
+  ]}
+/>
+
+<Callout label="Unsolicited concept" tone="flag">
+
+The name is used only to say which product I audited. The screens are mine.
+
+</Callout>
+
+I audited Property Finder in English and Arabic on 1 December 2026. The product already shows a Verified badge, a SuperAgent tag, a first-listed date, an agent rating, and “Usually responds within 5 minutes.” Those marks are not the gap.
+
+The gap is supply the seeker cannot judge, and a marketplace that stops seeing the deal the moment the enquiry leaves.
+
+A Dubai rentals search showed 91,969 results. There was no filter for Verified, SuperAgent, or a home confirmed free this week. Paid Spotlight and Premium ads sat above fresher listings. The first result was listed one month earlier, with availability from 19 October 2026. Clicking Verified did nothing. There was no date for when the unit was last confirmed as free, so a month-old Verified listing could still look current.
+
+Enquiry leaves the product. The listing only offered Call and WhatsApp. Once the seeker taps, Property Finder cannot see whether the agent offered the same unit, held the price, or replied. Report asked for a login with a WhatsApp number. Licence details sat near the bottom of the page.
+
+The Arabic product had its own bugs. Broker and agent licences shared one label, `رخصة الوسيط`. SUPERAGENT and Floor plan stayed in English. The result count mixed the two, as in “91,969 عقارات أخرى”.
+
+The agency that keeps its book current pays the same as the one that does not. A stale ad can hold a paid slot, and there is no one-tap way to say the home is still free.
+
+---
+
+## Why Property Finder, not Noon or Dubizzle
+
+I opened Noon and Dubizzle the same day.
+
+Noon already separates fulfilled-by filters, returns, and warranty labels. Its gaps are seller identity and a buy box. That is a weaker story for a two-sided enquiry.
+
+Dubizzle already tags dealer versus owner, and it also loses the deal once contact leaves the page. Several of its trust ticks are self-declared. It did not show the same English and Arabic product bugs.
+
+Property Finder is the study because both sides are real. Seekers enquire. Agencies pay for placement. The language bugs were on the live product. And the trust gap opens at the first tap, which is also where the marketplace loses the outcome.
+
+---
+
+## Six decisions
+
+I designed both sides. Seekers get search, the listing, the enquiry, and reporting. Agents get a weekly check-in. Every screen exists in English and in Arabic. Arabic runs right to left.
+
+### 1. Trust and freshness controls, with paid ads kept in their own tray
+
+Search had no way to ask for a Verified home, a SuperAgent, or a unit confirmed this week. A paid Spotlight listing from a month ago could sit in the first slot and look like the freshest result. That first slot is what agencies pay for. If it can be a month old, seekers learn to skip it, and the placement being sold is worth less.
+
+I added those three filters, and a sort by last confirmation or by price. Spotlight stays in a labelled paid tray. It does not mix into the recently confirmed list. A stale paid ad can still be seen. It cannot pretend to be fresh.
+
+<Shot src="/assets/work/pf-search.png" alt="Concept search for Dubai rentals, with Verified, Confirmed this week, and SuperAgent filters, and a separate Spotlight tray" caption="Paid Spotlight stays in its own tray. Recently confirmed homes are a separate list." />
+
+### 2. A last-confirmed date, and badges that explain themselves
+
+Verified and SuperAgent were visible and silent. The only date on the card was when the ad was first listed.
+
+Each card now shows both. Listed, and confirmed available. If the agent has not re-confirmed for a week or more, the card says so. On the listing, tapping Verified or SuperAgent opens what was checked, when, and what it does not guarantee. It does not guarantee the unit is free today, or that the price will hold.
+
+The licence summary sits next to that block. Broker licence and agent licence are separate lines. In Arabic those labels are `رخصة المكتب العقاري` and `رخصة الوسيط العقاري`. They are not the same phrase twice.
+
+<Shot src="/assets/work/pf-listing.png" alt="Concept listing with the price, a confirmed-available date beside the listed date, and the licence summary next to the trust badges" caption="Listed and last confirmed sit together. The licence summary is next to the badges, not at the bottom of the page." />
+
+### 3. Lock the unit before WhatsApp
+
+Call and WhatsApp are how people enquire. I did not replace them. I added one step before the seeker leaves.
+
+The sheet names the unit reference, the building, and the advertised price. Optional pills cover move-in timing and whether the price matches. One tap locks those details into the message the agent would receive. Then a short check asks whether that unit was actually free at that price.
+
+<Shot src="/assets/work/pf-handshake.png" alt="Enquiry sheet naming the unit reference, the building, and the advertised price before WhatsApp" caption="The handshake is one step. It anchors the unit, the reference, and the price before WhatsApp opens." />
+
+### 4. Report without an account, and show what happened
+
+Report opened a login wall. A frustrated seeker will not create an account to flag a dead ad.
+
+The report opens immediately. Four reasons, and an optional line. After submit, a tracker shows received, agent notified with 24 hours to confirm, and the listing paused if nobody confirms.
+
+### 5. A weekly tap for the agent
+
+Agents who keep ads honest had no light way to say so. Stale ads could keep a paid boost.
+
+The agent view is a short queue. One tap for still available. One tap for rented or sold. A flagged listing can be answered in the same place. Still available updates the seeker card at once. Rented or sold removes it from search. A listing not confirmed for 14 days warns that it will pause and lose its Spotlight boost.
+
+<Shot src="/assets/work/pf-agent.png" alt="Agent queue with one listing due, one flagged by a seeker, and a warning that a stale Spotlight ad will pause" caption="The agent side is a weekly queue, not a new dashboard." />
+
+### 6. English and Arabic have to say the same thing
+
+The Arabic audit failed on labels, untranslated badges, and mixed numerals. The concept treats that as part of the product, not a cleanup pass at the end.
+
+SuperAgent is `وكيل مميز`. Floor plan is `مخطط الطابق`. Counts and prices stay in Western digits in both languages, so a price does not change script halfway through a sentence. The layout flips with the language.
+
+<Shot src="/assets/work/pf-arabic.png" alt="The same Dubai rentals search in Arabic, right to left, with translated badges and distinct licence labels" caption="Arabic is the same product, mirrored. Badges and licence labels are translated, not left in English." />
+
+---
+
+## What this would move
+
+This has not shipped. Nothing below is a result. These are the numbers I would write down before a test, and the ones I would refuse to treat as success.
+
+The marketplace keeps agencies when the leads are worth paying for. It keeps seekers when the first homes they ask about are actually free. A stale paid slot helps the first and hurts the second. The split below is how I would tell them apart.
+
+### Marketplace health
+
+**Dead-lead rate is the primary number.** Of the enquiries that get an answer on the check after WhatsApp, what share come back as already rented, or as a price that was not the one advertised. A rollout would try to bring that share down. A check the seeker skips is not a clean lead. It is a missing answer.
+
+**How much of the book is actually confirmed.** The share of active listings confirmed within 7 days, and the median time to take a rented home off search. The target is a larger confirmed share, and a shorter wait before a dead home disappears.
+
+**A qualified enquiry, not the tap.** Count an enquiry only when it has passed the one-step handshake and the agent has replied within 24 hours. A WhatsApp click on its own is not that number. The prototype records the handshake. It cannot see the reply. A rollout would have to log the reply.
+
+**How fast a flag becomes a decision.** Time from a report to the listing being confirmed or paused, and how many reports arrive once the login wall is gone. More reports at the start would be the point of removing the wall. The target is a shorter path to a decision, and fewer repeat flags on the same home.
+
+**Arabic sessions against English sessions.** Search-to-enquiry, and use of the trust filters, compared across the two languages. The target is to close that gap. I do not have the baseline. The audit only showed that Arabic was not the same product.
+
+### What the business would watch
+
+**Whether agencies renew, and whether they keep Spotlight.** A separate tray, and a boost that pauses when the listing goes stale, can cut impressions before it helps anyone. The hypothesis is that a lead which becomes a viewing is what earns the renewal, not the click the agency was sold. Watch renewal and Spotlight retention. Do not call the first dip a failure.
+
+**Whether seekers come back.** Two dead listings and a renter goes to a rival. If the first week is more trustworthy, they return without a new campaign. The measure is return rate and repeat sessions in that week. That is the honest path to a lower cost of bringing a seeker in. I have not measured it.
+
+**What review costs per thousand listings.** A 7-day check-in, plus a flag with a reason, should take work off the people who check listings by hand. The target is manual reviews per thousand active listings. Not a claim that the queue goes to zero.
+
+<Callout label="Guardrail" tone="note">
+
+In a test, Spotlight impressions and short-term clicks from agencies can fall first. That tension is the thing to watch. The test succeeds if qualified leads turn into viewings and agencies renew. It does not succeed because click volume held.
+
+</Callout>
+
+---
+
+## Auditing the concept: four limits
+
+This has not shipped. I have not tested it with renters or with agents. I am not claiming any change in enquiries, viewings, or deals.
+
+Four limits are already visible from the concept itself.
+
+**Paid placement and freshness pull in different directions.** Keeping Spotlight in its own tray, and pausing ads that are not re-confirmed, can mean fewer impressions for an agency that paid for that slot. A real rollout would have to watch lead quality and whether agencies renew. Clicks alone would not answer it.
+
+**A weekly tap does not scale to a large book.** It is a fair ask for an agent with about 15 listings. An agency with 200 units needs a bulk confirm, or a confirm that comes from the CRM. One card at a time would become the new chore.
+
+**The check after WhatsApp is only as honest as the seeker.** "Was this unit free at this price?" can be skipped, or answered in bad faith. It needs a limit on how often one person can file, and a look across many seekers for the same agent. One answer is an anecdote. A pattern is evidence.
+
+**Nobody outside this prototype has used it.** The flows run. That is not a usability test. Until renters and agents try the tasks, the decisions above are hypotheses.
+
+---
+
+## Try both sides
+
+<Callout label="Unsolicited concept" tone="flag">
+
+The prototype below is my drawing of the flows. It is not Property Finder's product. Switch language, switch between seeker and agent, and the same listings stay in memory. Mark a home rented in the agent view and it leaves the seeker search.
+
+</Callout>
+
+You can also open it on its own page: [the full prototype](/prototypes/property-finder).
+
+<PropertyFinderEmbed />
