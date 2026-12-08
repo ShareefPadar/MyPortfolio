@@ -19,10 +19,11 @@ export type Domain =
   | "TRUST"
   | "BOOKING"
   | "PAYMENTS"
+  | "SYSTEMS"
   | "OTHER";
 
 /** Filter order on /work: the order a deal moves through, not the order projects appear. */
-export const DOMAIN_ORDER: Domain[] = ["ONBOARDING", "DISCOVERY", "TRUST", "BOOKING", "PAYMENTS", "OTHER"];
+export const DOMAIN_ORDER: Domain[] = ["ONBOARDING", "DISCOVERY", "TRUST", "BOOKING", "PAYMENTS", "SYSTEMS", "OTHER"];
 
 /** How each domain reads on a card tab. */
 export const DOMAIN_LABEL: Record<Domain, string> = {
@@ -31,6 +32,7 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   TRUST: "Trust",
   BOOKING: "Booking",
   PAYMENTS: "Payments",
+  SYSTEMS: "Design system",
   OTHER: "Other",
 };
 
@@ -108,6 +110,9 @@ export interface CaseStudy {
    */
   nextOrder: number;
 }
+
+/** Mizan's live site. One place to change it (a subdomain may replace it). */
+export const MIZAN_URL = "https://mizan-eight-chi.vercel.app";
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -247,10 +252,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "wio",
-    // `title` stays as-is deliberately: it drives the next-story link text
-    // elsewhere on the site, and it never named the product "Mizan" in the
-    // first place, so it needs no rename. The new SEO-facing title lives in
-    // metaTitle instead, which is exactly what that field is for.
+    // `title` drives the next-story link text elsewhere on the site; the
+    // SEO-facing title lives in metaTitle. The concept bank's prototype files
+    // are named "harbor-*" (Harbor Business); "Mizan" is Shareef's design system.
     title: "When the Bank Knows and the Customer Doesn't",
     headline: "When the bank knows and the customer doesn't",
     description: "A business account is frozen for an ownership change. The documents go in on day one, the 10-day estimate passes, and support says \"another 24 hours\" on every call while the POS stops settling. The review always had a stage; the customer never saw it. I designed the communication layer for the wait.",
@@ -263,7 +267,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     quote:
       "Several of the causes here cannot be designed away: mandatory holds, external registry timelines, reasons the bank is not allowed to give. What can be designed is what the customer is told while they wait.",
     stack: "React · Custom CSS",
-    imageUrl: "/assets/work/mizan-thumb.png",
+    imageUrl: "/assets/work/harbor-thumb.png",
     bgColor: "#F7F7F5",
     card: {
       headline: "Telling a frozen business where it actually stands",
@@ -271,13 +275,44 @@ export const CASE_STUDIES: CaseStudy[] = [
       category: "Fintech",
       badge: "Concept",
       description: "Business accounts frozen for weeks with no stage and no clock, the same silence sellers face when a payout is held. A communication layer designed against dated public complaints about UAE business banking.",
-      thumbnail: "/assets/work/mizan-thumb.png",
+      thumbnail: "/assets/work/harbor-thumb.png",
     },
     domain: "PAYMENTS",
     tier: 1,
     showOnHome: false,
     order: 4,
     nextOrder: 6,
+  },
+  {
+    slug: "mizan",
+    title: "Mizan, a design system for partner portals",
+    headline: "A design system for the seller side of a marketplace",
+    description: "Mizan is my own bilingual design system for the portals a marketplace gives its sellers, agents and suppliers: calm screens, Arabic from the first line, and automatic checks on every release.",
+    metaTitle: "Mizan | A bilingual design system for marketplace partner portals",
+    metaDescription: "Mizan is Shareef Padar's own design system for marketplace partner portals: English and Arabic, light and dark, tokens in one file, and automatic checks. Version 0.1.",
+    role: "Designer and builder",
+    type: "Own design system",
+    duration: "2026, ongoing",
+    outcome: "A live design system with partner portal screens in English and Arabic. Version 0.1, in active development, not yet used by a team.",
+    quote: "Partners run their business from these screens all day. They deserve the same care as the shopping app.",
+    stack: "HTML · CSS · JavaScript",
+    imageUrl: "/assets/work/mizan-cover.png",
+    bgColor: "#F6F6F4",
+    liveUrl: MIZAN_URL,
+    liveLabel: "Open Mizan",
+    card: {
+      headline: "A design system for the seller side of a marketplace",
+      title: "Mizan · design system",
+      category: "Design system",
+      badge: "Live beta",
+      description: "My own bilingual design system for marketplace partner portals: calm, precise, Arabic from the first line, and checked automatically. Version 0.1.",
+      thumbnail: "/assets/work/mizan-cover.png",
+    },
+    domain: "SYSTEMS",
+    tier: 1,
+    showOnHome: false,
+    order: 6,
+    nextOrder: 12,
   },
   {
     slug: "almosafer-audit",

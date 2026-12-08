@@ -1,0 +1,244 @@
+{
+ "_source": "https://www.shareefpadar.com/work/mizan — extracted from the local build by scripts/sync-studies.py",
+ "id": "mizan",
+ "slug": "mizan",
+ "url": "/work/mizan",
+ "pageTitle": "Mizan | A bilingual design system for marketplace partner portals | Shareef Padar",
+ "description": "Mizan is Shareef Padar's own design system for marketplace partner portals: English and Arabic, light and dark, tokens in one file, and automatic checks. Version 0.1.",
+ "ogImage": "https://www.shareefpadar.com/assets/work/mizan-cover.png",
+ "head": {
+  "number": "01",
+  "label": "The other side of the marketplace",
+  "title": "A design system for the seller side of a marketplace.",
+  "meta": [
+   {
+    "k": "My role",
+    "v": "Designer and builder"
+   },
+   {
+    "k": "Type",
+    "v": "Own design system"
+   }
+  ],
+  "lead": "A live design system with partner portal screens in English and Arabic. Version 0.1, in active development, not yet used by a team.",
+  "statement": "Partners run their business from these screens all day. They deserve the same care as the shopping app."
+ },
+ "blocks": [
+  {
+   "type": "short",
+   "tab": "The other side of the marketplace",
+   "note": "",
+   "rows": [
+    {
+     "k": "The problem",
+     "v": "Partner portals get built last: crowded tables, colour on every status, and Arabic added at the end by flipping the English."
+    },
+    {
+     "k": "What I built",
+     "v": "Mizan, my own design system for the portals a marketplace gives its sellers, agents and suppliers. English and Arabic, light and dark, with automatic checks. Version 0.1, in active development."
+    }
+   ]
+  },
+  {
+   "type": "p",
+   "html": "Every marketplace has two products. The one shoppers see gets the design team, the research and the polish. The one partners use, to answer orders, update listings and read payouts, usually gets built last, by whoever is free."
+  },
+  {
+   "type": "p",
+   "html": "That second product is where the supply side of a marketplace lives. A seller who can't find the next order, or doesn't trust the payout number, stops putting effort into the platform. So I built a design system for it."
+  },
+  {
+   "type": "p",
+   "html": "Mizan (ميزان) means balance. It's a plain HTML and CSS system with a little JavaScript and no framework, and it's live: <a href=\"https://mizan-eight-chi.vercel.app\">open Mizan</a> to use every component and screen yourself."
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/mizan-home.png",
+     "alt": "The Mizan partner home in English: a greeting with today's orders, key numbers and a list of what needs the partner's action"
+    }
+   ],
+   "caption": "The partner home: what needs your action first, then the numbers.",
+   "zoom": true
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "Three rules I hold it to"
+  },
+  {
+   "type": "p",
+   "html": "Mizan has ten principles. These three decide most arguments."
+  },
+  {
+   "type": "p",
+   "html": "<strong>Neutral first, colour with a reason.</strong> Most of the screen is grey. Colour appears only when it means something: the one main action, a status, a link, a focused field. Red only ever means a problem, so when the deal badge on a discounted product kept reading as an error, it got its own colour instead."
+  },
+  {
+   "type": "p",
+   "html": "<strong>Numbers read the same everywhere.</strong> Every number goes through one formatter: tabular figures, two decimals for money, one for percentages. In Arabic, money stays in Western digits with the dirham written as \"د.إ\" in the right place. A partner checking a payout should never wonder whether two numbers are formatted the same way."
+  },
+  {
+   "type": "p",
+   "html": "<strong>The minimal option wins.</strong> When in doubt, do what the calmest good products do, Linear and Stripe, in Mizan's own look, then remove one more thing."
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "Arabic from the first line"
+  },
+  {
+   "type": "p",
+   "html": "In the Gulf, a partner moves between Arabic and English in the same day, often on the same screen. So every component was built for both from the start, not translated at the end."
+  },
+  {
+   "type": "p",
+   "html": "Layout uses start and end instead of left and right, so right-to-left works without a second stylesheet. Arabic text is real Arabic, never English flipped, and the build fails if any visible word has no Arabic version. Instrument Sans and IBM Plex Sans Arabic sit side by side, with no letter-spacing in Arabic, a joined script."
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/mizan-home-ar.png",
+     "alt": "The same partner home in Arabic, laid out right to left"
+    }
+   ],
+   "caption": "The same screen in Arabic. Same components, same tokens, real Arabic words.",
+   "zoom": true
+  },
+  {
+   "type": "p",
+   "html": "The Arabic lab page tests the details that usually break: mixed-direction lines, prices inside Arabic sentences, dates that must not wrap, and icons that should and shouldn't mirror."
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/mizan-arabic-lab.png",
+     "alt": "The Arabic lab: Arabic and English text, prices and dates set side by side"
+    }
+   ],
+   "caption": "The Arabic lab, where the hard bilingual cases live on one page.",
+   "zoom": true
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "Built for the jobs partners do"
+  },
+  {
+   "type": "p",
+   "html": "The components are general, but the screens are marketplace work: a partner home, orders, listings, adding a product, creating an offer and reading reviews. The parts a generic kit doesn't have are the ones partners lean on: money with small decimals, a listing card, a deal badge, a countdown for offers, an order timeline."
+  },
+  {
+   "type": "p",
+   "html": "A few behaviours I care about most:"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>One main action per page.</strong> The page header holds the actions for the record you're on.",
+    "<strong>A list leads to a record; a record opens a drawer for one task.</strong> Creating an offer happens in a drawer on Listings. It really publishes, and it can be undone.",
+    "<strong>Every record shows one named owner,</strong> so a partner always knows who to ask."
+   ]
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/mizan-orders.png",
+     "alt": "The Mizan orders list on a computer, with status badges and a filter bar"
+    }
+   ],
+   "caption": "Orders: grey first, colour only where a status needs attention.",
+   "zoom": true
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "Tokens, and the 1px details"
+  },
+  {
+   "type": "p",
+   "html": "Every value is written once, in one token file in the W3C format, and the CSS is generated from it. A theme swaps colour roles only: not one line of component code changes. That matters for a marketplace, which often runs several portals, sometimes under its partners' own brands."
+  },
+  {
+   "type": "p",
+   "html": "Every edge sits on a 4px grid. Every control is 32, 36 or 40px tall, so a button, input and select of the same size line up without nudging. There is one focus ring, defined once: 2px in the text colour, never coral, because a coral ring looked like an error."
+  },
+  {
+   "type": "p",
+   "html": "The \"Show the craft\" switch draws the grid and spacing over any screen, so the claims above can be checked by eye."
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/mizan-craft.png",
+     "alt": "A Mizan screen with the spacing grid and measurements drawn over it"
+    }
+   ],
+   "caption": "Show the craft: the grid and spacing drawn over the live screen.",
+   "zoom": true
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "Checked, not just designed"
+  },
+  {
+   "type": "p",
+   "html": "Taste isn't enough, so four automatic checks run before every release, and any failure stops it:"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>Tokens:</strong> no raw colour or pixel value inside a component.",
+    "<strong>Translation:</strong> no visible text without Arabic.",
+    "<strong>Look:</strong> every page in English and Arabic, at desktop, tablet and phone sizes, checked for clipped text and overflow.",
+    "<strong>Keyboard:</strong> tab order, one visible focus ring, Escape closing the top layer only."
+   ]
+  },
+  {
+   "type": "p",
+   "html": "Behaviour has its own standard too: menus open on press, Escape closes one layer at a time, toasts offer Undo, and loading placeholders wait about 300 ms so nothing flickers."
+  },
+  {
+   "type": "p",
+   "html": "I built Mizan with AI coding tools. The rules, the decisions and the review are mine, and the thirteen icons Mizan draws itself were drawn as code to my grid, then checked by eye and redrawn where they read wrong."
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "Where it stands"
+  },
+  {
+   "type": "p",
+   "html": "Mizan is version 0.1 and I'm still polishing it, so it changes every week. Next: a Figma library linked to the same token file, and more of the partner portal on tablet and phone."
+  },
+  {
+   "type": "p",
+   "html": "<a href=\"https://mizan-eight-chi.vercel.app\">Open Mizan</a> to see the system itself, with every component in English and Arabic."
+  }
+ ],
+ "ending": null,
+ "next": {
+  "label": "Next story",
+  "title": "Google Maps Route Pass",
+  "href": "/work/google-maps-route-pass"
+ },
+ "progressSegments": 10
+}

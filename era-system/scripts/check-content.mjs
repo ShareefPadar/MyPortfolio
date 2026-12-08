@@ -60,10 +60,11 @@ const PAGES = {
       ...c.selectedWork.items.flatMap(w => [w.domain, w.status, w.title, w.meta, w.summary]),
       c.nda.label, c.nda.text, c.nda.link.label,
       c.playbook.label, c.playbook.title, c.playbook.text, c.playbook.meta, c.playbook.read.label, c.playbook.download.label, c.playbook.credit.label,
+      c.system.label, c.system.title, c.system.text, c.system.meta, c.system.read.label, c.system.open.label,
       ...(c.live.items.length ? [c.live.heading, ...c.live.items.flatMap(l => [l.tag, l.status, l.title, l.meta, l.summary]), c.ui.caseStudy, c.ui.launchApp] : []),
       c.ui.readCaseStudy],
-    hrefs: [c.ctas.primary.href, ...c.selectedWork.items.map(w => w.href), c.nda.link.href, c.playbook.read.href, c.playbook.download.href, c.playbook.credit.href, ...c.live.items.flatMap(l => [l.caseStudy, l.launch])],
-    images: [...c.selectedWork.items.map(w => w.image), c.playbook.cover],
+    hrefs: [c.ctas.primary.href, ...c.selectedWork.items.map(w => w.href), c.nda.link.href, c.playbook.read.href, c.playbook.download.href, c.playbook.credit.href, c.system.read.href, c.system.open.href, ...c.live.items.flatMap(l => [l.caseStudy, l.launch])],
+    images: [...c.selectedWork.items.map(w => w.image), c.playbook.cover, c.system.image],
   },
   work: {
     texts: [c.workIndex.heading, c.workIndex.intro, c.workIndex.back.label, c.workIndex.allLabel, ...c.workIndex.filters,

@@ -59,6 +59,23 @@ export default function render(args) {
     </div>
   </section>`;
 
+  const M = c.system;
+  const system = `<section class="wrap block" id="mizan" aria-labelledby="m-h">
+    <div class="book sys frame-raised reveal">
+      <div class="well frame-sunk"><img src="${assetBase}${esc(M.image)}" alt="${esc(M.imageAlt)}" loading="lazy"></div>
+      <div class="body">
+        <p class="mono">${esc(M.label)}</p>
+        <h3 id="m-h">${esc(M.title)}</h3>
+        <p class="summary">${esc(M.text)}</p>
+        <p class="mono">${esc(M.meta)}</p>
+        <div class="row">
+          <span class="focusable"><a class="btn frame-control" data-fill="action" href="${esc(M.read.href)}">${esc(M.read.label)} ${ic('arrowR')}</a></span>
+          <a class="underline-link" href="${esc(M.open.href)}" target="_blank" rel="noopener">${esc(M.open.label)} ${ic('external')}</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
   const main = `<main id="main">
   <section class="hero wrap" data-guide-id="hero" aria-labelledby="hero-title">
     <div>
@@ -83,6 +100,8 @@ export default function render(args) {
   </section>
 
   ${book}
+
+  ${system}
 
   <div class="wrap"><div class="nda frame-raised reveal" data-guide-id="nda">
     <div>

@@ -52,6 +52,23 @@ export default function render(args) {
     </div>
   </section>`;
 
+  const M = c.system;
+  const system = `<section id="mizan" aria-labelledby="mizan-h">
+    <h2 class="title2" id="mizan-h">${esc(M.label)}</h2>
+    <div class="group book sys">
+      <div class="coverwell"><img src="${assetBase}${esc(M.image)}" alt="${esc(M.imageAlt)}" loading="lazy"></div>
+      <div>
+        <h3>${esc(M.title)}</h3>
+        <p class="meta">${esc(M.meta)}</p>
+        <p class="sum">${esc(M.text)}</p>
+        <div class="actions">
+          <a class="btn prominent small" href="${esc(M.read.href)}">${esc(M.read.label)}</a>
+          <a class="btn bordered small" href="${esc(M.open.href)}" target="_blank" rel="noopener">${esc(M.open.label)}</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
   const main = `  <section class="hero" data-guide-id="hero" aria-labelledby="hero-title">
     <div>
       <h1 class="large" id="hero-title">${esc(p.statement.before)} ${esc(p.statement.accent)}</h1>
@@ -72,6 +89,8 @@ export default function render(args) {
   </section>
 
   ${book}
+
+  ${system}
 
   <section class="group note" data-guide-id="nda" aria-labelledby="nda-h">
     <h2 id="nda-h">${esc(c.nda.label)}</h2>

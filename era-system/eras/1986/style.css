@@ -508,3 +508,7 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 .book .summary { margin: 0; color: var(--text-muted); font-size: 15px; max-width: 60ch; }
 .book .meta { margin: 0; font-family: var(--era-term); font-size: 19px; color: var(--text-muted); }
 .book .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+
+/* Mizan: the bonus-item box, with a landscape screen in the frame */
+@media (min-width: 760px) { .book.sys { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.book.sys .cover { max-width: none; }

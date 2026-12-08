@@ -33,17 +33,8 @@ const nextConfig = {
   async headers() {
     return [{ source: '/_eras/:path*', headers: [{ key: 'X-Robots-Tag', value: 'noindex' }] }]
   },
-  // /work/mizan renamed to /work/wio when the concept product on that page
-  // was rebranded to match the real bank it studies. permanent: true emits a
-  // 308, so search engines transfer the old URL's standing to the new one
-  // instead of indexing both.
   async redirects() {
     return [
-      {
-        source: '/work/mizan',
-        destination: '/work/wio',
-        permanent: true,
-      },
       // Roomy and Form left the portfolio. Old links land on the work index.
       {
         source: '/work/roomy',

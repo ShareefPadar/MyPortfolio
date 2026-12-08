@@ -5,6 +5,7 @@ import Reveal from "@/components/px/Reveal";
 import PixelIcon from "@/components/px/PixelIcon";
 import DinoRunner from "@/components/px/DinoRunner";
 import BookPlate from "@/components/BookPlate";
+import SystemPlate from "@/components/SystemPlate";
 import { featured } from "@/lib/work";
 
 /**
@@ -51,6 +52,14 @@ export default function Home() {
         <div id="playbook" className="mt-48 md:mt-64">
           <Reveal>
             <BookPlate />
+          </Reveal>
+        </div>
+
+        {/* MIZAN. The design system, right after the book: work, writing,
+            then the system, before the NDA note. */}
+        <div id="mizan" className="mt-48 md:mt-64">
+          <Reveal>
+            <SystemPlate />
           </Reveal>
         </div>
 

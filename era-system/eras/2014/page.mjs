@@ -70,6 +70,23 @@ export default function render(args) {
     </article>
   </div></section>`;
 
+  const M = c.system;
+  const system = `<section class="band" id="mizan" aria-labelledby="m-h"><div class="wrap">
+    <div class="band-head reveal"><span class="num" aria-hidden="true">03</span><h2 id="m-h">${esc(M.label)}</h2></div>
+    <article class="card book sys reveal">
+      <div class="cover"><img src="${assetBase}${esc(M.image)}" alt="${esc(M.imageAlt)}" loading="lazy"></div>
+      <div class="card-body">
+        <p class="meta">${esc(M.meta)}</p>
+        <h3>${esc(M.title)}</h3>
+        <p class="summary">${esc(M.text)}</p>
+        <div class="card-foot">
+          <a class="btn btn-flat" href="${esc(M.read.href)}">${esc(M.read.label)}</a>
+          <a class="btn btn-flat" href="${esc(M.open.href)}" target="_blank" rel="noopener">${esc(M.open.label)} ${ic('external')}</a>
+        </div>
+      </div>
+    </article>
+  </div></section>`;
+
   const main = `<main id="main">
   <section class="hero dark" data-guide-id="hero" aria-labelledby="hero-title"><div class="wrap">
     <div>
@@ -93,6 +110,8 @@ export default function render(args) {
   </div></section>
 
   ${book}
+
+  ${system}
 
   <section class="nda reveal" data-guide-id="nda"><div class="wrap">
     <p><strong>${esc(c.nda.label)}.</strong> ${esc(c.nda.text)}</p>
