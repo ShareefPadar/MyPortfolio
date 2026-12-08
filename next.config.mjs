@@ -55,6 +55,17 @@ const nextConfig = {
         destination: '/work',
         permanent: true,
       },
+      // OmniCast AI and Instagram Local left the portfolio (Dec 2026). Old links land on the work index.
+      {
+        source: '/work/omni-cast-ai',
+        destination: '/work',
+        permanent: true,
+      },
+      {
+        source: '/work/instagram-local',
+        destination: '/work',
+        permanent: true,
+      },
     ]
   },
 }

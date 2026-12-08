@@ -4,12 +4,12 @@
   "name": "Shareef Padar",
   "brand": "Shareef Padar",
   "shortName": "Shareef",
-  "eyebrow": "Shareef Padar · Dubai",
+  "eyebrow": "Shareef Padar · Senior Product Designer · Dubai",
   "statement": {
-   "before": "Senior product designer who",
+   "before": "Marketplace designer who",
    "accent": "ships."
   },
-  "lead": "Marketplace and transactional B2B: booking, payments, billing, dashboards. I ship working prototypes, not screenshots."
+  "lead": "I design two-sided products: how buyers and sellers find each other, trust each other, book and pay. I ship working prototypes, not screenshots."
  },
  "nav": [
   {
@@ -144,106 +144,99 @@
   "property-finder": {
    "id": "property-finder",
    "showOnHome": true,
-   "domain": "Marketplace",
+   "domain": "Trust",
    "relevant": true,
    "status": "Marketplace · Concept",
    "title": "Trust the listing before you enquire",
    "meta": "Property Finder · trust before you enquire",
    "href": "/work/property-finder",
    "image": "/assets/work/property-finder-cover.png",
-   "summary": "An unsolicited concept. Verified and SuperAgent were already on the page. Seekers still could not tell if the home was free."
+   "summary": "A concept for a mature marketplace: keeping listings fresh and trustworthy in Arabic and English without breaking what works. Built on Verified and SuperAgent."
+  },
+  "partyplatform": {
+   "id": "partyplatform",
+   "showOnHome": true,
+   "domain": "Booking",
+   "relevant": true,
+   "status": "Marketplace · Concept",
+   "title": "Make the vendor fee earn itself",
+   "meta": "The PartyPlatform · lead quality concept",
+   "href": "/work/partyplatform",
+   "image": "/assets/work/partyplatform-cover.png",
+   "summary": "An unsolicited concept for a young UAE events marketplace where vendors pay for leads up front. I redesigned the funnel that decides whether those leads fit."
   },
   "freelax": {
    "id": "freelax",
    "showOnHome": true,
-   "domain": "Billing",
+   "domain": "Payments",
    "relevant": true,
-   "status": "Billing · Live",
+   "status": "Fintech · Live beta",
    "title": "Tax that stops being a surprise",
    "meta": "Freelax · UK tax for freelancers",
    "href": "/work/freelax",
    "image": "/assets/work/freelax-thumb.webp",
-   "summary": "A legal deadline, three million people, and accounting tools built for someone bigger. Co-founded, designed end to end, live."
+   "summary": "A legal deadline, more than 860,000 people in the first wave (HMRC), and accounting tools built for someone bigger. Co-founded, designed end to end, live in beta."
   },
   "sanad": {
    "id": "sanad",
-   "showOnHome": false,
+   "showOnHome": true,
    "domain": "Onboarding",
    "relevant": true,
-   "status": "Onboarding · Concept",
+   "status": "Fintech · Concept",
    "title": "Onboarding that feels fast without cutting corners",
    "meta": "Sanad · KYB verification",
    "href": "/work/sanad",
    "image": "/assets/work/sanad-thumb.png",
-   "summary": "Designed after hitting the verification wall myself at Companies House. Six screens, built as a working prototype."
+   "summary": "Every marketplace runs this check on its sellers before a first payout. A six-screen KYB flow for a concept UAE business bank, built as a working prototype."
   },
   "wio": {
    "id": "wio",
    "showOnHome": false,
    "domain": "Payments",
    "relevant": true,
-   "status": "Payments · Concept",
+   "status": "Fintech · Concept",
    "title": "Telling a frozen business where it actually stands",
-   "meta": "Wio · account-hold communication",
+   "meta": "Business banking · account-hold communication",
    "href": "/work/wio",
    "image": "/assets/work/mizan-thumb.png",
-   "summary": "Business accounts frozen for weeks with no stage and no clock. A communication layer built against Wio Bank's dated public complaints."
+   "summary": "Business accounts frozen for weeks with no stage and no clock, the same silence sellers face when a payout is held. A communication layer designed against dated public complaints about UAE business banking."
   },
   "almosafer": {
    "id": "almosafer",
    "showOnHome": false,
    "domain": "Booking",
    "relevant": false,
-   "status": "Booking · Concept",
-   "title": "Cutting decision fatigue on a top travel platform",
+   "status": "Marketplace · Concept",
+   "title": "Cutting decision fatigue in a travel marketplace's booking funnel",
    "meta": "Almosafer · UX audit",
    "href": "/work/almosafer-audit",
    "image": "/assets/almosafer-preview.png",
-   "summary": "Hick's Law and visual hierarchy applied to two high-stakes screens in the booking funnel."
+   "summary": "Two booking-funnel screens on a travel marketplace, reworked so one search and one Select button win attention, inside the existing design system."
   },
   "google-maps": {
    "id": "google-maps",
    "showOnHome": false,
-   "domain": "Navigation",
+   "domain": "Other",
    "relevant": false,
-   "status": "Navigation · Concept",
+   "status": "Mobility · Concept",
    "title": "Handing off a full route between phones in one scan",
    "meta": "Google Maps · Route Pass",
    "href": "/work/google-maps-route-pass",
    "image": "/assets/google-maps-preview.png"
-  },
-  "omnicast": {
-   "id": "omnicast",
-   "showOnHome": false,
-   "domain": "Marketing",
-   "relevant": false,
-   "status": "Marketing · Concept",
-   "title": "AI publishing that shows its work, not a black box",
-   "meta": "OmniCast AI",
-   "href": "/work/omni-cast-ai",
-   "image": "/assets/omnicast-preview.png"
-  },
-  "instagram": {
-   "id": "instagram",
-   "showOnHome": false,
-   "domain": "Social",
-   "relevant": false,
-   "status": "Social · Concept",
-   "title": "Surfacing the local content the algorithm buries",
-   "meta": "Instagram · Local Feed",
-   "href": "/work/instagram-local"
   }
  },
  "selectedWork": {
   "heading": "Selected work",
   "ids": [
    "property-finder",
+   "partyplatform",
+   "sanad",
    "freelax"
   ]
  },
  "nda": {
   "label": "Under NDA",
-  "text": "This is the work I can show publicly. Six years of production B2B design, across logistics, healthcare, and travel, sits under NDA. Ask me about it on a call.",
+  "text": "This is the work I can show publicly. Six years of production design for marketplaces and B2B products, across logistics, healthcare and travel, sits under NDA. Ask me about it on a call.",
   "link": {
    "label": "View all work",
    "href": "/work"
@@ -327,7 +320,7 @@
  "footer": {
   "status": "Dubai · GMT+4",
   "heading": "Talk to me",
-  "intro": "Tell me what you're building and where it's stuck. I'll reply by email.",
+  "intro": "Tell me what you're building, and which side is stuck. I'll reply by email.",
   "email": "shareefpadar@gmail.com",
   "socials": [
    {
@@ -374,13 +367,22 @@
    "href": "/"
   },
   "allLabel": "All",
+  "filterOrder": [
+   "Onboarding",
+   "Discovery",
+   "Trust",
+   "Booking",
+   "Payments",
+   "Other"
+  ],
   "groups": [
    {
     "heading": "Start here",
     "ids": [
      "property-finder",
-     "freelax",
+     "partyplatform",
      "sanad",
+     "freelax",
      "wio"
     ]
    },
@@ -389,17 +391,15 @@
     "compact": true,
     "ids": [
      "almosafer",
-     "google-maps",
-     "omnicast",
-     "instagram"
+     "google-maps"
     ]
    }
   ]
  },
  "about": {
-  "title": "About Shareef Padar | 6 Years of B2B Product Design",
+  "title": "About Shareef Padar | Marketplace Product Designer",
   "heading": "Usually the only designer",
-  "lead": "I'm a Senior Product Designer who designs marketplaces, then the transactional B2B flows around them: booking, payments, billing, and dashboards. Based in Dubai. Six years, usually the only designer in the room. Logistics, healthcare, gym management, travel. Most of that work sits under NDA.",
+  "lead": "I'm a Senior Product Designer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Six years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
   "body": [
    "At Cargoz I designed Cargoz Connect, a two-sided B2B warehouse marketplace that gets a business into warehouse space inside 24 hours, from the first wireframe to the live UI, and built the design system six developers now work from. Before that I ran UX for a gym and healthcare ERP, reporting straight to the CEO, which mostly taught me how to defend a design decision to someone who owns the P&L.",
    "My degree is in computer science, and I treat that as a design advantage. I know what is expensive to build, so I stop proposing it. I can read the codebase to check whether a pattern already exists before inventing another one. And when an idea needs proving, I would rather build it than describe it, which is why the prototypes in the Sanad and Wio case studies are real working software instead of screenshots."
@@ -407,6 +407,10 @@
   "principles": {
    "heading": "How I work",
    "items": [
+    {
+     "title": "Design for both sides of the deal",
+     "text": "Most changes on a marketplace help one side and cost the other. Before I draw anything I write down who pays for the change, not only who gains, so the trade-off is decided on purpose instead of discovered in support tickets."
+    },
     {
      "title": "I show the constraint instead of hiding it",
      "text": "In the Sanad flow the honest move was telling people the form takes ten minutes and the review takes two days, rather than pretending it was shorter. Hidden scope does not reduce drop-off, it just delays it to the moment someone feels misled."
@@ -467,23 +471,23 @@
   "locale": "en_US",
   "icon": "/assets/logo.svg",
   "share": {
-   "title": "Shareef Padar | Senior Product Designer",
-   "description": "6 years of B2B product design, from research to shipped interfaces.",
+   "title": "Shareef Padar | Marketplace Product Designer",
+   "description": "Six years designing marketplaces and B2B products, from research to shipped interfaces.",
    "image": "/opengraph-image",
    "imageAlt": "Shareef Padar, Senior Product Designer in Dubai"
   },
   "pages": {
    "/": {
-    "title": "Shareef Padar | Senior Product Designer, Dubai",
-    "description": "Senior Product Designer with 6 years of B2B UX experience. Research, design systems, and production-ready code, based in Dubai."
+    "title": "Shareef Padar | Marketplace Product Designer, Dubai",
+    "description": "Senior Product Designer specialising in marketplaces and transactional B2B: trust, onboarding, booking and payments. Based in Dubai."
    },
    "/work": {
     "title": "Work | Shareef Padar, Senior Product Designer",
-    "description": "Case studies and live products: UX audits, B2B SaaS concepts, and shipped side projects by Shareef Padar, Senior Product Designer based in Dubai."
+    "description": "Marketplace and B2B case studies: trust, onboarding, booking and payments, plus shipped side projects by Shareef Padar, Senior Product Designer based in Dubai."
    },
    "/about": {
-    "title": "About Shareef Padar | 6 Years of B2B Product Design",
-    "description": "Senior Product Designer with six years in B2B SaaS, usually the only designer in the room. Based in Dubai.",
+    "title": "About Shareef Padar | Marketplace Product Designer",
+    "description": "Senior Product Designer specialising in marketplaces, six years in B2B, usually the only designer in the room. Based in Dubai.",
     "image": "/about/opengraph-image",
     "imageAlt": "About Shareef Padar"
    }
@@ -496,6 +500,13 @@
   "shake": {
    "_note": "Phones only, an add-on: shake the phone to land on a random other year. Shown inside the year pill's menu. It turns itself on; iPhone Safari asks once, on the first tap.",
    "hint": "Or shake your phone for a random year"
+  },
+  "intro": {
+   "_note": "First visit only: a small card that introduces the time machine, then shrinks into the year switcher so the visitor sees where it lives. Never blocks the page. 1995 only for now.",
+   "title": "This site time-travels",
+   "body": "See it the way it would have looked in another year.",
+   "stay": "Stay in",
+   "close": "Close"
   },
   "items": [
    {

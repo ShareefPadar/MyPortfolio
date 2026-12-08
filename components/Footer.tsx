@@ -43,7 +43,7 @@ export default function Footer({ variant = "full" }: { variant?: "full" | "minim
             </Reveal>
 
             <p className="mb-32 max-w-lead font-sans text-[19px] leading-[1.65] text-white">
-              Tell me what you&apos;re building and where it&apos;s stuck. I&apos;ll reply by email.
+              Tell me what you&apos;re building, and which side is stuck. I&apos;ll reply by email.
             </p>
 
             {/* Email is visible text, not a mailto-only link, so it can be copied. */}

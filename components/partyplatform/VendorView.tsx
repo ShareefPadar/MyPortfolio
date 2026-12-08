@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { VENDORS } from "./data";
 import { aed, budgetById, displayStage, formatDay, packageOf, priceLabel } from "./logic";
 import { usePp } from "./pp-context";
+import VendorListing from "./VendorListing";
 
 export default function VendorView() {
   const pp = usePp();
@@ -12,6 +13,7 @@ export default function VendorView() {
   const item = request?.items.find((row) => row.vendorId === pp.vendorId) ?? null;
   const pkg = item ? packageOf(item.packageId) : null;
   const [price, setPrice] = useState(pkg?.quotePrice ?? 0);
+  const [tab, setTab] = useState<"requests" | "listing">("requests");
 
   useEffect(() => {
     if (pkg) setPrice(pkg.quotePrice);
@@ -29,8 +31,9 @@ export default function VendorView() {
       <h1 className="pp-h1" style={{ fontSize: 34 }}>
         Vendor
       </h1>
-      <p className="pp-lede">You are answering as one business. A quote you send shows on the seeker’s request.</p>
-      <label className="pp-field" style={{ maxWidth: 320, marginTop: 12 }}>
+      <p className="pp-lede">You are one business. A quote you send shows on the seeker’s request.</p>
+      <div className="pp-vendor-bar">
+      <label className="pp-field" style={{ maxWidth: 320 }}>
         <span>Business</span>
         <select value={pp.vendorId} onChange={(event) => pp.chooseVendor(event.target.value)}>
           {VENDORS.map((vendor) => (
@@ -40,7 +43,19 @@ export default function VendorView() {
           ))}
         </select>
       </label>
+      <div className="pp-seg" role="group" aria-label="Vendor section">
+        <button type="button" aria-pressed={tab === "requests"} onClick={() => setTab("requests")}>
+          Requests{mine.length > 0 ? ` (${mine.length})` : ""}
+        </button>
+        <button type="button" aria-pressed={tab === "listing"} onClick={() => setTab("listing")}>
+          Your listing
+        </button>
+      </div>
+      </div>
 
+      {tab === "listing" ? (
+        <VendorListing />
+      ) : (
       <div className="pp-vendor">
         <aside>
           <h2 style={{ marginTop: 18 }}>Requests</h2>
@@ -157,6 +172,7 @@ export default function VendorView() {
           )}
         </section>
       </div>
+      )}
     </div>
   );
 }

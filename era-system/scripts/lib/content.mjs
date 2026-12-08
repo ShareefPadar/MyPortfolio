@@ -14,7 +14,12 @@ export function loadContent(root) {
   c.selectedWork.items = c.selectedWork.ids.map(get).filter(p => p.showOnHome);
   c.workIndex.groups.forEach(g => { g.items = g.ids.map(get); });
   // filter chips: "All" + every domain in first-appearance order across the index
-  c.workIndex.filters = [...new Set(c.workIndex.groups.flatMap(g => g.items.map(p => p.domain)))];
+  {
+    const used = new Set(c.workIndex.groups.flatMap(g => g.items.map(p => p.domain)));
+    const order = c.workIndex.filterOrder ?? [];
+    // listed order first (the stages of a marketplace deal), then anything not listed
+    c.workIndex.filters = [...order.filter(d => used.has(d)), ...[...used].filter(d => !order.includes(d))];
+  }
   // case studies: content/studies/<project id>.json, extracted from the live pages
   const dir = path.join(root, 'content', 'studies');
   c.studies = Object.fromEntries(fs.readdirSync(dir).filter(f => f.endsWith('.json'))

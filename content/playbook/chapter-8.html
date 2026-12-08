@@ -1,0 +1,324 @@
+<h1>Chapter 8: Booking, Checkout and Conversion</h1>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> On a marketplace, the seller can still say no after the buyer clicks &quot;Book.&quot; This chapter shows how to design booking and payment around that.</p>
+</blockquote>
+<p>Up to 2014, Airbnb hosts turned guests down on 42% of booking inquiries. Researcher Andrey Fradkin studied what happened next. He found those rejections &quot;causally decrease the rate at which guests eventually book on the platform by 43% to 70%.&quot;</p>
+<p>These guests had found a place they trusted, at a price they were fine with, and still they couldn&#39;t book. Many then gave up on booking altogether.</p>
+<p>That&#39;s what makes marketplace checkout different from a normal online shop: the other side may still say no.</p>
+<ul>
+<li>A seller can say no, be fully booked, or need time to decide.</li>
+<li>A business buyer may need a manager&#39;s approval.</li>
+<li>Money may need to be held, not taken right away.</li>
+</ul>
+<p>Booking design is about how two people commit to a deal when they aren&#39;t in the same room.</p>
+<p><strong>Key terms in this chapter</strong></p>
+<ul>
+<li><strong>Conversion:</strong> the share of people who finish an action, like booking. If 100 people open a quote and 20 book, conversion is 20%.</li>
+<li><strong>Instant book:</strong> the booking is confirmed straight away, with no need for the seller to say yes.</li>
+<li><strong>Request to book:</strong> the buyer asks, and the seller says yes or no.</li>
+<li><strong>Hold:</strong> saving a slot for a short time before it is confirmed.</li>
+<li><strong>Authorisation hold:</strong> the bank sets money aside on a card, but doesn&#39;t take it yet. Hotels do this when you check in.</li>
+<li><strong>PO (purchase order):</strong> a company&#39;s official order number. Finance teams use it to match invoices.</li>
+</ul>
+<p><strong>In this chapter</strong></p>
+<ul>
+<li>Three booking models (instant book, request to book, hold) and mixes of them.</li>
+<li>When to take payment, holds on cards, and deposits.</li>
+<li>Business approvals, company accounts, and holds that last long enough for approval.</li>
+<li>The checkout form, the moment of commitment, and confirmation as the start of the job.</li>
+</ul>
+<h2>8.1 What makes marketplace checkout different</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> The seller might say no, each slot can only be sold once, and the money goes through you to someone else.</p>
+</blockquote>
+<p><strong>The seller might say no.</strong> Fradkin&#39;s paper is <em>Search, Matching, and the Role of Digital Marketplace Design in Enabling Trade</em>. He sorts rejections into three kinds:</p>
+<ul>
+<li><strong>Stale vacancies:</strong> the listing wasn&#39;t really available.</li>
+<li><strong>Congestion:</strong> someone else booked first.</li>
+<li><strong>Screening:</strong> the host had preferences about who to accept.</li>
+</ul>
+<p><strong>Each slot is limited, and tied to a time.</strong> Once one buyer books it, it&#39;s gone for everyone else. A mover with one truck can only do one move on Saturday morning.</p>
+<p>Fradkin built a model using Airbnb search and messaging data. It estimates that &quot;by tracking listing availability, Airbnb reduces rejections by 59%&quot;. Note that this is a counterfactual estimate: it comes from a model that asks &quot;what if?&quot;, not from a measured before-and-after change.</p>
+<p><strong>Money flows through the platform to someone else.</strong> That affects timing and trust for both sides (Chapters 3, 5 and 7). As Fradkin writes, &quot;the sellers on these platforms have limited capacity and sometimes have preferences towards which buyers they would like to transact with.&quot; That is true of many business and service marketplaces too.</p>
+<h2>8.2 Framework: three booking models</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Choose instant book, request to book, or a hold for each kind of job. Let sellers set rules so more bookings can confirm instantly.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>How it works</th>
+<th>Buyer experience</th>
+<th>Supplier experience</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Instant book</td>
+<td>Buyer books; confirmed immediately if available</td>
+<td>Fast, certain</td>
+<td>Less control over who books</td>
+</tr>
+<tr>
+<td>Request to book</td>
+<td>Buyer requests; supplier accepts or declines</td>
+<td>Waiting, possible rejection</td>
+<td>Control and screening</td>
+</tr>
+<tr>
+<td>Hold / reserve</td>
+<td>Buyer reserves capacity for a limited time before confirming</td>
+<td>Time to decide or get approval</td>
+<td>Capacity tied up, uncertain outcome</td>
+</tr>
+</tbody></table>
+<h3>Instant book</h3>
+<p>Instant book removes rejection. But it only works if your availability is correct. A confirmed booking the seller can&#39;t honour is worse than a rejection.</p>
+<p>Fradkin&#39;s &quot;what if&quot; models show how much depends on good data:</p>
+<ul>
+<li>Without filtering and ranking on key details, the model estimates a 25% drop in accepted inquiries, and a 68% drop if availability tracking is removed as well.</li>
+<li>If booked listings stayed in search, &quot;the rate of rejection would increase by 144%.&quot;</li>
+</ul>
+<p>These are model estimates for Airbnb at that time. They are not targets for you.</p>
+<p>Instant book needs:</p>
+<ul>
+<li>availability that syncs and updates often,</li>
+<li>rules sellers set in advance, like minimum job size, notice time and buyer requirements,</li>
+<li>fast tools for sellers to manage bookings.</li>
+</ul>
+<h3>Request to book</h3>
+<p>This gives sellers control, but it adds waiting and the chance of a &quot;no.&quot; It needs:</p>
+<ul>
+<li>a reply deadline that both sides can see,</li>
+<li>a clear status: sent, seen, accepted, declined or expired,</li>
+<li>a clear answer about what happens to the money while the buyer waits,</li>
+<li>a kind &quot;no&quot; that shows similar options straight away,</li>
+<li>tools that let sellers decide from one screen.</li>
+</ul>
+<h3>Holds</h3>
+<p>Holds suit business approvals, venues and logistics space. They need:</p>
+<ul>
+<li>an expiry time that&#39;s easy to see,</li>
+<li>clear costs and terms when it expires,</li>
+<li>reminders to whoever needs to act,</li>
+<li>fair limits on how long and how many holds.</li>
+</ul>
+<h3>Mixes (hybrids)</h3>
+<p>Most marketplaces mix these. For example:</p>
+<ul>
+<li>Instant book for buyers who meet the seller&#39;s rules, or for standard requests.</li>
+<li>Request to book for everything else.</li>
+<li>Holds for business accounts that need approvals.</li>
+</ul>
+<p>Fradkin notes that &quot;incorporating host preferences into rankings can further increase match rates.&quot; For booking flows, this means: let sellers set their preferences as rules. Then the platform can confirm instantly when a request fits.</p>
+<figure><img src="/playbook/fig-095-015.png" alt="Instant book, request to book, and hold, with supplier rules deciding which applies."><figcaption>Instant book, request to book, and hold, with supplier rules deciding which applies.</figcaption></figure>
+<h2>8.3 Payment timing: charge, hold, or defer</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Pick when to take money to match the booking model, and always say clearly what is charged now and what is charged later.</p>
+</blockquote>
+<p>You have four options:</p>
+<ol>
+<li>Charge at booking.</li>
+<li>Hold the money now, and take it later.</li>
+<li>Save the card, and charge later.</li>
+<li>Send an invoice after the job. This is common in B2B.</li>
+</ol>
+<p>Stripe describes placing a hold on a payment method to &quot;reserve funds that you can capture later&quot; (to capture is to actually take the money). Stripe notes that &quot;hotels often authorize a payment in full before a guest arrives, then capture the money when the guest checks out.&quot;</p>
+<p>But there&#39;s a time limit. &quot;You need to capture the funds before the authorization expires.&quot; If you don&#39;t, &quot;the funds are released and the payment status changes to canceled.&quot; For online card payments started by the customer, Stripe shows a 7-day window for the major card brands it lists. This varies by provider, region and payment method.</p>
+<p>So:</p>
+<ul>
+<li>Use holds only for short waits.</li>
+<li>Explain &quot;held, not charged&quot; in plain words.</li>
+<li>For longer gaps, use a saved card or a deposit.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Booking model</th>
+<th>Common payment approach</th>
+<th>What to tell the buyer</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Instant book</td>
+<td>Charge at booking, or deposit now and balance later</td>
+<td>What&#39;s charged now, what&#39;s charged later, refund rules</td>
+</tr>
+<tr>
+<td>Request to book</td>
+<td>Authorise on request, capture on acceptance</td>
+<td>&quot;You won&#39;t be charged unless the supplier accepts&quot;</td>
+</tr>
+<tr>
+<td>Hold</td>
+<td>No charge or small fee; full payment on confirmation</td>
+<td>What the hold costs, when it expires</td>
+</tr>
+<tr>
+<td>B2B with approval</td>
+<td>Invoice or purchase order after approval</td>
+<td>Payment terms, who pays, invoice timing</td>
+</tr>
+</tbody></table>
+<p><strong>Deposits.</strong> A deposit is part of the price paid up front.</p>
+<ul>
+<li>Show the deposit, the balance and the due date together. For example: &quot;Pay 20% now (X), remaining Y due on [date].&quot;</li>
+<li>Never show the deposit as if it were the full price (Chapter 7).</li>
+<li>Give separate refund rules.</li>
+<li>Send a reminder before the balance is due.</li>
+<li>If the balance payment fails, handle it clearly for both sides.</li>
+</ul>
+<p><strong>Security deposits</strong> cover possible damage. They need clear amounts, a clear time when they are returned, and clear rules for claims. Ask whether platform protection could replace them (Chapter 5).</p>
+<h2>8.4 B2B booking: approvals, accounts and terms</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Business buyers need approvals, holds that last long enough for those approvals, and accounts that fit how their finance team works.</p>
+</blockquote>
+<p><strong>Approvals.</strong> In a company, the person who books is often not the person who approves.</p>
+<ul>
+<li>Let the person booking send a request for approval, with full details.</li>
+<li>Send it to the right person, based on the company&#39;s own rules. These can depend on the amount, the category or the cost centre (the budget it comes from).</li>
+<li>Show the status to the requester, the approver and, where it matters, the seller.</li>
+<li>Keep a record.</li>
+</ul>
+<p>Give the approver everything on one screen:</p>
+<ul>
+<li>the total cost over the whole term,</li>
+<li>payment terms,</li>
+<li>cancellation and minimum-term rules,</li>
+<li>the seller&#39;s verification status,</li>
+<li>the quote version.</li>
+</ul>
+<p>Approvers are what NN/g calls &quot;choosers&quot; (Chapter 7). They shouldn&#39;t have to redo the search.</p>
+<p>Let them approve from email or their phone, with a secure link. Give &quot;approve,&quot; &quot;reject with reason&quot; and &quot;send back with changes&quot; each a clear next step.</p>
+<p><strong>Holds that last through approval.</strong></p>
+<ul>
+<li>Set the hold length from the buyer&#39;s approval rules, not one platform default. A two-hour hold is useless if finance approves once a week.</li>
+<li>Show the expiry to everyone.</li>
+<li>Warn before it expires. Offer a one-click request to extend it. The seller can accept or decline.</li>
+<li>When a hold ends, release it cleanly. Tell the seller why.</li>
+<li>Limit how many open holds one buyer can have.</li>
+</ul>
+<p><strong>Accounts, terms and repeat work.</strong></p>
+<ul>
+<li>Company accounts with roles: requester, approver, admin, finance.</li>
+<li>Saved sites and cost centres.</li>
+<li>A view of how much is being spent.</li>
+<li>PO numbers carried onto every invoice.</li>
+<li>Invoices, and combined monthly invoices, for approved accounts. Tell sellers when they&#39;ll be paid, and who carries the risk if the buyer pays late.</li>
+<li>For repeat services, show whether an upfront payment covers the first period or is a security amount.</li>
+</ul>
+<p>Rebooking, repeat schedules and agreed rates (Chapter 7) make staying on the platform the easiest choice. That matters most exactly where the risk of leakage is highest (Chapter 10).</p>
+<div class="shift">
+
+<p><strong>Running example: Shift</strong> <em>(fictional composite; numbers illustrative)</em></p>
+<p>Shift uses request to book for full home moves. It uses instant book for small, standard jobs, like a single item, or a studio on a fixed price. This follows the choice in 8.2: movers care about access, item size and date, so a full move needs a check.</p>
+<p>Here is the approval flow for a move a company pays for:</p>
+<ol>
+<li>An HR coordinator sets up a 3-bedroom move for a new employee. They click &quot;Request approval&quot;, not &quot;Book.&quot;</li>
+<li>Shift puts a hold on the mover&#39;s date. Its length comes from the company&#39;s settings (here, 3 working days). All three parties can see when it expires.</li>
+<li>The finance manager gets a link. It shows the total including VAT, the cancellation rules, the mover&#39;s verification status and quote version 2.</li>
+<li>Once approved, the coordinator adds a PO number. It appears on the invoice.</li>
+<li>If the hold is about to run out, the coordinator gets a warning. They can ask for a 2-day extension. The mover accepts or declines in one tap.</li>
+</ol>
+<p>Payment: households pay a deposit by card when the move is confirmed. They pay the rest by card or cash on the day, after confirming delivery. Company accounts get an invoice with 30 days to pay. The mover sees when each payout is due. Cash they collect is set against the platform fee on their statement.</p>
+<p>Cash on the day is a trade-off: it keeps some customers comfortable, but it weakens the platform&#39;s record of payment, which Chapter 10 returns to.</p>
+</div>
+
+<h2>8.5 The checkout form</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Fewer form fields matter more than fewer steps. Don&#39;t force people to create an account before they book.</p>
+</blockquote>
+<p>Baymard&#39;s checkout numbers change, so always note the date.</p>
+<p>Its form-fields article reported that the average checkout in 2024 had 5.1 steps and 11.3 form fields. It found that &quot;the length of checkout in steps has less impact on overall checkout performance than the total number of form fields users must manage.&quot; In short: the number of fields matters more than the number of steps.</p>
+<p>Its cart abandonment page (Baymard Institute, checked October 2026) reports:</p>
+<ul>
+<li>an average documented abandonment rate of 70.22%,</li>
+<li>an average US checkout with 23.48 form elements (14.88 form fields).</li>
+</ul>
+<p>The top reasons US shoppers gave for leaving during checkout were:</p>
+<ul>
+<li>extra costs (40%),</li>
+<li>slow delivery (20%),</li>
+<li>not trusting the site with card details (19%),</li>
+<li>being forced to create an account (18%),</li>
+<li>a checkout that was too long or complicated (17%).</li>
+</ul>
+<p>Many of these are marketplace problems, like fees, delivery and trust. They are not just form problems.</p>
+<p>Check every field. Ask: do we need it now? Do we already know it? Who needs it: the seller, the platform or the payment company?</p>
+<p>Baymard found that &quot;asking users to create an account at the beginning of checkout risks distracting them from their primary goal&quot;. It found 42% of sites it tested did this. It recommends a guest checkout, with an optional account at the confirmation step.</p>
+<p>Marketplaces often do need accounts, for messages, managing bookings and reviews. Still, ask only for what you need to complete the booking. Then turn that into an account, using the booking as the reason.</p>
+<p>Offer the payment methods buyers expect in each market. Ready-made payment pages, such as Stripe&#39;s Checkout, save work. You give up some control, but you have less to maintain.</p>
+<h2>8.6 Framework: the commitment moment</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Right next to the &quot;Book&quot; button, show five things: what, what&#39;s next, the cost, the cancellation rule and the protection.</p>
+</blockquote>
+<p>Pressing &quot;Book,&quot; &quot;Request&quot; or &quot;Submit for approval&quot; is the most nervous moment. Next to the button, the buyer should see:</p>
+<ol>
+<li><strong>What they&#39;re committing to:</strong> the seller, dates, amount and scope of work.</li>
+<li><strong>What happens next:</strong> confirmed, waiting for the seller, or waiting for approval, and for how long.</li>
+<li><strong>What they&#39;ll pay, and when</strong> (Chapter 7).</li>
+<li><strong>What happens if plans change:</strong> the cancellation and refund terms, in one sentence.</li>
+<li><strong>What protects them</strong> (Chapter 5).</li>
+</ol>
+<p>The button should say exactly what it does. A vague &quot;Continue&quot; hides what the buyer is agreeing to.</p>
+<figure><img src="/playbook/fig-100-016.png" alt="What the buyer should see beside the button that commits them."><figcaption>What the buyer should see beside the button that commits them.</figcaption></figure>
+<h2>8.7 Confirmation: the start of the next phase</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> The confirmation screen starts the job. Tell both sides exactly what happens next, then measure bookings alongside cancellations.</p>
+</blockquote>
+<p>Confirmation starts fulfilment. It is the first test of the platform&#39;s promises (Chapter 9).</p>
+<ul>
+<li><strong>Instant book:</strong> show the details, the payment summary, the next steps, how to contact the seller in the app, and how to change or cancel.</li>
+<li><strong>Request to book:</strong> show &quot;Request sent,&quot; the deadline, what money is held, other options while they wait, and send a message on the buyer&#39;s favourite channel.</li>
+<li><strong>Hold or approval:</strong> show the expiry, who must act, and a direct link for the approver.</li>
+<li><strong>Sellers</strong> get a matching confirmation: what to deliver, by when, and when they&#39;ll be paid.</li>
+</ul>
+<p>Measure conversion by booking model, user group and side:</p>
+<ul>
+<li>where people drop off, by step and by field,</li>
+<li>how often requests are accepted, declined or expire, and why,</li>
+<li>how fast sellers reply,</li>
+<li>the share of turned-down buyers who book something else (Fradkin&#39;s research suggests this is where many are lost),</li>
+<li>how many holds turn into bookings, and how long approvals take,</li>
+<li>failed payments and expired card holds,</li>
+<li>cancellations and disputes after booking.</li>
+</ul>
+<p>If bookings go up but cancellations also go up, that isn&#39;t an improvement.</p>
+<p>Booking adds three trade-offs of its own to the ones in Chapter 1:</p>
+<ul>
+<li><strong>Instant book vs. seller control.</strong> Seller rules let you offer both.</li>
+<li><strong>Charging early vs. buyer trust.</strong></li>
+<li><strong>Holds vs. keeping sellers busy.</strong> A held slot can&#39;t be sold to anyone else.</li>
+</ul>
+<h3>Key takeaways</h3>
+<ul>
+<li>On a marketplace, the other side can still say no, and each &quot;no&quot; costs bookings. Correct availability prevents many of them.</li>
+<li>Choose instant, request or hold for each category. Let seller rules confirm more bookings instantly.</li>
+<li>Plan payment timing together with the booking model. Explain holds and deposits plainly.</li>
+<li>Business buyers need approvals with everything on one screen, and holds that fit their approval rules.</li>
+<li>At the &quot;commit&quot; button, show what, what&#39;s next, cost, cancellation and protection. Label the button with exactly what it does.</li>
+</ul>
+<h2>8.8 Chapter checklist: Checkout Friction Score</h2>
+<p>The full audit is in the Appendix.</p>
+<ul class="checklist">
+<li>☐ You&#39;ve chosen a booking model for each category and user group on purpose. Sellers can set rules that let more bookings confirm instantly.</li>
+<li>☐ Availability is accurate enough for instant book. You measure cancellations caused by wrong availability.</li>
+<li>☐ Every request has a reply deadline and a clear status. Declined or expired requests show similar options straight away.</li>
+<li>☐ Payment timing fits the booking model. Buyers know exactly what&#39;s charged, held or due later.</li>
+<li>☐ Card holds are only used where you can take the money before the hold expires.</li>
+<li>☐ Deposits show the deposit, balance, due date and refund rules together.</li>
+<li>☐ Business requesters can send for approval. Approvers see the full cost, terms and hold expiry on one screen.</li>
+<li>☐ You&#39;ve checked every checkout field. Account creation comes after the first booking.</li>
+<li>☐ At the &quot;commit&quot; button, buyers see all five commitment elements. The button says exactly what it does.</li>
+<li>☐ You measure conversion by booking model, alongside cancellations and disputes after booking.</li>
+</ul>
+<p>If you fix one thing, fix what happens when a seller says no.</p>
+<h3 class="sources">Sources cited in this chapter</h3>
+<ul>
+<li>Fradkin, A. (2017/2018). &quot;Search, Matching, and the Role of Digital Marketplace Design in Enabling Trade: Evidence from Airbnb.&quot; <a href="https://andreyfradkin.com/assets/SearchMatchingEfficiency.pdf">https://andreyfradkin.com/assets/SearchMatchingEfficiency.pdf</a> (SSRN: <a href="https://doi.org/10.2139/ssrn.2939084">https://doi.org/10.2139/ssrn.2939084</a>)</li>
+<li>Stripe Documentation. &quot;Place a hold on a payment method.&quot; <a href="https://docs.stripe.com/payments/place-a-hold-on-a-payment-method">https://docs.stripe.com/payments/place-a-hold-on-a-payment-method</a></li>
+<li>Stripe Documentation. &quot;Build a payments page.&quot; <a href="https://docs.stripe.com/payments/checkout">https://docs.stripe.com/payments/checkout</a></li>
+<li>Baymard Institute. &quot;Checkout Optimization: Minimize Form Fields.&quot; <a href="https://baymard.com/blog/checkout-flow-average-form-fields">https://baymard.com/blog/checkout-flow-average-form-fields</a></li>
+<li>Baymard Institute. &quot;Save Account Creation for the Confirmation Step (42% Don&#39;t).&quot; <a href="https://baymard.com/blog/delayed-account-creation">https://baymard.com/blog/delayed-account-creation</a></li>
+<li>Baymard Institute. &quot;Cart Abandonment Rate Statistics.&quot; Checked October 2026. <a href="https://baymard.com/lists/cart-abandonment-rate">https://baymard.com/lists/cart-abandonment-rate</a></li>
+</ul>

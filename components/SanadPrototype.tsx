@@ -1,16 +1,25 @@
 "use client";
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 
-// ── Sanad · KYB onboarding prototype · v2 ────────────────────────
-// Post-audit build. Fixes over v1:
+// ── Sanad · KYB onboarding prototype · v3 ────────────────────────
+// v2 (post-audit) fixes:
 // 1. Consent is a real, unchecked checkbox; submit disabled until checked.
 // 2. "Add later" escape hatch on REQUIRED docs too (matches Decision #4).
-// 3. App-level state — going back no longer wipes data ("saved automatically" is now true).
+// 3. App-level state, so going back no longer wipes data ("saved automatically" is true).
 // 4. Entity type is a select, not free text.
-// 5. Uploads show uploading state → filename + size + remove.
+// 5. Uploads show uploading state, then filename + size + remove.
 // 6. A11y: label/input association, keyboard-reachable rail, focus-visible rings.
 // 7. Ownership total has guidance + error only when >100%.
+// v3 (second audit) fixes:
+// 8. Business step validates required fields; Review shows gaps as "Missing" with a fix link
+//    instead of filling them with sample values.
+// 9. Submit is blocked with zero uploaded documents; docs marked "add later" carry through
+//    to the pending screen as "waiting on".
+// 10. Rejection names a document the user actually sent, and only calls the rest "verified"
+//     if the rest was actually sent.
+// 11. "Contact support", "Explore dashboard" and "Invite a teammate" open a short panel
+//     explaining what the live product would do, instead of dead clicks.
 
 const STEPS = [
   { id: "business", label: "Business", sub: "Company details" },
@@ -18,80 +27,157 @@ const STEPS = [
   { id: "documents", label: "Documents", sub: "Proof & IDs" },
   { id: "review", label: "Review", sub: "Confirm & submit" },
 ];
+const FLOW = STEPS.map((s) => s.id);
 
-const DOC_META = [
+type DocMeta = {
+  id: string;
+  name: string;
+  short: string;
+  why: string;
+  required: boolean;
+  file: string;
+  flagMsg: string;
+  flagLede: string;
+  flagDetail: string;
+};
+
+const DOC_META: DocMeta[] = [
   {
     id: "incorporation",
     name: "Certificate of incorporation",
+    short: "certificate of incorporation",
     why: "Confirms your company is officially registered. Must match the legal name above.",
     required: true,
     file: "meridian-incorporation.pdf · 1.2 MB",
+    flagMsg: "The registration number isn't readable. Please upload a clearer copy.",
+    flagLede:
+      "The scan is too blurry for us to read the registration number. A clear photo or the original PDF from your licensing authority does it.",
+    flagDetail: "Registration number not readable",
   },
   {
     id: "address",
     name: "Proof of business address",
+    short: "proof of address",
     why: "A utility bill or bank letter issued in the last 3 months, showing your business address.",
     required: true,
     file: "dewa-bill-jan.pdf · 640 KB",
+    flagMsg: "Dated more than 3 months ago. Please replace it with a recent one.",
+    flagLede:
+      "The bill you sent is dated more than three months ago. We just need a newer one: a utility bill or bank letter from the last 3 months does it.",
+    flagDetail: "Issued 14 Jan 2026, needs to be within 3 months",
   },
   {
     id: "bank",
     name: "Recent bank statement",
+    short: "bank statement",
     why: "Helps us confirm your business is active.",
     required: false,
     file: "statement-q2.pdf · 890 KB",
+    flagMsg: "The account holder's name is cut off. Please upload the full page.",
+    flagLede:
+      "The statement is cut off, so the account holder's name isn't visible. A full-page PDF from your bank does it.",
+    flagDetail: "Account holder name not visible",
   },
 ];
 
+const BUSINESS_LABELS: Record<string, string> = {
+  reg: "Registration number",
+  entity: "Entity type",
+  date: "Date incorporated",
+  address: "Registered address",
+};
+
+function businessErrors(b: any): Record<string, string> {
+  const e: Record<string, string> = {};
+  if (!b.reg.trim()) e.reg = "Enter your registration number.";
+  if (!b.entity) e.entity = "Choose an entity type.";
+  const date = b.date.trim();
+  if (!date) e.date = "Enter the month and year.";
+  else if (!/^(0[1-9]|1[0-2])\s*\/\s*(19|20)\d{2}$/.test(date))
+    e.date = "Use MM / YYYY, e.g. 06 / 2021.";
+  if (!b.address.trim()) e.address = "Enter your registered address.";
+  return e;
+}
+
+const listNames = (names: string[]) =>
+  names.length <= 1
+    ? names.join("")
+    : `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;
+
+const EMPTY_BUSINESS = { reg: "", entity: "", date: "", address: "" };
+const START_OWNERS = [
+  { name: "You (Shareef Padar)", role: "Primary applicant", pct: 60, you: true },
+];
+const START_DOCS = { incorporation: "todo", address: "todo", bank: "todo" };
+
 export default function SanadPrototype() {
-  const [screen, setScreen] = useState("overview");
+  const [screen, setScreenRaw] = useState("overview");
+  // Furthest step reached, so the rail can jump forward to steps already seen.
+  const [furthest, setFurthest] = useState(0);
 
-  // Lifted state — survives navigation, so "saved automatically" is true.
-  const [business, setBusiness] = useState<any>({
-    reg: "",
-    entity: "",
-    date: "",
-    address: "",
-  });
-  const [owners, setOwners] = useState<any[]>([
-    { name: "You (Shareef Padar)", role: "Primary applicant", pct: 60, you: true },
-  ]);
-  const [docs, setDocs] = useState<any>({
-    incorporation: "todo",
-    address: "todo",
-    bank: "todo",
-  });
+  // Lifted state survives navigation, so "saved automatically" is true.
+  const [business, setBusiness] = useState<any>(EMPTY_BUSINESS);
+  const [bizChecked, setBizChecked] = useState(false);
+  const [owners, setOwners] = useState<any[]>(START_OWNERS);
+  const [docs, setDocs] = useState<any>(START_DOCS);
   const [consented, setConsented] = useState(false);
+  const [flaggedId, setFlaggedId] = useState<string | null>(null);
 
-  const flagAddress = () =>
-    setDocs((d: any) => ({ ...d, address: "flagged" }));
+  const setScreen = (s: string) => {
+    const i = FLOW.indexOf(s);
+    if (i > furthest) setFurthest(i);
+    setScreenRaw(s);
+  };
+
+  // Required documents the user didn't send: review can start, decision can't.
+  const waitingOn = DOC_META.filter((d) => d.required && docs[d.id] !== "uploaded").map(
+    (d) => d.short,
+  );
+
+  const reject = () => {
+    // Flag a document the user actually sent, never one they skipped.
+    const target =
+      ["address", "incorporation", "bank"].find((id) => docs[id] === "uploaded") ?? null;
+    if (target) setDocs((d: any) => ({ ...d, [target]: "flagged" }));
+    setFlaggedId(target);
+    setScreenRaw("rejected");
+  };
 
   const resetAll = () => {
-    setBusiness({ reg: "", entity: "", date: "", address: "" });
-    setOwners([
-      { name: "You (Shareef Padar)", role: "Primary applicant", pct: 60, you: true },
-    ]);
-    setDocs({ incorporation: "todo", address: "todo", bank: "todo" });
+    setBusiness(EMPTY_BUSINESS);
+    setBizChecked(false);
+    setOwners(START_OWNERS);
+    setDocs(START_DOCS);
     setConsented(false);
-    setScreen("overview");
+    setFlaggedId(null);
+    setFurthest(0);
+    setScreenRaw("overview");
   };
+
+  const flagged = DOC_META.find((d) => d.id === flaggedId) ?? null;
+  const otherSent = DOC_META.filter((d) => d.id !== flaggedId && docs[d.id] === "uploaded");
+  const stillToCome = DOC_META.filter(
+    (d) => d.id !== flaggedId && docs[d.id] !== "uploaded" && d.required,
+  ).map((d) => d.short);
 
   return (
     <div className="sanad-root">
       <Styles />
-      <TopBar screen={screen} onExit={() => setScreen("overview")} />
+      <TopBar screen={screen} onExit={() => setScreenRaw("overview")} />
 
       {screen === "overview" && <Overview onStart={() => setScreen("business")} />}
 
-      {["business", "owners", "documents", "review"].includes(screen) && (
+      {FLOW.includes(screen) && (
         <div className="shell">
-          <Rail current={screen} onJump={setScreen} />
+          <Rail current={screen} furthest={furthest} onJump={setScreenRaw} />
           <main className="main">
             <div key={screen} className="screen-anim">
               {screen === "business" && (
                 <Business
                   data={business}
                   setData={setBusiness}
+                  checked={bizChecked}
+                  setChecked={setBizChecked}
                   onNext={() => setScreen("owners")}
                 />
               )}
@@ -118,8 +204,14 @@ export default function SanadPrototype() {
                   docs={docs}
                   consented={consented}
                   setConsented={setConsented}
-                  onSubmit={() => setScreen("pending")}
+                  onSubmit={() => setScreenRaw("pending")}
                   onBack={() => setScreen("documents")}
+                  onFixBusiness={() => {
+                    setBizChecked(true);
+                    setScreenRaw("business");
+                  }}
+                  onFixDocs={() => setScreenRaw("documents")}
+                  onSaveExit={() => setScreenRaw("overview")}
                 />
               )}
             </div>
@@ -129,17 +221,23 @@ export default function SanadPrototype() {
 
       {screen === "pending" && (
         <Pending
-          onApprove={() => setScreen("approved")}
-          onReject={() => {
-            flagAddress();
-            setScreen("rejected");
-          }}
+          waitingOn={waitingOn}
+          onApprove={() => setScreenRaw("approved")}
+          onAddMissing={() => setScreenRaw("documents")}
+          onReject={reject}
         />
       )}
 
       {screen === "approved" && <Approved onRestart={resetAll} />}
 
-      {screen === "rejected" && <Rejected onFix={() => setScreen("documents")} />}
+      {screen === "rejected" && flagged && (
+        <Rejected
+          doc={flagged}
+          othersVerified={otherSent.length > 0}
+          stillToCome={stillToCome}
+          onFix={() => setScreenRaw("documents")}
+        />
+      )}
     </div>
   );
 }
@@ -164,8 +262,8 @@ function TopBar({ screen, onExit }: any) {
   );
 }
 
-function Rail({ current, onJump }: any) {
-  const order = ["business", "owners", "documents", "review"];
+function Rail({ current, furthest, onJump }: any) {
+  const order = FLOW;
   const curIdx = order.indexOf(current);
   // Progress reflects the step you're IN, not only completed steps.
   const pct = Math.round(((curIdx + 0.5) / order.length) * 100);
@@ -188,7 +286,7 @@ function Rail({ current, onJump }: any) {
       <ol className="rail-steps">
         {STEPS.map((s, i) => {
           const state = i < curIdx ? "done" : i === curIdx ? "active" : "todo";
-          const reachable = i <= curIdx;
+          const reachable = i <= Math.max(curIdx, furthest);
           return (
             <li key={s.id} className={`rail-step ${state}`}>
               <button
@@ -228,7 +326,7 @@ function Overview({ onStart }: any) {
         </h1>
         <p className="ov-lede">
           Regulators require us to confirm a few things before you go live. Here&rsquo;s
-          the whole path up front — no surprises. Most businesses finish the form in
+          the whole path up front, so there are no surprises. Most businesses finish the form in
           about 10 minutes.
         </p>
 
@@ -268,9 +366,23 @@ function Overview({ onStart }: any) {
 
 /* ── Screen 2 · Business details ────────────────────────── */
 
-function Business({ data, setData, onNext }: any) {
+function Business({ data, setData, checked, setChecked, onNext }: any) {
   const [why, setWhy] = useState<string | null>(null);
   const set = (k: string) => (v: string) => setData({ ...data, [k]: v });
+  const errors = businessErrors(data);
+  const err = (k: string) => (checked ? errors[k] : undefined);
+  const errorCount = Object.keys(errors).length;
+  const tryNext = () => {
+    if (errorCount === 0) {
+      onNext();
+      return;
+    }
+    setChecked(true);
+    const firstId = { reg: "reg-number", entity: "entity-type", date: "inc-date", address: "reg-address" }[
+      Object.keys(errors)[0] as "reg"
+    ];
+    if (typeof document !== "undefined") document.getElementById(firstId)?.focus();
+  };
   return (
     <FormShell
       step={1}
@@ -290,6 +402,7 @@ function Business({ data, setData, onNext }: any) {
         hint="As shown on your trade licence."
         value={data.reg}
         onChange={set("reg")}
+        error={err("reg")}
         why="This is checked against the official business registry to confirm your company legally exists."
         active={why === "reg"}
         onWhy={() => setWhy(why === "reg" ? null : "reg")}
@@ -300,6 +413,7 @@ function Business({ data, setData, onNext }: any) {
           label="Entity type"
           value={data.entity}
           onChange={set("entity")}
+          error={err("entity")}
           options={[
             "Free Zone LLC",
             "Mainland LLC",
@@ -316,6 +430,7 @@ function Business({ data, setData, onNext }: any) {
           small
           value={data.date}
           onChange={set("date")}
+          error={err("date")}
         />
       </div>
       <Field
@@ -324,12 +439,21 @@ function Business({ data, setData, onNext }: any) {
         placeholder="Street, city, country"
         value={data.address}
         onChange={set("address")}
+        error={err("address")}
         why="We confirm your business operates from a real, verifiable address. A PO box won’t pass."
         active={why === "addr"}
         onWhy={() => setWhy(why === "addr" ? null : "addr")}
       />
 
-      <NavRow next="Continue to owners" onNext={onNext} />
+      {checked && errorCount > 0 && (
+        <p className="form-error" role="alert">
+          {errorCount === 1
+            ? "One field needs attention before you continue."
+            : `${errorCount} fields need attention before you continue.`}
+        </p>
+      )}
+
+      <NavRow next="Continue to owners" onNext={tryNext} />
     </FormShell>
   );
 }
@@ -392,7 +516,7 @@ function Owners({ owners, setOwners, onNext, onBack }: any) {
             />
           </div>
           <p className="owner-add-hint">
-            We’ll ask this person to verify their ID by secure link — you don’t need
+            We’ll ask this person to verify their ID by secure link. You don’t need
             their documents on hand right now.
           </p>
           <div className="owner-add-actions">
@@ -401,7 +525,7 @@ function Owners({ owners, setOwners, onNext, onBack }: any) {
             </button>
             <button
               className="btn-primary"
-              disabled={!draft.name}
+              disabled={!draft.name.trim() || !draft.pct}
               onClick={() => {
                 setOwners([...owners, { ...draft, pct: Number(draft.pct) || 0 }]);
                 setDraft({ name: "", pct: "" });
@@ -425,7 +549,7 @@ function Owners({ owners, setOwners, onNext, onBack }: any) {
         </span>
         <span className="owner-total-help">
           {over
-            ? "Total can’t exceed 100% — check the percentages above."
+            ? "Total can’t exceed 100%. Check the percentages above."
             : "List everyone with 25% or more. The total doesn’t need to reach 100%."}
         </span>
       </div>
@@ -454,7 +578,7 @@ function Documents({ docs, setDocs, onNext, onBack }: any) {
       step={3}
       total={4}
       title="Upload your documents"
-      lede="Clear photos or PDFs work fine. Missing one? Mark it “add later” and keep moving — we’ll hold your place."
+      lede="Clear photos or PDFs work fine. Missing one? Mark it “add later” and keep moving. We’ll hold your place."
     >
       <div className="doc-list">
         {DOC_META.map((r) => (
@@ -507,9 +631,7 @@ function DocRow({ row, status, whyOpen, onWhy, onUpload, onLater, onRemove }: an
               <button className="doc-link" onClick={onRemove}>Remove</button>
             </span>
           ) : status === "flagged" ? (
-            <span className="doc-flag-msg">
-              Date is older than 3 months — please replace with a recent one.
-            </span>
+            <span className="doc-flag-msg">{row.flagMsg}</span>
           ) : status === "later" ? (
             <span className="doc-later-msg">
               We’ll remind you by email. Review starts once we receive it.
@@ -547,10 +669,42 @@ function DocRow({ row, status, whyOpen, onWhy, onUpload, onLater, onRemove }: an
 
 /* ── Review ─────────────────────────────────────────────── */
 
-function Review({ business, owners, docs, consented, setConsented, onSubmit, onBack }: any) {
-  const docLabel = (s: any) =>
-    s === "uploaded" ? "Uploaded" : s === "later" ? "Adding later" : "Still needed";
-  const anyLater = Object.values(docs).some((s: any) => s !== "uploaded");
+function Review({
+  business,
+  owners,
+  docs,
+  consented,
+  setConsented,
+  onSubmit,
+  onBack,
+  onFixBusiness,
+  onFixDocs,
+  onSaveExit,
+}: any) {
+  const errors = businessErrors(business);
+  const bizIncomplete = Object.keys(errors).length > 0;
+  const uploadedCount = DOC_META.filter((r) => docs[r.id] === "uploaded").length;
+  const noDocs = uploadedCount === 0;
+  const waiting = DOC_META.filter((r) => r.required && docs[r.id] !== "uploaded");
+
+  const bizValue = (k: string) =>
+    errors[k] ? (
+      <Missing label={BUSINESS_LABELS[k]} onFix={onFixBusiness} />
+    ) : (
+      business[k]
+    );
+  const docValue = (r: DocMeta) => {
+    const s = docs[r.id];
+    if (s === "uploaded") return "Uploaded";
+    if (s === "later") return "Adding later";
+    if (s === "flagged") return <Missing label={r.name} text="Needs replacing" onFix={onFixDocs} />;
+    return r.required ? (
+      <Missing label={r.name} text="Not added" onFix={onFixDocs} />
+    ) : (
+      "Not added (optional)"
+    );
+  };
+
   return (
     <FormShell
       step={4}
@@ -563,26 +717,54 @@ function Review({ business, owners, docs, consented, setConsented, onSubmit, onB
           title="Business"
           items={[
             ["Legal name", "Meridian Trading FZ-LLC"],
-            ["Registration", business.reg || "2039481"],
-            ["Entity type", business.entity || "Free Zone LLC"],
-            ["Address", business.address || "Dubai, United Arab Emirates"],
+            ["Registration", bizValue("reg")],
+            ["Entity type", bizValue("entity")],
+            ["Incorporated", bizValue("date")],
+            ["Address", bizValue("address")],
           ]}
         />
         <ReviewGroup
           title="Owners"
           items={owners.map((o: any) => [o.name, `${o.pct}%${o.you ? " · Primary" : ""}`])}
         />
-        <ReviewGroup
-          title="Documents"
-          items={DOC_META.map((r) => [r.name, docLabel(docs[r.id])])}
-        />
+        <ReviewGroup title="Documents" items={DOC_META.map((r) => [r.name, docValue(r)])} />
       </div>
 
-      {anyLater && (
-        <p className="review-note">
-          You can submit now — we’ll begin with what you’ve provided and email you
-          about anything still to come.
+      {bizIncomplete && (
+        <p className="review-block" role="status">
+          Some business details are missing. We can&rsquo;t check your company against the
+          registry without them.{" "}
+          <button className="doc-link" onClick={onFixBusiness}>
+            Complete business details
+          </button>
         </p>
+      )}
+
+      {noDocs ? (
+        <div className="review-block" role="status">
+          <p className="review-block-text">
+            We can&rsquo;t start a review without at least one document. Upload what you
+            have, or save and exit: everything you&rsquo;ve entered is kept, and we&rsquo;ll
+            email you a link back here.
+          </p>
+          <div className="review-block-actions">
+            <button className="doc-link" onClick={onFixDocs}>
+              Upload a document
+            </button>
+            <span className="doc-meta-sep" aria-hidden>·</span>
+            <button className="doc-link" onClick={onSaveExit}>
+              Save and exit
+            </button>
+          </div>
+        </div>
+      ) : (
+        waiting.length > 0 && (
+          <p className="review-note">
+            You can submit now. We&rsquo;ll start with what you&rsquo;ve sent, but we can&rsquo;t
+            make a decision until we have your {listNames(waiting.map((w) => w.short))}.
+            We&rsquo;ll email you a reminder.
+          </p>
+        )
       )}
 
       <label className="review-consent">
@@ -602,18 +784,29 @@ function Review({ business, owners, docs, consented, setConsented, onSubmit, onB
         next="Submit for verification"
         onNext={onSubmit}
         onBack={onBack}
-        nextDisabled={!consented}
+        nextDisabled={!consented || bizIncomplete || noDocs}
       />
     </FormShell>
   );
 }
 
-function ReviewGroup({ title, items }: any) {
+function Missing({ label, text = "Missing", onFix }: any) {
+  return (
+    <span className="review-missing">
+      <span>{text}</span>
+      <button className="doc-link" onClick={onFix} aria-label={`Fix ${label}`}>
+        Fix
+      </button>
+    </span>
+  );
+}
+
+function ReviewGroup({ title, items }: { title: string; items: [string, ReactNode][] }) {
   return (
     <div className="review-group">
       <p className="review-group-title">{title}</p>
-      {items.map(([k, v]: any) => (
-        <div key={k} className="review-item">
+      {items.map(([k, v], i) => (
+        <div key={`${k}-${i}`} className="review-item">
           <span className="review-k">{k}</span>
           <span className="review-v">{v}</span>
         </div>
@@ -624,7 +817,17 @@ function ReviewGroup({ title, items }: any) {
 
 /* ── Screen 5 · Pending ─────────────────────────────────── */
 
-function Pending({ onApprove, onReject }: any) {
+const PENDING_NOTES: Record<string, string> = {
+  dashboard:
+    "In the live product this opens your dashboard with payments locked until verification clears. You can look around, draft invoices and set up your team. The prototype stops here.",
+  invite:
+    "In the live product you'd enter a teammate's email. They get access the moment you're verified. The prototype doesn't send anything.",
+};
+
+function Pending({ waitingOn, onApprove, onAddMissing, onReject }: any) {
+  const [note, setNote] = useState<string | null>(null);
+  const waiting = waitingOn.length > 0;
+  const toggle = (k: string) => setNote(note === k ? null : k);
   return (
     <div className="outcome screen-anim">
       <div className="outcome-card">
@@ -633,35 +836,76 @@ function Pending({ onApprove, onReject }: any) {
         </div>
         <p className="outcome-kicker">Submitted &middot; under review</p>
         <h1 className="outcome-title">We&rsquo;re verifying Meridian Trading.</h1>
-        <p className="outcome-lede">
-          A specialist reviews your documents against official registries. This
-          normally takes <strong>1&ndash;2 business days</strong> — most come back sooner.
-        </p>
+        {waiting ? (
+          <p className="outcome-lede">
+            A specialist has started on what you sent. We still need your{" "}
+            <strong>{listNames(waitingOn)}</strong> before we can make a decision. Upload it
+            any time; the 1&ndash;2 business day clock starts once we have it.
+          </p>
+        ) : (
+          <p className="outcome-lede">
+            A specialist reviews your documents against official registries. This
+            normally takes <strong>1&ndash;2 business days</strong>, and most come back sooner.
+          </p>
+        )}
 
         <div className="timeline">
           <TimelineStep state="done" title="Received" note="Today, 2:14 PM" />
-          <TimelineStep state="active" title="Under review" note="In progress" />
-          <TimelineStep state="todo" title="Decision" note="Est. within 2 days" />
+          <TimelineStep
+            state="active"
+            title="Under review"
+            note={waiting ? `Started. Waiting on your ${listNames(waitingOn)}` : "In progress"}
+          />
+          <TimelineStep
+            state="todo"
+            title="Decision"
+            note={waiting ? "Est. 1–2 days after we receive it" : "Est. within 2 days"}
+          />
         </div>
 
         <div className="wait-do">
           <p className="wait-do-title">While you wait, you can</p>
           <ul className="wait-do-list">
-            <li>Explore your dashboard in read-only mode</li>
-            <li>Invite a teammate so they&rsquo;re ready on day one</li>
+            <li>
+              <button
+                className="doc-link"
+                onClick={() => toggle("dashboard")}
+                aria-expanded={note === "dashboard"}
+              >
+                Explore your dashboard in read-only mode
+              </button>
+            </li>
+            <li>
+              <button
+                className="doc-link"
+                onClick={() => toggle("invite")}
+                aria-expanded={note === "invite"}
+              >
+                Invite a teammate so they&rsquo;re ready on day one
+              </button>
+            </li>
           </ul>
+          {note && (
+            <p className="proto-note" role="status">
+              {PENDING_NOTES[note]}
+            </p>
+          )}
         </div>
 
         <p className="notify-line">
-          <MailSmall /> We&rsquo;ll email you the moment there&rsquo;s a decision — nothing to
+          <MailSmall /> We&rsquo;ll email you the moment there&rsquo;s a decision. Nothing to
           watch here.
         </p>
         <p className="ref-line">Reference: SND-2941-8837</p>
 
         <div className="proto-bar">
-          <span className="proto-label">Prototype — simulate outcome</span>
+          <span className="proto-label">Prototype: simulate outcome</span>
           <div className="proto-actions">
-            <button className="btn-ghost" onClick={onApprove}>Approved</button>
+            {waiting ? (
+              <button className="btn-ghost" onClick={onAddMissing}>Add missing document</button>
+            ) : (
+              <button className="btn-ghost" onClick={onApprove}>Approved</button>
+            )}
             <button className="btn-ghost" onClick={onReject}>Needs a fix</button>
           </div>
         </div>
@@ -684,35 +928,64 @@ function TimelineStep({ state, title, note }: any) {
 
 /* ── Screen 6 · Rejection ───────────────────────────────── */
 
-function Rejected({ onFix }: any) {
+function Rejected({
+  doc,
+  othersVerified,
+  stillToCome,
+  onFix,
+}: {
+  doc: DocMeta;
+  othersVerified: boolean;
+  stillToCome: string[];
+  onFix: () => void;
+}) {
+  const [support, setSupport] = useState(false);
   return (
     <div className="outcome screen-anim">
       <div className="outcome-card">
         <div className="reject-mark" aria-hidden><Alert /></div>
         <p className="outcome-kicker amber">One thing needs another look</p>
         <h1 className="outcome-title">
-          Your proof of address didn&rsquo;t go through.
+          Your {doc.short} didn&rsquo;t go through.
         </h1>
         <p className="outcome-lede">
-          The document you sent is dated more than three months ago. We just need a
-          newer one — a utility bill or bank letter from the last 3 months does it.
-          <strong> Everything else is verified and saved.</strong>
+          {doc.flagLede}
+          {othersVerified && <strong> Everything else you sent is verified and saved.</strong>}
+          {stillToCome.length > 0 && (
+            <>
+              {" "}
+              We&rsquo;re also still waiting on your {listNames(stillToCome)}, and
+              we&rsquo;ll review it as soon as it arrives.
+            </>
+          )}
         </p>
 
         <div className="reject-detail">
           <span className="reject-detail-icon" aria-hidden><DocIcon /></span>
           <div className="reject-detail-body">
-            <span className="reject-detail-name">Proof of business address</span>
-            <span className="reject-detail-reason">
-              Issued 14 Jan 2026 — needs to be within 3 months
-            </span>
+            <span className="reject-detail-name">{doc.name}</span>
+            <span className="reject-detail-reason">{doc.flagDetail}</span>
           </div>
         </div>
 
         <button className="btn-primary btn-lg" onClick={onFix}>
           Replace document
         </button>
-        <button className="text-link-center">Something look wrong? Contact support</button>
+        <button
+          className="text-link-center"
+          onClick={() => setSupport(!support)}
+          aria-expanded={support}
+        >
+          Something look wrong? Contact support
+        </button>
+        {support && (
+          <p className="proto-note" role="status">
+            In the live product this opens a chat with the verification team. Your
+            reference (SND-2941-8837) and the flagged document come attached, so you
+            don&rsquo;t have to explain it from scratch. The prototype doesn&rsquo;t send
+            anything.
+          </p>
+        )}
       </div>
     </div>
   );
@@ -754,8 +1027,9 @@ function FormShell({ step, total, title, lede, children }: any) {
   );
 }
 
-function Field({ id, label, placeholder, why, active, onWhy, small, value, onChange, hint }: any) {
+function Field({ id, label, placeholder, why, active, onWhy, small, value, onChange, hint, error }: any) {
   const filled = value != null && String(value).trim().length > 0;
+  const describedBy = [error && `${id}-err`, hint && `${id}-hint`].filter(Boolean).join(" ") || undefined;
   return (
     <div className={`field ${small ? "small" : ""}`}>
       <div className="field-top">
@@ -769,24 +1043,27 @@ function Field({ id, label, placeholder, why, active, onWhy, small, value, onCha
       <div className="input-wrap">
         <input
           id={id}
-          className="field-input"
+          className={`field-input ${error ? "invalid" : ""}`}
           placeholder={placeholder}
           value={value ?? ""}
+          aria-invalid={error ? true : undefined}
+          aria-describedby={describedBy}
           onChange={onChange ? (e: any) => onChange(e.target.value) : undefined}
         />
-        {filled && (
+        {filled && !error && (
           <span className="input-valid" aria-hidden>
             <Check />
           </span>
         )}
       </div>
-      {hint && <p className="field-hint">{hint}</p>}
+      {error && <p id={`${id}-err`} className="field-error">{error}</p>}
+      {hint && <p id={`${id}-hint`} className="field-hint">{hint}</p>}
       {why && active && <p className="field-why">{why}</p>}
     </div>
   );
 }
 
-function SelectField({ id, label, value, onChange, options }: any) {
+function SelectField({ id, label, value, onChange, options, error }: any) {
   return (
     <div className="field small">
       <div className="field-top">
@@ -795,9 +1072,11 @@ function SelectField({ id, label, value, onChange, options }: any) {
       <div className="select-wrap">
         <select
           id={id}
-          className="field-input select-input"
+          className={`field-input select-input ${error ? "invalid" : ""}`}
           value={value}
           required
+          aria-invalid={error ? true : undefined}
+          aria-describedby={error ? `${id}-err` : undefined}
           onChange={(e: any) => onChange(e.target.value)}
         >
           <option value="" disabled>
@@ -809,6 +1088,7 @@ function SelectField({ id, label, value, onChange, options }: any) {
         </select>
         <span className="select-chev" aria-hidden>▾</span>
       </div>
+      {error && <p id={`${id}-err`} className="field-error">{error}</p>}
     </div>
   );
 }
@@ -996,6 +1276,9 @@ function Styles() {
       width:18px;height:18px;border-radius:99px;background:var(--success);color:#fff;
       display:grid;place-items:center;pointer-events:none;}
     .input-valid svg{width:10px;height:10px;}
+    .field-input.invalid{border-color:var(--amber);}
+    .field-error{margin:0;font-size:12.5px;color:var(--amber);line-height:1.4;font-weight:500;}
+    .form-error{margin:0;font-size:13.5px;color:var(--amber);padding:11px 14px;background:var(--amber-soft);border-radius:10px;}
     .field-hint{margin:0;font-size:12.5px;color:var(--ink-3);line-height:1.4;}
     .field-input{border:1px solid var(--border-strong);border-radius:10px;padding:12px 38px 12px 14px;
       font-size:15px;font-family:inherit;color:var(--ink);background:var(--surface);transition:.15s;width:100%;}
@@ -1057,7 +1340,7 @@ function Styles() {
     .doc-name{font-size:14.5px;font-weight:500;color:var(--ink);display:flex;align-items:center;gap:8px;}
     .doc-optional{font-size:11px;font-weight:500;color:var(--ink-3);background:var(--surface-2);
       padding:2px 7px;border-radius:99px;}
-    /* one quiet, left-aligned metadata line — holds both secondary links */
+    /* one quiet, left-aligned metadata line that holds both secondary links */
     .doc-meta{display:flex;align-items:center;gap:9px;flex-wrap:wrap;}
     .doc-meta-sep{color:var(--ink-3);font-size:12px;}
     .doc-link{background:none;border:none;padding:0;font-family:var(--font-ui);
@@ -1085,6 +1368,11 @@ function Styles() {
     .review-item{display:flex;justify-content:space-between;gap:12px;padding:6px 0;font-size:14px;}
     .review-k{color:var(--ink-2);}
     .review-v{color:var(--ink);font-weight:500;text-align:right;}
+    .review-missing{display:inline-flex;gap:8px;align-items:baseline;color:var(--amber);}
+    .review-block{margin:0;font-size:13px;line-height:1.55;color:var(--ink);padding:12px 15px;background:var(--amber-soft);border-radius:10px;}
+    .review-block-text{margin:0 0 6px;}
+    .review-block-actions{display:flex;gap:9px;align-items:center;}
+    .proto-note{margin:12px 0 0;font-size:13px;line-height:1.5;color:var(--ink-2);text-align:left;padding:11px 13px;background:var(--brand-soft);border-radius:9px;}
     .review-note{font-size:13px;line-height:1.55;color:var(--ink-2);margin:0;
       padding:12px 15px;background:var(--surface-2);border-radius:10px;}
     .review-consent{display:flex;align-items:center;gap:11px;padding:14px 16px;

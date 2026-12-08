@@ -51,6 +51,10 @@ export interface Principle {
 
 export const PRINCIPLES: Principle[] = [
   {
+    title: "Design for both sides of the deal",
+    body: "Most changes on a marketplace help one side and cost the other. Before I draw anything I write down who pays for the change, not only who gains, so the trade-off is decided on purpose instead of discovered in support tickets.",
+  },
+  {
     title: "I show the constraint instead of hiding it",
     body: "In the Sanad flow the honest move was telling people the form takes ten minutes and the review takes two days, rather than pretending it was shorter. Hidden scope does not reduce drop-off, it just delays it to the moment someone feels misled.",
   },
@@ -65,7 +69,7 @@ export const PRINCIPLES: Principle[] = [
 ];
 
 export const BIO = [
-  "I'm a Senior Product Designer who designs marketplaces, then the transactional B2B flows around them: booking, payments, billing, and dashboards. Based in Dubai. Six years, usually the only designer in the room. Logistics, healthcare, gym management, travel. Most of that work sits under NDA.",
+  "I'm a Senior Product Designer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Six years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
   "At Cargoz I designed Cargoz Connect, a two-sided B2B warehouse marketplace that gets a business into warehouse space inside 24 hours, from the first wireframe to the live UI, and built the design system six developers now work from. Before that I ran UX for a gym and healthcare ERP, reporting straight to the CEO, which mostly taught me how to defend a design decision to someone who owns the P&L.",
   "My degree is in computer science, and I treat that as a design advantage. I know what is expensive to build, so I stop proposing it. I can read the codebase to check whether a pattern already exists before inventing another one. And when an idea needs proving, I would rather build it than describe it, which is why the prototypes in the Sanad and Wio case studies are real working software instead of screenshots.",
 ];

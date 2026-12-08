@@ -1,5 +1,5 @@
 {
- "_source": "https://www.shareefpadar.com/work/google-maps-route-pass — extracted from the live DOM by scripts/sync-studies.py",
+ "_source": "https://www.shareefpadar.com/work/google-maps-route-pass — extracted from the local build by scripts/sync-studies.py",
  "id": "google-maps",
  "slug": "google-maps-route-pass",
  "url": "/work/google-maps-route-pass",
@@ -17,19 +17,15 @@
    },
    {
     "k": "My role",
-    "v": "Lead Product Designer"
+    "v": "Product Designer (solo concept)"
    },
    {
     "k": "Type",
     "v": "Product concept"
    }
   ],
-  "lead": "A privacy-first, encrypted handshake for instant multi-stop navigation transfers between passengers and drivers.",
-  "outcome": {
-   "label": "What held up",
-   "text": "19 commuters tested the concept and every one said they'd use it. The QR handshake is designed to complete in under five seconds."
-  },
-  "statement": "Treating privacy as a core feature instead of an afterthought is what makes this work for commuters anywhere."
+  "lead": "Surveyed 19 Dubai commuters: 74% rated their comfort sharing a number with a driver at 1 or 2 out of 5, and 53% had avoided a multi-stop route because it was hard to explain.",
+  "statement": "Treat privacy as the core feature instead of an afterthought, and Route Pass works for commuters everywhere."
  },
  "blocks": [
   {
@@ -57,13 +53,13 @@
   },
   {
    "type": "p",
-   "html": "So you're left with two bad options: shouting directions across a language barrier, or handing over your number on WhatsApp. Neither is fine. And for billions of daily taxi trips, those are the only choices."
+   "html": "So you're left with two bad options: shouting directions across a language barrier, or handing over your number on WhatsApp. Neither is fine. And in a lot of everyday taxi rides, those are the only choices."
   },
   {
    "type": "quote",
    "html": "\"I usually just take the driver's phone and type the location myself. It feels invasive, but it's the only way to be sure he gets the right pin.\"",
    "rule": "lime",
-   "cite": "Commuter, London"
+   "cite": "Research participant"
   },
   {
    "type": "hr"
@@ -170,7 +166,6 @@
   {
    "type": "gallery",
    "cols": 3,
-   "maxWidth": null,
    "items": [
     {
      "src": "/assets/work/routepass-plan.png",
@@ -265,8 +260,8 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "OmniCast AI",
-  "href": "/work/omni-cast-ai"
+  "title": "Almosafer UX Audit",
+  "href": "/work/almosafer-audit"
  },
  "progressSegments": 10
 }

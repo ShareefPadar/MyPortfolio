@@ -27,7 +27,7 @@ export default async function Image() {
               color: "#FFFFFF",
             }}
           >
-            <span>SENIOR PRODUCT DESIGNER</span>
+            <span>MARKETPLACE DESIGNER</span>
             <span style={{ color: LIME, marginLeft: 20 }}>WHO SHIPS.</span>
           </div>
         </div>

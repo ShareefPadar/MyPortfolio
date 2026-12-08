@@ -52,7 +52,6 @@ export const prototypeCss = `
   display: inline-flex; align-items: center; gap: 8px;
   border: 0; background: none; padding: 0; min-height: 44px;
 }
-.pp-logo { width: 30px; height: 30px; display: block; flex: none; }
 .pp-word { font-weight: 800; font-size: 18px; letter-spacing: -0.04em; color: var(--ink); }
 .pp-nav { display: flex; align-items: center; gap: 4px; }
 .pp-nav > button, .pp-text-btn {
@@ -359,6 +358,12 @@ export const prototypeCss = `
 .pp-vendor { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 18px; align-items: start; }
 .pp-vlist button.pp-request { margin-top: 8px; }
 .pp-template { margin-top: 12px; }
+.pp-vendor-bar { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 18px; margin: 12px 0 6px; }
+.pp-own { display: grid; gap: 18px; margin-top: 12px; }
+.pp-own .pp-card { margin: 0; }
+.pp-plans { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 8px; }
+.pp-plan h3 { font-size: 18px; font-weight: 800; }
+.pp-plan[data-current] { border-color: var(--violet); box-shadow: 0 0 0 1px var(--violet) inset; }
 .pp-price-edit { display: flex; align-items: center; gap: 8px; }
 .pp-price-edit input { width: 140px; height: 48px; border-radius: 12px; border: 1px solid var(--line); padding: 0 12px; font-size: 20px; font-weight: 800; }
 
@@ -366,6 +371,7 @@ export const prototypeCss = `
 .pp-footer-inner { width: min(var(--shell), calc(100% - 40px)); margin: 0 auto; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 24px; }
 .pp-footer h2 { color: var(--teal); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; font-family: var(--font-pp-sans), Inter, sans-serif; font-weight: 750; }
 .pp-footer button { display: block; border: 0; background: none; color: #d5d5dc; padding: 6px 0; min-height: 32px; text-align: left; }
+.pp-footer .pp-word { color: #fff; }
 .pp-footer p { color: #a9a9b2; font-size: 14px; margin-top: 8px; max-width: 36ch; }
 .pp-legal { width: min(var(--shell), calc(100% - 40px)); margin: 18px auto 0; padding-top: 12px; border-top: 1px solid #2a2a30; color: #8d8d96; font-size: 12.5px; }
 
@@ -388,7 +394,7 @@ export const prototypeCss = `
 @media (max-width: 980px) {
   .pp-grid { grid-template-columns: 1fr 1fr; }
   .pp-hero { grid-template-columns: 1fr; }
-  .pp-layout, .pp-vendor, .pp-split, .pp-compare, .pp-footer-inner { grid-template-columns: 1fr; }
+  .pp-layout, .pp-vendor, .pp-plans, .pp-split, .pp-compare, .pp-footer-inner { grid-template-columns: 1fr; }
   .pp-side { position: static; }
   .pp-card-wide { grid-template-columns: 1fr; }
   .pp-card-wide .pp-media { height: 200px; min-height: 0; }

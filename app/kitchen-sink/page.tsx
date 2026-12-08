@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import Button from "@/components/px/Button";
 import PixelIcon, { ICONS, type IconName } from "@/components/px/PixelIcon";
 import Reveal from "@/components/px/Reveal";
@@ -30,6 +31,8 @@ const Section = ({ n, title, children }: { n: string; title: string; children: R
 );
 
 export default function KitchenSink() {
+  // A development showcase of the design system: kept for local work, never served on the live site.
+  if (process.env.NODE_ENV === "production") notFound();
   return (
     <div className="mx-auto max-w-wide px-16 py-64">
       <header className="mb-96">

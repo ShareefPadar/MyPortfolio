@@ -9,15 +9,11 @@ import Shot from "@/components/Shot";
   rows={[
     {
       label: "Who it's for",
-      text: "From April 2026 every UK sole trader over £50,000 must file quarterly through approved software. The tools waiting for them are built for businesses with payroll and an accountant, not for one person doing the work and the books at eleven at night.",
+      text: "From April 2026, UK sole traders and landlords with qualifying income over £50,000 must keep digital records and send HMRC quarterly updates through compatible software. The tools waiting for them are built for businesses with payroll and an accountant, not for one person doing the work and the books at eleven at night.",
     },
     {
       label: "My part",
-      text: "Co-founded and designed the whole product: positioning, design system, content design for AI uncertainty, and the interface itself. Live and taking sign-ups.",
-    },
-    {
-      label: "The letter",
-      text: "The deadline is written into law, not chosen. And the product tells people what they owe HMRC. When it is wrong, the letter arrives at their house, not ours.",
+      text: "Co-founded and designed the whole product: positioning, design system, content design for AI uncertainty, and the interface itself. Live in beta and taking sign-ups.",
     },
   ]}
 />
@@ -26,7 +22,7 @@ import Shot from "@/components/Shot";
 
 Most products get built because someone had an idea. This one has a date.
 
-From April 2026, HMRC requires every UK sole trader earning over £50,000 to file quarterly, through approved software. Not encouraged. Required. Spreadsheets stop being legal, and a few hundred thousand freelancers who have been getting by on a folder of receipts have to go and pick a tool.
+From April 2026, Making Tax Digital for Income Tax requires UK sole traders and landlords with qualifying income over £50,000 to keep digital records and send HMRC a short update every quarter, then a final declaration once the year ends. HMRC put that first group at more than 860,000 people (HMRC, February 2026). Spreadsheets are still allowed, but only when linked to bridging software that sends the updates, so the freelancers in that group who have been getting by on a folder of receipts have to go and pick a tool.
 
 So I went and looked at what they would find. Xero. QuickBooks. Good products, all of them built for a business with employees, a payroll run and an accountant on retainer. A freelance designer opens one of these and is asked to set up a chart of accounts. She does not want a chart of accounts. She wants to know if the £400 laptop counts, and what she owes in January.
 
@@ -74,7 +70,7 @@ The answer was to stop fixing components and fix the system. One token, `--text-
 
 All 182 failures cleared. In one line. Because every caption, every label, every piece of helper text in the product reads its colour from that one variable.
 
-And it still looks like Freelax. Put the two versions next to each other and most people cannot tell you which is which. It was never a redesign. It was a shade.
+And it still looks like Freelax. Put the two versions next to each other and most people cannot tell you which is which.
 
 </Callout>
 
@@ -90,9 +86,9 @@ Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong
 
 That fact sat with me the whole build. The question was never whether to add disclaimers. It was how to be honest about uncertainty without the product sounding like it does not believe itself.
 
-Three things came out of it. Disclaimers became a component with variants, not a paragraph somebody remembers to paste in. Anything the AI writes wears a visible *AI-generated — please review* flag. And every AI surface writes forward, softly: *worth checking*, *you may have missed*, *tends to*. It suggests. It never delivers a verdict.
+Three things came out of it. Disclaimers became a component with variants, not a paragraph somebody remembers to paste in. Anything the AI writes carries a visible AI-generated flag asking the user to review it. And every AI surface writes forward, softly: *worth checking*, *you may have missed*, *tends to*. It suggests. It never delivers a verdict.
 
-The disclaimer also sits inside the card it qualifies, not at the foot of the page. It qualifies that claim, at the moment the user reads it.
+The disclaimer also sits inside the card it qualifies, so the caveat arrives at the moment the user reads the claim.
 
 <Shot src="/assets/work/freelax-ai-insight.webp" alt="An AI insight card explaining a quiet month, with the tax-advice disclaimer nested in a box inside the card" caption="The disclaimer sits inside the card, not at the foot of the page. It is attached to the claim at the moment it is read." />
 
@@ -125,8 +121,6 @@ So I broke it apart. The tax page now carries four figures and the one thing you
 It stopped trying to show everything and started answering one question: *what do I owe, and what do I do about it*. The rest is one deliberate click away.
 
 </Callout>
-
-Showing more is not the same as being clearer.
 
 <Shot src="/assets/work/freelax-tax.webp" alt="The tax page after the split: four headline figures (tax owed, set aside, take-home, deadline), one suggested next step, and MTD quarters and VAT returns as their own destinations" caption="After the split. Four figures, one suggested action, and VAT returns and MTD submissions demoted to links." />
 
@@ -165,18 +159,18 @@ Freelax is live, but it is early. I have no results to wave at you yet. What I d
 
 ---
 
-## Live, and not finished
+## Live in beta
 
-Freelax is in production and taking sign-ups today. Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all work.
+Freelax is live in beta and taking sign-ups. Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all work.
 
 <Shot src="/assets/work/freelax-invoices.webp" alt="The invoices list: nine invoices with draft, overdue and paid status pills, filter tabs across the top, and unpaid and paid totals" caption="Invoicing, with the state of every invoice readable at a glance." />
 
-MTD submission is built against HMRC's sandbox and waiting. It unlocks when we are recognised, and recognition needs the company formed first, which makes it the longest thread we are pulling.
+MTD submission is built and tested against HMRC's sandbox, and is pending HMRC recognition, the step that lets software send real quarterly updates. It is the longest thread we are pulling.
 
 The copilot calls the Claude API. Invoicing, the tax engine, and the rest of what you can click are Next.js, Supabase, Tailwind, and Stripe.
 
 <Callout label="What this page does not claim" tone="flag">
 
-Nothing here says Freelax is HMRC approved, because it is not, yet. In a product about tax, that felt like the only place to start.
+Nothing here says Freelax is HMRC recognised, because it is not, yet. In a product about tax, that felt like the only place to start.
 
 </Callout>

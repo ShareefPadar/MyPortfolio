@@ -9,6 +9,7 @@ import PixelCursor from "@/components/px/PixelCursor";
 import PixelGuide from "@/components/px/PixelGuide";
 import EraRail from "@/components/px/EraRail";
 import EraSwitch from "@/components/px/EraSwitch";
+import { INTRO_SCRIPT } from "@/components/px/useEraIntro";
 import site from "@/era-system/content/site.json";
 
 import { Analytics } from "@vercel/analytics/next";
@@ -45,14 +46,14 @@ const silkscreen = Silkscreen({
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.shareefpadar.com'),
-  title: 'Shareef Padar | Senior Product Designer, Dubai',
-  description: 'Senior Product Designer with 6 years of B2B UX experience. Research, design systems, and production-ready code, based in Dubai.',
+  title: 'Shareef Padar | Marketplace Product Designer, Dubai',
+  description: 'Senior Product Designer specialising in marketplaces and transactional B2B: trust, onboarding, booking and payments. Based in Dubai.',
   icons: {
     icon: "/assets/logo.svg",
   },
   openGraph: {
-    title: 'Shareef Padar | Senior Product Designer',
-    description: '6 years of B2B product design, from research to shipped interfaces.',
+    title: 'Shareef Padar | Marketplace Product Designer',
+    description: 'Six years designing marketplaces and B2B products, from research to shipped interfaces.',
     url: 'https://www.shareefpadar.com', 
     siteName: 'Shareef Padar Portfolio',
     locale: 'en_US',
@@ -60,8 +61,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shareef Padar | Senior Product Designer',
-    description: '6 years of B2B product design, from research to shipped interfaces.',
+    title: 'Shareef Padar | Marketplace Product Designer',
+    description: 'Six years designing marketplaces and B2B products, from research to shipped interfaces.',
   },
 };
 
@@ -87,6 +88,8 @@ const personSchema = {
     "Product Design",
     "UX Research",
     "Design Systems",
+    "Marketplace UX",
+    "Two-sided marketplaces",
     "B2B SaaS",
     "React",
     "Tailwind CSS",
@@ -126,6 +129,8 @@ export default function RootLayout({
           }}
         />
         <script dangerouslySetInnerHTML={{ __html: arriveScript }} />
+        {/* First visit: flag the time-machine intro before paint, so Clippy waits for it. */}
+        <script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -142,8 +147,8 @@ export default function RootLayout({
         <div className="arrive" aria-hidden="true" />
         <ChromeGate
           navbar={<Navbar />}
-          rail={<EraRail label={eras.label} items={eras.items} />}
-          eraSwitch={<EraSwitch label={eras.label} items={eras.items} shake={site.eras.shake} />}
+          rail={<EraRail label={eras.label} items={eras.items} intro={site.eras.intro} />}
+          eraSwitch={<EraSwitch label={eras.label} items={eras.items} shake={site.eras.shake} intro={site.eras.intro} />}
           cursor={<PixelCursor />}
           guide={<PixelGuide />}
           footer={<Footer />}

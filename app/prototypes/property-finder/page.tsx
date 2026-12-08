@@ -19,11 +19,11 @@ const arabic = Noto_Sans_Arabic({
 export const metadata: Metadata = {
   title: "Trust the listing before you enquire · concept prototype",
   description:
-    "Unsolicited UX concept by Shareef Padar. A bilingual prototype of search, the listing, the enquiry handshake, reporting, and the agent check-in. Not affiliated with Property Finder. Not client work.",
+    "Unsolicited UX concept by Shareef Padar. A bilingual prototype of search, the listing, the enquiry handshake, reporting, and the agent check-in. Not affiliated with any property portal. Not client work.",
   robots: { index: false, follow: false },
   openGraph: {
     title: "Trust the listing before you enquire · concept prototype",
-    description: "Unsolicited UX concept. Not affiliated with Property Finder.",
+    description: "Unsolicited UX concept. Not affiliated with any property portal.",
   },
 };
 

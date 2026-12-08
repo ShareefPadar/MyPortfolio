@@ -444,3 +444,47 @@ export function emirateOptions(): string[] {
 export function categoryLabel(category: Category): string {
   return category === "venues" ? "Event venues" : "Yachts";
 }
+
+/** Concept plan. In this prototype a paid plan is exactly what puts a business in the Sponsored slot. */
+export type Plan = "free" | "premium";
+
+export function planOf(vendor: Vendor): Plan {
+  return vendor.sponsored ? "premium" : "free";
+}
+
+/**
+ * Where a business sits on its category page with no filters, for one sort.
+ * The organic rank ignores the plan: a Sponsored business is ranked as if it paid nothing,
+ * so the vendor can see what the slot adds.
+ */
+export function organicRank(vendorId: string, sort: SortKey): { position: number; of: number } {
+  const vendor = vendorOf(vendorId);
+  const ids = [...new Set(PACKAGES.filter((pkg) => pkg.category === vendor.category).map((pkg) => pkg.vendorId))];
+  const groups: Group[] = ids.map((id) => ({
+    vendor: vendorOf(id),
+    packages: PACKAGES.filter((pkg) => pkg.vendorId === id),
+  }));
+  groups.sort(sorter(sort));
+  return { position: groups.findIndex((group) => group.vendor.id === vendorId) + 1, of: groups.length };
+}
+
+/** Rough total for a brief, used only to say whether a lead fits the vendor's own price. */
+function briefTotal(pkg: Package, guests: number): number | null {
+  if (pkg.price == null) return null;
+  if (pkg.unit === "person") return pkg.price * guests;
+  if (pkg.unit === "hour") return pkg.price * (pkg.minHours ?? 2);
+  return pkg.price;
+}
+
+export type LeadFit = { guests: boolean; budget: boolean | null };
+
+/** Does a request fit the package it was sent for? Budget is null when the package has no public price. */
+export function leadFit(request: RequestRec, item: RequestItem): LeadFit {
+  const pkg = packageOf(item.packageId);
+  const total = briefTotal(pkg, request.guests);
+  const band = budgetById(request.budget);
+  return {
+    guests: fitsGuests(pkg, request.guests),
+    budget: total == null ? null : inSpend(total, band.min, band.max),
+  };
+}

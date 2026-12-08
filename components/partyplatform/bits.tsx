@@ -1,19 +1,6 @@
-export function Logo({ className = "pp-logo" }: { className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 36 36" aria-hidden="true">
-      <defs>
-        <linearGradient id="pp-wing" x1="0" y1="1" x2="1" y2="0">
-          <stop offset="0%" stopColor="#ff5a5f" />
-          <stop offset="100%" stopColor="#7c5cff" />
-        </linearGradient>
-      </defs>
-      <path fill="url(#pp-wing)" d="M18 16c2.2-6 8.2-9.2 11.2-6.2 1.2 5.6-2.2 11-7.4 12.6-1.6-2-3-4.2-3.8-6.4z" />
-      <path fill="url(#pp-wing)" d="M18 16C15.8 10 9.8 6.8 6.8 9.8 5.6 15.4 9 20.8 14.2 22.4c1.6-2 3-4.2 3.8-6.4z" />
-      <path fill="url(#pp-wing)" d="M18 18.5c2.4 1.6 6.2 7 5.2 11.2-4.6.4-8.2-3.2-9.2-7.2 1.2-1.6 2.6-2.8 4-4z" />
-      <path fill="url(#pp-wing)" d="M18 18.5c-2.4 1.6-6.2 7-5.2 11.2 4.6.4 8.2-3.2 9.2-7.2-1.2-1.6-2.6-2.8-4-4z" />
-      <rect x="16.7" y="8" width="2.6" height="18" rx="1.2" fill="#15161a" />
-    </svg>
-  );
+/** Neutral concept wordmark. The prototype carries no brand mark of the audited product. */
+export function Wordmark() {
+  return <span className="pp-word">Events concept</span>;
 }
 
 export function HeartIcon({ filled }: { filled: boolean }) {

@@ -487,6 +487,7 @@
     z-index: 70;
     pointer-events: none;
     will-change: transform;
+    opacity: 0; /* until PixelCursor sees a mouse move; never on touch */
   }
 
   /* Only while PixelCursor is mounted and painting (it sets the class itself),
@@ -624,9 +625,149 @@
 .erarail { position: fixed; z-index: 65; right: 16px; top: 50%; transform: translateY(-50%); padding: 8px;
   background: var(--plate); border: 3px solid var(--ink); box-shadow: inset 3px 3px 0 var(--hi), inset -3px -3px 0 var(--sh); }
 
+/* First visit (useEraIntro): both switchers open wider by themselves, then fold back. The rail folds
+   about its right edge, which stays put; the menu shrinks into the pill. Then the switcher blinks three
+   stepped frames so the eye lands on it. */
+.eramenu[data-intro] { width: min(304px, calc(100vw - 32px)); padding: 16px; }
+.erarail { transform-origin: right center; }
+.erarail[data-intro] { width: 304px; padding: 16px; animation: menu-scan 240ms steps(4, end) both; }
+.era-hint { outline: 4px solid transparent; outline-offset: 4px; animation: era-hint 1200ms steps(1, end) both; }
+@keyframes era-hint { 0%, 34%, 68% { outline-color: var(--lime); } 17%, 51%, 85%, 100% { outline-color: transparent; } }
+@media (prefers-reduced-motion: reduce) {
+  .erarail[data-intro] { animation: none; }
+  .era-hint { animation: none; outline-color: var(--lime); }
+}
+
 .arrive { display: none; }
 html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 9999; pointer-events: none; background: var(--paper);
   background-image: repeating-linear-gradient(0deg, rgba(20, 20, 15, .06) 0 2px, transparent 2px 4px);
   animation: arrive-scan 520ms steps(8, end) .12s both; }
 @keyframes arrive-scan { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(100% 0 0 0); } }
 @media (prefers-reduced-motion: reduce) { .eramenu:not([hidden]) { animation: none; } }
+
+/* ── Playbook chapter (app/playbook) ──────────────────────────────────
+   Chapter 8 arrives as generated HTML, so it cannot take utility classes.
+   Everything is scoped under .chapter and mirrors the MDX prose kit
+   (mdx-components.tsx): Geist for every sentence, square bullets, ink links
+   with a blue rule, 3-4x more space above a heading than below it, and only
+   ramp values. Headings arrive shifted down two levels (page.tsx). */
+@layer components {
+  .chapter { font-family: var(--font-geist), system-ui, sans-serif; color: var(--ink); }
+  .chapter :where(p, ul, ol, blockquote, .table-wrap, figure) { max-width: 60ch; }
+
+  .chapter h3 {
+    margin: 0 0 24px;
+    font-size: 23px; font-weight: 500; line-height: 1.3; letter-spacing: -0.016em;
+  }
+  .chapter h4 {
+    margin: 64px 0 16px;
+    font-size: 21px; font-weight: 500; line-height: 1.3; letter-spacing: -0.016em;
+  }
+  .chapter h5 {
+    margin: 48px 0 12px;
+    font-size: 17px; font-weight: 600; line-height: 1.4;
+  }
+  .chapter p { margin: 0 0 16px; font-size: 16px; line-height: 1.7; }
+  .chapter strong { font-weight: 600; }
+  .chapter em { font-style: italic; }
+
+  .chapter a {
+    color: var(--ink);
+    text-decoration: none;
+    background-image: linear-gradient(var(--blue), var(--blue));
+    background-size: 100% 2px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    padding-bottom: 1px;
+    overflow-wrap: anywhere;
+  }
+  .chapter a:hover {
+    background-image: linear-gradient(var(--lime), var(--lime));
+    background-size: 100% 40%;
+  }
+
+  /* Lists: square bullets, leading-zero numerals (spec §8). */
+  .chapter ul, .chapter ol { margin: 0 0 32px; padding: 0; list-style: none; }
+  .chapter li { position: relative; padding-left: 24px; font-size: 16px; line-height: 1.7; }
+  .chapter li + li { margin-top: 12px; }
+  .chapter ul > li::before {
+    content: ""; position: absolute; left: 4px; top: 0.62em;
+    width: 8px; height: 8px; background: var(--blue);
+  }
+  .chapter ol { counter-reset: n; }
+  .chapter ol > li { counter-increment: n; padding-left: 32px; }
+  .chapter ol > li::before {
+    content: counter(n, decimal-leading-zero);
+    position: absolute; left: 0; top: 4px;
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 11px; letter-spacing: 0.08em; color: var(--blue);
+  }
+
+  /* In one line: a grey panel, sunk, because it is a summary held inside the
+     text rather than something to press. */
+  .chapter blockquote.oneline {
+    margin: 0 0 24px;
+    padding: 12px 16px;
+    background: var(--panel);
+    border: 3px solid var(--ink);
+    box-shadow: inset 3px 3px 0 var(--sh), inset -3px -3px 0 var(--hi);
+  }
+  .chapter blockquote.oneline p { margin: 0; font-size: 16px; line-height: 1.6; }
+
+  /* Running example and notes: a contained box on the paper, lime rule for
+     the example (an accent), plate for notes. */
+  .chapter .shift, .chapter .note {
+    max-width: 60ch;
+    margin: 32px 0;
+    padding: 24px;
+    border: 3px solid var(--ink);
+    background: var(--paper);
+  }
+  .chapter .shift { border-left-width: 12px; border-left-color: var(--lime); }
+  .chapter .note { background: var(--panel); }
+  .chapter .shift > :last-child, .chapter .note > :last-child { margin-bottom: 0; }
+
+  /* Tables scroll inside their own wrapper, never the page. */
+  .chapter .table-wrap { margin: 0 0 32px; overflow-x: auto; border: 3px solid var(--ink); }
+  .chapter table { width: 100%; min-width: 480px; border-collapse: collapse; font-size: 14px; line-height: 1.6; }
+  .chapter th {
+    text-align: left; vertical-align: bottom;
+    padding: 8px 12px;
+    background: var(--plate);
+    border-bottom: 3px solid var(--ink);
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .chapter td { vertical-align: top; padding: 8px 12px; border-bottom: 1px solid var(--line); }
+  .chapter tr:last-child td { border-bottom: 0; }
+
+  /* Figures: the diagram in a sunk well, caption under a rule (as Shot). */
+  .chapter figure { margin: 32px 0; }
+  .chapter figure img {
+    display: block; width: 100%; height: auto;
+    background: var(--panel);
+    box-shadow: 0 0 0 3px var(--ink), inset 4px 4px 0 rgb(0 0 0 / 0.4);
+  }
+  .chapter figcaption {
+    margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line);
+    font-size: 14px; line-height: 1.55; color: var(--mute);
+  }
+
+  /* Checklist: the typed ☐ is stripped in page.tsx and redrawn as a 12px
+     pixel box, so it sits on the grid. */
+  .chapter ul.checklist > li { padding-left: 32px; }
+  .chapter ul.checklist > li::before {
+    left: 0; top: 0.4em;
+    width: 12px; height: 12px;
+    background: var(--paper);
+    border: 3px solid var(--ink);
+  }
+
+  /* Sources: a quieter footnote block. */
+  .chapter h5.sources {
+    margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line);
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute);
+  }
+  .chapter h5.sources + ul > li { font-size: 14px; line-height: 1.6; }
+}

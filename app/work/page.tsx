@@ -6,15 +6,16 @@ import WorkFilter from "@/components/px/WorkFilter";
 import PixelIcon from "@/components/px/PixelIcon";
 import Button from "@/components/px/Button";
 import Reveal from "@/components/px/Reveal";
-import { allStudies, type Domain } from "@/lib/work";
+import { allStudies, DOMAIN_ORDER } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Work | Shareef Padar, Senior Product Designer",
   description:
-    "Case studies and live products: UX audits, B2B SaaS concepts, and shipped side projects by Shareef Padar, Senior Product Designer based in Dubai.",
+    "Marketplace and B2B case studies: trust, onboarding, booking and payments, plus shipped side projects by Shareef Padar, Senior Product Designer based in Dubai.",
 };
 
-const DOMAINS = [...new Set(allStudies.map((s) => s.domain))] as Domain[];
+/* Only domains that have a project, in the order a marketplace deal moves through. */
+const DOMAINS = DOMAIN_ORDER.filter((d) => allStudies.some((s) => s.domain === d));
 
 const Marker = ({ n, title }: { n: string; title: string }) => (
   <div className="mb-24 flex items-baseline gap-12">

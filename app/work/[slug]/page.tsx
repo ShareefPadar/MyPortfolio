@@ -13,12 +13,10 @@ import { getStudy, nextStory, slugs, type CaseStudy } from "@/lib/work";
 
 const mdxMap: Record<string, React.ComponentType> = {
   "google-maps-route-pass": dynamic(() => import("@/content/work/google-maps-route-pass.mdx")),
-  "omni-cast-ai": dynamic(() => import("@/content/work/omni-cast-ai.mdx")),
   "almosafer-audit": dynamic(() => import("@/content/work/almosafer-audit.mdx")),
   "freelax": dynamic(() => import("@/content/work/freelax.mdx")),
   "sanad": dynamic(() => import("@/content/work/sanad.mdx")),
   "wio": dynamic(() => import("@/content/work/wio.mdx")),
-  "instagram-local": dynamic(() => import("@/content/work/instagram-local.mdx")),
   "property-finder": dynamic(() => import("@/content/work/property-finder.mdx")),
   partyplatform: dynamic(() => import("@/content/work/partyplatform.mdx")),
 };
@@ -86,8 +84,6 @@ const HEADER: Record<string, HeaderShape> = {
   wio: { layout: "grid", fields: ["type", "duration", "role"], outcome: "plain" },
   "almosafer-audit": { layout: "line", fields: ["type", "role", "duration"], outcome: "plain" },
   "google-maps-route-pass": { layout: "line", fields: ["duration", "role", "type"], outcome: "plain" },
-  "omni-cast-ai": { layout: "grid", fields: ["role", "duration", "type"], outcome: "plain" },
-  "instagram-local": { layout: "grid", fields: ["type", "role", "duration"], outcome: "plain" },
   "property-finder": { layout: "grid", fields: ["type", "duration", "role"], outcome: "plain" },
   partyplatform: { layout: "grid", fields: ["type", "duration", "role"], outcome: "plain" },
 };

@@ -4,9 +4,9 @@ import Reveal from "@/components/px/Reveal";
 import { BIO, EDUCATION, JOBS, PHILOSOPHY, PRINCIPLES } from "@/lib/about";
 
 export const metadata: Metadata = {
-  title: "About Shareef Padar | 6 Years of B2B Product Design",
+  title: "About Shareef Padar | Marketplace Product Designer",
   description:
-    "Senior Product Designer with six years in B2B SaaS, usually the only designer in the room. Based in Dubai.",
+    "Senior Product Designer specialising in marketplaces, six years in B2B, usually the only designer in the room. Based in Dubai.",
 };
 
 const Marker = ({ n, title }: { n: string; title: string }) => (

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import type { CaseStudy } from "@/lib/work";
+import { DOMAIN_LABEL, type CaseStudy } from "@/lib/work";
 
 /**
  * Work card (spec §4.4).
@@ -33,7 +33,7 @@ const WorkCard = ({ study, featured = false, compact = false }: Props) => {
          pushed down 17px, so its bottom border hangs outside the grid slot. */
       className="card group mt-[17px] block h-[calc(100%-17px)]"
     >
-      <span className="card-tab">{card.category}</span>
+      <span className="card-tab">{DOMAIN_LABEL[study.domain]}</span>
 
       {/* The well is sunk: it contains rather than invites. */}
       <div className={`well relative m-[10px] mt-[14px] overflow-hidden bg-panel ${featured ? "aspect-[16/10]" : "aspect-[16/9]"}`}>

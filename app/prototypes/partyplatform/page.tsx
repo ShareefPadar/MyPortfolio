@@ -16,12 +16,12 @@ const display = Montserrat({
 });
 
 export const metadata: Metadata = {
-  title: "Decide before you ask for a quote · concept prototype",
+  title: "Qualify the lead before a vendor pays for it · concept prototype",
   description:
-    "Unsolicited UX concept by Shareef Padar. A prototype of browse, the listing, a shorter quote, and what happens after you send. Not affiliated with The PartyPlatform. Not client work.",
+    "Unsolicited UX concept by Shareef Padar. A prototype of an events marketplace lead funnel: browse, the listing, a shorter quote, status after send, and a vendor inbox and listing view. Not affiliated with The PartyPlatform. Not client work.",
   robots: { index: false, follow: false },
   openGraph: {
-    title: "Decide before you ask for a quote · concept prototype",
+    title: "Qualify the lead before a vendor pays for it · concept prototype",
     description: "Unsolicited UX concept. Not affiliated with The PartyPlatform.",
   },
 };

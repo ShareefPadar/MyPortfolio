@@ -30,7 +30,7 @@ const isEra = (v: string | null | undefined): v is Era => !!v && (ERAS as readon
 
 // Retired case studies. Redirect before any era rewrite, so a remembered era
 // cookie cannot send /work/roomy at a missing HTML file.
-const RETIRED_WORK = new Set(["/work/roomy", "/work/form"]);
+const RETIRED_WORK = new Set(["/work/roomy", "/work/form", "/work/omni-cast-ai", "/work/instagram-local"]);
 
 // the page's file in public/_eras/<era>/
 const fileFor = (pathname: string) => {

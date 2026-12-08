@@ -8,16 +8,31 @@
  * "Almosafer · UX audit" is a card title, and both are correct in place.
  */
 
-/** Card tab content (spec §4.4): domain only, never a year or a discipline. */
+/**
+ * Card tab content (spec §4.4): domain only, never a year or a discipline.
+ * The domains are the stages of a marketplace deal (the Liquidity Funnel in
+ * Shareef's Marketplace UX Playbook), plus OTHER for work outside it.
+ */
 export type Domain =
-  | "BILLING"
   | "ONBOARDING"
-  | "PAYMENTS"
+  | "DISCOVERY"
+  | "TRUST"
   | "BOOKING"
-  | "NAVIGATION"
-  | "SOCIAL"
-  | "MARKETING"
-  | "MARKETPLACE";
+  | "PAYMENTS"
+  | "OTHER";
+
+/** Filter order on /work: the order a deal moves through, not the order projects appear. */
+export const DOMAIN_ORDER: Domain[] = ["ONBOARDING", "DISCOVERY", "TRUST", "BOOKING", "PAYMENTS", "OTHER"];
+
+/** How each domain reads on a card tab. */
+export const DOMAIN_LABEL: Record<Domain, string> = {
+  ONBOARDING: "Onboarding",
+  DISCOVERY: "Discovery",
+  TRUST: "Trust",
+  BOOKING: "Booking",
+  PAYMENTS: "Payments",
+  OTHER: "Other",
+};
 
 /** Work index tiering (spec §7.2). Tier 1 is the "START HERE" pair. */
 export type Tier = 1 | 2;
@@ -71,9 +86,10 @@ export interface CaseStudy {
   card: {
     headline: string;
     title: string;
+    /** The context a project sits in (Marketplace, Fintech…), shown in the status line. The tab shows the domain. */
     category: string;
     /** Status only — never a discipline or a work type. */
-    badge: "Concept" | "Live";
+    badge: "Concept" | "Live" | "Live beta";
     description: string;
     thumbnail: string | null;
   };
@@ -98,18 +114,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     slug: "property-finder",
     title: "Trust the listing before you enquire",
     headline: "Trust the listing before you enquire",
-    description:
-      "I audited the live English and Arabic product on 1 December 2026, then designed search, the listing, the enquiry, reporting, and a weekly agent check-in so seekers can use trust, not only see badges.",
+    description: "On 1 and 8 December 2026 I looked at the English and Arabic product, then designed freshness filters, badges that explain themselves, an enquiry the marketplace can follow up, and a weekly agent check-in, each tied to a business metric.",
     metaTitle: "Trust the listing before you enquire | Property Finder concept",
-    metaDescription:
-      "An unsolicited concept for Property Finder. Search, the listing, the enquiry, reporting, and a weekly agent check-in, in English and Arabic. Not client work.",
+    metaDescription: "An unsolicited concept for Property Finder on supply quality at scale: freshness as liquidity, Arabic and English parity, and the agent loop. Not client work.",
     role: "Product Designer",
     type: "Unsolicited concept",
     duration: "2026",
-    outcome:
-      "A clickable prototype of both sides, in English and Arabic. Not shipped, and not tested with renters or agents.",
-    quote:
-      "An unsolicited concept for Property Finder. Not affiliated with Property Finder. Not client work.",
+    outcome: "A clickable concept of both sides in English and Arabic. Not shipped, no interviews, and not tested with renters or agents.",
+    quote: "An unsolicited concept. Not affiliated with Property Finder, and not client work.",
     stack: "Next.js · React",
     imageUrl: "/assets/work/property-finder-cover.png",
     bgColor: "#F8F9FA",
@@ -120,11 +132,10 @@ export const CASE_STUDIES: CaseStudy[] = [
       title: "Property Finder · trust before you enquire",
       category: "Marketplace",
       badge: "Concept",
-      description:
-        "An unsolicited concept. Verified and SuperAgent were already on the page. Seekers still could not tell if the home was free.",
+      description: "A concept for a mature marketplace: keeping listings fresh and trustworthy in Arabic and English without breaking what works. Built on Verified and SuperAgent.",
       thumbnail: "/assets/work/property-finder-cover.png",
     },
-    domain: "MARKETPLACE",
+    domain: "TRUST",
     tier: 1,
     order: 0,
     nextOrder: 10,
@@ -135,15 +146,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Freelax: Tax That Stops Being a Surprise",
     headline: "Tax that stops being a surprise",
     description:
-      "From April 2026, HMRC requires every UK sole trader over £50,000 to file quarterly through approved software. The tools waiting for them are built for businesses with payroll and an accountant on retainer, not for one person doing the work and the books at eleven at night. I co-founded Freelax to be the different shape that gap needs, and I own everything you can see.",
+      "From April 2026, UK sole traders and landlords with qualifying income over £50,000 must keep digital records and send HMRC quarterly updates through compatible software. The tools waiting for them are built for businesses with payroll and an accountant on retainer, not for one person doing the work and the books at eleven at night. I co-founded Freelax to be the different shape that gap needs, and I own everything you can see.",
     metaTitle: "Building tax software for one person, not a small business",
     metaDescription:
       "Co-founded a live UK tax product for freelancers against an April 2026 legal deadline. On saying no to payroll, and clearing 182 contrast failures in one line.",
     role: "Co-founder, Product & Design",
-    type: "Live product",
+    type: "Live product (beta)",
     duration: "2026",
-    outcome:
-      "Live and taking sign-ups. Invoicing, expenses, the tax engine, IR35 and the Self Assessment pack all work. MTD submission is built against HMRC's sandbox and waiting on recognition.",
+    outcome: "Live in beta and taking sign-ups. Invoicing, expenses, the tax engine, IR35 and the Self Assessment pack all work. MTD submission is built against HMRC's sandbox and pending recognition.",
     quote:
       "Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build.",
     stack: "Next.js · Supabase · Tailwind · Stripe",
@@ -154,31 +164,28 @@ export const CASE_STUDIES: CaseStudy[] = [
     card: {
       headline: "Tax that stops being a surprise",
       title: "Freelax · UK tax for freelancers",
-      category: "Billing",
-      badge: "Live",
-      description:
-        "A legal deadline, three million people, and accounting tools built for someone bigger. Co-founded, designed end to end, live.",
+      category: "Fintech",
+      badge: "Live beta",
+      description: "A legal deadline, more than 860,000 people in the first wave (HMRC), and accounting tools built for someone bigger. Co-founded, designed end to end, live in beta.",
       thumbnail: "/assets/work/freelax-thumb.webp",
     },
-    domain: "BILLING",
+    domain: "PAYMENTS",
     tier: 1,
     showOnHome: true,
-    order: 1,
+    order: 3,
     nextOrder: 9,
   },
   {
     slug: "partyplatform",
-    title: "Decide before you request the quote",
-    headline: "Decide before you request the quote",
-    description:
-      "I audited the live UAE events marketplace on 7 December 2026, then designed browse, the listing, the quote request, an after-send status, and a vendor view so hosts can decide from the page, and so the leads vendors pay for are ones they can win.",
-    metaTitle: "Decide before you request the quote | The PartyPlatform concept",
-    metaDescription:
-      "An unsolicited concept for The PartyPlatform. Browse, the listing, the quote request, after-send status, and a vendor view. Not client work.",
+    title: "Make the vendor fee earn itself",
+    headline: "Make the vendor fee earn itself",
+    description: "An early-stage marketplace asks vendors to pay before its leads are proven. I audited The PartyPlatform in December 2026 and redesigned the lead funnel on both sides: a filterable list with a labelled Sponsored slot, package fact sheets, a shorter request, after-send status, and a vendor view of plan, rank and lead fit.",
+    metaTitle: "Make the vendor fee earn itself | The PartyPlatform concept",
+    metaDescription: "An unsolicited concept for an early-stage UAE events marketplace: qualifying host requests so the leads vendors pay for fit. Not client work.",
     role: "Product Designer",
     type: "Unsolicited concept",
     duration: "2026",
-    outcome: "A clickable concept of both sides. Not shipped, and not tested with hosts or vendors.",
+    outcome: "A clickable concept of both sides of the lead funnel, with request fit and Premium renewal as the numbers to test. Not shipped, and not tested with hosts or vendors.",
     quote:
       "An unsolicited concept for The PartyPlatform. Not affiliated with The PartyPlatform. Not client work.",
     stack: "Next.js · React",
@@ -187,18 +194,17 @@ export const CASE_STUDIES: CaseStudy[] = [
     liveUrl: "/prototypes/partyplatform",
     liveLabel: "Open the prototype",
     card: {
-      headline: "Decide before you request the quote",
-      title: "The PartyPlatform · decide before you request",
+      headline: "Make the vendor fee earn itself",
+      title: "The PartyPlatform · lead quality concept",
       category: "Marketplace",
       badge: "Concept",
-      description:
-        "An unsolicited concept. The quote and the concierge were already there. Hosts still could not tell if a package would fit, or what it would cost.",
+      description: "An unsolicited concept for a young UAE events marketplace where vendors pay for leads up front. I redesigned the funnel that decides whether those leads fit.",
       thumbnail: "/assets/work/partyplatform-cover.png",
     },
-    domain: "MARKETPLACE",
+    domain: "BOOKING",
     tier: 1,
     showOnHome: true,
-    order: 2,
+    order: 1,
     nextOrder: 11,
   },
   {
@@ -209,20 +215,17 @@ export const CASE_STUDIES: CaseStudy[] = [
     // as a clarification, not the headline fact. Every existing disclosure
     // (Companies House, the concept-brand admission, the rigor rule) is kept
     // verbatim — nothing here is new copy, only resequenced.
-    description:
-      "I hit this wall myself going through UK Companies House to prove a business is legitimate before it can move money. So I designed the full KYB onboarding flow, wrapped in Sanad, a concept business-banking brand, and built it as a working React prototype. One rule shaped everything: you can't make the process easier by making it less rigorous.",
+    description: "I designed the full KYB onboarding flow for Sanad, a concept UAE business bank, after going through UK Companies House myself, and built it as a working React prototype. One rule shaped everything: you can't make the process easier by making it less rigorous.",
     // Ticket's literal replacement runs 181 characters — 21 over the 160-char
     // truncation point the ticket itself cites as the reason this field
     // exists. Trimmed to the same claim at 139 chars so it actually stops
     // truncating rather than moving the cutoff.
     metaTitle: "Making KYB verification feel fast without weakening it",
-    metaDescription:
-      "A six-screen KYB onboarding flow, built after hitting the verification wall at Companies House myself, then audited against its own claims.",
+    metaDescription: "A six-screen KYB onboarding flow for a concept UAE business bank, built as a working prototype and audited twice against its own claims.",
     role: "Product Designer & Builder",
     type: "Product concept",
     duration: "2026",
-    outcome:
-      "A working six-screen prototype, embedded in the case study. Every decision earns its place against a constraint that can't move: regulators decide the steps, design decides how they feel.",
+    outcome: "A working six-screen prototype, embedded in the case study and audited twice against its own claims. Regulators decide the steps; the design decides how each one feels.",
     quote:
       "A real problem, a concept product. The frustration, the research, and the working prototype are all real. Sanad, the business-banking brand they're wrapped in, is the part I invented so I could solve the whole problem.",
     stack: "React · Custom CSS",
@@ -231,15 +234,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     card: {
       headline: "Onboarding that feels fast without cutting corners",
       title: "Sanad · KYB verification",
-      category: "Onboarding",
+      category: "Fintech",
       badge: "Concept",
-      description:
-        "Designed after hitting the verification wall myself at Companies House. Six screens, built as a working prototype.",
+      description: "Every marketplace runs this check on its sellers before a first payout. A six-screen KYB flow for a concept UAE business bank, built as a working prototype.",
       thumbnail: "/assets/work/sanad-thumb.png",
     },
     domain: "ONBOARDING",
     tier: 1,
-    showOnHome: false,
+    showOnHome: true,
     order: 2,
     nextOrder: 5,
   },
@@ -251,16 +253,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     // metaTitle instead, which is exactly what that field is for.
     title: "When the Bank Knows and the Customer Doesn't",
     headline: "When the bank knows and the customer doesn't",
-    description:
-      'A business account was frozen for an ownership change. Every document went in that day. A month later the account was still frozen, the POS couldn\'t settle, and support said "please wait another 24 hours" on every call for four weeks. The bank knew exactly what stage the review was at. The customer never did. I designed the communication layer that gap leaves missing.',
-    metaTitle: "When the bank knows and the customer doesn't | Wio account holds",
-    metaDescription:
-      "A communication layer for business accounts frozen mid-review, designed against Wio Bank's dated public complaints. Concept interface, real documented problem.",
+    description: "A business account is frozen for an ownership change. The documents go in on day one, the 10-day estimate passes, and support says \"another 24 hours\" on every call while the POS stops settling. The review always had a stage; the customer never saw it. I designed the communication layer for the wait.",
+    metaTitle: "When the bank knows and the customer doesn't | Business account holds",
+    metaDescription: "A concept communication layer for business accounts frozen mid-review: stage, clock, honest slips and a scope that keeps the business trading. Designed against dated public reviews.",
     role: "Product Designer & Builder",
     type: "Product concept",
     duration: "2026",
-    outcome:
-      "A working prototype for the wait itself, not the decision. Built against dated public complaints, and constrained by what compliance genuinely cannot disclose.",
+    outcome: "A working prototype for the wait itself: a stage tracker, a running clock, an admitted miss, a one-time request and a published access scope. Built against dated public complaints and constrained by what compliance cannot disclose.",
     quote:
       "Several of the causes here cannot be designed away: mandatory holds, external registry timelines, reasons the bank is not allowed to give. What can be designed is what the customer is told while they wait.",
     stack: "React · Custom CSS",
@@ -268,47 +267,43 @@ export const CASE_STUDIES: CaseStudy[] = [
     bgColor: "#F7F7F5",
     card: {
       headline: "Telling a frozen business where it actually stands",
-      title: "Wio · account-hold communication",
-      category: "Payments",
+      title: "Business banking · account-hold communication",
+      category: "Fintech",
       badge: "Concept",
-      description:
-        "Business accounts frozen for weeks with no stage and no clock. A communication layer built against Wio Bank's dated public complaints.",
+      description: "Business accounts frozen for weeks with no stage and no clock, the same silence sellers face when a payout is held. A communication layer designed against dated public complaints about UAE business banking.",
       thumbnail: "/assets/work/mizan-thumb.png",
     },
     domain: "PAYMENTS",
     tier: 1,
     showOnHome: false,
-    order: 3,
+    order: 4,
     nextOrder: 6,
   },
   {
     slug: "almosafer-audit",
     title: "Almosafer UX Audit",
     headline: "Cutting decision fatigue in Almosafer's booking funnel",
-    description:
-      "Refining the interface of the Middle East's leading travel platform by applying core UX principles to eliminate decision fatigue.",
+    description: "A short UX audit of two booking-funnel screens on a major travel platform in the region, fixed with layout alone inside the existing design system.",
     role: "Product Designer",
     type: "Self-initiated UX audit",
-    duration: "2-4 weeks",
+    duration: "1 week",
     outcome:
       "Two high-stakes friction points in the booking funnel, both fixed inside the existing design system with no brand changes.",
-    quote:
-      "Audited the Middle East's leading travel platform and found two high-stakes friction points in the booking funnel, both fixable without touching a single brand token.",
+    quote: "On a travel marketplace, every room card is a supplier competing for one tap, so the hierarchy decides which offer wins.",
     imageUrl: "/assets/almosafer-preview.png",
     bgColor: "#FEFCE8",
     card: {
-      headline: "Cutting decision fatigue on a top travel platform",
+      headline: "Cutting decision fatigue in a travel marketplace's booking funnel",
       title: "Almosafer · UX audit",
-      category: "Booking",
+      category: "Marketplace",
       badge: "Concept",
-      description:
-        "Hick's Law and visual hierarchy applied to two high-stakes screens in the booking funnel.",
+      description: "Two booking-funnel screens on a travel marketplace, reworked so one search and one Select button win attention, inside the existing design system.",
       thumbnail: "/assets/almosafer-preview.png",
     },
     domain: "BOOKING",
     tier: 2,
     showOnHome: false,
-    order: 4,
+    order: 5,
     nextOrder: 3,
   },
   {
@@ -317,89 +312,27 @@ export const CASE_STUDIES: CaseStudy[] = [
     headline: "Passing a full multi-stop route between phones in one scan",
     description:
       "A privacy-first, encrypted handshake for instant multi-stop navigation transfers between passengers and drivers.",
-    role: "Lead Product Designer",
+    role: "Product Designer (solo concept)",
     type: "Product concept",
     duration: "4 weeks",
-    outcome:
-      "19 commuters tested the concept and every one said they'd use it. The QR handshake is designed to complete in under five seconds.",
-    quote:
-      "Treating privacy as a core feature instead of an afterthought is what makes this work for commuters anywhere.",
+    outcome: "Surveyed 19 Dubai commuters: 74% rated their comfort sharing a number with a driver at 1 or 2 out of 5, and 53% had avoided a multi-stop route because it was hard to explain.",
+    quote: "Treat privacy as the core feature instead of an afterthought, and Route Pass works for commuters everywhere.",
     imageUrl: "/assets/google-maps-preview.png",
     bgColor: "#E1F2ED",
     card: {
       headline: "Handing off a full route between phones in one scan",
       title: "Google Maps · Route Pass",
-      category: "Navigation",
+      category: "Mobility",
       badge: "Concept",
       description:
         "An encrypted QR handshake for multi-stop navigation, with destination privacy built in.",
       thumbnail: "/assets/google-maps-preview.png",
     },
-    domain: "NAVIGATION",
-    tier: 2,
-    showOnHome: false,
-    order: 5,
-    nextOrder: 1,
-  },
-  {
-    slug: "omni-cast-ai",
-    title: "OmniCast AI",
-    headline: "AI publishing that shows its reasoning instead of hiding it",
-    description:
-      "AI-powered publishing assistant that predicts performance and optimizes multi-channel campaigns in real-time.",
-    role: "Senior Product Designer",
-    type: "Product concept",
-    duration: "2-4 weeks",
-    outcome:
-      "Projected +15–20% engagement uplift and 30–40% time saved in test scenarios, grounded in interviews with 8 practitioners.",
-    quote:
-      "AI-powered publishing assistant built on 8 interviews and 4 competitor audits. Projected 30–40% time savings and 15–20% engagement uplift across 6 platforms.",
-    imageUrl: "/assets/omnicast-preview.png",
-    bgColor: "#F5F3FF",
-    card: {
-      headline: "AI publishing that shows its work, not a black box",
-      title: "OmniCast AI",
-      category: "Marketing",
-      badge: "Concept",
-      description:
-        "Predictive scheduling and inline performance insights, shaped by 8 interviews and 4 competitor audits.",
-      thumbnail: "/assets/omnicast-preview.png",
-    },
-    domain: "MARKETING",
-    tier: 2,
-    showOnHome: false,
-    order: 6,
-    nextOrder: 2,
-  },
-  {
-    slug: "instagram-local",
-    title: "Instagram Local Feed",
-    headline: "Giving Instagram a local layer people can actually find",
-    description:
-      "Instagram connects you to the whole world but falls short two streets away. This concept adds a local layer for finding nearby events and businesses.",
-    role: "Product Designer",
-    type: "Product concept",
-    duration: "2-4 weeks",
-    outcome:
-      "A 20-user survey found 86% value local content but fewer than half can find it, so I designed two discovery patterns for passive and active browsing.",
-    quote:
-      "Uncovered a critical gap: 86% of users value local content, but fewer than half can find it. Surveyed 20 users, designed 2 discovery solutions for passive and active browsing modes.",
-    imageUrl: "/assets/instagram-local.png",
-    bgColor: "#EDF9FF",
-    card: {
-      headline: "Surfacing the local content the algorithm buries",
-      title: "Instagram · Local Feed",
-      category: "Social",
-      badge: "Concept",
-      description:
-        "A local discovery layer for Instagram: nearby events and businesses, without fighting the algorithm.",
-      thumbnail: null,
-    },
-    domain: "SOCIAL",
+    domain: "OTHER",
     tier: 2,
     showOnHome: false,
     order: 7,
-    nextOrder: 4,
+    nextOrder: 1,
   },
 ];
 
@@ -413,7 +346,7 @@ export const slugs = byOrder.map((s) => s.slug);
 export const getStudy = (slug: string): CaseStudy | undefined =>
   CASE_STUDIES.find((s) => s.slug === slug);
 
-/** Homepage Selected Work, in `order`. Property Finder, Freelax, then PartyPlatform. */
+/** Homepage Selected Work, in `order`: Property Finder, PartyPlatform, Sanad, Freelax. */
 export const featured = byOrder.filter((s) => s.showOnHome);
 
 /**

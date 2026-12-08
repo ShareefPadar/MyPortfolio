@@ -25,10 +25,11 @@ import type {
 } from "./types";
 
 /**
- * Unsolicited Property Finder concept — "Trust the listing before you enquire".
+ * Unsolicited listings-marketplace concept: "Trust the listing before you enquire".
  * Seeker and agent views share one in-memory listing list, so a confirmation
  * or a removal on the agent side is visible in search immediately.
- * Not affiliated with Property Finder. Not client work.
+ * Debranded on purpose: no third-party name, logo or brand colour in the UI.
+ * Not affiliated with any property portal. Not client work.
  */
 export default function PropertyFinderPrototype({ fontClassName }: { fontClassName: string }) {
   const [lang, setLangState] = useState<Lang>("en");
@@ -287,20 +288,32 @@ export default function PropertyFinderPrototype({ fontClassName }: { fontClassNa
             <div className="pf-header-inner">
             <div className="pf-header-start">
               <button type="button" className="pf-wordmark" onClick={value.goHome}>
-                Property Finder
+                {t.brand}
               </button>
               <nav className="pf-nav" aria-label={lang === "ar" ? "الأقسام" : "Sections"}>
-                <button type="button">{lang === "ar" ? "شراء" : "Buy"}</button>
+                <button type="button" disabled title={t.notInConcept}>
+                  {lang === "ar" ? "شراء" : "Buy"}
+                </button>
                 <button type="button" className="on" aria-current="page">
                   {lang === "ar" ? "إيجار" : "Rent"}
                 </button>
-                <button type="button">{lang === "ar" ? "مشاريع جديدة" : "New projects"}</button>
+                <button type="button" disabled title={t.notInConcept}>
+                  {lang === "ar" ? "مشاريع جديدة" : "New projects"}
+                </button>
               </nav>
+              <span className="pf-nav-note" aria-hidden="true">
+                {lang === "ar" ? "الأقسام الرمادية: " : "Greyed out: "}
+                {t.notInConcept.toLowerCase()}
+              </span>
             </div>
             <div className="pf-header-end">
               <nav className="pf-nav pf-nav-quiet" aria-label={lang === "ar" ? "المزيد" : "More"}>
-                <button type="button">{lang === "ar" ? "الوسطاء" : "Find agents"}</button>
-                <button type="button">{lang === "ar" ? "المعاملات" : "Transactions"}</button>
+                <button type="button" disabled title={t.notInConcept}>
+                  {lang === "ar" ? "الوسطاء" : "Find agents"}
+                </button>
+                <button type="button" disabled title={t.notInConcept}>
+                  {lang === "ar" ? "المعاملات" : "Transactions"}
+                </button>
               </nav>
               <div className="pf-seg" role="group" aria-label={t.roleLabel}>
                 <button type="button" aria-pressed={role === "seeker"} onClick={() => value.setRole("seeker")}>
