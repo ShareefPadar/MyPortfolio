@@ -400,3 +400,7 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .book .body h3 { font-size: 23px; }
 .book .body .summary { max-width: 60ch; font-size: 15.5px; line-height: 1.65; }
 .book .body .row { margin-top: var(--s16); gap: var(--s24); }
+
+/* Mizan: the book plate, with a landscape screen in place of the cover */
+@media (min-width: 700px) { .book.sys { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.book.sys .well { max-width: none; }

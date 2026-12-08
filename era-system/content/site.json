@@ -213,7 +213,19 @@
    "image": "/assets/almosafer-preview.png",
    "summary": "Two booking-funnel screens on a travel marketplace, reworked so one search and one Select button win attention, inside the existing design system."
   },
-  "google-maps": {
+  "mizan": {
+   "id": "mizan",
+   "showOnHome": false,
+   "domain": "Design system",
+   "relevant": true,
+   "status": "Design system · Live beta",
+   "title": "A design system for the seller side of a marketplace",
+   "meta": "Partner portals · English and Arabic",
+   "href": "/work/mizan",
+   "image": "/assets/work/mizan-cover.png",
+   "summary": "My own bilingual design system for the portals a marketplace gives its sellers, agents and suppliers: calm screens, Arabic from the first line, and automatic checks on every release. Version 0.1."
+  },
+    "google-maps": {
    "id": "google-maps",
    "showOnHome": false,
    "domain": "Other",
@@ -259,6 +271,23 @@
   "credit": {
    "label": "Author of The Marketplace UX Playbook",
    "href": "/playbook"
+  }
+ },
+ "system": {
+  "_note": "Mizan, Shareef's design system, on every era's home page: after the book, before the NDA note. Eras draw it their own way. No component count: Mizan is still changing.",
+  "label": "The design system",
+  "title": "Mizan, for the seller side of a marketplace",
+  "text": "My own bilingual design system for the portals a marketplace gives its sellers, agents and suppliers: calm screens, Arabic from the first line, and automatic checks on every release.",
+  "meta": "English and Arabic · light and dark · Version 0.1, in active development",
+  "image": "/assets/work/mizan-cover.png",
+  "imageAlt": "The Mizan partner home, in English and Arabic",
+  "read": {
+   "label": "Read the case study",
+   "href": "/work/mizan"
+  },
+  "open": {
+   "label": "Open Mizan",
+   "href": "https://mizan-eight-chi.vercel.app"
   }
  },
  "live": {
@@ -392,6 +421,7 @@
    "Trust",
    "Booking",
    "Payments",
+   "Design system",
    "Other"
   ],
   "groups": [
@@ -402,7 +432,8 @@
      "partyplatform",
      "sanad",
      "freelax",
-     "wio"
+     "wio",
+     "mizan"
     ]
    },
    {

@@ -66,6 +66,23 @@ export default function render(args) {
         </article>
       </section>`;
 
+  const M = c.system;
+  const system = `<section class="panel b-book b-sys reveal" id="mizan" aria-labelledby="m-h">
+        <h2 class="panel-head" id="m-h">${esc(M.label)}</h2>
+        <article class="item">
+          <div class="cover"><img src="${assetBase}${esc(M.image)}" alt="${esc(M.imageAlt)}" loading="lazy"></div>
+          <div>
+            <h3><a href="${esc(M.read.href)}">${esc(M.title)}</a></h3>
+            <p class="meta">${esc(M.meta)}</p>
+            <p class="summary">${esc(M.text)}</p>
+            <div class="row">
+              <a class="gel gel-blue" href="${esc(M.read.href)}">${esc(M.read.label)}</a>
+              <a class="gel gel-silver" href="${esc(M.open.href)}" target="_blank" rel="noopener">${esc(M.open.label)} ${ic('external')}</a>
+            </div>
+          </div>
+        </article>
+      </section>`;
+
   const main = `    <main class="main" id="main">
       <section class="b-intro" data-guide-id="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">${esc(p.statement.before)} ${esc(p.statement.accent)}</h1>
@@ -84,6 +101,8 @@ export default function render(args) {
       </section>
 
       ${book}
+
+      ${system}
 
       <div class="note b-nda reveal" data-guide-id="nda">
         <span class="note-i" aria-hidden="true">i</span>

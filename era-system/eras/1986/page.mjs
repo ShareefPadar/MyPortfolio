@@ -59,6 +59,23 @@ export default function render(args) {
       </div>
     </section>`;
 
+  const M = c.system;
+  const system = `<section class="section" id="mizan" aria-labelledby="m-h">
+      <div class="section-head"><span class="flavour" aria-hidden="true">Power-up</span><h2 id="m-h">${esc(M.label)}</h2></div>
+      <div class="box book sys reveal">
+        <div class="cover"><img src="${assetBase}${esc(M.image)}" alt="${esc(M.imageAlt)}" loading="lazy"></div>
+        <div class="info">
+          <h3>${esc(M.title)}</h3>
+          <p class="summary">${esc(M.text)}</p>
+          <p class="meta">${esc(M.meta)}</p>
+          <div class="cta-row">
+            <a class="btn primary cursor" href="${esc(M.read.href)}">${esc(M.read.label)}</a>
+            <a class="btn" href="${esc(M.open.href)}" target="_blank" rel="noopener">${esc(M.open.label)} ${ic('external')}</a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
   const main = `  <main id="main">
     <section class="title" data-guide-id="hero" aria-labelledby="hero-title">
       ${portraitMarkup(portrait)}
@@ -79,6 +96,8 @@ export default function render(args) {
     </section>
 
     ${book}
+
+    ${system}
 
     <div class="box secret reveal" data-guide-id="nda">
       <span class="flavour" aria-hidden="true">Secret area</span>

@@ -19,10 +19,11 @@ export type Domain =
   | "TRUST"
   | "BOOKING"
   | "PAYMENTS"
+  | "SYSTEMS"
   | "OTHER";
 
 /** Filter order on /work: the order a deal moves through, not the order projects appear. */
-export const DOMAIN_ORDER: Domain[] = ["ONBOARDING", "DISCOVERY", "TRUST", "BOOKING", "PAYMENTS", "OTHER"];
+export const DOMAIN_ORDER: Domain[] = ["ONBOARDING", "DISCOVERY", "TRUST", "BOOKING", "PAYMENTS", "SYSTEMS", "OTHER"];
 
 /** How each domain reads on a card tab. */
 export const DOMAIN_LABEL: Record<Domain, string> = {
@@ -31,6 +32,7 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   TRUST: "Trust",
   BOOKING: "Booking",
   PAYMENTS: "Payments",
+  SYSTEMS: "Design system",
   OTHER: "Other",
 };
 
@@ -108,6 +110,9 @@ export interface CaseStudy {
    */
   nextOrder: number;
 }
+
+/** Mizan's live site. One place to change it (a subdomain may replace it). */
+export const MIZAN_URL = "https://mizan-eight-chi.vercel.app";
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
@@ -277,6 +282,37 @@ export const CASE_STUDIES: CaseStudy[] = [
     showOnHome: false,
     order: 4,
     nextOrder: 6,
+  },
+  {
+    slug: "mizan",
+    title: "Mizan, a design system for partner portals",
+    headline: "A design system for the seller side of a marketplace",
+    description: "Mizan is my own bilingual design system for the portals a marketplace gives its sellers, agents and suppliers: calm screens, Arabic from the first line, and automatic checks on every release.",
+    metaTitle: "Mizan | A bilingual design system for marketplace partner portals",
+    metaDescription: "Mizan is Shareef Padar's own design system for marketplace partner portals: English and Arabic, light and dark, tokens in one file, and automatic checks. Version 0.1.",
+    role: "Designer and builder",
+    type: "Own design system",
+    duration: "2026, ongoing",
+    outcome: "A live design system with partner portal screens in English and Arabic. Version 0.1, in active development, not yet used by a team.",
+    quote: "Partners run their business from these screens all day. They deserve the same care as the shopping app.",
+    stack: "HTML · CSS · JavaScript",
+    imageUrl: "/assets/work/mizan-cover.png",
+    bgColor: "#F6F6F4",
+    liveUrl: MIZAN_URL,
+    liveLabel: "Open Mizan",
+    card: {
+      headline: "A design system for the seller side of a marketplace",
+      title: "Mizan · design system",
+      category: "Design system",
+      badge: "Live beta",
+      description: "My own bilingual design system for marketplace partner portals: calm, precise, Arabic from the first line, and checked automatically. Version 0.1.",
+      thumbnail: "/assets/work/mizan-cover.png",
+    },
+    domain: "SYSTEMS",
+    tier: 1,
+    showOnHome: false,
+    order: 6,
+    nextOrder: 12,
   },
   {
     slug: "almosafer-audit",

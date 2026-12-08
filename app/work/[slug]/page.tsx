@@ -19,6 +19,7 @@ const mdxMap: Record<string, React.ComponentType> = {
   "wio": dynamic(() => import("@/content/work/wio.mdx")),
   "property-finder": dynamic(() => import("@/content/work/property-finder.mdx")),
   partyplatform: dynamic(() => import("@/content/work/partyplatform.mdx")),
+  mizan: dynamic(() => import("@/content/work/mizan.mdx")),
 };
 
 export function generateStaticParams() {

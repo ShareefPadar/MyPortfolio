@@ -517,3 +517,9 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 @media (max-width: 759px) { .card.book .cover { padding: 24px 0; } .card.book .cover img { width: 180px; height: auto; margin: 0 auto; } }
 .card.book .card-body { padding: 32px; }
 .card.book .summary { max-width: 60ch; }
+
+/* Mizan: the media card, with a landscape screen on the left */
+@media (min-width: 760px) { .card.book.sys { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+.card.book.sys .cover { background: #ECEBE7; display: grid; place-items: center; }
+.card.book.sys .cover img { height: auto; object-fit: contain; }
+@media (max-width: 759px) { .card.book.sys .cover { padding: 0; } .card.book.sys .cover img { width: 100%; } }
