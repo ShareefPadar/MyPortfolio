@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import BrowseView from "./BrowseView";
-import { HeartIcon, Logo, MenuIcon } from "./bits";
+import { HeartIcon, MenuIcon, Wordmark } from "./bits";
 import { BUDGETS, CLOCK_MS, OCCASIONS, SAMPLE_REQUEST } from "./data";
 import ListingView from "./ListingView";
 import {
@@ -23,7 +23,7 @@ import type { DialogName, Draft, Filters, RequestRec, Role, SearchNote, SeekerVi
 import VendorView from "./VendorView";
 
 /**
- * Unsolicited PartyPlatform concept. Seeker and vendor share one in-memory
+ * Unsolicited events-marketplace concept. Seeker and vendor share one in-memory
  * request list, so a quote sent on the vendor side shows on the seeker side
  * immediately. Not affiliated with The PartyPlatform. Not client work.
  */
@@ -297,8 +297,7 @@ export default function PartyPlatformPrototype({
           <header className="pp-header">
             <div className="pp-header-inner">
               <button type="button" className="pp-brand" onClick={value.goHome}>
-                <Logo />
-                <span className="pp-word">PartyPlatform</span>
+                <Wordmark />
               </button>
               <nav className="pp-nav" aria-label="Sections">
                 <button type="button" className={role === "seeker" && view.name === "browse" ? "on" : ""} onClick={onExplore}>
@@ -398,7 +397,7 @@ export default function PartyPlatformPrototype({
           <footer className="pp-footer">
             <div className="pp-footer-inner">
               <div>
-                <Logo />
+                <Wordmark />
                 <p>A concept of the marketplace. Sample businesses, prices and reply times.</p>
               </div>
               <div>
@@ -414,7 +413,7 @@ export default function PartyPlatformPrototype({
                 <button type="button" onClick={() => value.setRole("vendor")}>Vendor view</button>
               </div>
             </div>
-            <p className="pp-legal">Concept prototype for a portfolio. Not The PartyPlatform. Not client work.</p>
+            <p className="pp-legal">Concept prototype for a portfolio. Sample businesses only. Not client work.</p>
           </footer>
         )}
 
@@ -493,7 +492,7 @@ function DialogBody({ name, filters, onClose }: { name: Exclude<DialogName, null
     return (
       <>
         <h2 id="pp-dialog-title">Create an event</h2>
-        <p>The free event page, with RSVPs and co-hosts, is already on The PartyPlatform. This concept does not change it.</p>
+        <p>The free event page, with RSVPs and co-hosts, already exists on the live product. This concept does not change it.</p>
         <div className="pp-actions">
           <button type="button" className="pp-btn" onClick={onClose}>Close</button>
         </div>

@@ -79,11 +79,24 @@ export default function PixelCursor() {
     let raf = 0;
     let dirty = false;
 
+    /* Shown only once there is a mouse to mirror: hidden (CSS) until the first
+       move, and again while the pointer is outside the window. Before this it
+       sat at 0,0 until the mouse moved, and on any device whose first input
+       was not a mouse it never moved at all. */
+    let inside = false;
+    const show = () => {
+      const root = rootRef.current;
+      if (root) root.style.opacity = inside && mode !== "hidden" ? "1" : "0";
+    };
+
     const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== "mouse") return; // a pen or a finger has no cursor to mirror
       p.x = Math.round(e.clientX / GRID) * GRID;
       p.y = Math.round(e.clientY / GRID) * GRID;
       dirty = true;
+      if (!inside) { inside = true; show(); }
     };
+    const onLeave = () => { inside = false; show(); };
 
     const tick = () => {
       raf = requestAnimationFrame(tick);
@@ -102,7 +115,7 @@ export default function PixelCursor() {
       const arrow = arrowRef.current;
       const hand = handRef.current;
       if (!root || !arrow || !hand) return;
-      root.style.opacity = mode === "hidden" ? "0" : "1";
+      show();
       arrow.style.display = mode === "arrow" ? "block" : "none";
       hand.style.display = mode === "hand" ? "block" : "none";
     };
@@ -120,12 +133,14 @@ export default function PixelCursor() {
 
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerover", onOver, { passive: true });
+    document.documentElement.addEventListener("pointerleave", onLeave);
     raf = requestAnimationFrame(tick);
 
     return () => {
       document.documentElement.classList.remove("has-px-cursor");
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerover", onOver);
+      document.documentElement.removeEventListener("pointerleave", onLeave);
       cancelAnimationFrame(raf);
     };
   }, []);

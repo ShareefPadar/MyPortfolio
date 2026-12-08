@@ -95,7 +95,7 @@ function AgentCard({ listing }: { listing: Listing }) {
       {flagged && listing.report && (
         <p className="pf-help">
           {t.seekerSaid}: {t.reasons[listing.report.reason]}
-          {listing.report.note ? ` — ${listing.report.note}` : ""}
+          {listing.report.note ? `: ${listing.report.note}` : ""}
         </p>
       )}
       {listing.status === "active" ? (

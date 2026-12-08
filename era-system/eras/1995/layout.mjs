@@ -131,10 +131,13 @@ ${compactFooter ? `<footer class="foot foot-compact bookend"><div class="wrap">
     const cur = document.getElementById('pxc'); document.documentElement.classList.add('has-px-cursor');
     const arrow = svg(S.cursor.arrow, '#FFFFFF'), hand = svg(S.cursor.hand, '#FFFFFF'); let mode = '', pos = { x: -100, y: -100 }, dirty = false;
     cur.innerHTML = arrow;
-    addEventListener('pointermove', e => { pos = { x: snap(e.clientX), y: snap(e.clientY) }; dirty = true; }, { passive: true });
+    // shown only once a mouse moves (hidden by CSS until then), and hidden while the pointer is outside the window
+    let inside = false; const show = () => { cur.style.opacity = inside && mode !== 'hidden' ? '1' : '0'; };
+    addEventListener('pointermove', e => { if (e.pointerType !== 'mouse') return; pos = { x: snap(e.clientX), y: snap(e.clientY) }; dirty = true; if (!inside) { inside = true; show(); } }, { passive: true });
+    document.documentElement.addEventListener('pointerleave', () => { inside = false; show(); });
     addEventListener('pointerover', e => { const t = e.target, m = t.closest(':disabled,[aria-disabled="true"]') ? 'hidden'
       : t.closest('a[href],button:not(:disabled),[role="button"],input,select,textarea,label[for],summary,[tabindex="0"]') ? 'hand' : 'arrow';
-      if (m === mode) return; mode = m; cur.style.opacity = m === 'hidden' ? '0' : '1'; cur.innerHTML = m === 'hand' ? hand : arrow; }, { passive: true });
+      if (m === mode) return; mode = m; show(); cur.innerHTML = m === 'hand' ? hand : arrow; }, { passive: true });
     (function loop() { requestAnimationFrame(loop); if (dirty) { dirty = false; cur.style.transform = 'translate3d(' + pos.x + 'px,' + pos.y + 'px,0)'; } })();
   }
 

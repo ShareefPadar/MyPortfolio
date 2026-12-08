@@ -4,6 +4,7 @@ import WorkCard from "@/components/WorkCard";
 import Reveal from "@/components/px/Reveal";
 import PixelIcon from "@/components/px/PixelIcon";
 import DinoRunner from "@/components/px/DinoRunner";
+import BookPlate from "@/components/BookPlate";
 import { featured } from "@/lib/work";
 
 /**
@@ -44,6 +45,15 @@ export default function Home() {
           ))}
         </div>
 
+        {/* THE PLAYBOOK. Between the work and the NDA band: the book is the
+            main marketplace credential, so it sits with the work rather than
+            below the fold of everything else. */}
+        <div id="playbook" className="mt-48 md:mt-64">
+          <Reveal>
+            <BookPlate />
+          </Reveal>
+        </div>
+
         {/* NDA notice.
             §7.1 specifies a bare strip with a full-width rule top and bottom.
             That reads as stray prose next to the cards: it is the only block
@@ -64,9 +74,9 @@ export default function Home() {
 
               <div className="flex flex-col items-start gap-16 sm:flex-row sm:items-end sm:justify-between sm:gap-32">
                 <p className="max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
-                  This is the work I can show publicly. Six years of production B2B design,
-                  across logistics, healthcare, and travel, sits under NDA. Ask me about it
-                  on a call.
+                  This is the work I can show publicly. Six years of production design for
+                  marketplaces and B2B products, across logistics, healthcare and travel, sits
+                  under NDA. Ask me about it on a call.
                 </p>
 
                 {/* A text link, not a sprite button: a second raised button

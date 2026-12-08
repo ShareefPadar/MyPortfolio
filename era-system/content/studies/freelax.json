@@ -1,5 +1,5 @@
 {
- "_source": "https://www.shareefpadar.com/work/freelax — extracted from the live DOM by scripts/sync-studies.py",
+ "_source": "https://www.shareefpadar.com/work/freelax — extracted from the local build by scripts/sync-studies.py",
  "id": "freelax",
  "slug": "freelax",
  "url": "/work/freelax",
@@ -21,14 +21,10 @@
    },
    {
     "k": "Type",
-    "v": "Live product"
+    "v": "Live product (beta)"
    }
   ],
-  "lead": "From April 2026, HMRC requires every UK sole trader over £50,000 to file quarterly through approved software. The tools waiting for them are built for businesses with payroll and an accountant on retainer, not for one person doing the work and the books at eleven at night. I co-founded Freelax to be the different shape that gap needs, and I own everything you can see.",
-  "outcome": {
-   "label": "Where it stands",
-   "text": "Live and taking sign-ups. Invoicing, expenses, the tax engine, IR35 and the Self Assessment pack all work. MTD submission is built against HMRC's sandbox and waiting on recognition."
-  },
+  "lead": "Live in beta and taking sign-ups. Invoicing, expenses, the tax engine, IR35 and the Self Assessment pack all work. MTD submission is built against HMRC's sandbox and pending recognition.",
   "statement": "Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build."
  },
  "blocks": [
@@ -39,15 +35,11 @@
    "rows": [
     {
      "k": "Who it's for",
-     "v": "From April 2026 every UK sole trader over £50,000 must file quarterly through approved software. The tools waiting for them are built for businesses with payroll and an accountant, not for one person doing the work and the books at eleven at night."
+     "v": "From April 2026, UK sole traders and landlords with qualifying income over £50,000 must keep digital records and send HMRC quarterly updates through compatible software. The tools waiting for them are built for businesses with payroll and an accountant, not for one person doing the work and the books at eleven at night."
     },
     {
      "k": "My part",
-     "v": "Co-founded and designed the whole product: positioning, design system, content design for AI uncertainty, and the interface itself. Live and taking sign-ups."
-    },
-    {
-     "k": "The letter",
-     "v": "The deadline is written into law, not chosen. And the product tells people what they owe HMRC. When it is wrong, the letter arrives at their house, not ours."
+     "v": "Co-founded and designed the whole product: positioning, design system, content design for AI uncertainty, and the interface itself. Live in beta and taking sign-ups."
     }
    ]
   },
@@ -60,7 +52,7 @@
   },
   {
    "type": "p",
-   "html": "From April 2026, HMRC requires every UK sole trader earning over £50,000 to file quarterly, through approved software. Not encouraged. Required. Spreadsheets stop being legal, and a few hundred thousand freelancers who have been getting by on a folder of receipts have to go and pick a tool."
+   "html": "From April 2026, Making Tax Digital for Income Tax requires UK sole traders and landlords with qualifying income over £50,000 to keep digital records and send HMRC a short update every quarter, then a final declaration once the year ends. HMRC put that first group at more than 860,000 people (HMRC, February 2026). Spreadsheets are still allowed, but only when linked to bridging software that sends the updates, so the freelancers in that group who have been getting by on a folder of receipts have to go and pick a tool."
   },
   {
    "type": "p",
@@ -154,7 +146,7 @@
    "paras": [
     "The answer was to stop fixing components and fix the system. One token, <code>--text-muted</code>, moved from <code>#888780</code> to <code>#696863</code>. Three point five nine to one, up to five point five seven to one.",
     "All 182 failures cleared. In one line. Because every caption, every label, every piece of helper text in the product reads its colour from that one variable.",
-    "And it still looks like Freelax. Put the two versions next to each other and most people cannot tell you which is which. It was never a redesign. It was a shade."
+    "And it still looks like Freelax. Put the two versions next to each other and most people cannot tell you which is which."
    ]
   },
   {
@@ -182,11 +174,11 @@
   },
   {
    "type": "p",
-   "html": "Three things came out of it. Disclaimers became a component with variants, not a paragraph somebody remembers to paste in. Anything the AI writes wears a visible <em>AI-generated — please review</em> flag. And every AI surface writes forward, softly: <em>worth checking</em>, <em>you may have missed</em>, <em>tends to</em>. It suggests. It never delivers a verdict."
+   "html": "Three things came out of it. Disclaimers became a component with variants, not a paragraph somebody remembers to paste in. Anything the AI writes carries a visible AI-generated flag asking the user to review it. And every AI surface writes forward, softly: <em>worth checking</em>, <em>you may have missed</em>, <em>tends to</em>. It suggests. It never delivers a verdict."
   },
   {
    "type": "p",
-   "html": "The disclaimer also sits inside the card it qualifies, not at the foot of the page. It qualifies that claim, at the moment the user reads it."
+   "html": "The disclaimer also sits inside the card it qualifies, so the caveat arrives at the moment the user reads the claim."
   },
   {
    "type": "figure",
@@ -257,10 +249,6 @@
     "So I broke it apart. The tax page now carries four figures and the one thing you should do next. VAT returns, MTD submissions and period detail each got their own page.",
     "It stopped trying to show everything and started answering one question: <em>what do I owe, and what do I do about it</em>. The rest is one deliberate click away."
    ]
-  },
-  {
-   "type": "p",
-   "html": "Showing more is not the same as being clearer."
   },
   {
    "type": "figure",
@@ -347,11 +335,11 @@
   },
   {
    "type": "h2",
-   "text": "Live, and not finished"
+   "text": "Live in beta"
   },
   {
    "type": "p",
-   "html": "Freelax is in production and taking sign-ups today. Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all work."
+   "html": "Freelax is live in beta and taking sign-ups. Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all work."
   },
   {
    "type": "figure",
@@ -366,7 +354,7 @@
   },
   {
    "type": "p",
-   "html": "MTD submission is built against HMRC's sandbox and waiting. It unlocks when we are recognised, and recognition needs the company formed first, which makes it the longest thread we are pulling."
+   "html": "MTD submission is built and tested against HMRC's sandbox, and is pending HMRC recognition, the step that lets software send real quarterly updates. It is the longest thread we are pulling."
   },
   {
    "type": "p",
@@ -377,29 +365,15 @@
    "rule": "blue",
    "label": "What this page does not claim",
    "paras": [
-    "Nothing here says Freelax is HMRC approved, because it is not, yet. In a product about tax, that felt like the only place to start."
+    "Nothing here says Freelax is HMRC recognised, because it is not, yet. In a product about tax, that felt like the only place to start."
    ]
   }
  ],
- "ending": {
-  "number": "02",
-  "heading": "See it live",
-  "text": "Don't take the case study's word for it. Go and use the product.",
-  "links": [
-   {
-    "label": "Launch app",
-    "href": "https://app.freelax.co.uk"
-   },
-   {
-    "label": "View repository",
-    "href": "https://github.com/Freelax1/Freelax"
-   }
-  ]
- },
+ "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Google Maps Route Pass",
-  "href": "/work/google-maps-route-pass"
+  "title": "Trust the listing before you enquire",
+  "href": "/work/property-finder"
  },
  "progressSegments": 10
 }

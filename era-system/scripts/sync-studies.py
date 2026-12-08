@@ -16,8 +16,7 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = open(os.path.join(ROOT, 'scripts', 'lib', 'extract-study.js')).read()
-SLUGS = {'freelax': 'freelax', 'sanad': 'sanad', 'wio': 'wio', 'almosafer-audit': 'almosafer', 'google-maps-route-pass': 'google-maps',
-         'omni-cast-ai': 'omnicast', 'instagram-local': 'instagram'}
+SLUGS = {'freelax': 'freelax', 'sanad': 'sanad', 'wio': 'wio', 'almosafer-audit': 'almosafer', 'google-maps-route-pass': 'google-maps'}
 
 def sc(t):
     return t[:1].upper() + t[1:].lower() if t and t.upper() == t and re.search('[A-Z]', t) else t
@@ -27,7 +26,15 @@ def real_src(s):
         return urllib.parse.unquote(urllib.parse.parse_qs(urllib.parse.urlparse(s).query)['url'][0])
     return s
 
+def table_to_list(b):
+    # The eras have no table component yet (BLOCK_TYPES in eras/_shared/study.mjs). Until each era draws
+    # its own, a table reaches them as a list: "first cell: header 2 — cell 2; header 3 — cell 3".
+    hd = b['head']
+    items = [f"<strong>{r[0]}</strong>: " + '; '.join(f"{hd[i][:1].lower() + hd[i][1:]}, {c}" for i, c in enumerate(r) if i) for r in b['rows']]
+    return {'type': 'ul', 'items': items}
+
 def convert(slug, pid, d):
+    d['blocks'] = [table_to_list(b) if b['type'] == 'table' else b for b in d['blocks']]
     h = d['head']; h['label'] = sc(h['label'])
     for b in d['blocks']:
         if b['type'] == 'short': b['tab'] = sc(b['tab']); b['note'] = sc(b['note']); [r.update(k=sc(r['k'])) for r in b['rows']]

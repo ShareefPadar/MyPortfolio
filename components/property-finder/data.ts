@@ -88,7 +88,7 @@ export function agencyName(id: AgentId, lang: Lang): string {
 const SEED: Listing[] = [
   {
     id: "pf-2041",
-    ref: "PF-2041",
+    ref: "LC-2041",
     owner: "lina",
     agentId: "lina",
     community: "business-bay",
@@ -118,7 +118,7 @@ const SEED: Listing[] = [
   },
   {
     id: "pf-1882",
-    ref: "PF-1882",
+    ref: "LC-1882",
     owner: "lina",
     agentId: "lina",
     community: "jvc",
@@ -147,7 +147,7 @@ const SEED: Listing[] = [
   },
   {
     id: "pf-3310",
-    ref: "PF-3310",
+    ref: "LC-3310",
     owner: "lina",
     agentId: "lina",
     community: "downtown",
@@ -176,7 +176,7 @@ const SEED: Listing[] = [
   },
   {
     id: "pf-2744",
-    ref: "PF-2744",
+    ref: "LC-2744",
     owner: "lina",
     agentId: "lina",
     community: "marina",
@@ -205,7 +205,7 @@ const SEED: Listing[] = [
   },
   {
     id: "pf-5128",
-    ref: "PF-5128",
+    ref: "LC-5128",
     owner: "other",
     agentId: "omar",
     community: "marina",
@@ -234,7 +234,7 @@ const SEED: Listing[] = [
   },
   {
     id: "pf-6004",
-    ref: "PF-6004",
+    ref: "LC-6004",
     owner: "other",
     agentId: "maya",
     community: "jvc",
@@ -263,7 +263,7 @@ const SEED: Listing[] = [
   },
   {
     id: "pf-4417",
-    ref: "PF-4417",
+    ref: "LC-4417",
     owner: "other",
     agentId: "maya",
     community: "downtown",
@@ -292,7 +292,7 @@ const SEED: Listing[] = [
   },
   {
     id: "pf-7099",
-    ref: "PF-7099",
+    ref: "LC-7099",
     owner: "other",
     agentId: "omar",
     community: "business-bay",

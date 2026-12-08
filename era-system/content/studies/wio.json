@@ -1,10 +1,10 @@
 {
- "_source": "https://www.shareefpadar.com/work/wio — extracted from the live DOM by scripts/sync-studies.py",
+ "_source": "https://www.shareefpadar.com/work/wio — extracted from the local build by scripts/sync-studies.py",
  "id": "wio",
  "slug": "wio",
  "url": "/work/wio",
- "pageTitle": "When the bank knows and the customer doesn't | Wio account holds | Shareef Padar",
- "description": "A communication layer for business accounts frozen mid-review, designed against Wio Bank's dated public complaints. Concept interface, real documented problem.",
+ "pageTitle": "When the bank knows and the customer doesn't | Business account holds | Shareef Padar",
+ "description": "A concept communication layer for business accounts frozen mid-review: stage, clock, honest slips and a scope that keeps the business trading. Designed against dated public reviews.",
  "ogImage": "https://www.shareefpadar.com/assets/work/mizan-thumb.png",
  "head": {
   "number": "01",
@@ -24,26 +24,22 @@
     "v": "Product Designer & Builder"
    }
   ],
-  "lead": "A business account was frozen for an ownership change. Every document went in that day. A month later the account was still frozen, the POS couldn't settle, and support said \"please wait another 24 hours\" on every call for four weeks. The bank knew exactly what stage the review was at. The customer never did. I designed the communication layer that gap leaves missing.",
-  "outcome": {
-   "label": "What shipped",
-   "text": "A working prototype for the wait itself, not the decision. Built against dated public complaints, and constrained by what compliance genuinely cannot disclose."
-  },
+  "lead": "A working prototype for the wait itself: a stage tracker, a running clock, an admitted miss, a one-time request and a published access scope. Built against dated public complaints and constrained by what compliance cannot disclose.",
   "statement": "Several of the causes here cannot be designed away: mandatory holds, external registry timelines, reasons the bank is not allowed to give. What can be designed is what the customer is told while they wait."
  },
  "blocks": [
   {
    "type": "short",
    "tab": "The hold",
-   "note": "9 min read",
+   "note": "",
    "rows": [
     {
      "k": "The reviews",
      "v": "Business accounts get frozen for compliance reviews with no stage, no clock, and a rolling promise of another 24 hours, while the linked POS stops settling."
     },
     {
-     "k": "Six screens",
-     "v": "Designed and built six screens for the wait itself: a stage tracker, a running clock, a proactive admission when the estimate slips, and a scoped restriction that keeps the business trading."
+     "k": "What I built",
+     "v": "A working prototype of the hold: a stage tracker with a running day count, a dated activity log, an admission when the estimate slips, a single clear request when the customer is the blocker, and a published access scope with a way to move POS settlement."
     },
     {
      "k": "What I couldn't touch",
@@ -53,18 +49,10 @@
   },
   {
    "type": "callout",
-   "rule": "lime",
-   "label": "",
-   "paras": [
-    "Wio is one of the UAE's fastest-growing digital banks and has genuine advocates. Its onboarding and app are widely praised, and it publishes strong satisfaction scores. This study isn't a verdict on the bank. It looks at one specific flow that its own public reviews show repeatedly failing, and asks what design could do about it inside constraints that no interface can remove: mandatory compliance holds, external registry timelines, review reasons the bank legally cannot disclose. The rest of this case study is what's left once you accept that."
-   ]
-  },
-  {
-   "type": "callout",
    "rule": "blue",
    "label": "What's real, what's mine",
    "paras": [
-    "The problem documented here is real and drawn from Wio Bank's public customer reviews, dated through mid-2026. The interface shown throughout, including the Wio name and marks on it, is my own concept for how this could work. It is not Wio's product, does not replicate their UI, and is not affiliated with or endorsed by Wio. The Wio name and any marks appearing on these screens are used only to identify and discuss the real bank this study is about."
+    "The complaints are real and public, and cited below. The bank in the prototype, Harbor, is invented, and so are its screens, the case and its dates. Nothing here is affiliated with or endorsed by any bank."
    ]
   },
   {
@@ -76,7 +64,7 @@
   },
   {
    "type": "p",
-   "html": "Unlike my previous case study, I didn't invent this problem. I found it in Wio Bank's own public reviews, then designed against what customers actually reported."
+   "html": "I didn't invent this problem. I found it in public reviews of Wio, a UAE digital bank, then designed against what customers actually reported. Wio has genuine advocates and its onboarding and app are widely praised, so this isn't a verdict on the bank. It looks at one flow its reviews show going wrong more than once."
   },
   {
    "type": "p",
@@ -86,11 +74,11 @@
    "type": "quote",
    "html": "\"Our business account has been frozen since 17 February 2026 due to an ownership change request. We submitted all required documents on the same day... We were clearly told the process would take a maximum of 10 working days... Today is 16 March 2026... we have called customer support every 2–3 days, and each time we receive the same response: 'Please wait another 24 hours.'... Our business operations are being seriously affected because this account is linked with our POS system.\"",
    "rule": "lime",
-   "cite": "Trustpilot review of wio.io, March 2026"
+   "cite": "<a href=\"https://www.trustpilot.com/review/wio.io\">Trustpilot review of wio.io</a>, March 2026"
   },
   {
    "type": "p",
-   "html": "It isn't isolated. A second review, from a company whose director change went in at the beginning of March, reports the same shape independently:"
+   "html": "A second review, from a company whose director change went in at the beginning of March, reports the same shape independently:"
   },
   {
    "type": "quote",
@@ -100,7 +88,7 @@
   },
   {
    "type": "p",
-   "html": "That last line is the one that shaped the final decision below. The freeze didn't just delay a verdict, it stopped the business from moving its own money. An independent 2026 review roundup describes the pattern as going beyond occasional bad luck: business accounts frozen for weeks despite submitted documentation, incoming transfers rejected without clear explanation, and agents giving contradictory information."
+   "html": "That last line shaped my final decision. The freeze delayed a verdict, and it also stopped the business from moving its own money."
   },
   {
    "type": "p",
@@ -119,7 +107,7 @@
   },
   {
    "type": "p",
-   "html": "Sources: <a href=\"https://www.trustpilot.com/review/wio.io\">Trustpilot, wio.io</a> · <a href=\"https://masarif.ae/banks/wio-bank/reviews\">aggregated reviews</a> · <a href=\"https://moneysaverworld.com/wio-review/\">independent roundup</a>. These reviews are dated, so this study is a snapshot of what they documented through mid-2026, not a claim about the bank's service today."
+   "html": "Sources: <a href=\"https://www.trustpilot.com/review/wio.io\">Trustpilot, wio.io</a> · <a href=\"https://masarif.ae/banks/wio-bank/reviews\">aggregated reviews</a>. These reviews are dated, so this study is a snapshot of what they documented through mid-2026. It makes no claim about the bank's service today."
   },
   {
    "type": "hr"
@@ -130,7 +118,7 @@
   },
   {
    "type": "p",
-   "html": "The freeze itself is frequently mandatory. Compliance rules can also prohibit the bank from explaining why a review is happening. So this is not a \"make it faster\" problem, and pretending it is would be dishonest."
+   "html": "The freeze itself is frequently mandatory. Compliance rules can also prohibit a bank from explaining why a review is happening. So making it faster was never the brief, and pretending otherwise would be dishonest."
   },
   {
    "type": "quote",
@@ -139,186 +127,122 @@
   },
   {
    "type": "p",
-   "html": "I could not lift the freeze, and sometimes I could not publish the reason. The six screens only change what the customer is told while they wait: the stage, a running clock, an admission when the estimate slips, and what the business can still do."
+   "html": "I could not lift the freeze, and sometimes I could not publish the reason. The design only changes what the customer is told while they wait: the stage, a running clock, an admission when the estimate slips, and what the business can still do."
   },
   {
    "type": "p",
-   "html": "<strong>Who I designed for:</strong> an SME owner or finance lead whose business is operationally down. Payroll, suppliers, and POS are all affected. This is not inconvenience, it's existential. They call every two days because there is nothing else they can do. I designed for someone in crisis, not someone browsing."
+   "html": "<strong>Who I designed for:</strong> an SME owner or finance lead whose business is operationally down. Payroll, suppliers and POS are all affected. They call every two days because there is nothing else they can do."
   },
   {
    "type": "p",
-   "html": "<strong>Scope:</strong> the hold communication experience only, six screens. Out of scope: the compliance decision itself, back-office review tooling, and account opening, which my previous case study covers."
+   "html": "Marketplaces face the same moment when they hold a seller's payout for review. Swap \"account\" for \"payout\" and the stage, the clock and the published scope carry over unchanged."
+  },
+  {
+   "type": "p",
+   "html": "<strong>Scope:</strong> the hold communication experience only. Out of scope: the compliance decision itself, back-office review tooling, and account opening."
   },
   {
    "type": "hr"
   },
   {
    "type": "h2",
-   "text": "Seven decisions for the wait"
+   "text": "Five decisions for the wait"
   },
   {
    "type": "p",
-   "html": "Each decision is problem, constraint, the options I weighed, and the choice, with the rejected option kept visible."
+   "html": "Each decision is the problem, the constraint, the options I weighed, and what I chose."
   },
   {
    "type": "h3",
-   "text": "1. Show the stage even when you can't show the reason"
+   "text": "1. Show the stage and the clock, even when you can't show the reason"
   },
   {
    "type": "p",
-   "html": "Customers have no idea whether their case is moving or forgotten, and compliance rules often prohibit disclosing why a review is running. The options were to say nothing until there's a decision, or to expose the stage and owner of the review without the reason."
+   "html": "Customers can't tell whether their case is moving or forgotten, and compliance rules often prohibit saying why a review is running. \"Wait another 24 hours,\" repeated indefinitely, destroys trust faster than bad news, but the bank can't always predict the end date either."
   },
   {
    "type": "p",
-   "html": "I exposed stage and owner. \"We can't discuss it\" gets heard as \"nobody is working on it.\" Knowing a case sits with external registry verification is meaningful even when the reason stays confidential, and unlike the reason, it's disclosable."
+   "html": "I weighed saying nothing until there's a decision against exposing what is disclosable: the stage, who holds it, and elapsed working days against the stated maximum. I chose to expose them. \"We can't discuss it\" gets heard as \"nobody is working on it.\" Knowing the case sits with external registry verification means something even when the reason stays confidential. And \"Working day 6 of up to 10\" stays true tomorrow, which a rolling 24-hour promise never does."
   },
   {
    "type": "figure",
    "images": [
     {
      "src": "/assets/work/mizan-tracker.png",
-     "alt": "Concept UI designed by me. Not Wio's product and not a replica of their interface. A four-stage review tracker showing the current stage, who owns it, and when it last moved"
+     "alt": "A four-stage review tracker showing the current stage, who owns it, and when it started"
     }
    ],
-   "caption": "The four-stage tracker: current stage, who holds it, and when it last moved.",
+   "caption": "The four-stage tracker: current stage, who holds it, and when it started.",
    "zoom": true
-  },
-  {
-   "type": "h3",
-   "text": "2. Replace reassurance with a running clock"
-  },
-  {
-   "type": "p",
-   "html": "\"Wait another 24 hours,\" repeated indefinitely, destroys trust faster than bad news. But the bank genuinely can't always predict the end date. So: keep giving a rolling 24-hour promise, or show elapsed working days against the stated maximum, updated daily."
-  },
-  {
-   "type": "p",
-   "html": "I chose the running clock. A promise that breaks daily is worse than an honest number that's merely uncomfortable. \"Working day 6 of up to 10\" can't be contradicted by tomorrow."
   },
   {
    "type": "figure",
    "images": [
     {
      "src": "/assets/work/mizan-clock.png",
-     "alt": "Concept UI designed by me. Not Wio's product and not a replica of their interface. A persistent strip showing elapsed working days against the stated maximum"
+     "alt": "A persistent strip reading Working day 6 of up to 10"
     }
    ],
-   "caption": "The day counter is persistent and appears on every screen.",
+   "caption": "The day counter sits at the top of every screen.",
    "zoom": true
   },
   {
    "type": "h3",
-   "text": "3. Admit the estimate slipped, before the customer notices"
+   "text": "2. Answer \"has anything changed?\" without a phone call"
   },
   {
    "type": "p",
-   "html": "The promised maximum passes and nobody acknowledges it, so the customer discovers it themselves and escalates angry. External verification delays are outside the bank's control, but the silence isn't. The options were to stay quiet and hope it resolves, or to proactively flag the breach with a revised estimate and a named accountable officer."
+   "html": "The real question behind every support call is whether anything is different from yesterday. A static stage can't answer that, and most days there genuinely is no news. The options were a current-status page only, or a dated activity log that also records the days when nothing moved."
   },
   {
    "type": "p",
-   "html": "I chose proactive admission. Silence converts a process delay into a trust failure. Naming the officer and the escalation date converts \"nobody cares\" into \"a specific person owns this.\""
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/mizan-slipped.png",
-     "alt": "Concept UI designed by me. Not Wio's product and not a replica of their interface. An alert showing the passed estimate, a revised range, a named accountable officer, and an escalation date"
-    }
-   ],
-   "caption": "The slipped state: passed estimate acknowledged, revised range, named officer, escalation date.",
-   "zoom": true
+   "html": "I chose the log. An unchanged status page is ambiguous, because the customer can't tell whether it's stale or accurate. A dated \"No change, still with the registry\" entry settles it, and the footer says plainly that a call to support will show the same information as the page."
   },
   {
    "type": "h3",
-   "text": "4. Never let the status flatter itself"
+   "text": "3. Say the estimate slipped before the customer notices, and correct what was said before"
   },
   {
    "type": "p",
-   "html": "A tracker that says \"in progress with our compliance team\" while the bank is actually waiting on the customer is a lie, and it's the same dishonesty this case study exists to criticise. The blocked state is less comfortable to display than a neutral \"in progress,\" which is exactly why the first build defaulted to the comfortable one."
+   "html": "In the reviews, the promised maximum passes and nobody acknowledges it. The customer finds out on their own and escalates angry. By then they've also been told \"within 24 hours\" more than once, so any new estimate gets discounted. External verification delays are outside the bank's control, which is exactly when the communication has to carry the load."
   },
   {
    "type": "p",
-   "html": "I chose the explicit pause. A status that always looks fine is worthless. The paused state also tells the customer their clock isn't ticking down while they're the holdup, which removes the panic without hiding the fact."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/mizan-paused.png",
-     "alt": "Concept UI designed by me. Not Wio's product and not a replica of their interface. A paused state reading 'waiting on documents from you, not from us', with the estimate showing as paused"
-    }
-   ],
-   "caption": "The paused state names the customer as the blocker and stops the clock.",
-   "zoom": true
+   "html": "The options were to stay quiet and give a better estimate from now on, or to flag the miss on the first day after it, with a revised range and a named owner, and list what support said before. I chose to flag it and list it. In the prototype, the case passes its 10-day estimate at the end of day 10. On day 11 the page says so, gives a revised range of 4 to 6 more working days, names the case owner and the date of the next update, and states that the earlier \"within 24 hours\" wasn't accurate. Support now sees the same stage as the customer. A new number only carries weight if the old ones are acknowledged."
   },
   {
    "type": "h3",
-   "text": "5. Answer \"has anything changed?\" without a phone call"
+   "text": "4. Name the blocker honestly, and ask only once"
   },
   {
    "type": "p",
-   "html": "The real question behind every support call is not \"what's the status\" but \"is it different from yesterday?\" A static stage can't answer that, and most days genuinely have no news. The options were a current-status page only, or a dated activity log that includes an explicit statement when nothing has changed."
+   "html": "A tracker that says \"in progress with our compliance team\" while the bank is actually waiting on the customer is misleading, and it's the kind of status this study exists to fix. The blocked state is less comfortable to display, which is why my first build defaulted to the neutral one. The reviews add a second problem: repeat requests for documents already sent."
   },
   {
    "type": "p",
-   "html": "I chose the log. An unchanged status page is ambiguous, because the customer can't tell whether it's stale or accurate. The log ends with the line that does the real work: if nothing new is listed, nothing has changed, and calling won't reveal more than this page shows."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/mizan-log.png",
-     "alt": "Concept UI designed by me. Not Wio's product and not a replica of their interface. A dated activity log with entries and a closing line explaining that calling will not reveal more than the page shows"
-    }
-   ],
-   "caption": "A dated log, including the days where the honest entry is that nothing moved.",
-   "zoom": true
+   "html": "I chose an explicit pause. The status names the customer as the blocker, shows that the clock stopped on the day the request went out, and asks for one thing. The request says it's the first time the bank has asked for it and why it's needed, and the same page confirms that everything sent on day one was accepted and doesn't need resending."
   },
   {
    "type": "h3",
-   "text": "6. Own the promises you already broke"
+   "text": "5. Keep the business trading"
   },
   {
    "type": "p",
-   "html": "By the time a customer is a month in, the damage isn't just the delay. They were told \"another 24 hours\" repeatedly and once promised same-day activation that never came, so every future statement is now discounted. Agents genuinely couldn't see the external stage, so they guessed, and you can't un-say it. The options were to move on and give a better estimate from now, or to list the previous promises, say plainly they were wrong, and explain why they were made."
+   "html": "Customers report POS systems linked to the frozen account, so a compliance review stops them taking payment. That's what turns a delay into a threat to the business. The account must stay restricted, but a total lockout is often more restrictive than the regulation requires."
   },
   {
    "type": "p",
-   "html": "I chose to list them. A new estimate from a source that has been wrong repeatedly carries no weight. Naming the broken promises is the only way to make the next number credible, and explaining why, that agents couldn't see the stage and now can, shows the cause was actually fixed."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/mizan-promises.png",
-     "alt": "Concept UI designed by me. Not Wio's product and not a replica of their interface. A block listing what the customer was previously told, stating plainly that it was wrong, and explaining why"
-    }
-   ],
-   "caption": "What we told you before, and why it was wrong. The hardest block to write, and the one that makes the next estimate credible.",
-   "zoom": true
-  },
-  {
-   "type": "h3",
-   "text": "7. Don't stop the business from trading"
-  },
-  {
-   "type": "p",
-   "html": "Customers report POS systems linked to the frozen account, so a compliance review stops them physically taking payment. That's what converts a delay into an existential event. The account itself must stay restricted, but total lockouts are often more restrictive than the regulation requires."
-  },
-  {
-   "type": "p",
-   "html": "I chose scoped restriction, published. The compliance requirement is about this account, not about the customer's ability to operate. So the concept keeps collecting card takings and holds them rather than rejecting them, which also means the customer's own customers never see a failed payment, and lets the business nominate an alternative settlement account for the duration. It keeps viewing balances, exporting statements for their accountant, and receiving funds available, then publishes the exact scope of what's restricted, so they never discover a blocked action by hitting it."
+   "html": "I chose a scoped restriction, published up front. The requirement is about this account. The customer's ability to operate is a separate question. So card takings keep being collected and held rather than rejected, and the customer's own customers never see a failed payment. The business can nominate another account in its own name to receive POS settlement for the duration, and settlement switches back when the hold lifts. Balances, statements, exports for the accountant and incoming funds stay available, and the exact list of what's restricted is on screen from the first notice, so nobody discovers a blocked action by hitting it."
   },
   {
    "type": "figure",
    "images": [
     {
      "src": "/assets/work/wio-access.png",
-     "alt": "Concept UI designed by me. Not Wio's product and not a replica of their interface. A published checklist of what stays available during a hold (balances, statements, incoming transfers, team access) against what's restricted: outgoing transfers, card spending, POS settlement, closing the account"
+     "alt": "A published checklist of what stays available during a hold (balances, statements, incoming transfers, team access) against what's restricted: outgoing transfers, card spending, POS settlement, closing the account"
     }
    ],
-   "caption": "The access scope, published up front, so nobody discovers it one blocked action at a time.",
+   "caption": "The access scope, published up front.",
    "zoom": true
   },
   {
@@ -326,19 +250,15 @@
   },
   {
    "type": "h2",
-   "text": "Two principles"
+   "text": "What held it together"
   },
   {
    "type": "p",
-   "html": "<strong>Honest beats comfortable.</strong> Every screen prefers an uncomfortable fact over a comfortable ambiguity: a running clock over a rolling promise, an admitted breach over silence, a named blocker over a neutral \"in progress.\""
+   "html": "Two rules settled most of the close calls. When an uncomfortable fact and a comfortable ambiguity competed for the same space, the fact won: a running clock over a rolling promise, an admitted miss over silence, a named blocker over a neutral \"in progress\". And the weeks before the decision got as much design attention as the decision itself, because that's where the reviews say the damage happened."
   },
   {
    "type": "p",
-   "html": "<strong>Design the wait, not just the outcome.</strong> The decision was never the broken part. The weeks before it were."
-  },
-  {
-   "type": "p",
-   "html": "The prototype is React and custom CSS. An AI assistant helped on the boilerplate. The complaints are the public reviews linked above. The screens are my concept."
+   "html": "I built the prototype with AI coding tools; the research, decisions and every line of copy are mine."
   },
   {
    "type": "hr"
@@ -349,7 +269,7 @@
   },
   {
    "type": "p",
-   "html": "This is a concept, so I have design intent, not proof. If I took it further I'd test three things: whether the activity log measurably reduces inbound support calls during a hold, whether the paused state reduces perceived unfairness when the customer is the blocker, and whether publishing the access scope reduces account closures during long reviews. Those are the hypotheses the design is built to test."
+   "html": "This is a concept with no users behind it yet. If I took it further I'd test three things: whether the activity log cuts inbound support calls during a hold, whether the paused state feels fairer when the customer is the blocker, and whether a published access scope reduces account closures during long reviews."
   },
   {
    "type": "hr"
@@ -359,22 +279,18 @@
    "text": "Try the whole flow yourself"
   },
   {
-   "type": "callout",
-   "rule": "blue",
-   "label": "What's real, what's mine",
-   "paras": [
-    "Reminder: the problem is real, drawn from Wio Bank's dated public reviews. The interface below, including the Wio name and marks on it, is my own concept. It is not Wio's product, not a replica of their UI, and not affiliated with or endorsed by Wio. Use the simulate bar at the bottom to move between working day 6, the slipped state, waiting on you, and resolution."
-   ]
+   "type": "p",
+   "html": "The prototype opens on working day 6. The switcher at the top moves the case between on track, waiting on you, past the estimate, and resolved. From \"What happened\" you can nominate a settlement account."
   },
   {
    "type": "prototype",
    "label": "Live prototype · click through the real flow",
-   "url": "wio.com/business/hold",
-   "caption": "The actual working prototype, not a video. The simulate bar at the bottom moves the case between states: on track, slipped past the estimate, paused waiting on you, and resolved."
+   "url": "harbor.example/business/hold",
+   "caption": "The working prototype. Harbor is an invented bank, and the case, people, dates and amounts are illustrative."
   },
   {
    "type": "quote",
-   "html": "The bank knew the stage the whole time. Everything the customer needed already existed internally and never reached the screen.",
+   "html": "A review always has a stage, an owner and a clock, even when nobody tells the customer what they are. This design puts them on the screen.",
    "rule": "lime"
   }
  ],

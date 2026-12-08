@@ -1,3 +1,4 @@
+import Link from "next/link";
 import PixelPortrait from "@/components/px/PixelPortrait";
 import Button from "@/components/px/Button";
 import Typewriter from "@/components/px/Typewriter";
@@ -28,20 +29,20 @@ const Hero = () => (
       <div className="grid items-center gap-32 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="mb-16 font-mono text-[11px] tracking-[0.02em] text-mute">
-            Shareef Padar · Dubai
+            Shareef Padar · Senior Product Designer · Dubai
           </p>
 
           <h1 className="mb-24">
             <Typewriter
-              text="SENIOR PRODUCT DESIGNER WHO SHIPS."
+              text="MARKETPLACE DESIGNER WHO SHIPS."
               as="span"
               className="block font-pix text-[24px] font-bold leading-[1.75] tracking-[0.01em] text-ink md:text-[38px]"
             />
           </h1>
 
           <p className="mb-32 max-w-lead font-sans text-[17px] leading-[1.65] text-ink md:text-[19px]">
-            Marketplace and transactional B2B: booking, payments, billing, dashboards. I ship
-            working prototypes, not screenshots.
+            I design two-sided products: how buyers and sellers find each other, trust each
+            other, book and pay. I ship working prototypes, not screenshots.
           </p>
 
           <div className="flex flex-wrap items-center gap-16">
@@ -58,6 +59,15 @@ const Hero = () => (
               RÉSUMÉ
             </Button>
           </div>
+
+          {/* The book is the main marketplace credential, so it gets one quiet
+              line under the CTAs rather than a third button competing with
+              them. Geist, because it reads as a sentence. */}
+          <p className="mt-24 font-sans text-[14px] leading-[1.6] text-ink">
+            <Link href="/playbook" className="prose-link">
+              Author of The Marketplace UX Playbook
+            </Link>
+          </p>
         </div>
 
         {/* Portrait sits right on desktop; below 900px it would crowd the

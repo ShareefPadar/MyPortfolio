@@ -1,8 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import PixelIcon from "@/components/px/PixelIcon";
+import { hintSwitcher, markIntroSeen, reducedMotion, useEraIntro, type EraIntroText } from "@/components/px/useEraIntro";
 
 /**
  * The time machine's year switcher, 1995 edition: a sprite pill floating in
@@ -15,6 +16,10 @@ import PixelIcon from "@/components/px/PixelIcon";
  *
  * Keys (same as every era): opens straight onto the current year from the
  * keyboard, ↑↓ ←→ Home End move between years, Esc and outside clicks close.
+ *
+ * First visit: the menu opens by itself, wider, with a line about the time
+ * machine and each year's design name, then shrinks back into the pill in six
+ * stepped frames (useEraIntro).
  */
 
 export type EraItem = { id: string; year: string; name: string };
@@ -63,7 +68,7 @@ function useShake(menu: React.RefObject<HTMLDivElement | null>) {
   return mode;
 }
 
-export default function EraSwitch({ label, items, shake }: { label: string; items: EraItem[]; shake: Shake }) {
+export default function EraSwitch({ label, items, shake, intro }: { label: string; items: EraItem[]; shake: Shake; intro: EraIntroText }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
@@ -72,6 +77,31 @@ export default function EraSwitch({ label, items, shake }: { label: string; item
   const menu = useRef<HTMLDivElement>(null);
   const shakeMode = useShake(menu);
   const current = items.find((e) => e.id === "1995") ?? items[0];
+  const { state: introState, fold, end, pauseProps } = useEraIntro(root);
+  const introOn = introState !== "off";
+
+  // first visit: open by itself
+  useEffect(() => { if (introState === "open") setOpen(true); }, [introState]);
+
+  // folding: the menu shrinks into the pill in six stepped frames, then the pill blinks
+  useLayoutEffect(() => {
+    if (introState !== "folding") return;
+    const box = menu.current;
+    const pill = btn.current;
+    const finish = () => { end(); setOpen(false); hintSwitcher(root.current); };
+    if (!box || !pill || reducedMotion()) { finish(); return; }
+    const a = box.getBoundingClientRect();
+    const b = pill.getBoundingClientRect();
+    const dx = Math.round(b.left + b.width / 2 - (a.left + a.width / 2));
+    const dy = Math.round(b.top + b.height / 2 - (a.top + a.height / 2));
+    const s = Math.max(0.08, Math.min(b.width / a.width, b.height / a.height));
+    const anim = box.animate(
+      [{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${s})` }],
+      { duration: 360, easing: "steps(6, end)", fill: "forwards" },
+    );
+    // clear the frozen last frame only once the menu has hidden, or it flashes back full size for a frame
+    anim.onfinish = () => { finish(); requestAnimationFrame(() => anim.cancel()); };
+  }, [introState, end]);
 
   // keyboard opens onto the current year
   useEffect(() => {
@@ -82,10 +112,10 @@ export default function EraSwitch({ label, items, shake }: { label: string; item
   // outside clicks close
   useEffect(() => {
     if (!open) return;
-    const down = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) setOpen(false); };
+    const down = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) (introState === "open" ? fold() : setOpen(false)); };
     document.addEventListener("pointerdown", down);
     return () => document.removeEventListener("pointerdown", down);
-  }, [open]);
+  }, [open, introState, fold]);
 
   // closing the menu on navigation within the 1995 app
   useEffect(() => setOpen(false), [pathname]);
@@ -111,7 +141,13 @@ export default function EraSwitch({ label, items, shake }: { label: string; item
       className="eraswitch fixed right-16 bottom-[calc(16px+env(safe-area-inset-bottom,0px))] z-[66] xl:hidden"
       data-open={open}
       onKeyDown={onKey}
-      onBlur={(e) => { if (open && !root.current?.contains(e.relatedTarget as Node)) setOpen(false); }}
+      onBlur={(e) => {
+        pauseProps.onBlur();
+        if (open && !root.current?.contains(e.relatedTarget as Node)) (introState === "open" ? fold() : setOpen(false));
+      }}
+      onFocus={pauseProps.onFocus}
+      onPointerEnter={pauseProps.onPointerEnter}
+      onPointerLeave={pauseProps.onPointerLeave}
     >
       <span className="focusable">
         <button
@@ -119,7 +155,7 @@ export default function EraSwitch({ label, items, shake }: { label: string; item
           type="button"
           aria-expanded={open}
           aria-controls="eramenu"
-          onClick={(e) => { viaKeys.current = e.detail === 0; setOpen((v) => !v); }}
+          onClick={(e) => { if (introState === "open") { fold(); return; } viaKeys.current = e.detail === 0; setOpen((v) => !v); }}
           className="sp sp-neutral-3 sp-s3 erabtn inline-flex min-h-[36px] items-center gap-[6px] px-[10px] font-pix text-[12px] leading-none text-ink"
         >
           <span className="sr-only">{label}: </span>
@@ -127,8 +163,22 @@ export default function EraSwitch({ label, items, shake }: { label: string; item
           <PixelIcon name="chevron" size={8} />
         </button>
       </span>
-      <div id="eramenu" ref={menu} className="eramenu" hidden={!open}>
-        <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.08em] text-mute" aria-hidden="true">{label}</p>
+      <div id="eramenu" ref={menu} className="eramenu" hidden={!open} data-intro={introOn || undefined}>
+        {introOn ? (
+          <div className="mb-12">
+            <div className="mb-8 flex items-start justify-between gap-12">
+              <p className="font-sans text-[16px] font-semibold leading-[1.3] text-ink">{intro.title}</p>
+              <span className="focusable shrink-0">
+                <button type="button" onClick={fold} aria-label={intro.close} className="sp sp-neutral-3 sp-s3 grid h-[28px] w-[28px] place-items-center text-ink">
+                  <PixelIcon name="close" size={8} />
+                </button>
+              </span>
+            </div>
+            <p className="font-sans text-[14px] leading-[1.5] text-ink">{intro.body}</p>
+          </div>
+        ) : (
+          <p className="mb-8 font-mono text-[11px] uppercase tracking-[0.08em] text-mute" aria-hidden="true">{label}</p>
+        )}
         <ul className="grid gap-8">
           {items.map((e) => {
             const here = e.id === current.id;
@@ -139,16 +189,22 @@ export default function EraSwitch({ label, items, shake }: { label: string; item
                     data-era={e.id}
                     href={`${pathname}?era=${e.id}`}
                     aria-current={here ? "true" : undefined}
-                    onClick={() => pick(e.id)}
-                    className={`sp sp-neutral-3 sp-s3 ${here ? "sp-sunk" : ""} flex min-h-[40px] w-full items-center justify-center px-12 py-8 text-ink`}
+                    onClick={() => { if (introOn) markIntroSeen(); pick(e.id); }}
+                    className={`sp sp-neutral-3 sp-s3 ${here ? "sp-sunk" : ""} flex min-h-[40px] w-full items-center px-12 py-8 text-ink ${introOn ? "justify-between gap-12" : "justify-center"}`}
                   >
                     <b className="font-pix text-[13px] font-normal">{e.year}</b>
+                    {introOn && <span className="font-mono text-[11px] leading-none text-mute">{e.name}</span>}
                   </a>
                 </span>
               </li>
             );
           })}
         </ul>
+        {introOn && (
+          <button type="button" onClick={fold} className="mt-12 font-mono text-[11px] uppercase tracking-[0.08em] text-ink underline underline-offset-4">
+            {intro.stay} {current.year}
+          </button>
+        )}
         {shakeMode === "on" && (
           <p className="mt-8 font-mono text-[11px] leading-[1.5] text-mute">{shake.hint}</p>
         )}

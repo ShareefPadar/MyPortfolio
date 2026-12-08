@@ -14,7 +14,7 @@ export default function render(args) {
   const work = c.selectedWork.items.map(w => `
       <a class="work" href="${esc(w.href)}">
         <div class="shotwell"><img src="${assetBase}${esc(w.image)}" alt="" loading="lazy"></div>
-        <p class="kicker">${esc(w.status)}</p>
+        <p class="kicker">${esc(w.domain)} · ${esc(w.status)}</p>
         <h3>${esc(w.title)}</h3>
         <p class="meta">${esc(w.meta)}</p>
         <p class="sum">${esc(w.summary)}</p>

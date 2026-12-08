@@ -530,8 +530,12 @@ export default function PixelGuide() {
     /* Unprompted interruption on a timer. This is the Clippy behaviour proper:
        he does not wait to be asked, and he does not wait for you to do
        anything. Skipped only while he is already mid-sentence or hidden. */
+    /* The first-visit time-machine intro (EraIntro) speaks first: while
+       html[data-era-intro] is set he neither appears nor talks. */
+    const introOpen = () => document.documentElement.hasAttribute("data-era-intro");
+
     const nag = setInterval(() => {
-      if (talking.current || hidden.current) return;
+      if (talking.current || hidden.current || introOpen()) return;
       setLive(true);
       openBubble(pick(NAGS));
     }, NAG_MS);
@@ -546,6 +550,7 @@ export default function PixelGuide() {
        actually means, and it behaves the same for a small block and a tall
        one. */
     const resolveActive = () => {
+      if (introOpen()) return;
       const mid = window.innerHeight / 2;
       let best: Element | null = null;
       let bestDist = Infinity;

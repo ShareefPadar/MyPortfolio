@@ -1,5 +1,6 @@
 "use client";
 
+import { useState } from "react";
 import { AGENTS, buildingName, communityName } from "./data";
 import { enquiryMessage } from "./copy";
 import { formatNumber, listedDate } from "./format";
@@ -76,7 +77,7 @@ export default function Sheets() {
         </header>
         <div className="pf-dialog-body">
           {sheet.kind === "trust" && <TrustBody listing={listing} badge={sheet.badge} />}
-          {sheet.kind === "enquire" && <EnquireBody listing={listing} channel={sheet.channel} />}
+          {sheet.kind === "enquire" && <EnquireBody key={listing.id} listing={listing} channel={sheet.channel} />}
           {sheet.kind === "report" && <ReportBody listing={listing} />}
           {sheet.kind === "flag" && <FlagBody listing={listing} />}
           {sheet.kind === "floor" && (
@@ -153,6 +154,7 @@ function EnquireBody({ listing, channel }: { listing: Listing; channel: "whatsap
   const { t, lang, sheetStep, timing, budget } = pf;
   const price = formatNumber(listing.price);
   const saved = listing.enquiry;
+  const [nextDay, setNextDay] = useState(listing.contact != null);
   const message =
     sheetStep === "sent" && saved
       ? enquiryMessage({
@@ -223,7 +225,16 @@ function EnquireBody({ listing, channel }: { listing: Listing; channel: "whatsap
           <button type="button" className="pf-link" onClick={() => pf.setSheetStep("form")}>
             {t.editDetails}
           </button>
-          <div className="pf-check">
+          {!nextDay ? (
+            <div className="pf-later">
+              <p className="pf-hint">{t.laterLede}</p>
+              <button type="button" className="pf-btn pf-btn-ghost" onClick={() => setNextDay(true)}>
+                {t.laterSkip}
+              </button>
+            </div>
+          ) : (
+          <div className="pf-check pf-notif" role="status">
+            <p className="pf-notif-time">{t.laterStamp}</p>
             <h3 className="pf-h3">
               {lang === "ar" ? (
                 <>
@@ -266,6 +277,7 @@ function EnquireBody({ listing, channel }: { listing: Listing; channel: "whatsap
               </div>
             )}
           </div>
+          )}
         </>
       )}
     </>

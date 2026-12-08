@@ -227,7 +227,7 @@ function Chip({ label, onClear }: { label: string; onClear: () => void }) {
   );
 }
 
-function Card({ group, wide = false }: { group: Group; wide?: boolean }) {
+export function Card({ group, wide = false }: { group: Group; wide?: boolean }) {
   const pp = usePp();
   const { vendor, packages } = group;
   const saved = pp.saved.includes(vendor.id);

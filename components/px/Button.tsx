@@ -23,6 +23,8 @@ type Props = {
   icon?: IconName;
   href?: string;
   external?: boolean;
+  /** Plain <a download>: a file, not a place, so never routed through Link. */
+  download?: boolean;
   onDark?: boolean;
   type?: "button" | "submit";
   className?: string;
@@ -66,6 +68,7 @@ const Button = ({
   icon,
   href,
   external = false,
+  download = false,
   onDark = false,
   type = "button",
   className = "",
@@ -99,7 +102,11 @@ const Button = ({
       : { href };
     return (
       <span className="focusable">
-        {external ? (
+        {download ? (
+          <a href={href} download className={cls}>
+            {inner}
+          </a>
+        ) : external ? (
           <a {...linkProps} className={cls}>
             {inner}
           </a>

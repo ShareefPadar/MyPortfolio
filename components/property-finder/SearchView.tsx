@@ -16,13 +16,6 @@ import type { Community, Listing } from "./types";
 
 const WEEK = 24 * 7;
 
-const MARKET: Record<Community, number> = {
-  jvc: 14365,
-  "business-bay": 8416,
-  downtown: 6969,
-  marina: 5631,
-};
-
 const CHIP_ORDER: Community[] = ["jvc", "business-bay", "downtown", "marina"];
 
 function Price({ amount }: { amount: number }) {
@@ -59,9 +52,9 @@ export default function SearchView() {
   const inCommunity = base.filter((listing) => community === "all" || listing.community === community);
   const spotlight = inCommunity.filter((listing) => listing.placement === "spotlight").sort(bySort(sort));
   const organic = inCommunity.filter((listing) => listing.placement === "organic").sort(bySort(sort));
-  const untouched = !query && !verifiedOnly && !confirmedWeek && !superOnly && community === "all";
   const title = community === "all" ? (ar ? "شقق للإيجار في دبي" : "Apartments & Flats for rent in Dubai") : t.rentIn(communityName(community, lang));
-  const countText = untouched ? (ar ? "91,969 عقاراً" : "91,969 properties") : homesLabel(inCommunity.length, lang);
+  const countText = homesLabel(inCommunity.length, lang);
+  const sampleSize = listings.length;
 
   return (
     <div>
@@ -74,6 +67,7 @@ export default function SearchView() {
               {countText}
             </span>
           </h1>
+          <p className="pf-sample">{t.sampleNote(sampleSize)}</p>
           <div className="pf-searchbox">
             <span className="pf-loc-chip">
               {ar ? "دبي" : "Dubai"}
@@ -114,7 +108,7 @@ export default function SearchView() {
                   {t.sortPrice}
                 </button>
               </div>
-              <button type="button" className="pf-map">
+              <button type="button" className="pf-map" disabled title={t.notInConcept}>
                 {ar ? "الخريطة" : "Map"}
               </button>
             </div>
@@ -128,7 +122,7 @@ export default function SearchView() {
           return (
             <button key={id} type="button" className="pf-area" aria-pressed={community === id} onClick={() => pf.setCommunity(community === id ? "all" : id)}>
               {ar ? row.ar : row.en}
-              <bdi dir="ltr">{formatNumber(MARKET[id])}</bdi>
+              <bdi dir="ltr">{formatNumber(base.filter((listing) => listing.community === id).length)}</bdi>
             </button>
           );
         })}

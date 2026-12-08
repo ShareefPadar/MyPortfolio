@@ -1,30 +1,32 @@
 import BeforeAfter from "@/components/BeforeAfter";
 
-## The Philosophy: Evolution, Not Revolution
+## The approach: evolution, not revolution
 
-Almosafer has done the hard work of localising a complex global industry for the Middle East. But in travel tech, even small friction drops conversion.
+Almosafer is a major travel platform in the region, and it has done the hard work of localising a complex global industry for the Middle East. This was a short, self-initiated audit of two screens in its booking funnel. Everything below describes the product as I found it at the time of the audit. I looked again on 8 December 2026, logged out on desktop, and noted what has changed.
 
-This was a time-boxed UX audit, not a rebrand. Two constraints shaped every decision:
+Two constraints shaped every decision:
 
 **Brand integrity.** No changes to the brand guidelines, colour palette, or type. I wanted to show what layout logic alone can do.
 
-**Rapid iteration.** Focus on the high-impact, low-effort fixes: things a dev could ship quickly that still move the booking funnel.
+**Rapid iteration.** Focus on high-impact, low-effort fixes: things a dev could ship quickly that still move the booking funnel.
 
 ---
 
-## Issue 1. The Homepage: The Paradox of Choice
+## Issue 1. The homepage: every service asking for the first tap
 
-On the homepage, the primary services (Flights, Stays, Activities) show up **three times** in the top 40% of the screen: in the nav, the hero tabs, and the icon row below. Underneath, secondary services like "VIP Meet & Greet" and "Lounge Passes" sit at the same visual weight as the main actions.
+At the time of the audit, the primary services (Flights, Stays, Activities) appeared **three times** in the top 40% of the homepage: in the nav, the hero tabs, and the icon row below. Underneath, secondary services like "VIP Meet & Greet" and "Lounge Passes" sat at the same visual weight as the main actions.
 
-Hick's Law says decision time goes up with the number and complexity of choices. When everything carries equal weight, people stall before they even start searching.
+**Since then.** On 8 December 2026 the homepage had moved in the same direction as this proposal: Flights, Stays, Activities and Rides appeared once, as tabs above the search, and the icon row below held niche services such as eSIM, Theme Parks and Gift Cards, with a "More services" entry.
+
+On a marketplace, the homepage has one commercial job: get the visitor into a search, because a search is where supply gets matched to demand and the funnel starts. Every competing entry point above the fold takes attention away from that first step. Hick's Law points the same way, since more equal-weight options slow the first decision.
 
 ### One search, and a home for the niche services
 
-**Consolidate the funnels.** I removed the redundant service icons that just duplicated the hero tabs.
+**Consolidate the funnels.** I removed the redundant service icons that duplicated the hero tabs.
 
 **Categorise the rest.** Niche services moved under a "Travel Essentials" group, still discoverable, no longer fighting the primary search above the fold.
 
-The user's first job is to search. Everything else can wait.
+The visitor's first job is to search. Everything else can wait.
 
 <BeforeAfter
   before="/assets/work/almosafer-homepage-before.png"
@@ -35,20 +37,20 @@ The user's first job is to search. Everything else can wait.
 
 ---
 
-## Issue 2. Room Selection: Competing Calls to Action
+## Issue 2. Room selection: two buttons in the same red
 
-In the room selection flow, two buttons used the exact same high-saturation red: the floating "Show rooms" button and the "Select" button on each room card.
+At the time of the audit, two buttons in the room selection flow used the same high-saturation red: the floating "Show rooms" button and the "Select" button on each room card. On 8 December 2026, before choosing dates, a hotel page still gave every room the same solid red "See rooms" button; I did not re-check the dated room-selection view.
 
-When two different actions look equally important, the hierarchy breaks. People have to stop and read both to tell them apart instead of just reacting to the visual cue. That pause lands at the most critical moment in the funnel.
+On a travel marketplace, every room card is a supplier competing for one tap, so the hierarchy decides which offer wins. When a navigation button looks as important as the booking action, people have to stop and read both to tell them apart, and that pause lands at the moment closest to revenue.
 
 ### One primary action per room
 
-I applied the idea of primary versus secondary signifiers:
+I applied primary and secondary signifiers:
 
-- **Primary action.** "Select" stays solid red. This is the happy path, the tap that leads to revenue.
+- **Primary action.** "Select" stays solid red. This is the happy path, the tap that leads to a booking.
 - **Secondary action.** "Show rooms" becomes a ghost button.
 
-Now the eye goes straight to "Select." "Show rooms" still works as navigation without competing for attention at the wrong time.
+The eye now goes straight to "Select" on each card, and "Show rooms" still works as navigation.
 
 <BeforeAfter
   before="/assets/work/almosafer-room-before-detail.png"
@@ -61,8 +63,15 @@ Now the eye goes straight to "Select." "Show rooms" still works as navigation wi
 
 ---
 
-## What This Audit Taught Me
+## How I'd validate it
 
-UX isn't always a full overhaul. A lot of the real business impact comes from refining what's already there, making the journey clearer without disturbing the brand people already trust.
+This was an outside-in audit, so I have no data on how either change would perform. If I were on the team, I would test before shipping:
 
-Both fixes lived entirely inside Almosafer's existing design system. No new components, no brand risk. Just cleaner information architecture and a sharper hierarchy at two high-stakes moments in the flow. Layout only, inside the system that was already there.
+1. **Homepage.** Measure the share of homepage visits that start a search, and whether that changes once the duplicate entry points are gone. Watch that the Travel Essentials services keep their traffic.
+2. **Room selection.** Run an A/B test of the ghost "Show rooms" button against the current solid red. The primary metric is room card "Select" taps per property page view, followed through to completed bookings so a lift in taps is not mistaken for a lift in revenue.
+
+---
+
+## What this audit taught me
+
+A lot of business impact comes from refining what is already there: both fixes live inside Almosafer's existing design system, with no new components and no brand risk.

@@ -22,15 +22,22 @@
   const kids = [...article.children];
   const [topbar, headWrap, bodyWrap] = kids; const nextWrap = kids[kids.length - 1]; const middle = kids.slice(3, -1);
   const header = headWrap.querySelector('header');
+  // "grid" headers carry a number + label row and a <dl> of facts; "line" headers carry neither
+  // (just the title, a "role · type · period" line, then the lead). sync fills the line case from
+  // the study's previous JSON, keyed by the same field order.
   const label = header.querySelector('div');
-  const spans = label.querySelectorAll('span');
+  const spans = label ? label.querySelectorAll('span') : [];
   const head = {
     number: T(spans[0]), label: T(spans[1]), title: T(header.querySelector('h1')),
     meta: [...header.querySelectorAll('dl > div')].map(d => ({ k: T(d.querySelector('dt')), v: T(d.querySelector('dd')) })),
   };
   for (const k of header.children) {
     if (k === label || k.tagName === 'H1' || k.tagName === 'DL') continue;
-    if (k.tagName === 'P') head.lead = inline(k).trim();
+    if (k.tagName === 'P') {
+      const ps = [...header.children].filter(c => c.tagName === 'P');
+      if (!header.querySelector('dl') && ps.length > 1 && k === ps[0]) { head.metaLine = T(k); continue; }
+      head.lead = inline(k).trim();
+    }
     else if (getComputedStyle(k).borderLeftWidth === '6px') { const ps = k.querySelectorAll('p'); head.outcome = { label: T(ps[0]), text: inline(ps[ps.length - 1]).trim() }; }
     else unknown.push('head:' + k.tagName + ' ' + T(k).slice(0, 50));
   }
