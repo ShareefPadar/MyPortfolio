@@ -167,6 +167,41 @@ export const CASE_STUDIES: CaseStudy[] = [
     nextOrder: 9,
   },
   {
+    slug: "partyplatform",
+    title: "Decide before you request the quote",
+    headline: "Decide before you request the quote",
+    description:
+      "I audited the live UAE events marketplace on 7 December 2026, then designed browse, the listing, the quote request, an after-send status, and a vendor view so hosts can decide from the page, and so the leads vendors pay for are ones they can win.",
+    metaTitle: "Decide before you request the quote | The PartyPlatform concept",
+    metaDescription:
+      "An unsolicited concept for The PartyPlatform. Browse, the listing, the quote request, after-send status, and a vendor view. Not client work.",
+    role: "Product Designer",
+    type: "Unsolicited concept",
+    duration: "2026",
+    outcome: "A clickable concept of both sides. Not shipped, and not tested with hosts or vendors.",
+    quote:
+      "An unsolicited concept for The PartyPlatform. Not affiliated with The PartyPlatform. Not client work.",
+    stack: "Next.js · React",
+    imageUrl: "/assets/work/partyplatform-cover.png",
+    bgColor: "#F7F7F9",
+    liveUrl: "/prototypes/partyplatform",
+    liveLabel: "Open the prototype",
+    card: {
+      headline: "Decide before you request the quote",
+      title: "The PartyPlatform · decide before you request",
+      category: "Marketplace",
+      badge: "Concept",
+      description:
+        "An unsolicited concept. The quote and the concierge were already there. Hosts still could not tell if a package would fit, or what it would cost.",
+      thumbnail: "/assets/work/partyplatform-cover.png",
+    },
+    domain: "MARKETPLACE",
+    tier: 1,
+    showOnHome: true,
+    order: 2,
+    nextOrder: 11,
+  },
+  {
     slug: "sanad",
     title: "Sanad: KYB Onboarding",
     headline: "Making business verification feel fast without making it less rigorous",
@@ -378,7 +413,7 @@ export const slugs = byOrder.map((s) => s.slug);
 export const getStudy = (slug: string): CaseStudy | undefined =>
   CASE_STUDIES.find((s) => s.slug === slug);
 
-/** Homepage Selected Work, in `order`. Property Finder, then Freelax. */
+/** Homepage Selected Work, in `order`. Property Finder, Freelax, then PartyPlatform. */
 export const featured = byOrder.filter((s) => s.showOnHome);
 
 /**
