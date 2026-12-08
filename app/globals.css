@@ -144,7 +144,7 @@
 
 @layer base {
   /* Only html and body. Any other bare element selector inherits into the
-     Sanad and Mizan prototypes, which ship their own scoped design systems. */
+     Sanad and Harbor prototypes, which ship their own scoped design systems. */
   body {
     background: var(--paper);
     color: var(--ink);
@@ -571,7 +571,7 @@
   .guide-dot:nth-child(3) { animation-delay: 0.7s; }
 
   /* ── Prototype isolation ─────────────────────────────────────────
-     SanadPrototype and MizanPrototype are mocks of OTHER companies' products
+     SanadPrototype and HarborPrototype are mocks of OTHER companies' products
      and ship their own scoped design systems. They set their own fonts on
      their roots but inherit everything else, so any inherited property from
      this site leaks straight into two 1000-line files nobody re-reads. Reset

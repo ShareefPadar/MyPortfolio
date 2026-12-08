@@ -62,7 +62,7 @@ const NEW_REQUEST: Doc = {
 
 const docsFor = (s: Scenario): Doc[] => (s === "waiting" ? [...BASE_DOCS, NEW_REQUEST] : BASE_DOCS);
 
-export default function MizanPrototype() {
+export default function HarborPrototype() {
   const [scenario, setScenario] = useState<Scenario>("track");
   const [screen, setScreen] = useState("status");
   const [docs, setDocs] = useState<Doc[]>(BASE_DOCS);

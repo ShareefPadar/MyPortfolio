@@ -247,10 +247,9 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "wio",
-    // `title` stays as-is deliberately: it drives the next-story link text
-    // elsewhere on the site, and it never named the product "Mizan" in the
-    // first place, so it needs no rename. The new SEO-facing title lives in
-    // metaTitle instead, which is exactly what that field is for.
+    // `title` drives the next-story link text elsewhere on the site; the
+    // SEO-facing title lives in metaTitle. The concept bank's prototype files
+    // are named "harbor-*" (Harbor Business); "Mizan" is Shareef's design system.
     title: "When the Bank Knows and the Customer Doesn't",
     headline: "When the bank knows and the customer doesn't",
     description: "A business account is frozen for an ownership change. The documents go in on day one, the 10-day estimate passes, and support says \"another 24 hours\" on every call while the POS stops settling. The review always had a stage; the customer never saw it. I designed the communication layer for the wait.",
@@ -263,7 +262,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     quote:
       "Several of the causes here cannot be designed away: mandatory holds, external registry timelines, reasons the bank is not allowed to give. What can be designed is what the customer is told while they wait.",
     stack: "React · Custom CSS",
-    imageUrl: "/assets/work/mizan-thumb.png",
+    imageUrl: "/assets/work/harbor-thumb.png",
     bgColor: "#F7F7F5",
     card: {
       headline: "Telling a frozen business where it actually stands",
@@ -271,7 +270,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       category: "Fintech",
       badge: "Concept",
       description: "Business accounts frozen for weeks with no stage and no clock, the same silence sellers face when a payout is held. A communication layer designed against dated public complaints about UAE business banking.",
-      thumbnail: "/assets/work/mizan-thumb.png",
+      thumbnail: "/assets/work/harbor-thumb.png",
     },
     domain: "PAYMENTS",
     tier: 1,

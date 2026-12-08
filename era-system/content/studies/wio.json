@@ -5,7 +5,7 @@
  "url": "/work/wio",
  "pageTitle": "When the bank knows and the customer doesn't | Business account holds | Shareef Padar",
  "description": "A concept communication layer for business accounts frozen mid-review: stage, clock, honest slips and a scope that keeps the business trading. Designed against dated public reviews.",
- "ogImage": "https://www.shareefpadar.com/assets/work/mizan-thumb.png",
+ "ogImage": "https://www.shareefpadar.com/assets/work/harbor-thumb.png",
  "head": {
   "number": "01",
   "label": "The hold",
@@ -168,7 +168,7 @@
    "type": "figure",
    "images": [
     {
-     "src": "/assets/work/mizan-tracker.png",
+     "src": "/assets/work/harbor-tracker.png",
      "alt": "A four-stage review tracker showing the current stage, who owns it, and when it started"
     }
    ],
@@ -179,7 +179,7 @@
    "type": "figure",
    "images": [
     {
-     "src": "/assets/work/mizan-clock.png",
+     "src": "/assets/work/harbor-clock.png",
      "alt": "A persistent strip reading Working day 6 of up to 10"
     }
    ],
