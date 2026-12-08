@@ -35,10 +35,28 @@ export default function render(args) {
     </div>
   </section>` : '';
 
+  const B = c.playbook;
+  const book = `<section id="playbook" aria-labelledby="book-h">
+    <h2 class="title2" id="book-h">${esc(B.label)}</h2>
+    <div class="group book">
+      <div class="coverwell"><img src="${assetBase}${esc(B.cover)}" alt="${esc(B.coverAlt)}" loading="lazy"></div>
+      <div>
+        <h3>${esc(B.title)}</h3>
+        <p class="meta">${esc(B.meta)}</p>
+        <p class="sum">${esc(B.text)}</p>
+        <div class="actions">
+          <a class="btn prominent small" href="${esc(B.read.href)}">${esc(B.read.label)}</a>
+          <a class="btn bordered small" href="${esc(B.download.href)}" download>${esc(B.download.label)}</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
   const main = `  <section class="hero" data-guide-id="hero" aria-labelledby="hero-title">
     <div>
       <h1 class="large" id="hero-title">${esc(p.statement.before)} ${esc(p.statement.accent)}</h1>
       <p class="lead">${esc(p.lead)}</p>
+      <p class="credit"><a href="${esc(B.credit.href)}">${esc(B.credit.label)}</a></p>
       <div class="actions">
         <a class="btn prominent" href="${esc(c.ctas.primary.href)}">${esc(c.ctas.primary.label)}</a>
         <a class="btn bordered" href="${esc(c.ctas.resume.href)}">${esc(c.ctas.resume.label)}</a>
@@ -52,6 +70,8 @@ export default function render(args) {
     <div class="works">${work}
     </div>
   </section>
+
+  ${book}
 
   <section class="group note" data-guide-id="nda" aria-labelledby="nda-h">
     <h2 id="nda-h">${esc(c.nda.label)}</h2>

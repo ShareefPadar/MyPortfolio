@@ -517,3 +517,12 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .shake { margin: 4px 0 0; padding: 8px 14px 6px; border-top: 1px solid var(--line); }
 .shake p { margin: 0; font: 400 12px/1.4 var(--era-text); color: var(--text-muted); }
 .shake button { width: 100%; min-height: 36px; border: 1px solid #A9C2E4; border-radius: 999px; background: linear-gradient(180deg, #F3F8FF, #E3EEFB); color: var(--action); font: 700 12px var(--era-text); cursor: pointer; }
+
+/* ── the playbook: one item in its own glossy panel; the cover sits in the thumb column like a boxed product shot ── */
+.b-intro .credit { margin: -10px 0 18px; }
+.b-book .item { grid-template-columns: 170px minmax(0, 1fr); }
+@media (max-width: 560px) { .b-book .item { grid-template-columns: minmax(0, 1fr); } .b-book .cover { max-width: 170px; } }
+.b-book .cover { border-radius: 4px; overflow: hidden; box-shadow: 0 6px 14px rgba(20, 40, 80, .28), 0 1px 0 rgba(255, 255, 255, .8) inset; }
+.b-book .cover img { display: block; width: 100%; height: auto; }
+.b-book h3 { margin: 0 0 6px; }
+.b-book .summary { margin: 10px 0 16px; }

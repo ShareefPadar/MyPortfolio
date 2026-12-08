@@ -439,3 +439,14 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 20
 .shake { margin: 4px 6px 2px; padding-top: 8px; border-top: .5px solid var(--line); }
 .shake p { margin: 0 6px 4px; font-size: 13px; line-height: 1.35; color: var(--text-muted); }
 .shake button { width: 100%; min-height: 40px; border: 0; border-radius: 14px; background: var(--fill); color: var(--action); font: 600 14px var(--era-text); cursor: pointer; }
+
+/* ── the playbook: a glass panel, the cover as an object resting in it ── */
+.hero .credit { margin: 14px 0 0; font-size: 17px; }
+.book { display: grid; gap: 24px; padding: 24px; align-items: start; }
+@media (min-width: 760px) { .book { grid-template-columns: 200px 1fr; padding: 28px; gap: 32px; } }
+.book .coverwell { max-width: 200px; border-radius: 10px; overflow: hidden; box-shadow: 0 18px 40px rgba(0, 0, 0, .28), 0 0 0 .5px var(--line); }
+.book .coverwell img { display: block; width: 100%; height: auto; }
+.book h3 { margin: 0; font: 600 24px/1.25 var(--era-display); text-wrap: balance; }
+.book .meta { margin: 6px 0 0; font-size: 15px; color: var(--text-muted); }
+.book .sum { margin: 12px 0 0; font-size: 16px; color: var(--text-muted); max-width: 56ch; }
+.book .actions { margin-top: 20px; }

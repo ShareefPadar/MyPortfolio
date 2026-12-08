@@ -53,11 +53,29 @@ export default function render(args) {
 .tint-teal .badge { box-shadow: ${longShadow('#005F54')}; }
 .tint-purple .badge { box-shadow: ${longShadow('#4E3597')}; }`;
 
+  const B = c.playbook;
+  const book = `<section class="band grey" id="playbook" aria-labelledby="b-h"><div class="wrap">
+    <div class="band-head reveal"><span class="num" aria-hidden="true">02</span><h2 id="b-h">${esc(B.label)}</h2></div>
+    <article class="card book reveal">
+      <div class="cover"><img src="${assetBase}${esc(B.cover)}" alt="${esc(B.coverAlt)}" loading="lazy"></div>
+      <div class="card-body">
+        <p class="meta">${esc(B.meta)}</p>
+        <h3>${esc(B.title)}</h3>
+        <p class="summary">${esc(B.text)}</p>
+        <div class="card-foot">
+          <a class="btn btn-flat" href="${esc(B.read.href)}">${esc(B.read.label)}</a>
+          <a class="btn btn-flat" href="${esc(B.download.href)}" download>${esc(B.download.label)} ${ic('download')}</a>
+        </div>
+      </div>
+    </article>
+  </div></section>`;
+
   const main = `<main id="main">
   <section class="hero dark" data-guide-id="hero" aria-labelledby="hero-title"><div class="wrap">
     <div>
       <h1 id="hero-title">${esc(p.statement.before)} ${esc(p.statement.accent)}</h1>
       <p class="lead">${esc(p.lead)}</p>
+      <p class="credit"><a href="${esc(B.credit.href)}">${esc(B.credit.label)}</a></p>
       <div class="row">
         <a class="btn btn-lime" href="${esc(c.ctas.primary.href)}">${esc(c.ctas.primary.label)} ${ic('arrowD')}</a>
         <a class="btn btn-ghost-w" href="${esc(c.ctas.resume.href)}">${esc(c.ctas.resume.label)} ${ic('download')}</a>
@@ -73,6 +91,8 @@ export default function render(args) {
     <div class="band-head reveal"><span class="num" aria-hidden="true">01</span><h2 id="w-h">${esc(c.selectedWork.heading)}</h2></div>
     <div class="cards">${work}</div>
   </div></section>
+
+  ${book}
 
   <section class="nda reveal" data-guide-id="nda"><div class="wrap">
     <p><strong>${esc(c.nda.label)}.</strong> ${esc(c.nda.text)}</p>

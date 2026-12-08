@@ -42,11 +42,29 @@ export default function render(args) {
       <div class="stages">${bonus}</div>
     </section>` : '';
 
+  const B = c.playbook;
+  const book = `<section class="section" id="playbook" aria-labelledby="b-h">
+      <div class="section-head"><span class="flavour" aria-hidden="true">Bonus item</span><h2 id="b-h">${esc(B.label)}</h2></div>
+      <div class="box book reveal">
+        <div class="cover"><img src="${assetBase}${esc(B.cover)}" alt="${esc(B.coverAlt)}" loading="lazy"></div>
+        <div class="info">
+          <h3>${esc(B.title)}</h3>
+          <p class="summary">${esc(B.text)}</p>
+          <p class="meta">${esc(B.meta)}</p>
+          <div class="cta-row">
+            <a class="btn primary cursor" href="${esc(B.read.href)}">${esc(B.read.label)}</a>
+            <a class="btn" href="${esc(B.download.href)}" download>${esc(B.download.label)} ${ic('download')}</a>
+          </div>
+        </div>
+      </div>
+    </section>`;
+
   const main = `  <main id="main">
     <section class="title" data-guide-id="hero" aria-labelledby="hero-title">
       ${portraitMarkup(portrait)}
       <h1 id="hero-title">${esc(p.statement.before)} ${esc(p.statement.accent)}</h1>
       <p class="lead">${esc(p.lead)}</p>
+      <p class="credit"><a href="${esc(B.credit.href)}"><span aria-hidden="true">★ </span>${esc(B.credit.label)}</a></p>
       <div class="press blink3" aria-hidden="true">Press start</div>
       <div class="cta-row">
         <a class="btn primary cursor" href="${esc(c.ctas.primary.href)}">${esc(c.ctas.primary.label)} ${ic('arrowD')}</a>
@@ -59,6 +77,8 @@ export default function render(args) {
       <div class="section-head"><h2 id="w-h">${esc(c.selectedWork.heading)}</h2></div>
       <div class="stages">${stages}</div>
     </section>
+
+    ${book}
 
     <div class="box secret reveal" data-guide-id="nda">
       <span class="flavour" aria-hidden="true">Secret area</span>

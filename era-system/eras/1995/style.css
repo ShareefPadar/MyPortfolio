@@ -389,3 +389,14 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .shake { margin: var(--s8) 0 0; }
 .shake p { margin: 0; font-size: 11px; line-height: 1.5; color: var(--text-muted); }
 .shake button { width: 100%; min-height: 40px; padding: 6px 8px; border: 2px solid var(--line); background: var(--surface); color: inherit; font: 11px/1.4 var(--font-mono, monospace); cursor: pointer; }
+
+/* ── the playbook: a raised plate, the cover in a sunk well, the paper body beside it ── */
+.hero .credit { margin: calc(-1 * var(--s16)) 0 var(--s32); }
+.book { display: grid; }
+@media (min-width: 700px) { .book { grid-template-columns: 240px 1fr; align-items: start; } }
+.book .well { aspect-ratio: auto; max-width: 200px; }
+.book .well img { height: auto; }
+.book .body { margin: 10px; }
+.book .body h3 { font-size: 23px; }
+.book .body .summary { max-width: 60ch; font-size: 15.5px; line-height: 1.65; }
+.book .body .row { margin-top: var(--s16); gap: var(--s24); }

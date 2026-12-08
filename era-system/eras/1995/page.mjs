@@ -42,12 +42,30 @@ export default function render(args) {
     <div class="cards">${live}</div>
   </section>` : '';
 
+  const B = c.playbook;
+  const book = `<section class="wrap block" id="playbook" aria-labelledby="b-h">
+    <div class="book frame-raised reveal">
+      <div class="well frame-sunk"><img src="${assetBase}${esc(B.cover)}" alt="${esc(B.coverAlt)}" loading="lazy"></div>
+      <div class="body">
+        <p class="mono">${esc(B.label)}</p>
+        <h3 id="b-h">${esc(B.title)}</h3>
+        <p class="summary">${esc(B.text)}</p>
+        <p class="mono">${esc(B.meta)}</p>
+        <div class="row">
+          <span class="focusable"><a class="btn frame-control" data-fill="action" href="${esc(B.read.href)}">${esc(B.read.label)} ${ic('arrowR')}</a></span>
+          <a class="underline-link" href="${esc(B.download.href)}" download>${esc(B.download.label)} ${ic('download')}</a>
+        </div>
+      </div>
+    </div>
+  </section>`;
+
   const main = `<main id="main">
   <section class="hero wrap" data-guide-id="hero" aria-labelledby="hero-title">
     <div>
       <p class="t-micro eyebrow">${esc(p.eyebrow)}</p>
       <h1 class="t-statement-xl" id="hero-title">${esc(p.statement.before)} ${esc(p.statement.accent)}</h1>
       <p class="t-lead">${esc(p.lead)}</p>
+      <p class="credit"><a class="underline-link" href="${esc(B.credit.href)}">${esc(B.credit.label)} ${ic('arrowR')}</a></p>
       <div class="row">
         <span class="focusable"><a class="btn frame-control" data-fill="action" data-size="lg" href="${esc(c.ctas.primary.href)}">${esc(c.ctas.primary.label)} ${ic('arrowD')}</a></span>
         <span class="focusable"><a class="btn frame-control" data-fill="surface" data-size="lg" href="${esc(c.ctas.resume.href)}">${esc(c.ctas.resume.label)} ${ic('download')}</a></span>
@@ -63,6 +81,8 @@ export default function render(args) {
     <div class="marker reveal"><span class="t-numeral">01</span><h2 id="w-h">${esc(c.selectedWork.heading)}</h2><i></i></div>
     <div class="cards">${work}</div>
   </section>
+
+  ${book}
 
   <div class="wrap"><div class="nda frame-raised reveal" data-guide-id="nda">
     <div>
