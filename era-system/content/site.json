@@ -65,7 +65,7 @@
    "name": "Narrator",
    "sections": {
     "hero": "You are standing in a portfolio. A designer is here. He ships the code too.",
-    "work": "Four case studies lie ahead. Each one opens onto the full story.",
+    "work": "Two case studies lie ahead. Each one opens onto the full story.",
     "nda": "A locked door. Six years of client work sit behind it, under NDA."
    },
    "idle": [
@@ -115,7 +115,7 @@
    "name": "Shareef",
    "sections": {
     "hero": "Hey, I'm in here too. Have a look around.",
-    "work": "Start with these four. Each one has the full story.",
+    "work": "Start with these two. Each one has the full story.",
     "nda": "Most of my client work is under NDA. Happy to walk you through it on a call."
    },
    "idle": [
@@ -229,9 +229,7 @@
   "heading": "Selected work",
   "ids": [
    "property-finder",
-   "partyplatform",
-   "sanad",
-   "freelax"
+   "partyplatform"
   ]
  },
  "nda": {
@@ -240,6 +238,27 @@
   "link": {
    "label": "View all work",
    "href": "/work"
+  }
+ },
+ "playbook": {
+  "_note": "The book, on every era's home page: after the case studies, before the NDA note. Eras draw it their own way. The book page itself (/playbook) is the Next app's.",
+  "label": "The playbook",
+  "title": "The Marketplace UX Playbook",
+  "text": "A practical guide to designing two-sided marketplaces: trust, liquidity, pricing, booking and payments, with 12 frameworks, a 72-item audit and printable worksheets.",
+  "meta": "171 pages · Revised edition, December 2026",
+  "cover": "/playbook/cover.png",
+  "coverAlt": "Cover of The Marketplace UX Playbook",
+  "read": {
+   "label": "Read chapter 8",
+   "href": "/playbook#chapter-8"
+  },
+  "download": {
+   "label": "Download PDF",
+   "href": "/assets/The-Marketplace-UX-Playbook.pdf"
+  },
+  "credit": {
+   "label": "Author of The Marketplace UX Playbook",
+   "href": "/playbook"
   }
  },
  "live": {

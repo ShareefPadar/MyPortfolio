@@ -506,3 +506,14 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .shake p { margin: 0; font: 400 13px/1.4 var(--era-body, 'Open Sans', sans-serif); color: var(--text-muted); }
 .shake button { width: 100%; min-height: 40px; border: 0; border-radius: 2px; background: none; color: var(--action); font: 500 13px var(--era-label, sans-serif); letter-spacing: .06em; text-transform: uppercase; cursor: pointer; }
 @media (max-width: 1279px) { .eraswitch[data-open="true"] { z-index: 130; } }   /* the open menu above the chat head */
+
+/* ── the playbook: one wide paper card, the cover flush on the left like a media card ── */
+.hero .credit { margin: -20px 0 32px; font-size: 16px; }
+.hero .credit a { color: var(--accent); text-decoration: none; border-bottom: 2px solid currentColor; }
+.card.book { display: grid; }
+@media (min-width: 760px) { .card.book { grid-template-columns: 260px 1fr; } }
+.card.book .cover { background: #121212; }
+.card.book .cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 759px) { .card.book .cover { padding: 24px 0; } .card.book .cover img { width: 180px; height: auto; margin: 0 auto; } }
+.card.book .card-body { padding: 32px; }
+.card.book .summary { max-width: 60ch; }

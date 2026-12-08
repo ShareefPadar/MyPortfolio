@@ -49,10 +49,28 @@ export default function render(args) {
         ${live}
       </section>` : '';
 
+  const B = c.playbook;
+  const book = `<section class="panel b-book reveal" id="playbook" aria-labelledby="b-h">
+        <h2 class="panel-head" id="b-h">${esc(B.label)}</h2>
+        <article class="item">
+          <div class="cover"><img src="${assetBase}${esc(B.cover)}" alt="${esc(B.coverAlt)}" loading="lazy"></div>
+          <div>
+            <h3><a href="${esc(B.read.href)}">${esc(B.title)}</a></h3>
+            <p class="meta">${esc(B.meta)}</p>
+            <p class="summary">${esc(B.text)}</p>
+            <div class="row">
+              <a class="gel gel-blue" href="${esc(B.read.href)}">${esc(B.read.label)}</a>
+              <a class="gel gel-silver" href="${esc(B.download.href)}" download>${esc(B.download.label)} ${ic('download')}</a>
+            </div>
+          </div>
+        </article>
+      </section>`;
+
   const main = `    <main class="main" id="main">
       <section class="b-intro" data-guide-id="hero" aria-labelledby="hero-title">
         <h1 id="hero-title">${esc(p.statement.before)} ${esc(p.statement.accent)}</h1>
         <p class="lead">${esc(p.lead)}</p>
+        <p class="credit"><a class="more" href="${esc(B.credit.href)}">${esc(B.credit.label)}</a></p>
         <div class="row">
           <a class="gel gel-blue" href="${esc(c.ctas.primary.href)}">${esc(c.ctas.primary.label)} ${ic('arrowD')}</a>
           <a class="gel gel-silver" href="${esc(c.ctas.resume.href)}">${esc(c.ctas.resume.label)} ${ic('download')}</a>
@@ -64,6 +82,8 @@ export default function render(args) {
         <h2 class="panel-head" id="w-h">${esc(c.selectedWork.heading)}</h2>
         ${work}
       </section>
+
+      ${book}
 
       <div class="note b-nda reveal" data-guide-id="nda">
         <span class="note-i" aria-hidden="true">i</span>
