@@ -31,13 +31,13 @@ export const JOBS: Job[] = [
     desc: "Sole UX lead across two mobile apps at once, grounding features in personas and journey maps and using rapid prototyping to shorten feedback loops.",
   },
   {
-    role: "UI/UX Designer",
+    role: "UX Designer",
     company: "iOSys Software · India",
     period: "2021 – 2022",
     desc: "Designed client websites across industries as part of a three-designer agency team.",
   },
   {
-    role: "UI & Graphic Designer",
+    role: "UI Designer",
     company: "Addwiser · India",
     period: "2019 – 2021",
     desc: "Client UI and brand visuals across e-commerce, tech, and services.",
@@ -69,7 +69,7 @@ export const PRINCIPLES: Principle[] = [
 ];
 
 export const BIO = [
-  "I'm a Senior Product Designer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Six years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
+  "I'm a Senior Product Designer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Seven years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
   "At Cargoz I designed Cargoz Connect, a two-sided B2B warehouse marketplace that gets a business into warehouse space inside 24 hours, from the first wireframe to the live UI, and built the design system six developers now work from. Before that I ran UX for a gym and healthcare ERP, reporting straight to the CEO, which mostly taught me how to defend a design decision to someone who owns the P&L.",
   "My degree is in computer science, and I treat that as a design advantage. I know what is expensive to build, so I stop proposing it. I can read the codebase to check whether a pattern already exists before inventing another one. And when an idea needs proving, I would rather build it than describe it, which is why the prototypes in the Sanad and Wio case studies are real working software instead of screenshots.",
 ];

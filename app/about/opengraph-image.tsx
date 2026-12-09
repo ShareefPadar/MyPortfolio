@@ -31,7 +31,7 @@ export default async function Image() {
               maxWidth: 900,
             }}
           >
-            Six years designing marketplaces and B2B products, usually as the only designer.
+            Seven years designing marketplaces and B2B products, usually as the only designer.
           </span>
         </div>
       </Card>

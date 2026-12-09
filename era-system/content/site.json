@@ -40,7 +40,7 @@
   "sections": {
    "hero": "It looks like you're viewing a portfolio. Shareef designs it and ships the code too.",
    "work": "It looks like you're browsing case studies. Click any card to dig in.",
-   "nda": "It looks like you're wondering what's missing. Six years of it sits under NDA."
+   "nda": "It looks like you're wondering what's missing. Seven years of it sits under NDA."
   },
   "idle": [
    "It looks like you're reading. Would you like help reading?",
@@ -66,7 +66,7 @@
    "sections": {
     "hero": "You are standing in a portfolio. A designer is here. He ships the code too.",
     "work": "Two case studies lie ahead. Each one opens onto the full story.",
-    "nda": "A locked door. Six years of client work sit behind it, under NDA."
+    "nda": "A locked door. Seven years of client work sit behind it, under NDA."
    },
    "idle": [
     "Time passes.",
@@ -85,7 +85,7 @@
    "commands": {
     "label": "Type a command",
     "help": "Try LOOK, WORK, ABOUT, RESUME or INVENTORY.",
-    "inventory": "You carry six years of B2B design, React, Tailwind and a stack of Figma files.",
+    "inventory": "You carry seven years of B2B design, React, Tailwind and a stack of Figma files.",
     "unknown": "I don't know that word.",
     "going": "You walk on."
    }
@@ -246,7 +246,7 @@
  },
  "nda": {
   "label": "Under NDA",
-  "text": "This is the work I can show publicly. Six years of production design for marketplaces and B2B products, across logistics, healthcare and travel, sits under NDA. Ask me about it on a call.",
+  "text": "This is the work I can show publicly. Seven years of production design for marketplaces and B2B products, across logistics, healthcare and travel, sits under NDA. Ask me about it on a call.",
   "link": {
    "label": "View all work",
    "href": "/work"
@@ -414,7 +414,7 @@
  "workIndex": {
   "title": "Work",
   "heading": "All work",
-  "intro": "Case studies, concepts, and live products. Six years of client work stays under NDA.",
+  "intro": "Case studies, concepts, and live products. Seven years of client work stays under NDA.",
   "back": {
    "label": "Home",
    "href": "/"
@@ -454,7 +454,7 @@
  "about": {
   "title": "About Shareef Padar | Marketplace Product Designer",
   "heading": "Usually the only designer",
-  "lead": "I'm a Senior Product Designer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Six years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
+  "lead": "I'm a Senior Product Designer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Seven years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
   "body": [
    "At Cargoz I designed Cargoz Connect, a two-sided B2B warehouse marketplace that gets a business into warehouse space inside 24 hours, from the first wireframe to the live UI, and built the design system six developers now work from. Before that I ran UX for a gym and healthcare ERP, reporting straight to the CEO, which mostly taught me how to defend a design decision to someone who owns the P&L.",
    "My degree is in computer science, and I treat that as a design advantage. I know what is expensive to build, so I stop proposing it. I can read the codebase to check whether a pattern already exists before inventing another one. And when an idea needs proving, I would rather build it than describe it, which is why the prototypes in the Sanad and Wio case studies are real working software instead of screenshots."
@@ -502,13 +502,13 @@
      "text": "Sole UX lead across two mobile apps at once, grounding features in personas and journey maps and using rapid prototyping to shorten feedback loops."
     },
     {
-     "role": "UI/UX Designer",
+     "role": "UX Designer",
      "dates": "2021 – 2022",
      "company": "iOSys Software · India",
      "text": "Designed client websites across industries as part of a three-designer agency team."
     },
     {
-     "role": "UI & Graphic Designer",
+     "role": "UI Designer",
      "dates": "2019 – 2021",
      "company": "Addwiser · India",
      "text": "Client UI and brand visuals across e-commerce, tech, and services."
@@ -527,7 +527,7 @@
   "icon": "/assets/logo.svg",
   "share": {
    "title": "Shareef Padar | Marketplace Product Designer",
-   "description": "Six years designing marketplaces and B2B products, from research to shipped interfaces.",
+   "description": "Seven years designing marketplaces and B2B products, from research to shipped interfaces.",
    "image": "/opengraph-image",
    "imageAlt": "Shareef Padar, Senior Product Designer in Dubai"
   },
@@ -542,7 +542,7 @@
    },
    "/about": {
     "title": "About Shareef Padar | Marketplace Product Designer",
-    "description": "Senior Product Designer specialising in marketplaces, six years in B2B, usually the only designer in the room. Based in Dubai.",
+    "description": "Senior Product Designer specialising in marketplaces, seven years in B2B, usually the only designer in the room. Based in Dubai.",
     "image": "/about/opengraph-image",
     "imageAlt": "About Shareef Padar"
    }

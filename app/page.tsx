@@ -83,7 +83,7 @@ export default function Home() {
 
               <div className="flex flex-col items-start gap-16 sm:flex-row sm:items-end sm:justify-between sm:gap-32">
                 <p className="max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
-                  This is the work I can show publicly. Six years of production design for
+                  This is the work I can show publicly. Seven years of production design for
                   marketplaces and B2B products, across logistics, healthcare and travel, sits
                   under NDA. Ask me about it on a call.
                 </p>
