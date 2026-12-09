@@ -471,7 +471,9 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 .yearrail b { font: 12px var(--era-px); }
 .yearrail a:hover, .yearrail a:focus-visible, .yearrail a[aria-current] { outline: none; background: var(--surface); }
 .yearrail a[aria-current] b { color: var(--accent); }
-.yearrail a[aria-current]::before { content: "▶"; position: absolute; left: 4px; top: 9px; font-size: 8px; color: var(--accent); }
+/* focus must differ from "current": an accent frame inside the cell */
+.yearrail a:focus-visible { outline: 3px solid var(--accent); outline-offset: -3px; }
+.yearrail a[aria-current]::before { content: "▶"; position: absolute; left: 4px; top: 50%; transform: translateY(-50%); font-size: 8px; color: var(--accent); }
 @media (min-width: 1280px) {
   .yearrail { display: block; position: fixed; right: 16px; top: 50%; transform: translateY(-50%); }
   .eraswitch { display: none; }
@@ -507,7 +509,7 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 .book h3 { margin: 0; font: 600 20px/1.4 var(--era-read); }
 .book .summary { margin: 0; color: var(--text-muted); font-size: 15px; max-width: 60ch; }
 .book .meta { margin: 0; font-family: var(--era-term); font-size: 19px; color: var(--text-muted); }
-.book .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.book .cta-row { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 12px; margin-top: 8px; }
 
 /* Mizan: the bonus-item box, with a landscape screen in the frame */
 @media (min-width: 760px) { .book.sys { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
@@ -516,3 +518,12 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 /* Newsletter link under the book */
 .book .also { margin-top: 12px; }
 .book .also a { color: inherit; }
+
+/* Inline code quotes UI strings, some in Arabic (studies). The generic monospace has no Arabic and broke the
+   letter joins, so Arabic glyphs fall to an Arabic face; Latin keeps the era's mono. */
+:not(pre) > code { font-family: var(--era-term), "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", monospace; letter-spacing: 0; }
+
+/* Narrow phones: the playbook buttons take the full width, so "DOWNLOAD PDF" stays on one line. */
+@media (max-width: 420px) {
+  .book .cta-row .btn { width: 100%; justify-content: center; }
+}

@@ -128,7 +128,7 @@ export default function Playbook() {
 
         <div>
           <p className="mb-16 font-mono text-[11px] tracking-[0.02em] text-mute">
-            Book · 171 pages · Free · Revised edition, December 2026
+            Book · 171 pages · Free · Revised edition, <span className="whitespace-nowrap">December 2026</span>
           </p>
           {/* A page title is a statement, so Silkscreen, and it is four words. */}
           <h1 className="mb-16 font-pix text-[20px] font-bold leading-[1.8] text-ink md:text-[24px]">
@@ -138,11 +138,11 @@ export default function Playbook() {
             {SUBTITLE}
           </p>
           <div className="mb-24 flex flex-wrap items-center gap-16">
-            <Button level="primary" large href={PDF_HREF} download icon="download">
-              DOWNLOAD PDF
-            </Button>
-            <Button level="tertiary" href="/playbook/read/chapter-1">
+            <Button level="primary" large href="/playbook/read/chapter-1">
               READ ONLINE
+            </Button>
+            <Button level="tertiary" href={PDF_HREF} download icon="download">
+              DOWNLOAD PDF
             </Button>
           </div>
           <p className="max-w-prose font-sans text-[14px] leading-[1.6] text-mute">{HONESTY}</p>
@@ -226,9 +226,14 @@ export default function Playbook() {
               The whole book is free: all twelve chapters, the 72-item audit and nine printable
               worksheets, online or as a PDF.
             </p>
-            <Button level="primary" large href={PDF_HREF} download icon="download">
-              DOWNLOAD PDF
-            </Button>
+            <div className="flex flex-wrap items-center gap-16">
+              <Button level="primary" large href="/playbook/read/chapter-1">
+                READ ONLINE
+              </Button>
+              <Button level="tertiary" href={PDF_HREF} download icon="download">
+                DOWNLOAD PDF
+              </Button>
+            </div>
           </div>
         </div>
       </Reveal>

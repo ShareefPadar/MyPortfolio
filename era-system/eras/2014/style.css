@@ -133,7 +133,7 @@ a.card:hover { box-shadow: 0 10px 20px rgba(0,0,0,.19), 0 6px 6px rgba(0,0,0,.23
 .card-body .meta { margin: 0; font: 400 14px var(--era-label); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
 .card-body h3 { margin: 0; font: 600 21px/1.35 var(--era-body); }
 .card-body .summary { margin: 0; color: var(--text-muted); font-size: 15.5px; }
-.card-foot { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 4px; margin-left: -12px; }
+.card-foot { margin-top: auto; padding-top: 6px; display: flex; flex-wrap: wrap; gap: 8px; margin-left: -14px; }
 .card .go { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 12px; color: var(--action); font: 600 14px var(--era-head); letter-spacing: .06em; text-transform: uppercase; }
 .card .go svg { width: 20px; height: 20px; }
 a.card:hover .go { background: rgba(22,104,196,.1); border-radius: 4px; }
@@ -155,7 +155,9 @@ a.card:hover .go { background: rgba(22,104,196,.1); border-radius: 4px; }
 .mail { font: 300 clamp(22px, 4vw, 36px) var(--era-head); color: var(--accent); text-decoration: none; display: inline-block; padding: 6px 0;
   min-height: 44px; border-bottom: 3px solid currentColor; overflow-wrap: anywhere; }
 .foot .row { justify-content: center; margin-top: 32px; }
-.credit { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.2); display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: center; font: 400 14px var(--era-label); letter-spacing: .1em; text-transform: uppercase; color: var(--text-inverse-muted); }
+.credit { margin-top: 64px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.2); display: flex; flex-wrap: wrap; gap: 8px 28px; justify-content: center; }
+.hero .credit { justify-content: flex-start; }
+.credit { font: 400 14px var(--era-label); letter-spacing: .1em; text-transform: uppercase; color: var(--text-inverse-muted); }
 .credit a { text-decoration: none; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; }
 .credit svg { width: 18px; height: 18px; }
 
@@ -526,3 +528,7 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 
 /* Newsletter link under the book */
 .book .also { margin: 14px 0 0; }
+
+/* Inline code quotes UI strings, some in Arabic (studies). The generic monospace has no Arabic and broke the
+   letter joins, so Arabic glyphs fall to an Arabic face; Latin keeps the era's mono. */
+:not(pre) > code { font-family: 'Roboto Mono', Menlo, Consolas, "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", monospace; letter-spacing: 0; }

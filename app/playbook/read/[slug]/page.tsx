@@ -65,33 +65,36 @@ export default async function ReadChapter({ params }: { params: Promise<{ slug: 
           The Marketplace UX Playbook
         </Link>
         <span aria-hidden="true"> / </span>
-        <span>Read online</span>
+        <span>{label(c)}</span>
       </nav>
 
       <div className="grid gap-48 lg:grid-cols-[240px_minmax(0,1fr)] lg:gap-64">
-        <aside className="order-2 lg:order-1">
-          <details className="lg:hidden border-[3px] border-ink bg-paper p-16" open={false}>
-            <summary className="cursor-pointer font-sans text-[15px] font-semibold text-ink">All chapters</summary>
+        <aside>
+          <details className="group border-[3px] border-ink bg-paper px-16 lg:hidden">
+            <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-12 font-sans text-[15px] font-semibold text-ink [&::-webkit-details-marker]:hidden">
+              All chapters
+              <span aria-hidden="true" className="font-pix text-[11px] text-blue transition-none group-open:rotate-180">▼</span>
+            </summary>
             <Contents current={slug} />
           </details>
-          <div className="hidden lg:sticky lg:top-96 lg:block">
+          <div className="hidden lg:sticky lg:top-96 lg:block lg:max-h-[calc(100vh-128px)] lg:overflow-y-auto">
             <p className="mb-12 font-pix text-[11px] leading-[1.8] tracking-[0.02em] text-blue">CONTENTS</p>
             <Contents current={slug} />
           </div>
         </aside>
 
-        <article className="order-1 min-w-0 lg:order-2">
+        <article className="min-w-0">
           <p className="mb-12 font-mono text-[11px] leading-[1.5] tracking-[0.02em] text-mute">
             {c.n ? `Chapter ${c.n} of 12` : "The Marketplace UX Playbook"}
           </p>
-          <h1 className="mb-32 max-w-col font-sans text-[28px] font-semibold leading-[1.25] tracking-[-0.02em] text-ink md:text-[34px]">
+          <h1 className="mb-32 max-w-col font-sans text-[28px] font-medium leading-[1.15] tracking-[-0.022em] text-ink md:text-[40px]">
             {c.title}
           </h1>
           <div className="chapter reader max-w-col" dangerouslySetInnerHTML={{ __html: load(slug) }} />
 
-          <nav aria-label="Chapters" className="mt-64 grid max-w-col gap-16 border-t-[3px] border-ink pt-24 sm:grid-cols-2">
+          <nav aria-label="Chapters" className="mt-64 grid max-w-[60ch] gap-16 font-sans text-[16px] border-t-[3px] border-ink pt-24 sm:grid-cols-2">
             {prev ? (
-              <Link href={`/playbook/read/${prev.slug}`} className="group block">
+              <Link href={`/playbook/read/${prev.slug}`} className="group block min-h-[44px]">
                 <span className="block font-mono text-[11px] tracking-[0.02em] text-mute">← Previous</span>
                 <span className="font-sans text-[16px] font-semibold text-ink group-hover:text-blue">{label(prev)}</span>
               </Link>
@@ -99,7 +102,7 @@ export default async function ReadChapter({ params }: { params: Promise<{ slug: 
               <span />
             )}
             {next ? (
-              <Link href={`/playbook/read/${next.slug}`} className="group block sm:text-right">
+              <Link href={`/playbook/read/${next.slug}`} className="group block min-h-[44px] sm:text-right">
                 <span className="block font-mono text-[11px] tracking-[0.02em] text-mute">Next →</span>
                 <span className="font-sans text-[16px] font-semibold text-ink group-hover:text-blue">{label(next)}</span>
               </Link>
@@ -124,9 +127,9 @@ function Contents({ current }: { current: string }) {
           <Link
             href={`/playbook/read/${c.slug}`}
             aria-current={c.slug === current ? "page" : undefined}
-            className="grid grid-cols-[24px_1fr] gap-x-8 py-4 font-sans text-[14px] leading-[1.5] text-ink hover:text-blue aria-[current=page]:font-semibold aria-[current=page]:text-blue"
+            className="grid grid-cols-[24px_1fr] gap-x-8 py-4 font-sans text-[14px] leading-[1.5] text-ink decoration-2 underline-offset-4 hover:underline aria-[current=page]:bg-plate aria-[current=page]:font-semibold aria-[current=page]:no-underline"
           >
-            <span className="font-mono text-[11px] leading-[21px] text-mute">{c.n ?? ""}</span>
+            <span className="font-mono text-[11px] leading-[21px] text-blue">{c.n ? String(c.n).padStart(2, "0") : ""}</span>
             <span>{c.title}</span>
           </Link>
         </li>

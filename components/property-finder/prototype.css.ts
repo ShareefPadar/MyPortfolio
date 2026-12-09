@@ -1,6 +1,9 @@
 export const prototypeCss = `
 .pf, .pf * { box-sizing: border-box; }
 .pf {
+  /* Layout follows the prototype's own width, not the screen's: embedded in a case study it is ~650px
+     wide on a 1440px screen, and screen-width breakpoints gave it the desktop header and grid. */
+  container: pf / inline-size;
   --ink: #111827;
   --muted: #6b7280;
   --line: #e5e7eb;
@@ -82,6 +85,7 @@ export const prototypeCss = `
 }
 .pf-searchbox input { flex: 1; border: 0; min-width: 0; height: 36px; background: transparent; }
 .pf-searchbox input:focus { outline: none; }
+.pf-searchbox:focus-within { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent); }
 .pf-loc-chip {
   display: inline-flex; align-items: center; gap: 4px; background: #f3f4f6;
   border-radius: 999px; padding: 2px 4px 2px 10px; font-size: 13px; font-weight: 600;
@@ -137,6 +141,7 @@ button.pf-pill[aria-pressed="true"] { border-color: var(--accent); color: var(--
   backdrop-filter: blur(6px);
 }
 .pf-heart { position: absolute; top: 8px; inset-inline-end: 8px; width: 28px; height: 28px; border-radius: 99px; border: 0; background: rgba(255,255,255,.92); color: #333; font-size: 16px; }
+.pf-heart[aria-pressed="true"] { color: var(--accent); }
 .pf-floor-tag, .pf button.pf-floor-tag {
   position: absolute; bottom: 10px; inset-inline-end: 10px;
   height: 26px; min-height: 26px; padding: 0 8px; border: 0; border-radius: 9999px;
@@ -285,7 +290,7 @@ button.pf-pill[aria-pressed="true"] { border-color: var(--accent); color: var(--
 .pf-status-flag { background: #fef2f2; color: #b91c1c; }
 .pf-status-closed { background: #f3f4f6; color: #4b5563; }
 
-@media (min-width: 760px) {
+@container pf (min-width: 760px) {
   .pf-card { flex-direction: row; min-height: 196px; }
   .pf-media-wrap { width: 280px; flex: none; }
   .pf-media { width: 280px; height: 100%; min-height: 196px; }
@@ -293,7 +298,7 @@ button.pf-pill[aria-pressed="true"] { border-color: var(--accent); color: var(--
   .pf-dialog { width: min(480px, 100%); max-height: min(620px, calc(100dvh - 48px)); border-radius: 16px; }
   .pf-dialog-body { padding: 24px; }
 }
-@media (min-width: 980px) {
+@container pf (min-width: 980px) {
   .pf-detail { display: grid; grid-template-columns: minmax(0,1fr) 300px; grid-template-areas: "mosaic mosaic" "main aside"; align-items: start; }
   .pf-mosaic { grid-area: mosaic; grid-template-rows: 168px 168px; }
   .pf-detail-main { grid-area: main; }
@@ -303,7 +308,7 @@ button.pf-pill[aria-pressed="true"] { border-color: var(--accent); color: var(--
   .pf-stage-detail { padding-bottom: 32px; }
   .pf-specs-grid { grid-template-columns: 1fr 1fr 1fr; }
 }
-@media (max-width: 759px) {
+@container pf (max-width: 759px) {
   .pf-searchcard { padding: 16px 16px 12px; }
   .pf-pill-cluster { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; flex-basis: 100%; }
   .pf-pill-cluster::-webkit-scrollbar { display: none; }
@@ -313,7 +318,7 @@ button.pf-pill[aria-pressed="true"] { border-color: var(--accent); color: var(--
   .pf-areas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   .pf-areas::-webkit-scrollbar { display: none; }
 }
-@media (max-width: 860px) {
+@container pf (max-width: 860px) {
   .pf-nav-quiet, .pf-nav-note, .pf-header .pf-nav:not(.pf-nav-quiet) button:nth-child(3) { display: none; }
   .pf-header-inner { height: auto; flex-wrap: wrap; row-gap: 8px; padding: 8px 12px 10px; }
   .pf-header-start, .pf-header-end { width: 100%; justify-content: space-between; }

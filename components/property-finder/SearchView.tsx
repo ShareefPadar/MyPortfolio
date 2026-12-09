@@ -181,6 +181,7 @@ function Card({ listing }: { listing: Listing }) {
   const building = buildingName(listing, lang);
   const photos = galleryFor(listing.ref);
   const [frame, setFrame] = useState(0);
+  const [saved, setSaved] = useState(false);
   const trustOpen = sheet?.kind === "trust" && sheet.id === listing.id ? sheet.badge : null;
   const facts = [
     listing.furnished ? (ar ? "مفروش بالكامل" : "Fully Furnished") : ar ? "غير مفروش" : "Unfurnished",
@@ -203,8 +204,8 @@ function Card({ listing }: { listing: Listing }) {
           )}
           {listing.placement === "spotlight" && <span className="pf-photo-pill dark">{t.badgePaid}</span>}
         </div>
-        <button type="button" className="pf-heart" aria-label={ar ? "حفظ" : "Save"}>
-          ♡
+        <button type="button" className="pf-heart" aria-label={ar ? "حفظ" : "Save"} aria-pressed={saved} onClick={() => setSaved(!saved)}>
+          {saved ? "♥" : "♡"}
         </button>
         <button type="button" className="pf-floor-tag" onClick={() => pf.openFloor(listing.id)}>
           <PlanIcon />

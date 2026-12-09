@@ -87,7 +87,7 @@
    or the utilities snapshot the value instead of resolving the reference. */
 @theme inline {
   --font-pix:  var(--font-silkscreen), monospace;
-  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-mono: var(--font-geist-mono), "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", ui-monospace, monospace;
   /* font-sans is the site's body face. Removing the legacy Inter token
      without redefining this silently drops every `font-sans` back to
      Tailwind's default stack. */
@@ -159,11 +159,17 @@
    desktop. Anything here that sets a property a utility might also set
    belongs in a layer. */
 @layer components {
+  /* Plain links (prose, cards, breadcrumbs, the reader) share one focus look. */
+  :where(a):focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
   /* ── Focus ring (spec §4.2) ──────────────────────────────────────
      A square outline around a notched sprite reads as a rendering bug, so the
      ring is a notched plate behind the element instead. Focus is INSTANT and
      never animated — the one place in the system where motion is banned. */
-  .focusable { position: relative; display: inline-block; }
+  /* isolation: the plate sits at z-index -1, which without its own stacking
+     context painted under any ancestor background (nav plate, hero, BookPlate)
+     and left keyboard focus invisible. */
+  .focusable { position: relative; display: inline-block; isolation: isolate; }
   .focusable::before {
     content: "";
     position: absolute;
@@ -770,6 +776,9 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
     font-size: 11px; font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mute);
   }
   .chapter h5.sources + ul > li { font-size: 14px; line-height: 1.6; }
+  /* A plain quote (not "In one line"): set off as a quote, not a paragraph. */
+  .chapter blockquote:not(.oneline) { margin: 0 0 32px; padding: 4px 0 4px 20px; border-left: 3px solid var(--ink); }
+  .chapter blockquote:not(.oneline) p { margin: 0; font-size: 17px; line-height: 1.6; }
 
   /* The online reader (app/playbook/read) keeps the book's own levels: h1 is the
      page title, so h2 / h3 / h4 look like this page's shifted h4 / h5. */

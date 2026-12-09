@@ -52,8 +52,11 @@ const Navbar = () => {
       <div className={stuck ? "" : "mx-auto max-w-wide px-16 pt-16"}>
         <nav className={stuck ? "nav-plate stuck" : "nav-plate"} aria-label="Main">
           <div
-            className={`mx-auto flex items-center justify-between gap-16 px-16 ${
-              stuck ? "max-w-wide py-8" : "py-12"
+            /* Stuck, the bar is full width, so its content gets the at-rest inset
+               (16 outer + 3 plate border + 16 inner = 35px): the wordmark and
+               RÉSUMÉ stay put instead of jumping 19px when the nav sticks. */
+            className={`mx-auto flex items-center justify-between gap-16 ${
+              stuck ? "max-w-wide px-[35px] py-8" : "px-16 py-12"
             }`}
           >
             {/* Wordmark. Silkscreen per §2.2 (display-m: "nav wordmark"). */}
