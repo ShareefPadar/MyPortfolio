@@ -225,7 +225,7 @@
    "image": "/assets/work/mizan-cover.png",
    "summary": "My own bilingual design system for the portals a marketplace gives its sellers, agents and suppliers: calm screens, Arabic from the first line, and automatic checks on every release. Version 0.1."
   },
-    "google-maps": {
+  "google-maps": {
    "id": "google-maps",
    "showOnHome": false,
    "domain": "Other",
@@ -272,6 +272,11 @@
    "label": "Author of The Marketplace UX Playbook",
    "href": "/playbook"
   }
+ },
+ "writing": {
+  "_note": "Shareef's LinkedIn newsletter, as one link under the book on every era's home page.",
+  "label": "Also writing: Other Side of the Marketplace, a newsletter on LinkedIn, every second Tuesday",
+  "href": "https://www.linkedin.com/newsletters/other-side-of-the-marketplace-7515418795776286720"
  },
  "system": {
   "_note": "Mizan, Shareef's design system, on every era's home page: after the book, before the NDA note. Eras draw it their own way. No component count: Mizan is still changing.",

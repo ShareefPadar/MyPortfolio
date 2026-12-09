@@ -43,6 +43,7 @@ export default function render(args) {
   </section>` : '';
 
   const B = c.playbook;
+  const W = c.writing;
   const book = `<section class="wrap block" id="playbook" aria-labelledby="b-h">
     <div class="book frame-raised reveal">
       <div class="well frame-sunk"><img src="${assetBase}${esc(B.cover)}" alt="${esc(B.coverAlt)}" loading="lazy"></div>
@@ -55,6 +56,7 @@ export default function render(args) {
           <span class="focusable"><a class="btn frame-control" data-fill="action" href="${esc(B.read.href)}">${esc(B.read.label)} ${ic('arrowR')}</a></span>
           <a class="underline-link" href="${esc(B.download.href)}" download>${esc(B.download.label)} ${ic('download')}</a>
         </div>
+        <p class="also"><a class="underline-link" href="${esc(W.href)}">${esc(W.label)} ${ic('arrowR')}</a></p>
       </div>
     </div>
   </section>`;

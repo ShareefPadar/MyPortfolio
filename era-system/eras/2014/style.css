@@ -523,3 +523,6 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .card.book.sys .cover { background: #ECEBE7; display: grid; place-items: center; }
 .card.book.sys .cover img { height: auto; object-fit: contain; }
 @media (max-width: 759px) { .card.book.sys .cover { padding: 0; } .card.book.sys .cover img { width: 100%; } }
+
+/* Newsletter link under the book */
+.book .also { margin: 14px 0 0; }
