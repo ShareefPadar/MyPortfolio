@@ -112,7 +112,7 @@ export interface CaseStudy {
 }
 
 /** Mizan's live site. One place to change it (a subdomain may replace it). */
-export const MIZAN_URL = "https://mizan-eight-chi.vercel.app";
+export const MIZAN_URL = "https://mizan.shareefpadar.com";
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
