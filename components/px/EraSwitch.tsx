@@ -30,6 +30,16 @@ export const rememberEra = (id: string) => {
   try { localStorage.setItem("era", id); sessionStorage.setItem("era-arrive", id); } catch {}
 };
 
+/** Where a year link goes. Only the pages every era has (/, /work, /about,
+    /work/<slug>, the proxy's matcher) exist in the other years. From a page
+    only 1995 has (the playbook, a prototype), another year starts at its home
+    page: /playbook?era=2014 would be served by this app and land back in 1995. */
+const SHARED_PAGE = /^\/(?:work(?:\/[^/]+)?|about)?$/;
+export const eraHref = (pathname: string, id: string) => {
+  const path = pathname.replace(/\/+$/, "") || "/";
+  return id === "1995" || SHARED_PAGE.test(path) ? `${path}?era=${id}` : `/?era=${id}`;
+};
+
 type Shake = { hint: string };
 
 /**
@@ -187,7 +197,7 @@ export default function EraSwitch({ label, items, shake, intro }: { label: strin
                 <span className="focusable block">
                   <a
                     data-era={e.id}
-                    href={`${pathname}?era=${e.id}`}
+                    href={eraHref(pathname, e.id)}
                     aria-current={here ? "true" : undefined}
                     onClick={() => { if (introOn) markIntroSeen(); pick(e.id); }}
                     className={`sp sp-neutral-3 sp-s3 ${here ? "sp-sunk" : ""} flex min-h-[40px] w-full items-center px-12 py-8 text-ink ${introOn ? "justify-between gap-12" : "justify-center"}`}

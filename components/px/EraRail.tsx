@@ -3,7 +3,7 @@
 import { usePathname } from "next/navigation";
 import { useEffect, useLayoutEffect, useRef } from "react";
 import PixelIcon from "@/components/px/PixelIcon";
-import { rememberEra, type EraItem } from "@/components/px/EraSwitch";
+import { eraHref, rememberEra, type EraItem } from "@/components/px/EraSwitch";
 import { hintSwitcher, markIntroSeen, reducedMotion, useEraIntro, type EraIntroText } from "@/components/px/useEraIntro";
 
 /**
@@ -86,7 +86,7 @@ export default function EraRail({ label, items, intro }: { label: string; items:
               <span className="focusable block">
                 <a
                   data-era={e.id}
-                  href={`${pathname}?era=${e.id}`}
+                  href={eraHref(pathname, e.id)}
                   aria-current={here ? "true" : undefined}
                   onClick={() => { if (wide) markIntroSeen(); rememberEra(e.id); }}
                   className={`sp sp-neutral-3 sp-s3 ${here ? "sp-sunk" : ""} flex min-h-[44px] items-center text-ink ${wide ? "w-full justify-between gap-12 px-12" : "w-[64px] justify-center"}`}

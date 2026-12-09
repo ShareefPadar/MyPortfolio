@@ -1,6 +1,9 @@
 export const prototypeCss = `
 .pp, .pp * { box-sizing: border-box; }
 .pp {
+  /* Layout follows the prototype's own width, not the screen's: embedded in a case study it is ~650px
+     wide on a 1440px screen, and screen-width breakpoints gave it the desktop header and grid. */
+  container: pp / inline-size;
   --ink: #15161a;
   --muted: #4e5058;
   --faint: #8b8c96;
@@ -129,6 +132,7 @@ export const prototypeCss = `
 }
 .pp-search input { flex: 1; border: 0; min-width: 0; height: 42px; background: transparent; }
 .pp-search input:focus { outline: none; }
+.pp-search:focus-within { border-color: var(--violet); box-shadow: 0 0 0 2px var(--violet); }
 .pp-search button {
   height: 42px; padding: 0 18px; border: 0; border-radius: 999px; background: var(--violet); color: #fff; font-weight: 700;
 }
@@ -163,7 +167,8 @@ export const prototypeCss = `
 .pp-slot { margin-top: 26px; }
 .pp-slot h2 { font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
 .pp-help { color: var(--muted); font-size: 13.5px; margin: 4px 0 12px; }
-.pp-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; align-items: start; }
+/* auto-fill, not a fixed 3: embedded in a case study the prototype is ~650px wide while the viewport is not, and 3 columns squeezed the package names to 13px */
+.pp-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; margin-top: 18px; align-items: start; }
 .pp-card {
   background: #fff; border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
   box-shadow: 0 8px 24px rgba(21, 22, 26, .04);
@@ -390,7 +395,7 @@ export const prototypeCss = `
   max-width: min(520px, calc(100% - 24px));
 }
 
-@media (max-width: 980px) {
+@container pp (max-width: 980px) {
   .pp-grid { grid-template-columns: 1fr 1fr; }
   .pp-hero { grid-template-columns: 1fr; }
   .pp-layout, .pp-vendor, .pp-plans, .pp-split, .pp-compare, .pp-footer-inner { grid-template-columns: 1fr; }
@@ -398,7 +403,7 @@ export const prototypeCss = `
   .pp-card-wide { grid-template-columns: 1fr; }
   .pp-card-wide .pp-media { height: 200px; min-height: 0; }
 }
-@media (max-width: 860px) {
+@container pp (max-width: 860px) {
   .pp-nav, .pp-create { display: none; }
   .pp-burger { display: inline-grid; }
   .pp-header-inner { flex-wrap: wrap; padding: 8px 12px 10px; gap: 8px; }
@@ -423,7 +428,7 @@ export const prototypeCss = `
   .pp-sticky .pp-btn, .pp-sticky .pp-btn-line { flex: 1; }
 }
 .pp-filter-toggle { display: none; }
-@media (max-width: 640px) {
+@container pp (max-width: 640px) {
   .pp-grid { grid-template-columns: 1fr; }
   .pp-filter-toggle {
     display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; min-height: 44px; padding: 0 16px;

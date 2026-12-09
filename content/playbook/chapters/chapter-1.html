@@ -1,0 +1,360 @@
+<h1>Chapter 1: Why Marketplace UX Is Different</h1>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> On a marketplace, the other side is the product. This chapter gives you the core tools to design for both sides at once.</p>
+</blockquote>
+<p>A team spends three months redesigning its checkout. The new flow is shorter, clearer and better tested than the old one. But the number of people who buy barely moves.</p>
+<p>Then someone finally reads the support tickets, and the reason is obvious. Many buyers never reached checkout at all, because no seller answered their request in time. The checkout was never the problem. The other side was.</p>
+<p>That&#39;s the first lesson of marketplace design:</p>
+<ul>
+<li>A guest&#39;s experience is mostly the host.</li>
+<li>A shipper&#39;s experience is mostly the carrier.</li>
+<li>A buyer&#39;s search results are, quite literally, other people&#39;s work.</li>
+</ul>
+<h3>Key terms in this chapter</h3>
+<ul>
+<li><strong>Marketplace (two-sided platform):</strong> an app or site where two groups meet to make a deal. On Shift, customers and movers.</li>
+<li><strong>Demand side:</strong> the buyers. <strong>Supply side:</strong> the sellers.</li>
+<li><strong>Liquidity:</strong> how often a buyer finds a seller quickly.</li>
+<li><strong>Fill rate:</strong> the share of serious requests that end in a booking.</li>
+<li><strong>Network effect:</strong> when a service gets more useful as more people use it.</li>
+<li><strong>Leakage (disintermediation):</strong> when two people meet on your platform, then deal outside it.</li>
+<li><strong>Segment:</strong> a group of users who behave in a similar way, like &quot;small movers&quot; or &quot;company clients.&quot;</li>
+</ul>
+<h3>In this chapter</h3>
+<ul>
+<li>Why the &quot;product&quot; on a marketplace is the other side, and what that means for design.</li>
+<li>Four ways marketplace UX is different from normal UX.</li>
+<li>Four frameworks: the Two-Sided Map, six of Gurley&#39;s factors, the Liquidity Funnel (with a version for quotes), and platform thinking.</li>
+<li>The six trade-offs you&#39;ll meet in every later chapter.</li>
+</ul>
+<div class="note">
+
+<p><strong>A note on the running example.</strong> Each chapter includes a short sidebar about <strong>Shift</strong>, a <em>fictional composite</em>: an invented home-moving marketplace in Dubai where households book vetted, independent moving companies. Shift is not based on any real company. Its details are made up to show how each chapter&#39;s framework applies to one concrete product, and every number in its sidebars is illustrative, not real data.</p>
+</div>
+
+<h2>1.1 The product is the other side</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Buyers come for the sellers, and sellers come for the buyers. Your job is to make that meeting work.</p>
+</blockquote>
+<p>Jean-Charles Rochet and Jean Tirole wrote a key early paper on two-sided markets. They say platforms must <a href="https://doi.org/10.1162/154247603322493212">&quot;get both sides of the market on board&quot;</a>, and must &quot;court each side while making money overall.&quot;</p>
+<p>That&#39;s a design brief in disguise. &quot;Courting each side&quot; means sign-up, trust, how you show prices, and getting people to come back. &quot;Making money overall&quot; means the fee, and how you show it.</p>
+<p>Investor Bill Gurley puts it bluntly: <a href="https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/">&quot;A true marketplace needs natural pull on both the consumer and supplier side of the market.&quot;</a> Gathering sellers is &quot;necessary, but insufficient,&quot; and &quot;aggregating demand is much harder and more critical.&quot;</p>
+<p>NFX, a venture firm, adds that on a two-sided marketplace, <a href="https://www.nfx.com/post/network-effects-manual">&quot;the network is what provides the majority of the value, not the app or website itself&quot;</a>. That&#39;s why eBay and Craigslist could look mostly unchanged for years and still stay on top.</p>
+<p>That doesn&#39;t mean the screens don&#39;t matter. It means they matter <em>through</em> the network. Do they bring in the right sellers? Help buyers find them? Let both sides trust each other? Bring them back?</p>
+<blockquote>
+<p>In a single-sided product, you design an experience. In a marketplace, you design the conditions under which two groups create the experience for each other.</p>
+</blockquote>
+<h2>1.2 Four ways marketplace UX differs</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Every change helps one side and costs the other, finding a match matters most, more sellers isn&#39;t always better, and users can quietly go elsewhere.</p>
+</blockquote>
+<h3>1. Every decision has winners and losers on both sides</h3>
+<p>Most real changes move value from one side to the other. For example:</p>
+<ul>
+<li>More listings per search help buyers compare. But sellers face more competition.</li>
+<li>Free cancellation moves the risk onto sellers.</li>
+<li>Hiding phone numbers protects the fee. But it adds friction for both sides.</li>
+</ul>
+<p>NFX notes that users on the <em>same</em> side often <a href="https://www.nfx.com/post/network-effects-manual">&quot;subtract value directly from each other&quot;</a>. More sellers means more competition; more riders at rush hour means surge pricing.</p>
+<p><strong>What this means for design:</strong> every spec should say who pays for a change, not just who gains.</p>
+<h3>2. Liquidity is a UX result</h3>
+<p>Liquidity is the chance that someone who arrives wanting something leaves with a match. No amount of polish makes up for a search that ends without one.</p>
+<p>a16z, the venture firm Andreessen Horowitz, calls this <a href="https://a16z.com/13-metrics-for-marketplace-companies/">&quot;match rate&quot;</a>. (This book uses <strong>fill rate</strong>, defined in Chapter 11.) a16z also suggests measuring &quot;zeros,&quot; such as users who open a ride app but don&#39;t request a ride. Teams should find out why matches fail and remove the blockers, including by &quot;improving product design.&quot;</p>
+<p><strong>What this means for design:</strong> treat these as UX bugs, as serious as a crash:</p>
+<ul>
+<li>searches with zero results,</li>
+<li>requests nobody answers,</li>
+<li>listings that have expired.</li>
+</ul>
+<h3>3. More is not always better</h3>
+<p>a16z separates two kinds of supply. <a href="https://a16z.com/13-metrics-for-marketplace-companies/">Homogeneous supply</a> means sellers are all alike, like scooters. Heterogeneous supply means each one is different, like homes.</p>
+<ul>
+<li><strong>With supply that&#39;s all alike,</strong> value levels off. Six scooters on a block are no more useful than four or five.</li>
+<li><strong>With supply that&#39;s all different,</strong> each new listing can add value.</li>
+</ul>
+<p>Too much supply can also make finding things harder. It can cause &quot;decision fatigue, or a paradox of choice.&quot;</p>
+<p>NFX makes the same point about ride apps with its <a href="https://www.nfx.com/post/network-effects-manual">asymptotic marketplace</a> idea. Cutting a wait from 8 minutes to 4 matters far more than cutting it from 4 to 2. The value of extra drivers &quot;diminishes drastically around the 4-minute mark.&quot;</p>
+<p>NFX also describes a delayed curve. OpenTable needed lots of restaurants in an area before diners got much value from it.</p>
+<p><strong>How to tell which curve you&#39;re on.</strong> For each market, plot fill rate (or time to match) against the number of active sellers.</p>
+<ul>
+<li><strong>Steady improvement</strong> suggests sellers are all different.</li>
+<li><strong>Flattening after a point</strong> suggests a plateau.</li>
+<li><strong>Nothing until a point, then a jump,</strong> suggests a delayed curve.</li>
+</ul>
+<p>This is a working test, not a published method.</p>
+<ul>
+<li>On a <strong>plateau</strong>, focus on reliability and speed, not more choice.</li>
+<li>On a <strong>delayed curve</strong>, make the product useful even with few sellers (Chapter 2).</li>
+<li>On a <strong>curve where each seller is different</strong>, focus on search and discovery (Chapter 4).</li>
+</ul>
+<figure><img src="/playbook/fig-013-001.png" alt="How value to buyers grows with supply depends on the kind of supply."><figcaption>How value to buyers grows with supply depends on the kind of supply.</figcaption></figure>
+<h3>4. Your users can leave without leaving</h3>
+<p><strong>Multi-tenanting</strong> means being active on several rival marketplaces at once. NFX calls it <a href="https://www.nfx.com/post/network-effects-manual">&quot;one big weakness in marketplace defensibility&quot;</a>. a16z gives the example of restaurant windows covered in <a href="https://a16z.com/13-metrics-for-marketplace-companies/">delivery marketplace stickers</a>.</p>
+<p><strong>Disintermediation</strong> means users meet on your platform, then deal outside it. Building trust can make it worse (Chapter 10).</p>
+<p><strong>What this means for design:</strong> retention isn&#39;t just &quot;do they come back?&quot; It&#39;s &quot;do they come back <em>here</em>, and do the deal <em>here</em>?&quot;</p>
+<h2>1.3 Framework: the Two-Sided Map</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> For each side, write down their job, fear, effort, proof and success. Then draw lines where the two sides want opposite things.</p>
+</blockquote>
+<p>For each side, fill in five rows. (A printable version is Worksheet 1 at the back of the book.)</p>
+<table>
+<thead>
+<tr>
+<th>Row</th>
+<th>Question</th>
+<th>Demand side</th>
+<th>Supply side</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Job</td>
+<td>What are they trying to get done?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Fear</td>
+<td>What could go wrong for them in this transaction?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Effort</td>
+<td>What work does the platform ask of them?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Proof</td>
+<td>What do they need to see before committing?</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>Success</td>
+<td>How would <em>they</em> define a good outcome?</td>
+<td></td>
+<td></td>
+</tr>
+</tbody></table>
+<p>Add a row for the platform. What does the business need from each deal? That might be a fee, data, repeat use, or following the law.</p>
+<p>Then draw lines between boxes that conflict. For example:</p>
+<ul>
+<li>Buyers want checked sellers. But sellers don&#39;t want long checks.</li>
+<li>Buyers want to message freely. But the platform worries about leakage.</li>
+<li>Sellers want steady prices. But buyers want short-notice availability.</li>
+</ul>
+<p>The map doesn&#39;t solve these. It stops teams pretending they don&#39;t exist.</p>
+<ul>
+<li>Fill it in from research, and mark your guesses.</li>
+<li>Make one map per <strong>segment</strong> when groups behave differently.</li>
+<li>Look at it again whenever fees, rules or ranking change.</li>
+</ul>
+<figure><img src="/playbook/fig-015-002.png" alt="Job, fear, effort, proof and success for each side, with conflict lines between them."><figcaption>Job, fear, effort, proof and success for each side, with conflict lines between them.</figcaption></figure>
+<h2>1.4 Framework: six of Gurley&#39;s ten factors, read as a designer</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> An investor&#39;s checklist for judging marketplaces doubles as a list of design questions.</p>
+</blockquote>
+<p>Gurley wrote his 2012 essay for investors, but it also works as a list of design levers. Six of his ten factors connect most directly to UX. Gurley&#39;s own numbers are kept here, so the gaps (2, 4, 6 and 7) are factors left out.</p>
+<p><strong>1. A new experience vs. the old way.</strong> Great marketplaces <a href="https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/">&quot;do not simply aggregate a market; they enhance it&quot;</a>. OpenTable did this by letting diners check open tables across many restaurants in seconds. <em>Ask:</em> what can users do now that they couldn&#39;t do before?</p>
+<p><strong>3. Technology that adds value.</strong> He describes oDesk as also a <a href="https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/">&quot;work-flow system&quot;</a> that reduces work &quot;as well as increasing switching costs.&quot; <em>Ask:</em> what tools do you give users <em>after</em> the match?</p>
+<p><strong>5. Friction of seller sign-up.</strong> Yelp, Uber and GrubHub could launch in a city quickly. OpenTable had to install a computer in each restaurant. Friction slows growth early, but later it can keep rivals out (Chapter 3). <em>Ask:</em> which sign-up friction should go, and which is an investment?</p>
+<p><strong>8. Frequency.</strong> Some purchases are rare. In some areas, a good match ends the need to come back. His example is doctors for children. Both cases are hard. <em>Ask:</em> what brings users back, and keeps the relationship here?</p>
+<p><strong>9. Payment flow.</strong> Handling the payment is better than billing sellers afterwards (Chapter 7). <em>Ask:</em> does each side feel your fee is a share of money you brought them, or a bill?</p>
+<p><strong>10. Network effects.</strong> Can the marketplace <a href="https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/">&quot;provide a better experience to customer &#39;n+1000&#39; than it did to customer &#39;n&#39;&quot;</a>? Is it better for your 1,000th customer than for your first? <em>Ask:</em> do search, ranking and suggestions actually improve as you get more sellers and data?</p>
+<p>Gurley also says running a marketplace well is <a href="https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/">&quot;more nuanced and less systematic&quot;</a> than other types of startup. Much of that work is design.</p>
+<h2>1.5 Framework: the Liquidity Funnel</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> A deal passes through eight steps. When things go wrong, find the step where it breaks before you redesign anything.</p>
+</blockquote>
+<p>On a marketplace, two flows have to meet. Here are the steps:</p>
+<ol>
+<li><strong>Intent.</strong> A buyer arrives with a need.</li>
+<li><strong>Sellers exist</strong> in that place, category and time.</li>
+<li><strong>Sellers are found</strong> through search, ranking and filters.</li>
+<li><strong>Sellers are trusted</strong> through reviews, checks and guarantees.</li>
+<li><strong>The price is accepted.</strong> That means the full price and the terms.</li>
+<li><strong>The seller says yes.</strong> They confirm, send a quote, or don&#39;t reject.</li>
+<li><strong>The job gets done</strong> as promised. This is called fulfilment.</li>
+<li><strong>Both sides come back, and use the platform again.</strong></li>
+</ol>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>Typical failure</th>
+<th>Chapter</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Supply exists</td>
+<td>Empty markets, thin categories</td>
+<td>2, 3</td>
+</tr>
+<tr>
+<td>Supply is found</td>
+<td>Poor ranking, rigid filters, dead-end zero results</td>
+<td>4</td>
+</tr>
+<tr>
+<td>Supply is trusted</td>
+<td>Missing or uninformative trust signals</td>
+<td>5, 6</td>
+</tr>
+<tr>
+<td>Price is accepted</td>
+<td>Surprise fees, unclear totals</td>
+<td>7</td>
+</tr>
+<tr>
+<td>Supply accepts</td>
+<td>Slow responses, silent rejections</td>
+<td>3, 9</td>
+</tr>
+<tr>
+<td>Fulfilment happens</td>
+<td>Missed ETAs, no proof of delivery</td>
+<td>9</td>
+</tr>
+<tr>
+<td>Return on-platform</td>
+<td>Leakage, multi-tenanting</td>
+<td>10</td>
+</tr>
+</tbody></table>
+<p>(An <strong>ETA</strong> is the estimated time of arrival.)</p>
+<h3>Variant: the quote-based funnel</h3>
+<p>Some markets work by asking for quotes. This is common in B2B services and logistics, and moving is a good example. Here, the order changes:</p>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What happens</th>
+<th>Typical owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1. Request</td>
+<td>Buyer describes a need (quantity, dates, location, constraints)</td>
+<td>Product / design</td>
+</tr>
+<tr>
+<td>2. Routing</td>
+<td>The request reaches sellers who could serve it</td>
+<td>Product + matching logic</td>
+</tr>
+<tr>
+<td>3. Seller response</td>
+<td>Sellers decline or quote within a set time</td>
+<td>Supply operations</td>
+</tr>
+<tr>
+<td>4. Quotes compared</td>
+<td>Buyer sees comparable, all-in quotes</td>
+<td>Product / design</td>
+</tr>
+<tr>
+<td>5. Internal approval</td>
+<td>Buyer&#39;s approver signs off (B2B)</td>
+<td>Buyer&#39;s organisation; product designs the flow</td>
+</tr>
+<tr>
+<td>6. Seller confirms</td>
+<td>Capacity is held and the booking confirmed</td>
+<td>Supply operations</td>
+</tr>
+<tr>
+<td>7. Fulfilment</td>
+<td>Service starts and runs as promised</td>
+<td>Operations</td>
+</tr>
+<tr>
+<td>8. Renewal or rebooking, on-platform</td>
+<td>The relationship continues through the platform</td>
+<td>Account management + product</td>
+</tr>
+</tbody></table>
+<p>Now the seller&#39;s reply comes <em>before</em> the buyer accepts a price, and several steps are owned by people outside design. Name an owner for each step. Give the operations team a seat in design reviews.</p>
+<p>The funnel helps you find problems. When bookings drop, first ask: <em>were there any sellers worth booking?</em> a16z&#39;s <a href="https://a16z.com/13-metrics-for-marketplace-companies/">market depth</a> question checks step 2. It asks how many listings users see, and how likely they are to find what they want.</p>
+<h2>1.6 Framework: platform vs. pipeline thinking</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> A normal business delivers a product. A platform sets up the space and rules where others create the value.</p>
+</blockquote>
+<p>Van Alstyne, Parker and Choudary wrote <a href="https://hbr.org/2016/04/pipelines-platforms-and-the-new-rules-of-strategy">Pipelines, Platforms, and the New Rules of Strategy</a> (<em>Harvard Business Review</em>, 2016). Its subtitle sums it up: &quot;Scale now trumps differentiation.&quot; It argues that the classic &quot;five forces&quot; strategy model describes &quot;pipeline&quot; businesses, not platforms.</p>
+<p>A pipeline business makes something and delivers it, step by step, to the customer. So pipeline UX asks: how do we deliver a product to the user?</p>
+<p>Platform UX asks different questions:</p>
+<ul>
+<li><strong>Who creates the value?</strong> Usually not you. Make it easy for the right people to join, and hard for the wrong ones.</li>
+<li><strong>What is the core interaction?</strong> This is the deal that repeats: a booking, a quote, a delivery.</li>
+<li><strong>What rules govern it?</strong> Rules on fees, ranking, cancellation and reviews shape behaviour as much as any button.</li>
+</ul>
+<p>Airbnb&#39;s review system shows how much one rule can matter. Airbnb started hiding each review until both sides had written one, or until 14 days passed. This <a href="https://andreyfradkin.com/assets/reviews_paper.pdf">increased review rates and reduced retaliation and reciprocation</a> (Fradkin, Grewal and Holtz, <em>Marketing Science</em>, 2021): more people left reviews, and fewer traded favours or got even. The screen barely changed. The rule did (Chapter 6).</p>
+<h2>1.7 Six core trade-offs</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> These six tensions show up in every chapter. In every design review, ask which one you&#39;re touching and who pays the cost.</p>
+</blockquote>
+<ol>
+<li><strong>Fast sign-up vs. good sellers.</strong> Less friction brings more sellers, but also more unreliable ones. The right answer depends on how much a bad seller costs a buyer.</li>
+<li><strong>Choice vs. clarity.</strong> More options help when every seller is different, but they can tire people out. Picking a few for people puts all the demand on those few.</li>
+<li><strong>Trust vs. leakage.</strong> The more two sides trust each other, the less they may need you. Keep adding value after trust grows (Chapter 10).</li>
+<li><strong>Honest prices vs. sales.</strong> All-in prices can look higher at first glance. Hidden fees hurt later, and more and more laws ban them (Chapters 7 and 12).</li>
+<li><strong>Same-format listings vs. seller identity.</strong> Listings that all look the same are easy to compare, but they make sellers look interchangeable.</li>
+<li><strong>Automation vs. control.</strong> Auto-matching, instant booking and changing prices save effort. But they give people less control, and they&#39;re harder to explain.</li>
+</ol>
+<p>In every design review, ask which trade-off the idea touches, and which side pays the cost. Later chapters refer back to these six instead of repeating them.</p>
+<div class="shift">
+
+<p><strong>Running example: Shift</strong> <em>(fictional composite; numbers illustrative)</em></p>
+<p>Shift&#39;s team fills in its first Two-Sided Map.</p>
+<p><strong>The buyer side</strong> is a family moving from a two-bedroom flat in Al Barsha to a villa in Dubailand. Their <strong>fear</strong> is furniture scratched, broken or lost by a crew they&#39;ve never met. Their <strong>proof</strong> is reviews, a licence, insurance and a clear itemised quote.</p>
+<p><strong>The seller side</strong> is a small moving company with two trucks. Their <strong>fear</strong> is a customer who argues about the price or won&#39;t pay on the day, or a job that turns out bigger than quoted. Their <strong>effort</strong> is answering vague requests, like &quot;small move, how much?&quot;, that never turn into bookings.</p>
+<p>Three conflict lines appear at once:</p>
+<ol>
+<li><strong>Buyer proof vs. seller effort.</strong> Customers want a home survey before they commit. Movers don&#39;t want to visit homes for people who won&#39;t book. Shift&#39;s answer: a video walkthrough or photo list for every request. In-person surveys happen only after a quote is accepted in principle.</li>
+<li><strong>Buyer flexibility vs. seller success.</strong> Customers want free cancellation up to the last minute, but movers turn away other jobs once a day is booked. Shift shows each mover&#39;s cancellation terms on the quote, so the conflict is visible before anyone wastes time.</li>
+<li><strong>Buyer messaging vs. platform needs.</strong> Customers want to call the crew directly. The platform worries about leakage. Shift uses a masked phone number, and keeps the quote, item list, photos and payment on the platform (Chapter 10).</li>
+</ol>
+<p>Shift works by quotes, so it tracks the quote funnel, not the browsing funnel. The first drop it finds is at step 3: many requests get no reply from a mover within a working day.</p>
+</div>
+
+<h2>1.8 What this means for how you work</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Research both sides equally, design the rules, measure each side and market, and expect knock-on effects.</p>
+</blockquote>
+<ul>
+<li><strong>Research both sides equally well.</strong> Ten buyer interviews and two seller interviews make a lopsided map. Chapter 11 covers methods.</li>
+<li><strong>Design rules, not just screens.</strong> Bring fees, cancellation, ranking and review rules into design reviews.</li>
+<li><strong>Measure each side and each market.</strong> For local network effects, a16z notes the network <a href="https://a16z.com/13-metrics-for-marketplace-companies/">&quot;resets&quot; for new geographies</a>. The oldest markets also tend to keep users better.</li>
+<li><strong>Expect knock-on effects.</strong> You&#39;re designing a small economy. Test rule changes like product changes.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>On a marketplace, the other side <em>is</em> the product. Design the conditions for a good match, not just screens.</li>
+<li>Most changes move value between sides. Say who pays, not only who gains.</li>
+<li>Fill rate and zero results are UX results. Know which value curve your categories follow.</li>
+<li>Use the Liquidity Funnel (or its quote version) to find where deals fail, before you redesign anything.</li>
+<li>Rules on fees, ranking, reviews and cancellation are part of the interface.</li>
+</ul>
+<h2>1.9 Chapter checklist: the Two-Sided Map</h2>
+<p>Mark each item done, partial or missing. The Appendix gathers these checks, with every other chapter&#39;s, into the book&#39;s core audit.</p>
+<ul class="checklist">
+<li>☐ You have listed every side, including third parties like drivers, warehouse staff, payment companies and business approvers.</li>
+<li>☐ For each side and segment, you have Job, Fear, Effort, Proof and Success rows based on research, with guesses marked. You also have a platform row.</li>
+<li>☐ You have drawn at least three conflict lines. You&#39;ve named who currently wins each one.</li>
+<li>☐ Every open design idea says which side pays for it.</li>
+<li>☐ You have plotted fill rate against active sellers for each market. You&#39;ve labelled each category&#39;s curve.</li>
+<li>☐ You can answer Gurley&#39;s &quot;customer n+1000&quot; question with real examples.</li>
+<li>☐ Every step of the Liquidity Funnel (or its quote version) has a named owner and a number to track.</li>
+<li>☐ Rules are checked for their effect on UX before they go live.</li>
+<li>☐ Your seller research is about as deep as your buyer research.</li>
+</ul>
+<p>If more than a third are missing, start there, before you redesign any screen.</p>
+<h3 class="sources">Sources cited in this chapter</h3>
+<ul>
+<li>Rochet, J.-C. &amp; Tirole, J. (2003). &quot;Platform Competition in Two-Sided Markets.&quot; <em>Journal of the European Economic Association</em>, 1(4), 990–1029. <a href="https://doi.org/10.1162/154247603322493212">https://doi.org/10.1162/154247603322493212</a></li>
+<li>Gurley, B. (2012). &quot;All Markets Are Not Created Equal: 10 Factors to Consider When Evaluating Digital Marketplaces.&quot; <em>Above the Crowd</em>. <a href="https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/">https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/</a></li>
+<li>NFX (2021). &quot;The Network Effects Manual: 16 Different Network Effects (and counting).&quot; <a href="https://www.nfx.com/post/network-effects-manual">https://www.nfx.com/post/network-effects-manual</a></li>
+<li>Jordan, J., Jin, L., Coolican, D. &amp; Chen, A. (2020). &quot;13 Metrics for Marketplace Companies.&quot; Andreessen Horowitz. <a href="https://a16z.com/13-metrics-for-marketplace-companies/">https://a16z.com/13-metrics-for-marketplace-companies/</a></li>
+<li>Van Alstyne, M., Parker, G. &amp; Choudary, S. P. (2016). &quot;Pipelines, Platforms, and the New Rules of Strategy.&quot; <em>Harvard Business Review</em>. <a href="https://hbr.org/2016/04/pipelines-platforms-and-the-new-rules-of-strategy">https://hbr.org/2016/04/pipelines-platforms-and-the-new-rules-of-strategy</a></li>
+<li>Fradkin, A., Grewal, E. &amp; Holtz, D. (2021). &quot;Reciprocity and Unveiling in Two-Sided Reputation Systems: Evidence from an Experiment on Airbnb.&quot; <em>Marketing Science</em>, 40(6). <a href="https://andreyfradkin.com/assets/reviews_paper.pdf">https://andreyfradkin.com/assets/reviews_paper.pdf</a></li>
+</ul>

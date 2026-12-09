@@ -81,7 +81,9 @@ const Button = ({
     "font-pix leading-none inline-flex items-center gap-8",
     // 44px is the accessibility floor, always (§4.1, §11).
     "min-h-[44px]",
-    large ? "px-16 py-[10px] text-[13px]" : "px-[13px] py-[9px] text-[11px]",
+    large ? "px-16 py-[10px] text-[13px]" : "px-[13px] py-[8px] text-[11px]",
+    // tertiary has no plate, so its text starts on the column, not 13px inside it
+    level === "tertiary" && "!px-0",
     framed,
     (onDark ? TEXT_DARK : TEXT)[level],
     className,

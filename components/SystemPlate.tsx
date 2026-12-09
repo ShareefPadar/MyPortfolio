@@ -41,7 +41,7 @@ const SystemPlate = () => (
           English and Arabic · light and dark · Version 0.1, in active development
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-16">
-          <Button level="primary" href="/work/mizan">
+          <Button level="secondary" href="/work/mizan">
             READ THE CASE STUDY
           </Button>
           <Button level="tertiary" href={MIZAN_URL} external icon="external">

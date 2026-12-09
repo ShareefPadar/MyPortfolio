@@ -257,12 +257,12 @@
   "label": "The playbook",
   "title": "The Marketplace UX Playbook",
   "text": "A practical guide to designing two-sided marketplaces: trust, liquidity, pricing, booking and payments, with 12 frameworks, a 72-item audit and printable worksheets.",
-  "meta": "171 pages · Revised edition, December 2026",
+  "meta": "171 pages · Free · Revised edition, December 2026",
   "cover": "/playbook/cover.png",
   "coverAlt": "Cover of The Marketplace UX Playbook",
   "read": {
-   "label": "Read chapter 8",
-   "href": "/playbook#chapter-8"
+   "label": "Read online",
+   "href": "/playbook/read/chapter-1"
   },
   "download": {
    "label": "Download PDF",
@@ -457,7 +457,7 @@
   "lead": "I'm a Senior Product Designer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Seven years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
   "body": [
    "At Cargoz I designed Cargoz Connect, a two-sided B2B warehouse marketplace that gets a business into warehouse space inside 24 hours, from the first wireframe to the live UI, and built the design system six developers now work from. Before that I ran UX for a gym and healthcare ERP, reporting straight to the CEO, which mostly taught me how to defend a design decision to someone who owns the P&L.",
-   "My degree is in computer science, and I treat that as a design advantage. I know what is expensive to build, so I stop proposing it. I can read the codebase to check whether a pattern already exists before inventing another one. And when an idea needs proving, I would rather build it than describe it, which is why the prototypes in the Sanad and Wio case studies are real working software instead of screenshots."
+   "My degree is in computer science, and I treat that as a design advantage. I know what is expensive to build, so I stop proposing it. I can read the codebase to check whether a pattern already exists before inventing another one. And when an idea needs proving, I would rather build it than describe it, which is why the prototypes in the Sanad and business-banking case studies are real working software instead of screenshots."
   ],
   "principles": {
    "heading": "How I work",
@@ -516,7 +516,7 @@
    ]
   },
   "education": "B.E. Computer Science & Engineering, Sahyadri College of Engineering & Management (2019) · UX Design, Interaction Design Foundation.",
-  "quote": "The problems worth taking are the ones where the constraint does not move. You cannot delete the compliance step or shorten the ten-day wait, so the only thing left to design is how it feels to live through. The Sanad and Wio prototypes are that, running. Bring me one of yours on a call.",
+  "quote": "The problems worth taking are the ones where the constraint does not move. You cannot delete the compliance step or shorten the ten-day wait, so the only thing left to design is how it feels to live through. The Sanad and business-banking prototypes are that, running. Bring me one of yours on a call.",
   "contactLabel": "Get in touch"
  },
  "meta": {

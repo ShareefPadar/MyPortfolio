@@ -1,0 +1,316 @@
+<h1>Chapter 11: Measuring Marketplace UX</h1>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> On a marketplace, a test can look like a win just because it took sellers away from someone else. This chapter shows what to measure, and how to test fairly.</p>
+</blockquote>
+<p>eBay&#39;s research team studied an email marketing campaign. They compared people who got the email (the test group) with people who didn&#39;t (the control group). That is the usual way to test.</p>
+<p>But the usual way gave the wrong answer. Thomas Blake and Dominic Coey report that &quot;ignoring test-control interference leads to estimates of the campaign&#39;s effectiveness which are too large by a factor of around two.&quot;</p>
+<p>Why? On a marketplace, A/B tests can lie. An A/B test shows version A to one group and version B to another, then compares the results.</p>
+<p>But on a marketplace, both groups shop from the same sellers. Say a new design helps test buyers book the best listings first. Then control buyers find fewer good listings left. The test looks like a win, but partly only because the control group got worse. Value was moved, not created.</p>
+<p>Think of Shift. If test customers grab all the good movers for Saturday, control customers are left with fewer choices. The test &quot;wins,&quot; but Shift didn&#39;t do more moves overall.</p>
+<h3>Key terms in this chapter</h3>
+<ul>
+<li><strong>Metric:</strong> a number you track, like &quot;bookings per week.&quot;</li>
+<li><strong>North star:</strong> the one main number that shows if the business is creating real value.</li>
+<li><strong>Liquidity:</strong> how often a buyer finds a seller fast.</li>
+<li><strong>Fill rate:</strong> the share of serious requests that turn into a booking.</li>
+<li><strong>Guardrail:</strong> a number you watch to make sure a change isn&#39;t causing harm somewhere else.</li>
+<li><strong>GMV (gross merchandise value):</strong> the total money spent on the platform, before fees.</li>
+</ul>
+<h3>In this chapter</h3>
+<ul>
+<li>The marketplace metrics pyramid, from the north star down to detailed numbers (Worksheet 8).</li>
+<li>Making liquidity measurable: fill rate, time to match and market depth.</li>
+<li>The HEART framework, adapted for two sides, and research that sees both halves of a deal.</li>
+<li>Why marketplace tests need more care than normal A/B tests.</li>
+</ul>
+<h2>11.1 Why marketplace measurement is different</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Every deal has two sides, users affect each other, and other users are part of the product. So measure each side, the match, and the whole market.</p>
+</blockquote>
+<ul>
+<li><strong>Every result has two parties.</strong> A number can get better for one side while the other side gets worse.</li>
+<li><strong>The product is partly made of other users.</strong> A perfect screen still fails if there are too few sellers (Chapter 1).</li>
+<li><strong>Users affect each other.</strong> One booking takes away someone else&#39;s option.</li>
+</ul>
+<p>So measure at three levels:</p>
+<ol>
+<li>each side,</li>
+<li>the match, and</li>
+<li>the whole market.</li>
+</ol>
+<h2>11.2 Framework: the marketplace metrics pyramid</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Stack your numbers in five levels, from one main number at the top to detailed screen numbers at the bottom.</p>
+</blockquote>
+<ol>
+<li><strong>North star:</strong> one number that shows value for both sides. Usually this is completed, successful deals.</li>
+<li><strong>Match health (liquidity):</strong> fill rate, time to match, and depth.</li>
+<li><strong>Side health:</strong> for each side, how many get started, finish tasks, feel happy and come back.</li>
+<li><strong>Guardrails:</strong> cancellations, disputes, complaints, seller earnings, trust and safety incidents, and complaints about fees.</li>
+<li><strong>Diagnostics:</strong> detailed numbers for each step and screen. They explain why the numbers above moved.</li>
+</ol>
+<p>For every change, ask two questions. Which level is this meant to move? And what might it harm at another level?</p>
+<p>Worksheet 8 at the back of the book is a template for filling in the pyramid.</p>
+<figure><img src="/playbook/fig-129-022.png" alt="North star, match health, side health, guardrails and diagnostics."><figcaption>North star, match health, side health, guardrails and diagnostics.</figcaption></figure>
+<h2>11.3 The north star: successful transactions</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Count deals that went well, not just deals. Add a quality rule to your main number.</p>
+</blockquote>
+<p>Lenny Rachitsky wrote <em>The most important marketplace metrics to track</em> (2022). The points here come from the free preview.</p>
+<p>For young marketplaces, he recommends tracking:</p>
+<ul>
+<li>fill rate,</li>
+<li>growth in bookings,</li>
+<li>growth in sellers (counting new active sellers, not just sign-ups),</li>
+<li>growth in GMV,</li>
+<li>and retention.</li>
+</ul>
+<p>He quotes Sarah Tavel&#39;s idea of &quot;happy GMV&quot;: &quot;Happiness &gt;&gt; how many transactions you accumulate.&quot; The focus is on &quot;quality growth over vanity growth,&quot; meaning numbers that matter rather than numbers that only look good.</p>
+<p>So give your north star a quality rule. For example: &quot;bookings completed without a dispute.&quot; Or: &quot;bookings that led to a repeat booking.&quot;</p>
+<h2>11.4 Liquidity: making a vague word measurable</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> &quot;Liquidity&quot; is vague. Measure it with three numbers: fill rate, time to match and depth, for each area.</p>
+</blockquote>
+<p>Rachitsky says &quot;liquidity&quot; is unclear. a16z&#39;s <em>13 Metrics for Marketplace Companies</em> offers three numbers that cover most of it.</p>
+<p><strong>1. Fill rate.</strong> This is the book&#39;s term; a16z calls it &quot;match rate.&quot;</p>
+<p>a16z says: &quot;The job of any marketplace is to facilitate the matching of supply with demand. It&#39;s therefore important to measure your successful &#39;match rate&#39;.&quot; The exact definition depends &quot;on the unique business.&quot;</p>
+<p>Rachitsky defines fill rate as the share of serious visits that turn into a deal. Examples: Airbnb guests who searched with dates and then booked, or Uber requests that led to a ride. He calls it &quot;the ultimate measure of marketplace health.&quot;</p>
+<p>The design work is to define intent. What counts as a serious visit? A search with dates, or a request for a quote, counts. Just browsing does not.</p>
+<p>He also quotes Alex Taussig: &quot;The prime directive of a marketplace is to generate liquidity where none existed before. The founding insight for most great marketplace businesses is principally a &#39;liquidity hack.&#39;&quot;</p>
+<p>a16z links a low match rate to people using rival apps: &quot;If match rate is low, then users will naturally be incentivized to go elsewhere.&quot;</p>
+<p><strong>2. Time to match.</strong> a16z asks: &quot;How long does it take for supply and demand to match?&quot; Examples are a first job application, a first Thumbtack quote, or an OfferUp sale. For sellers, time to first booking is a key number when they join (Chapter 3).</p>
+<p><strong>3. Market depth.</strong> a16z asks: &quot;Is there enough supply? Does it fit users&#39; needs?&quot; Depth &quot;directly impacts the user experience.&quot; Measure it at the moment of search: count the relevant, available results for each search. Chapter 4&#39;s &quot;zero results&quot; rate is the most extreme case.</p>
+<p><strong>Measure locally.</strong> A national fill rate can hide one strong city and three weak ones. Split it by area, category, time and type of buyer. A Shift fill rate for all of Dubai could hide a weak spot in one neighbourhood.</p>
+<h2>11.5 Side health: HEART for two sides</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Use Google&#39;s HEART framework once for buyers and once for sellers, and add a row for the match.</p>
+</blockquote>
+<p>Google&#39;s HEART framework comes from Rodden, Hutchinson and Fu&#39;s paper, <em>Measuring the User Experience on a Large Scale</em> (CHI 2010). It names five categories:</p>
+<ul>
+<li>Happiness</li>
+<li>Engagement</li>
+<li>Adoption</li>
+<li>Retention</li>
+<li>Task success</li>
+</ul>
+<p>These are areas &quot;from which teams can then define the specific metrics that they will use.&quot; Teams do this in three steps: Goals, Signals, Metrics. First set a goal. Then find a sign that shows you are reaching it. Then turn that sign into a number. A number is unlikely to be useful &quot;unless it explicitly relates to a goal.&quot;</p>
+<p>On a marketplace, run HEART once for each side, and add a row for the match. The goals below are examples.</p>
+<table>
+<thead>
+<tr>
+<th>HEART category</th>
+<th>Example goal</th>
+<th>Buyer metric examples</th>
+<th>Supplier metric examples</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Happiness</td>
+<td>Both sides feel the platform treats them fairly</td>
+<td>Post-booking satisfaction, review sentiment</td>
+<td>Supplier satisfaction survey, sentiment about fees and disputes</td>
+</tr>
+<tr>
+<td>Engagement</td>
+<td>Active users find what they need without effort</td>
+<td>Searches per active buyer, saved items</td>
+<td>Response time to requests, listing updates</td>
+</tr>
+<tr>
+<td>Adoption</td>
+<td>New users reach a first successful transaction</td>
+<td>New buyers making a first booking</td>
+<td>New suppliers reaching first booking</td>
+</tr>
+<tr>
+<td>Retention</td>
+<td>Users come back for repeat work on-platform</td>
+<td>Repeat booking rate by cohort</td>
+<td>Active suppliers by cohort, monthly earnings stability</td>
+</tr>
+<tr>
+<td>Task success</td>
+<td>Key tasks complete quickly and correctly</td>
+<td>Search-to-booking, checkout completion, time to book</td>
+<td>Onboarding completion, quote turnaround, payout success</td>
+</tr>
+<tr>
+<td>Match (added)</td>
+<td>Intent turns into a match, fast</td>
+<td>Fill rate, time to match, zero-result rate</td>
+<td>Utilisation, time to first job, acceptance rate</td>
+</tr>
+</tbody></table>
+<p>Happiness is about feelings: satisfaction, how likely people are to recommend you, how easy it seems. It usually comes from surveys. Survey both sides: how sellers feel is often the earliest warning of seller problems.</p>
+<p>Two points from a16z on retention (Chapter 10 covers it in depth). First: &quot;Is your user retention improving for newer cohorts?&quot; Second: many teams use DAU/MAU (daily active users divided by monthly active users). But &quot;it has its shortcomings, and power user curves provide a more nuanced way to understand user engagement.&quot; A power user curve shows how many users are active on 1 day a month, 2 days, 3 days, and so on. Build one for each side.</p>
+<h2>11.6 Experimentation: why marketplace A/B tests mislead</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> When test and control groups share the same sellers, tests can look better than they are. Choose how you split users with care.</p>
+</blockquote>
+<p>Blake and Coey (ACM EC 2014) explain the problem. Normal tests assume the two groups don&#39;t affect each other. But that assumption &quot;will typically be violated when experimenting in marketplaces because of general equilibrium effects: changing test demand affects the supply available to the control group.&quot;</p>
+<p>They say the error &quot;is larger in magnitude where there is more inelastic supply, and is positive if demand is elastic.&quot; That is, the error is bigger when the number of sellers can&#39;t easily grow, and the test tends to look too good when buyers react strongly to changes.</p>
+<p>Their ranking example: &quot;If test users buy up those items, the supply available to the control users declines.&quot; They cite a simulation by Fradkin (2013), which found that search tests run on single users &quot;can overstate market-wide outcomes by 90%.&quot;</p>
+<p><strong>Which side you split matters.</strong> Johari, Li, Liskovich and Weintraub wrote <em>Experimental Design in Two-Sided Platforms</em>. They compare two ways to split a test:</p>
+<ul>
+<li><strong>CR (customer randomisation):</strong> split the buyers into groups.</li>
+<li><strong>LR (listing randomisation):</strong> split the listings into groups.</li>
+</ul>
+<p>They found that &quot;good experimental design depends on market balance: in highly demand-constrained markets, CR is unbiased, while LR is biased; conversely, in highly supply-constrained markets, LR is unbiased, while CR is biased.&quot; So:</p>
+<ul>
+<li>If buyers are scarce, split the buyers.</li>
+<li>If sellers are scarce, split the listings.</li>
+</ul>
+<p>They also describe TSR (two-sided randomisation), which splits both. &quot;Appropriate choices of TSR designs&quot; &quot;can be unbiased in both extremes of market balance, while yielding relatively low bias in intermediate regimes.&quot; Johari talks about this in a Lenny&#39;s Podcast interview (November 2023).</p>
+<p>For design teams:</p>
+<ul>
+<li>Be most doubtful of tests on ranking, pricing and who gets matched with whom.</li>
+<li>Ask which side is scarce. This can change by city or season.</li>
+<li>Prefer results for the whole market. Blake and Coey found that looking at whole auctions was more reliable in their case. Ask: did total deals go up?</li>
+<li>Consider splitting by area or time. DoorDash uses switchback tests (2018). It splits by region and time window, because deliveries in one area share one pool of Dashers (its drivers).</li>
+<li>Check the other side. Add seller guardrails to buyer tests, and the other way round.</li>
+</ul>
+<figure><img src="/playbook/fig-133-023.png" alt="A test can look like a win because it took supply from the control group."><figcaption>A test can look like a win because it took supply from the control group.</figcaption></figure>
+<h2>11.7 Researching both sides</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Numbers tell you what changed, not why. Talk to both sides about the same deal, and go see sellers at work.</p>
+</blockquote>
+<p>Numbers tell you what changed, not why. And each side only sees half of a deal.</p>
+<ul>
+<li><strong>Paired interviews.</strong> Talk to a buyer and the seller who served them, about the same booking. Compare their timelines.</li>
+<li><strong>Field studies with sellers.</strong> NN/g describes field studies as research &quot;conducted in the user&#39;s natural setting.&quot; It notes that &quot;observing users in real scenarios will provide you with specific data that directly applies to your audience.&quot; For logistics, that could mean watching goods arrive at a loading dock.</li>
+<li><strong>Diary studies.</strong> NN/g calls this a &quot;qualitative user research method used to collect insights about user behaviors, activities, and experiences over time and in context&quot;. People keep notes over days or weeks. Use it for business buying that takes weeks, and for long services.</li>
+<li><strong>Recruit sellers on purpose.</strong> Pay them for their time. Fit their hours. Go to them.</li>
+<li><strong>Read disputes and support tickets as research.</strong></li>
+<li><strong>Survey both sides</strong> after the first booking, after disputes, and after payouts.</li>
+</ul>
+<div class="shift">
+
+<p><strong>Running example: Shift</strong> <em>(fictional composite; numbers illustrative)</em></p>
+<p>Shift&#39;s north star is &quot;moves completed without a damage claim or dispute.&quot; This builds in a quality rule.</p>
+<p>For fill rate, a serious request is a quote request with addresses, home size and date. A request counts as &quot;filled&quot; if a move is booked within 7 days.</p>
+<p>Two HEART rows, with one goal each:</p>
+<ul>
+<li><strong>Task success (movers):</strong> the goal is &quot;movers can answer quote requests fast.&quot; The number is the median time to send a quote. The target is under 1 working day.</li>
+<li><strong>Retention (customers):</strong> the goal is &quot;customers come back for their next move or small job.&quot; The number is the share of customers who book again through Shift within 12 months.</li>
+</ul>
+<p>Guardrails: damage claims per 100 moves, and late payments to movers.</p>
+<p>For research, Shift does three things. It runs paired interviews about the same move, with the customer and the crew lead. It rides along on two moves a quarter to watch loading and handover. And it runs a four-week diary study with three households, from first quote to unpacking.</p>
+<p>When Shift tested a new ranking, it split by neighbourhood and week, not by user, because customers in the same area compete for the same movers&#39; dates.</p>
+</div>
+
+<h2>11.8 Building the dashboard</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Build your dashboard like the pyramid, show buyers and sellers side by side, and explain every number in plain words.</p>
+</blockquote>
+<p>Follow the pyramid:</p>
+<ul>
+<li>the north star, with its quality rule,</li>
+<li>liquidity for each market,</li>
+<li>buyer and seller health side by side,</li>
+<li>guardrails,</li>
+<li>filters for area, category, cohort and buyer type.</li>
+</ul>
+<p>Explain every number in plain language on the dashboard. That includes words like &quot;intent,&quot; &quot;active&quot; and &quot;successful.&quot;</p>
+<p><strong>Numbers for each step of the journey</strong> (Level 5 of the pyramid). This is a starting set, not a standard:</p>
+<table>
+<thead>
+<tr>
+<th>Stage (chapter)</th>
+<th>Buyer-side diagnostics</th>
+<th>Supplier-side diagnostics</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cold start (2)</td>
+<td>Share of searches in launched markets with relevant results</td>
+<td>Time from sign-up to first booking in a new market</td>
+</tr>
+<tr>
+<td>Onboarding (3)</td>
+<td>Account creation completion</td>
+<td>Onboarding completion by step, verification pass rate, time to first payout</td>
+</tr>
+<tr>
+<td>Discovery (4)</td>
+<td>Zero-result rate, filter use, search-to-listing-view rate</td>
+<td>Impressions per active listing, share of listings never shown</td>
+</tr>
+<tr>
+<td>Trust (5)</td>
+<td>Reports per booking, safety incidents</td>
+<td>Fraudulent or risky buyer reports, verification drop-off</td>
+</tr>
+<tr>
+<td>Reviews (6)</td>
+<td>Review submission rate, rating distribution</td>
+<td>Share of suppliers with enough reviews to be credible</td>
+</tr>
+<tr>
+<td>Pricing (7)</td>
+<td>Drop-off after the total price is shown, fee-related support contacts</td>
+<td>Quote turnaround time, quote acceptance rate</td>
+</tr>
+<tr>
+<td>Booking (8)</td>
+<td>Checkout completion, request-to-book acceptance wait</td>
+<td>Acceptance rate, time to respond to requests</td>
+</tr>
+<tr>
+<td>Fulfilment (9)</td>
+<td>On-time rate against the promised window, &quot;where is my order&quot; contacts</td>
+<td>Exceptions per job, proof-of-delivery capture rate</td>
+</tr>
+<tr>
+<td>Retention (10)</td>
+<td>Repeat booking rate, rebooking with same supplier on-platform</td>
+<td>Active supplier retention, earnings stability</td>
+</tr>
+</tbody></table>
+<p>Detailed numbers are easy to game. Pushy prompts can raise review rates but lower review quality. And if a detailed number gets better while the north star and guardrails stay flat, it&#39;s not worth celebrating.</p>
+<p><strong>Sharing numbers across teams.</strong> The buyer team and the seller team can each hit their targets while matching gets worse. So:</p>
+<ul>
+<li>Share ownership of fill rate and time to match.</li>
+<li>Put a guardrail for the other side in each team&#39;s goals.</li>
+<li>Review together any test that may shift buyers between listings.</li>
+</ul>
+<p>Measurement has its own versions of the trade-offs from Chapter 1. Three stand out:</p>
+<ul>
+<li><strong>A simple north star vs. one with a quality rule.</strong></li>
+<li><strong>Platform-wide numbers vs. local numbers.</strong></li>
+<li><strong>Tests split by user vs. tests split by market.</strong> Splitting by user gives you more data. Splitting by market gives you less error from groups affecting each other.</li>
+</ul>
+<h3>Key takeaways</h3>
+<ul>
+<li>Measure at three levels: each side, the match and the market. Ask what each change might harm somewhere else.</li>
+<li>Give the north star a quality rule. Replace &quot;liquidity&quot; with fill rate, time to match and depth, measured locally.</li>
+<li>Run HEART once for each side. Tie every number to a goal. Survey sellers too.</li>
+<li>Tests on single users for ranking, pricing and matching can look better than they are. Choose how to split based on which side is scarce.</li>
+<li>Research both halves of a deal: paired interviews, field visits, diaries and disputes.</li>
+</ul>
+<h2>11.9 Chapter checklist: Metrics Pyramid</h2>
+<p>The Appendix collects this checklist with those from every other chapter.</p>
+<ul class="checklist">
+<li>☐ You have one north-star number that only rises when both sides benefit, with a quality rule.</li>
+<li>☐ &quot;Intent&quot; is defined in writing for fill rate.</li>
+<li>☐ You measure fill rate, time to match and depth, split by area, category and time. Seller growth counts active sellers.</li>
+<li>☐ You track HEART-style numbers separately for buyers and sellers. Each is tied to a stated goal.</li>
+<li>☐ You survey sellers as well as buyers. You track cohort retention for each side.</li>
+<li>☐ Every test includes guardrails for the other side.</li>
+<li>☐ You know whether each market is mainly short of sellers or short of buyers. You choose how to split tests based on that.</li>
+<li>☐ Tests on ranking, pricing and matching are checked for groups affecting each other. You report results for the whole market.</li>
+<li>☐ Buyer and seller numbers appear side by side, each with a plain-language definition.</li>
+<li>☐ You review disputes, support tickets and interviews with both sides regularly.</li>
+</ul>
+<p>Before you trust any result, ask: did you create value, or just move it from the control group to the test group?</p>
+<h3 class="sources">Sources cited in this chapter</h3>
+<ul>
+<li>Jordan, J., Jin, L., Coolican, D. &amp; Chen, A. (2020). &quot;13 Metrics for Marketplace Companies.&quot; a16z. <a href="https://a16z.com/13-metrics-for-marketplace-companies/">https://a16z.com/13-metrics-for-marketplace-companies/</a></li>
+<li>Rachitsky, L. (2022). &quot;The most important marketplace metrics to track.&quot; Lenny&#39;s Newsletter. <a href="https://www.lennysnewsletter.com/p/the-most-important-marketplace-metrics">https://www.lennysnewsletter.com/p/the-most-important-marketplace-metrics</a></li>
+<li>Rodden, K., Hutchinson, H. &amp; Fu, X. (2010). &quot;Measuring the User Experience on a Large Scale: User-Centered Metrics for Web Applications.&quot; CHI 2010. <a href="https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/">https://research.google/pubs/measuring-the-user-experience-on-a-large-scale-user-centered-metrics-for-web-applications/</a> (<a href="https://static.googleusercontent.com/media/research.google.com/en//pubs/archive/36299.pdf">PDF</a>)</li>
+<li>Blake, T. &amp; Coey, D. (2014). &quot;Why Marketplace Experimentation Is Harder than it Seems: The Role of Test-Control Interference.&quot; ACM EC 2014. <a href="https://doi.org/10.1145/2600057.2602837">https://doi.org/10.1145/2600057.2602837</a> (<a href="https://dominiccoey.github.io/assets/papers/marketplace_experiments.pdf">PDF</a>)</li>
+<li>Johari, R., Li, H., Liskovich, I. &amp; Weintraub, G. Y. &quot;Experimental Design in Two-Sided Platforms: An Analysis of Bias.&quot; <a href="https://arxiv.org/abs/2002.05670">https://arxiv.org/abs/2002.05670</a></li>
+<li>Kastelman, D. &amp; Ramesh, R. (2018). &quot;Switchback Tests and Randomized Experimentation Under Network Effects at DoorDash.&quot; <a href="https://careersatdoordash.com/blog/switchback-tests-and-randomized-experimentation-under-network-effects-at-doordash/">https://careersatdoordash.com/blog/switchback-tests-and-randomized-experimentation-under-network-effects-at-doordash/</a></li>
+<li>Lenny&#39;s Podcast (2023). &quot;Marketplace lessons from Uber, Airbnb, Bumble, and more | Ramesh Johari.&quot; <a href="https://www.lennysnewsletter.com/p/marketplace-lessons-from-uber-airbnb">https://www.lennysnewsletter.com/p/marketplace-lessons-from-uber-airbnb</a></li>
+<li>Nielsen Norman Group. &quot;Field Studies.&quot; <a href="https://www.nngroup.com/articles/field-studies/">https://www.nngroup.com/articles/field-studies/</a></li>
+<li>Nielsen Norman Group. &quot;Diary Studies: Understanding Long-Term User Behavior and Experiences.&quot; <a href="https://www.nngroup.com/articles/diary-studies/">https://www.nngroup.com/articles/diary-studies/</a></li>
+</ul>

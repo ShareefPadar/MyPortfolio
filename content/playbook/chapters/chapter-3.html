@@ -1,0 +1,274 @@
+<h1>Chapter 3: Supply-Side Onboarding</h1>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Sign-up for sellers decides who gets in and how good their listings are. Ask for each thing only when it unlocks something they want.</p>
+</blockquote>
+<p>The owner of a small moving company signs up on a Sunday evening. She wants to fill empty truck days before the busy summer season. Screen two asks for a scan of her trade licence, an insurance certificate and her bank details. But the documents are at the office. She closes the tab. She means to come back. She doesn&#39;t.</p>
+<p>(This is a scene from Shift, the book&#39;s <em>fictional composite</em> example.)</p>
+<p>Nothing in that flow was wrong on its own. The order was wrong.</p>
+<p>The seller side decides what buyers experience. A listing with poor photos, wrong availability or a vague price is a bad experience for the buyer, no matter how good the buyer&#39;s screens are.</p>
+<p>So seller sign-up is one of the most important flows in a marketplace. It decides three things:</p>
+<ul>
+<li>who gets in,</li>
+<li>how accurate their information is, and</li>
+<li>whether they reach a first deal before they lose interest.</li>
+</ul>
+<h3>Key terms in this chapter</h3>
+<ul>
+<li><strong>Onboarding:</strong> the steps a new user goes through to get set up. For a mover, that means sign-up, documents, prices and bank details.</li>
+<li><strong>Supply side / supplier:</strong> the sellers. On Shift, the moving companies.</li>
+<li><strong>Activation:</strong> getting a new user to the point where the product is useful to them. For a mover, that&#39;s sending their first quote.</li>
+<li><strong>Verification:</strong> checking someone is who they say they are, and allowed to do the work.</li>
+<li><strong>Payout:</strong> the money the platform pays to the seller.</li>
+<li><strong>Gate:</strong> a stage in sign-up. Finishing it unlocks the next thing.</li>
+</ul>
+<h3>In this chapter</h3>
+<ul>
+<li>The four jobs of seller onboarding: activation, verification, payout and listing quality.</li>
+<li>Staged onboarding: gates that ask for work only when it unlocks value (Worksheet 3).</li>
+<li>Patterns for each job, including listings drafted by AI.</li>
+<li>How to group sellers, and how to measure the flow.</li>
+</ul>
+<h2>3.1 Why supplier onboarding is harder than it looks</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Sellers are asked to do work now for money that may come later, and the cost of a bad seller falls on the buyer.</p>
+</blockquote>
+<p>A buyer wants something now. A seller is asked to do work today, for money that might come later, on a platform they may not trust yet. Three things make it harder:</p>
+<ul>
+<li><strong>Much of the work can&#39;t be skipped.</strong> Some of it is set by your payment company. The Connect guides from Stripe, the payments company, describe flows that <a href="https://docs.stripe.com/connect/onboarding">&quot;read an account&#39;s requirements and generate a custom guided flow&quot;</a>.</li>
+<li><strong>Sellers are very different.</strong> A one-person business needs guidance. A business with many sites needs bulk tools and team access.</li>
+<li><strong>The cost of a bad seller lands on someone else:</strong> the buyer, who isn&#39;t even in the sign-up flow.</li>
+</ul>
+<p>Gurley lists <a href="https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/">friction of supplier sign-up</a> as a factor, and it cuts both ways. OpenTable&#39;s early rollout needed a computer and an internet connection installed in each restaurant. That slowed it down at first. Later, it became &quot;a barrier to entry&quot; for rivals.</p>
+<p>Some friction is waste. Some is an investment. Your job is to tell them apart.</p>
+<h2>3.2 Framework: the four jobs of supplier onboarding</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Onboarding does four jobs. Order them around when the seller is most motivated, not around what your database wants.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Job</th>
+<th>Question it answers</th>
+<th>Main risk if done badly</th>
+<th>Typical owner</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Activation</strong></td>
+<td>Can this seller get to a live, useful state quickly?</td>
+<td>Drop-off before first listing</td>
+<td>Product / growth</td>
+</tr>
+<tr>
+<td><strong>Verification</strong></td>
+<td>Is this seller who they say they are, and allowed to operate?</td>
+<td>Fraud, safety and compliance failures</td>
+<td>Trust &amp; safety / legal</td>
+</tr>
+<tr>
+<td><strong>Payout</strong></td>
+<td>Can we pay them, legally and reliably?</td>
+<td>Blocked payments, support load, churn</td>
+<td>Payments / finance</td>
+</tr>
+<tr>
+<td><strong>Listing quality</strong></td>
+<td>Will a buyer understand and trust what&#39;s offered?</td>
+<td>Low conversion, disputes, bad reviews</td>
+<td>Product / ops</td>
+</tr>
+</tbody></table>
+<p>(&quot;Churn&quot; means users leaving. &quot;Conversion&quot; means people who go on to book.)</p>
+<p>The common mistake is one long form whose order follows whatever the back-end system needs. That puts documents, tax and bank details right where people are least motivated.</p>
+<p>Instead, <strong>order the jobs around the seller&#39;s motivation.</strong> Let each job finish in its own time.</p>
+<h2>3.3 Framework: staged onboarding</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Split sign-up into gates. Ask for each piece of information only when it unlocks the next thing the seller wants.</p>
+</blockquote>
+<p>Jakob Nielsen wrote about <a href="https://www.nngroup.com/articles/progressive-disclosure/">progressive disclosure</a>. The idea: at first, show only the most important options, and offer the special ones when people ask. He notes that &quot;the very fact that something appears on the initial display tells users that it&#39;s important.&quot;</p>
+<p>The same article describes &quot;staged disclosure&quot;: a set of steps, in order, with a few options at each step. Wizards are the classic example. Seller sign-up usually needs both.</p>
+<p>Ask for information <strong>when it unlocks the next thing of value</strong>:</p>
+<ul>
+<li><strong>Gate 0: Interest.</strong> Name, contact, category, location. Nothing else.</li>
+<li><strong>Gate 1: Draft listing.</strong> What, where, a rough price, a photo, and a preview of what buyers will see. This is the first moment of value.</li>
+<li><strong>Gate 2: Ready to publish.</strong> Availability, final prices, rules, and any checks needed before buyers see it.</li>
+<li><strong>Gate 3: Ready to be paid.</strong> Bank details, plus the identity, business or tax checks your payment company needs.</li>
+</ul>
+<p>Some marketplaces need Gate 3 before Gate 2, for example when buyers pay up front for instant bookings. Others collect bank details at the first booking. Decide on purpose. Don&#39;t let the order of your database fields decide for you.</p>
+<p>Worksheet 3 at the back of the book is a template for matching each field to a gate.</p>
+<figure><img src="/playbook/fig-037-005.png" alt="Ask for information at the gate where it unlocks the next thing of value."><figcaption>Ask for information at the gate where it unlocks the next thing of value.</figcaption></figure>
+<p><strong>Design rules:</strong></p>
+<ul>
+<li>Show progress and what&#39;s left, with time estimates.</li>
+<li>Save everything.</li>
+<li>Show the reward for each gate. For example: &quot;Add availability to go live.&quot;</li>
+<li>Separate &quot;we need this&quot; from &quot;the law or our payment company needs this.&quot;</li>
+<li>Never ask for the same thing twice.</li>
+</ul>
+<h2>3.4 Job 1: Activation</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Get sellers to their first real request fast, starting from what they already have.</p>
+</blockquote>
+<p>Track two things: <strong>time to first listing</strong> and <strong>time to first request</strong>. A fast flow into an empty market only brings sellers to disappointment sooner (Chapter 2).</p>
+<ul>
+<li><strong>Start from what they already have.</strong> Importing data and linking to their tools beats retyping. NFX&#39;s <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">SaaS-tool tactic</a> is the extreme version, with OpenTable&#39;s booking software for restaurants as the example.</li>
+<li><strong>Offer hands-on help where it pays.</strong> Zillow&#39;s mortgage marketplace started with <a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace">mortgage brokers &quot;who would respond to emails and manually enter quotes by hand every day&quot;</a>. Write down what the helpers learn.</li>
+<li><strong>Make the preview the star.</strong> Show it early and make it realistic. Show the gaps right where they are.</li>
+<li><strong>Design the first-request moment.</strong> Use the right channel. Give clear next steps and a visible deadline.</li>
+<li><strong>Win back sellers who got stuck,</strong> gate by gate. Often, it&#39;s just one missing document.</li>
+</ul>
+<h2>3.5 Job 2: Verification</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Decide which checks you need and when. Explain why you ask, show good examples, and give a clear way to fix a rejection.</p>
+</blockquote>
+<p>Verification answers a question buyers care about, but aren&#39;t there to ask. (Chapter 5 covers how to show it.)</p>
+<p>Decide which checks your category needs, at which gate, and what happens if a check fails. Checks can cover:</p>
+<ul>
+<li><strong>identity,</strong></li>
+<li><strong>business status,</strong></li>
+<li><strong>the right to act for the business,</strong></li>
+<li><strong>licences or insurance,</strong></li>
+<li><strong>ability to do the job,</strong></li>
+<li><strong>whether they can be paid.</strong></li>
+</ul>
+<p><strong>Use your payment company&#39;s flow where it makes sense.</strong> Stripe&#39;s Connect guides describe <a href="https://docs.stripe.com/connect/onboarding">three onboarding options</a>: hosted (on Stripe&#39;s page), embedded (inside your app) and API (fully built by you).</p>
+<p>Stripe notes that API onboarding &quot;can delay going live.&quot; It also &quot;requires integration changes&quot; when the rules change. Stripe recommends hosted or embedded options because they &quot;automatically update to handle changing requirements.&quot;</p>
+<p>The general lesson (this is not a vendor endorsement): rules for checks change over time and by country. So choose on purpose between more control and less upkeep.</p>
+<p><strong>Patterns:</strong></p>
+<ul>
+<li>Explain why before you ask.</li>
+<li>Show what a good document looks like.</li>
+<li>Check uploads in real time where you can. Stripe&#39;s hosted flow &quot;applies data validation, including real-time verification when possible.&quot;</li>
+<li>Be honest about how long reviews take.</li>
+<li>If you reject something, give a reason they can act on, and a way to appeal.</li>
+</ul>
+<h2>3.6 Job 3: Payout</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Show sellers what they&#39;ll earn after fees before you ask for bank details, and be clear about when they&#39;ll be paid.</p>
+</blockquote>
+<ul>
+<li><strong>Show earnings after fees before you ask for bank details.</strong> Ideally, do this at the first booking, not at sign-up.</li>
+<li><strong>Show the fee on a real booking.</strong> For example: &quot;You earn X; our fee is Y.&quot; Chapter 7 covers fees and Gurley&#39;s point about how money flows.</li>
+<li><strong>Make the payout schedule clear,</strong> and what can delay it.</li>
+<li><strong>Plan for payout problems:</strong> wrong details, holds and failed transfers.</li>
+</ul>
+<p><strong>Using rival apps starts here.</strong> This is multi-tenanting. NFX&#39;s goal is to <a href="https://www.nfx.com/post/network-effects-manual">&quot;add so much value or &#39;lock-in&#39;, particularly on the supply side, that members won&#39;t be tempted to multi-tenant.&quot;</a></p>
+<p>a16z notes that <a href="https://a16z.com/13-metrics-for-marketplace-companies/">&quot;high upfront investment&quot;</a> in onboarding can slow people down at first. But it &quot;also serves as a moat against competitors, because once those users are active, they&#39;re less likely to multi-tenant.&quot; Its example is a customer of a personal styling service, who would have to explain her sizes all over again somewhere else.</p>
+<p>Neither source measures this for sellers. But by the same logic, a seller&#39;s calendar, price setup, reputation and payout history probably make leaving more costly. Make that investment worth it. Don&#39;t make it a trap (Chapter 10).</p>
+<h2>3.7 Job 4: Listing quality</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Use set fields for what buyers choose on, guide sellers to better listings, and treat AI-written text as a draft.</p>
+</blockquote>
+<p><strong>Set fields beat free text.</strong> Set fields are things like &quot;truck size: 3 tonnes&quot; picked from a list. They let buyers filter and compare, and they let you check what&#39;s missing (Chapter 4).</p>
+<p>For each field, ask: <em>would a buyer use this to choose, filter, or decide not to book?</em> If yes, make it a set field. Require it at the right gate.</p>
+<p><strong>Guide, don&#39;t just enforce:</strong></p>
+<ul>
+<li>Show how complete the listing is, with specific ways to improve it.</li>
+<li>Show examples of strong listings.</li>
+<li>Explain what buyers see. Only make claims that are true for your platform.</li>
+<li>Show a phone preview before publishing.</li>
+</ul>
+<p><strong>Treat listings drafted by AI as drafts.</strong> The seller must confirm every fact. NN/g&#39;s advice on <a href="https://www.nngroup.com/articles/ai-hallucinations/">AI hallucinations</a> recommends features that &quot;transparently communicate uncertainty and encourage verification.&quot;</p>
+<p>A wrong ceiling height in an AI listing causes two problems: the seller has a dispute with the buyer, and the platform has a trust problem.</p>
+<p><strong>Keep listings accurate:</strong></p>
+<ul>
+<li>Ask for updates after bookings and cancellations.</li>
+<li>Make fields that change often easy to edit on a phone.</li>
+<li>Spot listings that are out of date.</li>
+</ul>
+<p>NN/g&#39;s <a href="https://www.nngroup.com/articles/web-form-design/">form usability recommendations</a> start with &quot;Keep it short.&quot; They cite a CHI study by Seckler and colleagues: forms that followed basic guidelines got 78% of first tries with no errors, against 42% for forms that broke them.</p>
+<div class="shift">
+
+<p><strong>Running example: Shift</strong> <em>(fictional composite; numbers illustrative)</em></p>
+<p>Shift fits its four onboarding jobs into three gates for moving companies.</p>
+<ul>
+<li><strong>Gate 1: Visible.</strong> Company name, service area on a map, and types of move (apartments, villas, single items). Also capacity, in units customers understand: trucks, crew size, bedrooms per day. A draft profile can be previewed in minutes.</li>
+<li><strong>Gate 2: Bookable.</strong> Trade licence upload with expiry date. Proof of goods-in-transit insurance. Photos of the real trucks and crew (not stock images). Cancellation terms. A price list built in the quote tool. Shift reviews the documents and checks the trucks before the &quot;Mover checked&quot; badge appears.</li>
+<li><strong>Gate 3: Payable.</strong> Bank details and tax registration (Chapter 12). Shift asks for these when the first quote is accepted, not at sign-up.</li>
+</ul>
+<p>The profile form asks for set facts that customers filter on: truck sizes, crew size, packing materials, taking apart and putting back furniture, piano or fragile-item handling, and weekend availability. Free text is for what makes the company different. An optional AI draft turns the set facts into a description, but the mover must confirm it line by line before it goes live.</p>
+<p>Shift&#39;s activation number is the time from sign-up to the first quote sent, not to the first profile. A profile that never sends a quote earns the mover nothing.</p>
+</div>
+
+<h2>3.8 Segments and measurement</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Small, professional and large sellers need different flows. Measure each gate, for each group and market.</p>
+</blockquote>
+<p>Different groups of sellers (&quot;segments&quot;) need different things:</p>
+<table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>What they need</th>
+<th>Design response</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><strong>Individual / small operator</strong></td>
+<td>Guidance, confidence, low effort, mobile</td>
+<td>Staged flow, examples, preview, plain language, assisted help</td>
+</tr>
+<tr>
+<td><strong>Professional / multi-listing</strong></td>
+<td>Speed, bulk actions, integrations, team roles</td>
+<td>Imports, templates, bulk edit, multiple users, API or sync</td>
+</tr>
+<tr>
+<td><strong>Enterprise / anchor supplier</strong></td>
+<td>Contracts, custom terms, account management</td>
+<td>Sales-assisted onboarding, custom fields, dedicated support</td>
+</tr>
+</tbody></table>
+<p>Send sellers to the right flow early. For example, ask: &quot;How many locations do you manage?&quot;</p>
+<p>An anchor supplier is one big seller that draws in buyers; NFX calls this <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">one giant user</a>. For them, design onboarding as a service. But make sure what you build works for others too.</p>
+<p>Measure by gate, group and market:</p>
+<ul>
+<li>how many move from one gate to the next, and how long it takes,</li>
+<li>which fields people drop off at,</li>
+<li>the share who need human help,</li>
+<li>time to first listing and first request,</li>
+<li>early quality: cancellations, reply rate, disputes,</li>
+<li>how complete and up to date listings are,</li>
+<li>failed checks and failed payouts.</li>
+</ul>
+<p>a16z also suggests timing the <a href="https://a16z.com/13-metrics-for-marketplace-companies/">&quot;time required to complete a competitor&#39;s onboarding flow&quot;</a>, which shows how hard it is to switch. Do it for your own flow and your rivals&#39;.</p>
+<p>The trade-offs here are those of Chapter 1, like speed vs. quality, and standard listings vs. a unique identity. Two are special to this chapter:</p>
+<ul>
+<li><strong>Publish first vs. check first.</strong> This often depends on how risky the category is.</li>
+<li><strong>Self-serve vs. assisted.</strong> Hands-on help is valuable early on. Track it, and reduce it over time.</li>
+</ul>
+<h2>Key takeaways</h2>
+<ul>
+<li>Onboarding has four jobs. Order them around the seller&#39;s motivation, not the back-end order.</li>
+<li>Use gates. Ask for each piece of information when it unlocks something the seller values.</li>
+<li>Measure time to first request, not just first listing.</li>
+<li>Use set fields for what buyers choose on. Treat AI-written content as a draft the seller must confirm.</li>
+<li>Some friction is an investment. Keep it, explain it, and make what sellers build on your platform worth keeping.</li>
+</ul>
+<h2>3.9 Chapter checklist: Supplier Time-to-First-Listing</h2>
+<p>Run this for each seller group and category. The Appendix brings these items together with the other chapters&#39; checks in the book&#39;s core audit.</p>
+<ul class="checklist">
+<li>☐ Onboarding is mapped to the four jobs. Each job has an owner.</li>
+<li>☐ Gates (interest, draft, ready to publish, ready to be paid) are defined and ordered on purpose.</li>
+<li>☐ Each required field is tagged: needed by law or the payment company, by your rules, or by buyers.</li>
+<li>☐ You measure time to first listing and time to first request, by group and market.</li>
+<li>☐ Sellers can save and come back at every step. They can preview what buyers see before publishing.</li>
+<li>☐ Every document request explains why it&#39;s needed and what a good upload looks like. Rejections explain how to fix them.</li>
+<li>☐ Sellers see expected earnings, after fees, before giving bank details.</li>
+<li>☐ Details that matter to buyers are set fields. Sellers confirm any AI-written content.</li>
+<li>☐ You spot out-of-date listings and act on them.</li>
+<li>☐ Sellers are sent to a flow that fits their group.</li>
+</ul>
+<p>If you only fix one thing, fix the order.</p>
+<h3 class="sources">Sources cited in this chapter</h3>
+<ul>
+<li>Stripe Documentation. &quot;Choose your onboarding configuration&quot; (Connect). <a href="https://docs.stripe.com/connect/onboarding">https://docs.stripe.com/connect/onboarding</a></li>
+<li>Nielsen, J. (2006). &quot;Progressive Disclosure.&quot; Nielsen Norman Group. <a href="https://www.nngroup.com/articles/progressive-disclosure/">https://www.nngroup.com/articles/progressive-disclosure/</a></li>
+<li>Whitenton, K. (2016). &quot;Website Forms Usability: Top 10 Recommendations.&quot; Nielsen Norman Group. <a href="https://www.nngroup.com/articles/web-form-design/">https://www.nngroup.com/articles/web-form-design/</a></li>
+<li>Gurley, B. (2012). &quot;All Markets Are Not Created Equal: 10 Factors to Consider When Evaluating Digital Marketplaces.&quot; <a href="https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/">https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/</a></li>
+<li>Currier, J. / NFX (2019). &quot;19 Tactics to Solve the Chicken-or-Egg Problem and Grow Your Marketplace.&quot; <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem</a></li>
+<li>NFX (2021). &quot;The Network Effects Manual.&quot; <a href="https://www.nfx.com/post/network-effects-manual">https://www.nfx.com/post/network-effects-manual</a></li>
+<li>Jordan, J., Jin, L., Coolican, D. &amp; Chen, A. (2020). &quot;13 Metrics for Marketplace Companies.&quot; a16z. <a href="https://a16z.com/13-metrics-for-marketplace-companies/">https://a16z.com/13-metrics-for-marketplace-companies/</a></li>
+<li>Rachitsky, L. (2019). &quot;How to kickstart and scale a marketplace business.&quot; Lenny&#39;s Newsletter. <a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace">https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace</a></li>
+<li>Nielsen Norman Group. &quot;AI Hallucinations: What Designers Need to Know.&quot; <a href="https://www.nngroup.com/articles/ai-hallucinations/">https://www.nngroup.com/articles/ai-hallucinations/</a></li>
+</ul>

@@ -45,11 +45,11 @@ const BookPlate = () => (
           booking and payments, with 12 frameworks, a 72-item audit and printable worksheets.
         </p>
         <p className="mb-24 font-mono text-[11px] leading-[1.5] tracking-[0.02em] text-mute">
-          171 pages · Revised edition, December 2026
+          171 pages · Free · Revised edition, <span className="whitespace-nowrap">December 2026</span>
         </p>
         <div className="mt-auto flex flex-wrap items-center gap-16">
-          <Button level="primary" href="/playbook#chapter-8">
-            READ CHAPTER 8
+          <Button level="primary" href="/playbook/read/chapter-1">
+            READ ONLINE
           </Button>
           <Button level="tertiary" href={PDF_HREF} download icon="download">
             DOWNLOAD PDF
