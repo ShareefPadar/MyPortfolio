@@ -19,8 +19,8 @@ export const JOBS: Job[] = [
     desc: "Shipped Cargoz Connect, a two-sided B2B warehouse marketplace for booking space within 24 hours, from wireframes to live UI. Building the design system for a 6-developer team, and building working prototypes with Claude Code and Cursor so the team can test real flows before build.",
   },
   {
-    role: "Senior UI/UX Designer",
-    company: "Pixelmind IT Solutions · Dubai (Remote)",
+    role: "Product Designer, then Senior Product Designer",
+    company: "Pixelmind IT Solutions · Bengaluru, then Dubai (Remote)",
     period: "2023 – 2025",
     desc: "Led UX and UI for a B2B Gym & Healthcare ERP/CRM across web and mobile, working directly with the CEO. Built the component library, design tokens, and developer docs, and delivered WCAG-aligned responsive interfaces.",
   },
