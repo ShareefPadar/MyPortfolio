@@ -98,6 +98,7 @@ export const prototypeCss = `
 }
 button.pf-pill[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
 .pf-pill-static { display: inline-flex; align-items: center; }
+.pf .pf-pill-static:disabled { color: #9ca3af; border-color: #e5e7eb; background: #fafafa; opacity: 1; cursor: default; }
 .pf-seg-sort { height: 36px; border-radius: 8px; }
 .pf-seg-sort button { height: 36px; min-height: 36px; padding: 0 10px; font-size: 12.5px; }
 .pf-map {
@@ -143,7 +144,8 @@ button.pf-pill[aria-pressed="true"] { border-color: var(--accent); color: var(--
   display: inline-flex; align-items: center; gap: 4px; backdrop-filter: blur(6px);
 }
 .pf-dots { position: absolute; left: 0; right: 0; bottom: 8px; display: flex; justify-content: center; gap: 4px; }
-.pf-dots button { width: 6px; height: 6px; border-radius: 99px; border: 0; background: rgba(255,255,255,.7); padding: 0; }
+.pf-dots button { position: relative; width: 6px; height: 6px; border-radius: 99px; border: 0; background: rgba(255,255,255,.7); padding: 0; }
+.pf-dots button::after { content: ""; position: absolute; inset: -9px -5px; }
 .pf-dots button.on { background: #fff; }
 
 .pf-body { display: flex; flex-direction: column; gap: 8px; padding: 12px 16px 12px; min-width: 0; flex: 1; }
@@ -300,6 +302,16 @@ button.pf-pill[aria-pressed="true"] { border-color: var(--accent); color: var(--
   .pf-mobile-actions { display: none; }
   .pf-stage-detail { padding-bottom: 32px; }
   .pf-specs-grid { grid-template-columns: 1fr 1fr 1fr; }
+}
+@media (max-width: 759px) {
+  .pf-searchcard { padding: 16px 16px 12px; }
+  .pf-pill-cluster { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -16px; padding-inline: 16px; flex-basis: 100%; }
+  .pf-pill-cluster::-webkit-scrollbar { display: none; }
+  .pf-pill-cluster .pf-pill { flex: none; white-space: nowrap; }
+  .pf-pill-cluster .pf-pill-static { order: 1; }
+  .pf-pill-tools { width: 100%; justify-content: space-between; margin-inline-start: 0; }
+  .pf-areas { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  .pf-areas::-webkit-scrollbar { display: none; }
 }
 @media (max-width: 860px) {
   .pf-nav-quiet, .pf-nav-note, .pf-header .pf-nav:not(.pf-nav-quiet) button:nth-child(3) { display: none; }

@@ -344,7 +344,7 @@
    "type": "prototype",
    "label": "Live prototype · click through the real flow",
    "url": "sanad.app/verify",
-   "caption": "The actual working prototype. Try skipping a document with 'I don't have this', then simulate a rejection on the pending screen. This is the v3 build, with both audits applied."
+   "caption": "The actual working prototype. Try skipping a document with 'I don't have this', then simulate a rejection on the pending screen."
   }
  ],
  "ending": null,

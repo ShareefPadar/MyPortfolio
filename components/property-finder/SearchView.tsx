@@ -85,10 +85,10 @@ export default function SearchView() {
           </div>
           <div className="pf-pillrow">
             <div className="pf-pill-cluster">
-              <span className="pf-pill pf-pill-static">{ar ? "إيجار" : "Rent"} ▾</span>
-              <span className="pf-pill pf-pill-static">{ar ? "شقة" : "Apartment"} ▾</span>
-              <span className="pf-pill pf-pill-static">{ar ? "غرف وحمامات" : "Beds & Baths"} ▾</span>
-              <span className="pf-pill pf-pill-static">{ar ? "السعر" : "Price"} ▾</span>
+              <button type="button" className="pf-pill pf-pill-static" disabled title={t.notInConcept}>{ar ? "إيجار" : "Rent"} ▾</button>
+              <button type="button" className="pf-pill pf-pill-static" disabled title={t.notInConcept}>{ar ? "شقة" : "Apartment"} ▾</button>
+              <button type="button" className="pf-pill pf-pill-static" disabled title={t.notInConcept}>{ar ? "غرف وحمامات" : "Beds & Baths"} ▾</button>
+              <button type="button" className="pf-pill pf-pill-static" disabled title={t.notInConcept}>{ar ? "السعر" : "Price"} ▾</button>
               <button type="button" className="pf-pill" aria-pressed={verifiedOnly} onClick={() => pf.setVerifiedOnly(!verifiedOnly)}>
                 {t.verifiedOnly}
               </button>
@@ -210,9 +210,16 @@ function Card({ listing }: { listing: Listing }) {
           <PlanIcon />
           {t.floorPlan}
         </button>
-        <div className="pf-dots" aria-hidden="true">
+        <div className="pf-dots">
           {photos.map((_, index) => (
-            <button key={index} type="button" className={index === frame ? "on" : ""} onClick={() => setFrame(index)} />
+            <button
+              key={index}
+              type="button"
+              className={index === frame ? "on" : ""}
+              aria-label={ar ? `الصورة ${index + 1} من ${photos.length}` : `Photo ${index + 1} of ${photos.length}`}
+              aria-pressed={index === frame}
+              onClick={() => setFrame(index)}
+            />
           ))}
         </div>
       </div>

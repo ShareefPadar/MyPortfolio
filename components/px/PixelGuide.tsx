@@ -534,8 +534,19 @@ export default function PixelGuide() {
        html[data-era-intro] is set he neither appears nor talks. */
     const introOpen = () => document.documentElement.hasAttribute("data-era-intro");
 
+    /* A live prototype across the middle of the screen means the reader is
+       using it. He keeps quiet and waits in the corner instead of parking on
+       the demo; the joke is not worth a blocked click-through. */
+    const protoInView = () => {
+      const mid = window.innerHeight / 2;
+      return Array.from(document.querySelectorAll("[data-guide-avoid]")).some((el) => {
+        const r = el.getBoundingClientRect();
+        return r.top < mid && r.bottom > mid;
+      });
+    };
+
     const nag = setInterval(() => {
-      if (talking.current || hidden.current || introOpen()) return;
+      if (talking.current || hidden.current || introOpen() || protoInView()) return;
       setLive(true);
       openBubble(pick(NAGS));
     }, NAG_MS);
@@ -584,6 +595,12 @@ export default function PixelGuide() {
     const pickRoam = (now: number) => {
       const w = window.innerWidth;
       const h = window.innerHeight;
+      if (protoInView()) {
+        target.current.x = snap(24);
+        target.current.y = snap(Math.max(96, h - 140));
+        repickAt.current = now + 1500;
+        return;
+      }
       // Stay where a bubble would still fit, so it never has to teleport.
       target.current.x = snap(24 + Math.random() * Math.max(80, w - BUBBLE_W - 48));
       target.current.y = snap(96 + Math.random() * Math.max(80, h - 280));
