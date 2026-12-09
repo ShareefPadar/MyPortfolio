@@ -37,7 +37,7 @@ export const GUIDE_STOPS: GuideStop[] = [
   },
   {
     id: "nda",
-    message: "It looks like you're wondering what's missing. Six years of it sits under NDA.",
+    message: "It looks like you're wondering what's missing. Seven years of it sits under NDA.",
   },
 ];
 

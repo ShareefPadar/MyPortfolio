@@ -47,7 +47,7 @@ export default async function WorkIndex({
 
       <h1 className="mb-16 font-pix text-[20px] leading-[1.8] text-ink">ALL WORK</h1>
       <p className="mb-32 max-w-lead font-sans text-[17px] leading-[1.65] text-ink md:text-[19px]">
-        Case studies, concepts, and live products. Six years of client work stays under NDA.
+        Case studies, concepts, and live products. Seven years of client work stays under NDA.
       </p>
 
       {/* useSearchParams opts out of static rendering, so the island is
