@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import Button from "@/components/px/Button";
 import Reveal from "@/components/px/Reveal";
 import Shot from "@/components/Shot";
@@ -9,7 +10,7 @@ import { PDF_HREF } from "@/components/BookPlate";
 
 const TITLE = "The Marketplace UX Playbook | Shareef Padar";
 const DESCRIPTION =
-  "A practical guide to designing two-sided marketplaces: trust, liquidity, pricing, booking and payments. 12 frameworks, a 72-item audit and printable worksheets. Read Chapter 8 free.";
+  "A practical guide to designing two-sided marketplaces: trust, liquidity, pricing, booking and payments. 12 frameworks, a 72-item audit and printable worksheets. Free to read online or download.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -30,6 +31,9 @@ const AUDIENCE = [
 ];
 
 type Chapter = { n?: string; title: string; framework?: string };
+
+/** The online chapter a row opens. */
+const slugFor = (c: Chapter) => (c.n ? `chapter-${Number(c.n)}` : c.title.toLowerCase());
 
 const CHAPTERS: Chapter[] = [
   { title: "Preface" },
@@ -124,7 +128,7 @@ export default function Playbook() {
 
         <div>
           <p className="mb-16 font-mono text-[11px] tracking-[0.02em] text-mute">
-            Book · 171 pages · Revised edition, December 2026
+            Book · 171 pages · Free · Revised edition, December 2026
           </p>
           {/* A page title is a statement, so Silkscreen, and it is four words. */}
           <h1 className="mb-16 font-pix text-[20px] font-bold leading-[1.8] text-ink md:text-[24px]">
@@ -137,8 +141,8 @@ export default function Playbook() {
             <Button level="primary" large href={PDF_HREF} download icon="download">
               DOWNLOAD PDF
             </Button>
-            <Button level="tertiary" href="#chapter-8">
-              READ CHAPTER 8
+            <Button level="tertiary" href="/playbook/read/chapter-1">
+              READ ONLINE
             </Button>
           </div>
           <p className="max-w-prose font-sans text-[14px] leading-[1.6] text-mute">{HONESTY}</p>
@@ -173,7 +177,11 @@ export default function Playbook() {
                 {c.n ?? ""}
               </span>
               <div>
-                <p className="font-sans text-[16px] font-semibold leading-[1.5] text-ink">{c.title}</p>
+                <p className="font-sans text-[16px] font-semibold leading-[1.5] text-ink">
+                  <Link href={`/playbook/read/${slugFor(c)}`} className="hover:text-blue hover:underline decoration-2 underline-offset-4">
+                    {c.title}
+                  </Link>
+                </p>
                 {c.framework && (
                   <p className="font-sans text-[14px] leading-[1.6] text-mute">{c.framework}</p>
                 )}
@@ -195,10 +203,11 @@ export default function Playbook() {
 
       {/* ── 04 Chapter 8 ───────────────────────────────────────── */}
       <section className="mb-64">
-        <Marker n="04" title="READ CHAPTER 8 FREE" id="chapter-8" />
+        <Marker n="04" title="A CHAPTER TO START WITH" id="chapter-8" />
         <p className="mb-32 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
-          The whole chapter, as it appears in the book. It covers the three booking models, when
-          to take payment, business approvals and the moment of commitment.
+          Chapter 8 in full, as it appears in the book. It covers the three booking models, when
+          to take payment, business approvals and the moment of commitment. Every other chapter is
+          free to read online too.
         </p>
         <div
           className="chapter max-w-col border-t-[3px] border-ink pt-32"
@@ -214,8 +223,8 @@ export default function Playbook() {
           </p>
           <div className="flex flex-col items-start gap-24 sm:flex-row sm:items-end sm:justify-between sm:gap-32">
             <p className="max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
-              Eleven more chapters, the 72-item audit and nine printable worksheets are in the full
-              PDF.
+              The whole book is free: all twelve chapters, the 72-item audit and nine printable
+              worksheets, online or as a PDF.
             </p>
             <Button level="primary" large href={PDF_HREF} download icon="download">
               DOWNLOAD PDF

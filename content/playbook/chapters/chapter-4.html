@@ -1,0 +1,308 @@
+<h1>Chapter 4: Demand-Side Discovery: Search, Filters and Matching</h1>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> How buyers find sellers decides which sellers get work. This chapter covers search, filters, ranking, defaults and what to do when nothing matches.</p>
+</blockquote>
+<p>In 2018, NN/g tracked where people&#39;s eyes went on web pages. Users spent about 57% of their page-viewing time above the fold, and 74% in the first two screenfuls.</p>
+<p>On a marketplace, this matters a lot. The first few results don&#39;t just shape what a buyer sees: they decide which sellers get work this week, and which sellers quietly give up.</p>
+<p>Discovery is how buyers find what they want, and it is where the network becomes visible. Every seller you signed up, and every review anyone wrote, shows up here, or doesn&#39;t.</p>
+<p>It&#39;s also where the platform makes its biggest choices for everyone. Who appears first? Which filter is on by default? What happens when nothing matches?</p>
+<h3>Key terms in this chapter</h3>
+<ul>
+<li><strong>Discovery:</strong> how buyers find sellers. Search, filters, lists and suggestions are all part of it.</li>
+<li><strong>Ranking:</strong> the order results appear in.</li>
+<li><strong>Filter:</strong> a way to hide results that don&#39;t fit, like &quot;available on the 28th.&quot;</li>
+<li><strong>Default:</strong> the setting that&#39;s already chosen before the user changes anything.</li>
+<li><strong>Position bias:</strong> people click top results more, just because they are on top.</li>
+<li><strong>Zero results:</strong> a search that finds nothing.</li>
+<li><strong>Inventory:</strong> everything sellers offer on the platform.</li>
+</ul>
+<h3>In this chapter</h3>
+<ul>
+<li>Three discovery models (search, request and quote, automatic match) and when to use each.</li>
+<li>Filters, ranking and defaults as design choices that act like rules.</li>
+<li>Position bias, helping new sellers get seen, and what to do with zero results.</li>
+<li>What AI changes in search and matching.</li>
+</ul>
+<h2>4.1 Why marketplace discovery is different</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Both sides have preferences, each listing is often one of a kind, and it can only be booked once. So search must find deals that will really happen.</p>
+</blockquote>
+<p>Mihajlo Grbovic and Haibin Cheng wrote a paper that won the KDD 2018 Applied Data Science best paper award. They describe Airbnb as &quot;a two-sided marketplace in which one needs to optimize for host and guest preferences, in a world where a user rarely consumes the same item twice and one listing can accept only one guest for a certain set of dates.&quot;</p>
+<p>Three ideas follow:</p>
+<ol>
+<li><strong>Both sides have preferences.</strong> Results must appeal to the guest. They must also be &quot;a good match in terms of host preferences for trip duration and lead days.&quot; A result the seller will reject is not a good result.</li>
+<li><strong>Each listing is often one of a kind.</strong> So &quot;people who bought this also bought&quot; doesn&#39;t work.</li>
+<li><strong>Each listing can often be booked only once for a time slot.</strong> So availability is part of what makes a result relevant. A great mover who is busy on your date is not a good result.</li>
+</ol>
+<p>And from Chapter 1: in markets where every seller is different, a16z argues the job includes reducing search costs, because &quot;too much supply actually causes challenges in discovery.&quot;</p>
+<p>So the real question is: how do you help both sides reach a deal that will actually happen, and that both will be glad happened?</p>
+<h2>4.2 Framework: three discovery models</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Buyers can search a list, send a request and get quotes, or be matched automatically. Pick the one that fits your sellers.</p>
+</blockquote>
+<table>
+<thead>
+<tr>
+<th>Model</th>
+<th>How it works</th>
+<th>Best when</th>
+<th>Main design risk</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Search &amp; browse</td>
+<td>Buyer queries, filters and chooses from a list</td>
+<td>Supply is heterogeneous and taste matters</td>
+<td>Choice overload; poor ranking hides good supply</td>
+</tr>
+<tr>
+<td>Request &amp; quote</td>
+<td>Buyer describes a need; sellers respond</td>
+<td>Jobs are custom, price depends on details</td>
+<td>Slow or no responses; hard-to-compare quotes</td>
+</tr>
+<tr>
+<td>Algorithmic match</td>
+<td>Platform assigns a seller</td>
+<td>Supply is fairly homogeneous, speed matters</td>
+<td>Low control, low explainability, trust issues</td>
+</tr>
+</tbody></table>
+<p>The choice follows from Chapter 1:</p>
+<ul>
+<li>Automatic matching works when sellers are all alike, like taxi rides.</li>
+<li>Search works when every listing is different, like holiday homes.</li>
+<li>Request and quote works when you must describe the job before anyone can price it.</li>
+</ul>
+<p>That last case is common in B2B services and logistics. A move is a good example. Here, the request form is the search box (Chapter 7 covers the quote loop).</p>
+<p>Mixes are common:</p>
+<ul>
+<li>search, with some listings you can book instantly,</li>
+<li>request and quote, with one recommended seller,</li>
+<li>automatic matching, with a &quot;choose another&quot; option.</li>
+</ul>
+<p>Design the points where users switch between models. A search with zero results is a natural place to offer a request (4.8).</p>
+<figure><img src="/playbook/fig-046-006.png" alt="Search and browse, request and quote, and algorithmic match."><figcaption>Search and browse, request and quote, and algorithmic match.</figcaption></figure>
+<h2>4.3 Filters and facets for marketplace inventory</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Make filters for deal-breakers, let people pick several values, and don&#39;t make the page jump around while they filter.</p>
+</blockquote>
+<p>NN/g explains the difference between filters and facets. Filters &quot;analyze a given set of content to exclude items that don&#39;t meet certain criteria.&quot; Faceted navigation is &quot;more flexible and powerful,&quot; but &quot;more difficult to create and maintain.&quot; Both need sellers&#39; details stored in set fields (Chapter 3).</p>
+<p><strong>Choose filters based on research.</strong> Link each filter to a deal-breaker: location, date, capacity, a must-have feature, or a firm budget. Make those easy to see.</p>
+<p>Handle trade-offs, like price vs. rating or distance vs. features, with sorting and comparing, not hard filters. Show the few filters that matter most and put the rest behind &quot;more filters.&quot; This is progressive disclosure: show the basics first, and the rest when asked.</p>
+<p><strong>How filters combine.</strong> Baymard Institute, which researches online shopping, found a problem when users can&#39;t pick more than one value in a filter. Then &quot;they have to redo the filtering process for each separate filter option they are interested in&quot;. It&#39;s even worse on mobile. 15% of sites Baymard tested don&#39;t allow it, and some users gave up on products that would have suited them.</p>
+<p>The rule:</p>
+<ul>
+<li>Within one filter type, use OR. &quot;3-tonne OR 7-tonne truck&quot; shows both.</li>
+<li>Across filter types, use AND. &quot;7-tonne truck AND weekend availability&quot; shows only movers with both.</li>
+</ul>
+<p>Where you can, show how many results a filter will give before people apply it.</p>
+<p><strong>When filters apply.</strong> NN/g&#39;s Katie Sherwin notes that results pages that refresh too soon or shift the page position disrupt the filtering process. The goal is &quot;a sense of UI stability and user mastery.&quot;</p>
+<p>Checking availability and price often takes a trip to the server. So:</p>
+<ul>
+<li>On mobile, prefer an &quot;Apply&quot; button for several filters at once.</li>
+<li>On desktop, update results live only when it&#39;s fast and steady.</li>
+<li>Never lose the user&#39;s place on the page.</li>
+</ul>
+<p>Marketplace patterns:</p>
+<ul>
+<li>Make availability a main filter, and say so clearly.</li>
+<li>Show seller limits, like minimum job size or service area, or let people filter by them.</li>
+<li>Filter prices by the full, all-in price (Chapter 7).</li>
+<li>Keep filters on when users go back to results.</li>
+</ul>
+<h2>4.4 Ranking is a design decision</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> The order of results is the main message your marketplace sends. Write down what you rank for, and treat every ranking factor as a rule.</p>
+</blockquote>
+<p>People pay most attention to the top of the page, so the order of results is often the main thing your marketplace &quot;says.&quot; Grbovic and Cheng note that in &quot;two sided marketplaces we often need to optimize the search results for both sides of the marketplace, i.e. sellers and buyers.&quot;</p>
+<p>Write your ranking goal in plain language. Then ask who it favours:</p>
+<ul>
+<li>Ranking by clicks favours listings that look attractive.</li>
+<li>Ranking by bookings favours whoever sells well today. It can lock in sellers who are already big.</li>
+<li>Ranking by completed deals with good outcomes favours reliable sellers, but it is slower to measure.</li>
+<li>Seller acceptance matters wherever sellers can say no.</li>
+</ul>
+<p>You will have an answer either way: one you chose, or one that happened by accident.</p>
+<p><strong>Every ranking signal is a rule.</strong> A signal is a factor the ranking uses.</p>
+<ul>
+<li>Price pushes sellers to cut prices.</li>
+<li>Response time nudges everyone to reply faster.</li>
+<li>Reviews bring along all the problems of the review system (Chapter 6).</li>
+<li>Paid placement is advertising, and must be labelled.</li>
+<li>Freshness rewards listings that are kept up to date.</li>
+</ul>
+<p>Tell people about big changes, and watch for sellers gaming the system.</p>
+<p><strong>Explain it.</strong> Label the default sort, for example &quot;Recommended,&quot; with what that means. Offer clear other sorts. Tell sellers the main things that affect how often they are seen, and what they can do about them.</p>
+<p><strong>When the model stops improving, design matters more.</strong> Airbnb&#39;s 2018 deep-learning paper notes that &quot;much of the initial gains were driven by a gradient boosted decision tree model. The gains, however, plateaued over time.&quot; The paper calls itself &quot;a story of the elements we found useful in applying neural networks to a real life product.&quot; It also jokes: &quot;Deep learning was steep learning for us.&quot;</p>
+<p>Better data in set fields, better result cards and better filters give ranking more to work with.</p>
+<h2>4.5 Defaults are decisions</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Most people keep the default setting. So every default on a marketplace pushes buyers toward some sellers and away from others.</p>
+</blockquote>
+<p>Johnson and Goldstein wrote &quot;Do Defaults Save Lives?&quot; (<em>Science</em>, 2003). They ran an online experiment about organ donation and found that revealed donation rates &quot;were about twice as high when opting-out as when opting-in&quot;. Part of the reason: &quot;accepting the default is effortless.&quot;</p>
+<p>Screen defaults work the same way. On a marketplace, every default moves buyers:</p>
+<table>
+<thead>
+<tr>
+<th>Default</th>
+<th>What it shapes</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Sort = &quot;Recommended&quot;</td>
+<td>Concentrates demand on what the ranking favours</td>
+</tr>
+<tr>
+<td>Sort = &quot;Lowest price&quot;</td>
+<td>Pushes price competition among sellers</td>
+</tr>
+<tr>
+<td>Radius = 5 km vs. 25 km</td>
+<td>Trades buyer choice for proximity; affects which sellers get seen</td>
+</tr>
+<tr>
+<td>&quot;Available only&quot; on vs. off</td>
+<td>Trades honesty about availability for a sense of a bigger market</td>
+</tr>
+<tr>
+<td>&quot;Instant book&quot; pre-selected</td>
+<td>Rewards sellers who accept automatic bookings</td>
+</tr>
+</tbody></table>
+<ul>
+<li>Set defaults for the buyer&#39;s most common goal.</li>
+<li>Make them visible, and one tap to change.</li>
+<li>Test them like features.</li>
+<li>Check them for fairness to sellers.</li>
+</ul>
+<p>Say a default keeps hiding new, small or far-away sellers. That&#39;s a rule, even if nobody meant it to be one.</p>
+<h2>4.6 Position bias: the top of the list wins</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Top results get more clicks just for being on top, which keeps them on top. Track who gets seen, not just who gets clicked.</p>
+</blockquote>
+<p>Joachims, Swaminathan and Schnabel wrote <em>Unbiased Learning-to-Rank with Biased Feedback</em>. They note that &quot;position bias in search rankings strongly influences how many clicks a result receives, so that directly using click data as a training signal in Learning-to-Rank (LTR) methods yields sub-optimal results.&quot; A ranking trained on raw clicks learns the wrong lesson, because top results get clicked just for being on top. They suggest a way to correct for this.</p>
+<p>Airbnb&#39;s 2020 paper is <em>Improving Deep Learning for Airbnb Search</em>. It organises its work as &quot;A for architecture, B for bias and C for cold start.&quot; Its fix for position bias &quot;led to one of the most significant improvements in tackling inventory that the DNN historically found challenging.&quot; (The DNN is the deep neural network behind Airbnb&#39;s search ranking.)</p>
+<p>Here is the loop:</p>
+<ol>
+<li>Listings ranked high get clicks.</li>
+<li>Clicks train the ranking.</li>
+<li>The same listings stay high.</li>
+</ol>
+<p>This piles up demand on a few sellers and starves the others.</p>
+<p>Fixing the model is your data team&#39;s job. But design can help:</p>
+<ul>
+<li>Test grids or maps against long lists, on your own listings. (We found no published comparison for marketplaces.)</li>
+<li>Offer useful other sorts.</li>
+<li>Make comparing and &quot;similar options&quot; easy.</li>
+<li>Track exposure, meaning who gets seen, not just who gets clicked.</li>
+</ul>
+<h2>4.7 New sellers</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Rankings based on the past bury new sellers. Decide on purpose how much they get seen.</p>
+</blockquote>
+<p>Rankings trained on past results bury new listings. Airbnb&#39;s 2020 paper describes &quot;changes we made to improve the treatment of new listings on the platform.&quot; So how much new sellers get seen is a choice you make on purpose.</p>
+<ul>
+<li>Label new listings honestly: &quot;New.&quot;</li>
+<li>Give them a controlled share of views, and measure it.</li>
+<li>Use the signals you do have, like checks, a complete profile and fast replies.</li>
+<li>Lower the buyer&#39;s risk with protections (Chapter 5).</li>
+<li>Tell new sellers what to expect.</li>
+</ul>
+<h2>4.8 Zero results and near-misses</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> When a search finds nothing, explain why, offer a next step, and record what people wanted.</p>
+</blockquote>
+<p>NN/g warns that &quot;when users try a search and get no results, there&#39;s a high risk of site abandonment&quot;. Its guidelines:</p>
+<ul>
+<li>Say clearly that there are no matches.</li>
+<li>Offer ways forward.</li>
+<li>Don&#39;t make fun of the user.</li>
+</ul>
+<p>People often land on these pages &quot;when the content exists, but for some reason doesn&#39;t show up as a match for their query.&quot;</p>
+<p>There are three cases:</p>
+<ul>
+<li><strong>True zeros:</strong> there really are no sellers. Say so, and why. Offer nearby areas, dates or categories. Switch to a request, a waitlist or &quot;notify me.&quot; Record what they searched for (Chapter 2).</li>
+<li><strong>False zeros:</strong> sellers exist, but they&#39;re hidden. Handle other words people use and local place names. Show which filters are removing results, and offer to loosen one. Check the defaults for radius, date and &quot;available only.&quot;</li>
+<li><strong>Near-misses:</strong> the search returns results, but nobody clicks or sends a request. a16z suggests tracking &quot;zeros&quot;, searches that fail to produce a match, as a key metric. A near-miss is a failed match too, so count it alongside true and false zeros.</li>
+</ul>
+<figure><img src="/playbook/fig-051-007.png" alt="Separate true zeros from false zeros, and give each a real next step."><figcaption>Separate true zeros from false zeros, and give each a real next step.</figcaption></figure>
+<h2>4.9 Result cards</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Most comparing happens on the results list, so show the deal-breakers, the full price and trust signals right on each card.</p>
+</blockquote>
+<p>Most comparing happens on the results page. On each result card, show:</p>
+<ul>
+<li><strong>The deal-breakers first:</strong> availability, the full price, location, and the one or two details that decide.</li>
+<li><strong>Trust, in a small space:</strong> rating with the number of reviews, checks, and &quot;New.&quot;</li>
+<li><strong>Seller limits:</strong> minimum job size, reply time, instant book.</li>
+<li><strong>The same layout every time.</strong></li>
+</ul>
+<p>And design for mobile first.</p>
+<div class="shift">
+
+<p><strong>Running example: Shift</strong> <em>(fictional composite; numbers illustrative)</em></p>
+<p>Shift is request-and-quote first. Browsing movers is a second path, for customers who want to compare companies.</p>
+<ul>
+<li><strong>The request form is the search.</strong> It asks, in order: from and to addresses; home size (bedrooms, with a room-by-room item helper and an optional video walkthrough); floor and lift access at both ends; move date; and extras (packing, taking furniture apart, storing a few items). Each answer narrows which movers get the request.</li>
+<li><strong>Ranking is a rule.</strong> Quotes are ordered by fit first, then reliability (arriving on time, completed jobs), then price. A small label explains the order: &quot;Sorted by best fit for your move and date.&quot; New movers get a guaranteed share of first quotes in their area for their first few weeks (4.7).</li>
+<li><strong>Zeros become requests.</strong> If a browse search finds nothing, it offers &quot;Send this as a request,&quot; with the details filled in. It also records the gap as demand data.</li>
+<li><strong>AI is limited to understanding what people type.</strong> A customer can type &quot;2-bed in JLT, 12th floor, to a villa in Mirdif on the 28th.&quot; Shift shows the fields it understood, and the customer confirms them before anything is sent. It never makes up claims about a mover.</li>
+</ul>
+</div>
+
+<h2>4.10 AI in search and matching</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> AI can sound sure and still be wrong. Base it on live listings, show what it understood, and keep a non-AI path.</p>
+</blockquote>
+<p>Language models can understand searches, sum up listings or suggest sellers. They raise the same questions as ranking, and they add two bigger risks.</p>
+<p><strong>Confident mistakes.</strong> NN/g ran a diary study of three chatbots. People rated the answers 6.00 out of 7 for trust, yet only 22.43% of conversations were followed up by verifying the information. People also said the bots suggested items that didn&#39;t exist. On a marketplace, if AI suggests a seller who isn&#39;t available, that becomes a rejection or a dispute.</p>
+<p><strong>Ranking nobody can explain.</strong> NN/g notes that explanations from large language models &quot;are often inaccurate, hidden, or confusing.&quot;</p>
+<p>Patterns:</p>
+<ul>
+<li>Base answers on live listings.</li>
+<li>Show how the AI understood the search, in set fields, and let buyers edit it.</li>
+<li>Explain suggestions with real signals, like distance, availability and reply time.</li>
+<li>Keep a path that doesn&#39;t use AI.</li>
+<li>Label AI output that could be mistaken for facts from the seller.</li>
+</ul>
+<p>Every section above trades something off: choice vs. clarity, what buyers want vs. what sellers will accept, proven vs. new sellers, honesty vs. looking bigger, and paid placement vs. trust. Chapter 1 covers the general versions.</p>
+<h3>Key takeaways</h3>
+<ul>
+<li>Pick the discovery model that fits your sellers. For custom business work, the request form is the search box.</li>
+<li>Ranking goals, signals and defaults are rules. Write them down, label them and explain them to both sides.</li>
+<li>Position bias piles demand onto a few sellers. Track who gets seen, and give new sellers visibility on purpose.</li>
+<li>Separate true zeros from false zeros. Turn true zeros into requests and demand data.</li>
+<li>Base AI on live listings. Make what it understood visible and editable.</li>
+</ul>
+<h2>4.11 Chapter checklist: Discovery Audit</h2>
+<p>The full version is in the Appendix.</p>
+<ul class="checklist">
+<li>☐ You&#39;ve chosen discovery models for each category on purpose, with planned switch points (e.g. zero results to a request).</li>
+<li>☐ Your top filters are deal-breakers, backed by research. Values within a type combine with OR. Across types, they combine with AND.</li>
+<li>☐ Filters stay on when users go back. Price filters use the full, all-in price.</li>
+<li>☐ The ranking goal is written down, including how it serves both sides. Each signal has been reviewed as a rule.</li>
+<li>☐ The default sort is labelled. Sellers can see what affects how often they&#39;re seen.</li>
+<li>☐ Every discovery default is listed with who chose it. Changes to defaults are tested like features.</li>
+<li>☐ You track how often each seller is seen. New listings have a planned rule for how often they&#39;re shown.</li>
+<li>☐ No-results pages explain, offer real next steps, and separate true from false zeros. Zeros are recorded.</li>
+<li>☐ Result cards show deal-breakers, the full price, trust signals and seller limits. They&#39;re tested on mobile.</li>
+<li>☐ AI features use live listings, show what they understood, and keep a non-AI path.</li>
+</ul>
+<h3 class="sources">Sources cited in this chapter</h3>
+<ul>
+<li>Grbovic, M. &amp; Cheng, H. (2018). &quot;Real-time Personalization using Embeddings for Search Ranking at Airbnb.&quot; KDD &#39;18. <a href="https://doi.org/10.1145/3219819.3219885">https://doi.org/10.1145/3219819.3219885</a>. KDD paper page: <a href="https://www.kdd.org/kdd2018/accepted-papers/view/real-time-personalization-using-embeddings-for-search-ranking-at-airbnb">https://www.kdd.org/kdd2018/accepted-papers/view/real-time-personalization-using-embeddings-for-search-ranking-at-airbnb</a>. KDD 2018 Applied Data Science Best Paper: <a href="https://kdd.org/awards/view/2018-sigkdd-best-paper-award-winners">https://kdd.org/awards/view/2018-sigkdd-best-paper-award-winners</a></li>
+<li>Haldar, M. et al. (2018). &quot;Applying Deep Learning To Airbnb Search.&quot; arXiv:1810.09591. <a href="https://arxiv.org/abs/1810.09591">https://arxiv.org/abs/1810.09591</a></li>
+<li>Haldar, M. et al. (2020). &quot;Improving Deep Learning For Airbnb Search.&quot; arXiv:2002.05515. <a href="https://arxiv.org/abs/2002.05515">https://arxiv.org/abs/2002.05515</a></li>
+<li>Joachims, T., Swaminathan, A. &amp; Schnabel, T. (2016). &quot;Unbiased Learning-to-Rank with Biased Feedback.&quot; arXiv:1608.04468. <a href="https://arxiv.org/abs/1608.04468">https://arxiv.org/abs/1608.04468</a></li>
+<li>Johnson, E. J. &amp; Goldstein, D. (2003). &quot;Do Defaults Save Lives?&quot; <em>Science</em>. <a href="https://doi.org/10.1126/science.1091721">https://doi.org/10.1126/science.1091721</a> (full text: <a href="https://www.dangoldstein.com/papers/DefaultsScience.pdf">https://www.dangoldstein.com/papers/DefaultsScience.pdf</a>)</li>
+<li>Whitenton, K. (2014). &quot;Filters vs. Facets: Definitions.&quot; Nielsen Norman Group. <a href="https://www.nngroup.com/articles/filters-vs-facets/">https://www.nngroup.com/articles/filters-vs-facets/</a></li>
+<li>Sherwin, K. (2016). &quot;User Intent Affects Filter Design.&quot; Nielsen Norman Group. <a href="https://www.nngroup.com/articles/applying-filters/">https://www.nngroup.com/articles/applying-filters/</a></li>
+<li>Nielsen Norman Group. &quot;3 Guidelines for Search Engine &#39;No Results&#39; Pages.&quot; <a href="https://www.nngroup.com/articles/search-no-results-serp/">https://www.nngroup.com/articles/search-no-results-serp/</a></li>
+<li>Nielsen, J. (2006). &quot;Progressive Disclosure.&quot; Nielsen Norman Group. <a href="https://www.nngroup.com/articles/progressive-disclosure/">https://www.nngroup.com/articles/progressive-disclosure/</a></li>
+<li>Olah, I. / Baymard Institute (2024). &quot;Always Allow Users to Combine Multiple Filtering Values of the Same Type: an &#39;OR&#39; Logic (15% of Sites Don&#39;t).&quot; <a href="https://baymard.com/blog/allow-applying-of-multiple-filter-values">https://baymard.com/blog/allow-applying-of-multiple-filter-values</a></li>
+<li>Jordan, J., Jin, L., Coolican, D. &amp; Chen, A. (2020). &quot;13 Metrics for Marketplace Companies.&quot; a16z. <a href="https://a16z.com/13-metrics-for-marketplace-companies/">https://a16z.com/13-metrics-for-marketplace-companies/</a></li>
+<li>Nielsen Norman Group (2018). &quot;Scrolling and Attention.&quot; <a href="https://www.nngroup.com/articles/scrolling-and-attention/">https://www.nngroup.com/articles/scrolling-and-attention/</a></li>
+<li>Nielsen Norman Group. &quot;Information Foraging with Generative AI: A Study of 3 Chatbots.&quot; <a href="https://www.nngroup.com/articles/generative-ai-diary/">https://www.nngroup.com/articles/generative-ai-diary/</a></li>
+<li>Chan, M. / Nielsen Norman Group (2025). &quot;Explainable AI in Chat Interfaces.&quot; <a href="https://www.nngroup.com/articles/explainable-ai/">https://www.nngroup.com/articles/explainable-ai/</a></li>
+</ul>

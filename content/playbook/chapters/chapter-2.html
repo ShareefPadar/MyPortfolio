@@ -1,0 +1,270 @@
+<h1>Chapter 2: Solving Cold Start Through Design</h1>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> At launch, buyers find nothing and sellers hear nothing, so both leave. This chapter shows how design can get you through that empty start.</p>
+</blockquote>
+<p>Brian Rothenberg looked back on the early years of TaskRabbit, the app for hiring people to do small jobs. He says the company <a href="https://www.lennysnewsletter.com/p/what-theyd-do-differently-kickstarting">&quot;scaled before we had product market fit,&quot;</a> and &quot;should have focused on fill rate,&quot; which he defines as &quot;the percentage of tasks posted that were complete.&quot;</p>
+<p>People who posted a task and didn&#39;t get a match never came back. TaskRabbit finally fixed it &quot;by vetting supply, and getting the fill rate to 86%.&quot;</p>
+<p>Every marketplace starts in the same place: buyers find nothing, sellers hear nothing, and both leave. This is called <strong>cold start</strong>.</p>
+<p>Cold start is usually seen as a growth problem, solved with sales teams and discounts. But much of it is decided in the product:</p>
+<ul>
+<li>what a first user sees,</li>
+<li>what they can do on their own,</li>
+<li>how small you draw the first market,</li>
+<li>how honestly the product handles being nearly empty.</li>
+</ul>
+<h3>Key terms in this chapter</h3>
+<ul>
+<li><strong>Cold start:</strong> the early period when there are too few buyers or sellers for the marketplace to be useful.</li>
+<li><strong>Chicken-and-egg problem:</strong> buyers won&#39;t come without sellers, and sellers won&#39;t come without buyers.</li>
+<li><strong>Atomic network:</strong> the smallest group of buyers and sellers that can keep a marketplace going on its own. Example: enough movers in Al Barsha that every customer there gets three quotes.</li>
+<li><strong>Hard side:</strong> the side that&#39;s harder to win over.</li>
+<li><strong>Single-player mode:</strong> a tool that&#39;s useful to one person even before anyone else joins.</li>
+<li><strong>Empty state:</strong> what a screen shows when there&#39;s nothing to show yet.</li>
+<li><strong>Fill rate:</strong> the share of serious requests that end in a match.</li>
+</ul>
+<h3>In this chapter</h3>
+<ul>
+<li>How to size your first workable market with Andrew Chen&#39;s atomic network (Worksheet 2).</li>
+<li>Why starting small works, and when it doesn&#39;t.</li>
+<li>Four design patterns that create value before the network does.</li>
+<li>The honest line between showing real activity and faking it.</li>
+</ul>
+<h2>2.1 The problem, stated precisely</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Cold start is the time when your product is worse than other options because too few people use it. Make that time short, small and still useful.</p>
+</blockquote>
+<p>Rochet and Tirole&#39;s working paper says platforms must solve the <a href="https://www.tse-fr.eu/sites/default/files/medias/doc/wp/2002/platformnov26_abs.pdf">&quot;celebrated &#39;chicken-and-egg problem&#39;&quot;</a> and &quot;get both sides on board.&quot;</p>
+<p>Lenny Rachitsky gives a practical version. <a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace">Without restaurants, a customer has no reason to check your app, and without customers, restaurants have little reason to spend time onboarding</a>.</p>
+<p>For a designer, cold start is the time when <strong>the experience is worse than other options, because the network is too small.</strong> Your job is to:</p>
+<ul>
+<li>make that time shorter,</li>
+<li>shrink the area where it applies, and</li>
+<li>make the product worth using even during it.</li>
+</ul>
+<p>Andrew Chen&#39;s book <a href="https://www.coldstart.com/"><em>The Cold Start Problem</em></a> has five stages: Cold Start, Tipping Point, Escape Velocity, The Ceiling and The Moat.</p>
+<p>Its Cold Start section opens with &quot;Tiny Speck.&quot; It includes &quot;Anti-network effects,&quot; &quot;The atomic network,&quot; &quot;The hard side,&quot; &quot;Solve a hard problem,&quot; &quot;The killer product&quot; and &quot;Magic moments.&quot; Tactics like &quot;Invite only,&quot; &quot;Come for the tool,&quot; &quot;Paying up for launch&quot; and &quot;Flintstoning&quot; sit in the <strong>Tipping Point</strong> section. They are ways to grow from one network to many.</p>
+<p>The idea designers need most is <strong>anti-network effects</strong>. Below a certain size, a network actively pushes people away. An empty search page tells people the marketplace is dead.</p>
+<h2>2.2 Framework: the atomic network</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Find the smallest group of buyers and sellers where both get a good enough experience. Start there.</p>
+</blockquote>
+<p>Chen defines the atomic network as <a href="https://www.lennysnewsletter.com/p/atomic-network">&quot;the smallest network needed that can stand on its own&quot;</a>. It &quot;needs to have enough density and stability to break through early anti-network effects, and ultimately grow on its own.&quot; Build one, then another, and &quot;you can build the rest of the network.&quot;</p>
+<p>Slack&#39;s was small: &quot;under ten in a single company might be enough.&quot; The credit card, on the other hand, &quot;needed to launch in an entire city.&quot;</p>
+<p>Marketplaces are closer to the credit card. They need two kinds of people, in one place, at one time. Lenny&#39;s interviews give rough targets, in the words of people who were there:</p>
+<ul>
+<li><strong>Uber:</strong> Andrew Chen describes the plan as aiming to <a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace">&quot;get over 30 drivers, shooting for ETA of less than 15 minutes.&quot;</a></li>
+<li><strong>OpenTable:</strong> Mike Xenakis gives a rule of thumb. He says <a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace">&quot;50-100 concentrated restaurants in a city&quot;</a> gave diners enough choice to be &quot;meaningful enough to not be disappointed.&quot;</li>
+</ul>
+<p>Neither target is a count of users. Each is based on <strong>what the buyer experiences</strong>. That&#39;s where designers come in.</p>
+<h3>Sizing your atomic network (Worksheet 2 at the back of the book)</h3>
+<ol>
+<li><strong>Define the core deal.</strong> For example: one booking, one delivery or one completed quote.</li>
+<li><strong>Write the minimum good-enough experience for buyers.</strong> For example: &quot;at least three relevant options&quot; or &quot;a reply within a working day.&quot; Base it on research, and on what buyers can get elsewhere today.</li>
+<li><strong>Write the minimum good-enough experience for sellers.</strong> Usually this is getting enough requests worth their time. Sellers leave when they hear nothing.</li>
+<li><strong>Choose the smallest area where both hold.</strong> The area can be a place, a category, a time or a type of customer.</li>
+<li><strong>Design for that area only.</strong> Treat users outside it honestly (2.6).</li>
+</ol>
+<p>Step 4 takes the most discipline. A wide area looks like a bigger opportunity, which is why teams draw it too wide.</p>
+<figure><img src="/playbook/fig-025-003.png" alt="The smallest boundary where both sides get a minimum acceptable experience."><figcaption>The smallest boundary where both sides get a minimum acceptable experience.</figcaption></figure>
+<h2>2.3 Constrain the market on purpose</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Almost every successful marketplace started small, in one place, category or time. Go broad only when the real problem is how rarely people buy.</p>
+</blockquote>
+<p>Lenny reports that <a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace">&quot;with the exception of one company, every single marketplace that I interviewed constrained their initial marketplace&quot;</a>. He says &quot;the best way to get big is by first going small.&quot;</p>
+<p>You can limit the market in several ways:</p>
+<ul>
+<li><strong>By place.</strong> Rover started in Seattle. Airbnb focused on a few markets when it expanded abroad in 2011.</li>
+<li><strong>By category.</strong> Etsy&#39;s Dan McKinley recalls: <a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace">&quot;we had only three categories of things you could sell: vintage items, craft supplies, and handmade items.&quot;</a></li>
+<li><strong>By time.</strong> NFX&#39;s <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">19 tactics</a> give examples. At launch, Tophatter only allowed bidding between 8 and 9pm PT.</li>
+<li><strong>By what buyers can get.</strong> Groupon offered one deal a day. Fiverr offered jobs for five dollars. These give &quot;everyone a simple reason to be there.&quot;</li>
+</ul>
+<p>The one exception was Thumbtack. It launched in all categories and places at once. Sander Daniels says going broad raised how often people used it <a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace">&quot;from once every couple years (how often do you need to hire a house painter?) to 8-12 times a year&quot;</a>. He adds: &quot;we wouldn&#39;t have survived had we done it any other way.&quot;</p>
+<p>So starting small is a tool for density: having enough buyers and sellers close together. Use it when density is the problem. Don&#39;t use it when the real problem is that people buy too rarely.</p>
+<p><strong>Design the limit like a feature:</strong></p>
+<ul>
+<li>Say it out loud.</li>
+<li>Make the boundary visible: service area, launch categories, hours.</li>
+<li>Record requests from outside the boundary. They&#39;re research for expanding later (Chapter 12).</li>
+<li>Avoid layouts that hard-code one city or category.</li>
+</ul>
+<div class="shift">
+
+<p><strong>Running example: Shift</strong> <em>(fictional composite; numbers illustrative)</em></p>
+<p>Shift starts with the atomic-network method.</p>
+<ol>
+<li><strong>Core deal:</strong> a confirmed, completed home move, booked and paid through Shift.</li>
+<li><strong>Minimum buyer experience:</strong> a request gets at least three quotes that can be compared, from checked movers, within one working day.</li>
+<li><strong>Minimum seller experience:</strong> each mover gets at least a few requests a week that fit their truck size and service area.</li>
+<li><strong>Smallest area:</strong> apartment moves of up to three bedrooms, starting and ending in one group of neighbourhoods in Dubai (for example, Al Barsha and the areas next to it).</li>
+<li><strong>Design for that area only:</strong> the request form starts with the from and to addresses. Requests outside the area, or for international or office moves, get an honest &quot;not yet&quot; screen with an option to be notified. They don&#39;t get a search that returns nothing.</li>
+</ol>
+<p>The hard side is the movers. Shift&#39;s team finds that movers already struggle with quoting. Prices live in their heads or in spreadsheets, and each enquiry takes a phone call, often a home visit. So the first single-player tool is a free quote builder for movers, before most customers arrive (Pattern 1).</p>
+</div>
+
+<h2>2.4 Pick the hard side, then design for it</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Work out which side is harder to win. Give that side your best design work and make life easy for them first.</p>
+</blockquote>
+<p>NFX&#39;s first tactic is to <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">get the hardest side first</a>. This is usually the more valuable side. Once you have it, NFX estimates the other side is &quot;2-10X easier.&quot; (That is NFX&#39;s estimate, not a measured result.)</p>
+<p>Test sales and sign-up on each side to find out which is harder. Outdoorsy, which rents out RVs, found RV owners were the harder side.</p>
+<p>Chen&#39;s <a href="https://andrewchen.com/solve-a-hard-problem-cold-start-problem/">hard-side chapter</a> notes that for Uber, &quot;&#39;Power Drivers&#39; constitute 20% of the supply but create 60% of the trips.&quot; He describes the order for most consumer marketplaces as &quot;supply, demand, supply, supply, supply.&quot;</p>
+<p>Gurley argues the opposite: <a href="https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/">&quot;supplier aggregation is the easy part. Aggregating demand is much harder and more critical&quot;</a>.</p>
+<p>Which side is hard depends on the market. <strong>Know which it is for yours.</strong></p>
+<p>DoorDash&#39;s Micah Moreau adds a warning. Growth problems <a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace">&quot;always came back to the basics&quot;</a>: &quot;selection, delivery quality, pricing.&quot;</p>
+<p><strong>Designing for the hard side:</strong></p>
+<ul>
+<li>Give it the best experience in the product.</li>
+<li>Cut its effort first. In mobile payments, <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">Square only made the merchant side change its behaviour</a>.</li>
+<li>Show it real signs of demand, even before there&#39;s much volume.</li>
+<li>Protect it from bad early experiences with the other side.</li>
+</ul>
+<h2>2.5 Four design patterns that create value before the network does</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Give people something useful before the network is full: a handy tool, your own product, hands-on matching, or clearly labelled listings.</p>
+</blockquote>
+<h3>Pattern 1: Single-player mode (&quot;come for the tool&quot;)</h3>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Build a tool that helps one seller on day one, then connect it to the marketplace.</p>
+</blockquote>
+<p>Chris Dixon wrote <a href="https://cdixon.org/2015/01/31/come-for-the-tool-stay-for-the-network">&quot;come for the tool, stay for the network&quot;</a>. He says: &quot;The tool helps get to initial critical mass. The network creates the long term value.&quot; And: &quot;Think of single-player tools as kindling.&quot;</p>
+<p>NFX&#39;s marketplace version is <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">a SaaS tool for one side</a> (SaaS being software you use online, usually by subscription). Examples are OpenTable&#39;s booking software, StyleSeat&#39;s booking software and HoneyBook&#39;s workflow software. This &quot;helps lock them in so you have time to attract the other side.&quot;</p>
+<p><em>Ask:</em></p>
+<ul>
+<li>What does the hard side struggle with, apart from finding customers? Think scheduling, quoting or invoicing.</li>
+<li>Can you solve it for one seller on day one?</li>
+<li>Where&#39;s the bridge to the marketplace? For example, a private calendar could become searchable availability.</li>
+</ul>
+<p><strong>Trade-off:</strong> a tool is a second product. If it never connects to the marketplace, it&#39;s just software.</p>
+<h3>Pattern 2: Product first, then marketplace</h3>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Be the first seller yourself, but get trust and quality systems ready before others join.</p>
+</blockquote>
+<p>This is NFX&#39;s <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">tactic 12</a>. Amazon was a shop before it opened its marketplace to other sellers. Apple built the first App Store apps itself. Your first &quot;seller&quot; may be you.</p>
+<p><strong>Trade-off:</strong> buyers get used to your quality. So your trust and quality systems (Chapters 5 and 6) must be ready when outside sellers arrive.</p>
+<h3>Pattern 3: Concierge and manual matching</h3>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Match people by hand at first, behind a screen that works like the future product. Record every decision you make.</p>
+</blockquote>
+<p>This is NFX&#39;s <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">tactic 13</a>: connect the two sides by hand. Early Zappos did this. It bought shoes in a store and shipped them, to &quot;manufacture excellent initial transactions.&quot; (Chen&#39;s related &quot;Flintstoning&quot; chapter sits in the Tipping Point section.)</p>
+<p>Design <strong>a front end that acts like the future product, with people doing the work behind it.</strong></p>
+<ul>
+<li>Record every manual decision as structured data.</li>
+<li>Be honest about timing.</li>
+<li>Track the share of deals that need human help. Treat it as a debt to pay down.</li>
+</ul>
+<h3>Pattern 4: Seeded and aggregated supply</h3>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> You can list sellers from public data, but label them clearly and never make them look bookable when they&#39;re not.</p>
+</blockquote>
+<p>This is NFX&#39;s <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">tactic 4</a>: gather public data to create an &quot;aura of activity.&quot; Yelp, Indeed and Goodreads did this.</p>
+<p>But a listing that looks bookable and isn&#39;t is worse than no listing. So:</p>
+<ul>
+<li>Label listings gathered this way.</li>
+<li>Give them a different button, like &quot;request a quote&quot; or &quot;invite this business.&quot;</li>
+<li>Build a way for the business to claim its listing.</li>
+<li>Leave them out of your quality numbers until they&#39;re live.</li>
+</ul>
+<h2>2.6 The ethical line: making a small market feel alive</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> It&#39;s fine for a new marketplace to be small. It&#39;s not fine to fake activity, listings or reviews.</p>
+</blockquote>
+<p>NFX notes that <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">Reddit used fake persona accounts, and PayPal built a bot that posed as a human buying on eBay and insisted on paying with PayPal.</a> It says these tactics &quot;probably risked these companies.&quot; It offers a test: &quot;Make sure whatever you do, you wouldn&#39;t mind it being on the front page of the Wall Street Journal.&quot;</p>
+<table>
+<thead>
+<tr>
+<th>Acceptable</th>
+<th>Not acceptable</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Showing real recent requests or searches in an area</td>
+<td>Fabricated &quot;3 people are viewing this&quot; counters</td>
+</tr>
+<tr>
+<td>Labelled examples or sample listings in onboarding</td>
+<td>Fake listings presented as bookable supply</td>
+</tr>
+<tr>
+<td>Clearly marked aggregated or unclaimed listings</td>
+<td>Fake reviews or seeded ratings</td>
+</tr>
+<tr>
+<td>Honest service-area messaging and a waitlist</td>
+<td>Accepting orders you know cannot be fulfilled</td>
+</tr>
+<tr>
+<td>Staff-matched requests, presented as such</td>
+<td>Bots posing as real buyers or sellers</td>
+</tr>
+</tbody></table>
+<p>Some things in the right-hand column are regulated by law, especially fake reviews (Chapter 6). The principle: <strong>small is fine; fake isn&#39;t.</strong></p>
+<h3>Designing honest emptiness</h3>
+<p>NN/g (Nielsen Norman Group, a UX research firm) gives advice on <a href="https://www.nngroup.com/articles/empty-state-interface-design/">empty states in complex applications</a>. It says leaving them blank &quot;creates confusion and decreases user confidence.&quot; Good empty states tell people what&#39;s going on, help them learn, and show a way to key tasks. That includes when a search finds nothing.</p>
+<p>So:</p>
+<ul>
+<li>Say where you work. For example: &quot;Live in these areas, adding movers weekly.&quot;</li>
+<li>Offer a next step: widen the area, change dates, post a request, or get notified.</li>
+<li>Record what they wanted.</li>
+<li>Tell users when sellers arrive.</li>
+</ul>
+<figure><img src="/playbook/fig-030-004.png" alt="An honest empty state gives status and a next step instead of a blank &quot;0 results&quot;."><figcaption>An honest empty state gives status and a next step instead of a blank "0 results".</figcaption></figure>
+<h2>2.7 Launch tactics, through a design lens</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Discounts, waitlists, one big client and two-way users can all help a launch, if you design them honestly.</p>
+</blockquote>
+<ul>
+<li><strong>Subsidies (paying to get started).</strong> NFX&#39;s <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">tactic 3</a> cites Uber paying drivers in key cities and ClassPass paying gyms up front. Chen calls this &quot;Paying up for launch.&quot; Design how a subsidy is shown, labelled as temporary, and ended. Decide in advance what you must learn before it ends.</li>
+<li><strong>Exclusive access.</strong> NFX&#39;s tactic 15 (Gilt, Gmail, Mailbox) comes with a warning: &quot;let&#39;s be honest: it almost never works.&quot; A waitlist is useful to control density and to record demand by location. Don&#39;t use it as a fake-scarcity trick.</li>
+<li><strong>One giant user.</strong> NFX&#39;s tactic 9: Siemens required its vendors to be on the Candex marketplace to get paid. This is common in B2B. Make sure what you build for the big client works for others too.</li>
+<li><strong>Buyers who are also sellers.</strong> NFX&#39;s tactic 14 cites Poshmark. Make switching roles effortless.</li>
+</ul>
+<p>Weigh the tactics against what this chapter has set up: starting small vs. how often people buy, careful quality vs. speed, value of the tool vs. value of the network, and honesty vs. first impressions.</p>
+<h2>2.8 Signals that you&#39;re leaving cold start</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> You leave cold start one area at a time, when things keep working without your team pushing them.</p>
+</blockquote>
+<p>You leave cold start one area at a time. Signs an area has &quot;tipped&quot;:</p>
+<ul>
+<li>The buyer target from 2.2 holds without manual help.</li>
+<li>Sellers stay without being chased.</li>
+<li>New users arrive without paid ads.</li>
+<li>Manual work shrinks.</li>
+<li>Newer cohorts stay at least as well as older ones (Chapter 11). A cohort is a group of users who joined at the same time. But <a href="https://a16z.com/13-metrics-for-marketplace-companies/">a16z</a> warns that early adopters can skew this comparison.</li>
+</ul>
+<p>Then the question becomes: what can you reuse for the next area (Chapter 12)?</p>
+<h2>Key takeaways</h2>
+<ul>
+<li>Define your atomic network from the buyer&#39;s minimum good-enough experience, not a user count. Draw the area as small as both sides allow.</li>
+<li>Start small for density. Go broad only when the real problem is how rarely people buy.</li>
+<li>Know which side is hard. Give it your best design work and its own single-player value.</li>
+<li>Manual matching and listings from public data are fine if they&#39;re honest and labelled. Small is fine; fake isn&#39;t.</li>
+<li>Every empty state should say what&#39;s true, offer a next step and record what people wanted.</li>
+</ul>
+<h2>2.9 Chapter checklist: Cold-Start Readiness</h2>
+<p>Run this for each area. The Appendix collects these items in the book&#39;s core audit.</p>
+<ul class="checklist">
+<li>☐ You have defined the core deal, and written minimum good-enough experiences for both sides.</li>
+<li>☐ You have chosen the smallest area where both can be met. You know which side is hard.</li>
+<li>☐ A first user on the hard side can get value with nobody on the other side. There&#39;s a planned bridge to the network.</li>
+<li>☐ Manual work is recorded as structured data, and tracked as a share of deals.</li>
+<li>☐ Every empty state says what&#39;s going on and offers a next step. The service area is visible on screen.</li>
+<li>☐ Demand from outside the area is recorded. Users are told when sellers arrive.</li>
+<li>☐ Listings gathered from public data are clearly labelled, with their own button and a way to claim them.</li>
+<li>☐ Nothing fakes activity, reviews or sellers.</li>
+<li>☐ Subsidies are labelled as temporary, with a planned end.</li>
+<li>☐ For each area, you&#39;ve defined what &quot;tipped&quot; looks like in your numbers.</li>
+</ul>
+<h3 class="sources">Sources cited in this chapter</h3>
+<ul>
+<li>Chen, A. (2021). <em>The Cold Start Problem: How to Start and Scale Network Effects.</em> Book site and table of contents: <a href="https://www.coldstart.com/">https://www.coldstart.com/</a></li>
+<li>Chen, A. &quot;The Atomic Network&quot; (book excerpt), published in Lenny&#39;s Newsletter, Dec 9, 2021. <a href="https://www.lennysnewsletter.com/p/atomic-network">https://www.lennysnewsletter.com/p/atomic-network</a></li>
+<li>Chen, A. &quot;Solve a hard problem&quot; (excerpt from <em>The Cold Start Problem</em>). <a href="https://andrewchen.com/solve-a-hard-problem-cold-start-problem/">https://andrewchen.com/solve-a-hard-problem-cold-start-problem/</a></li>
+<li>Rachitsky, L. (2019). &quot;How to kickstart and scale a marketplace business.&quot; Lenny&#39;s Newsletter. <a href="https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace">https://www.lennysnewsletter.com/p/how-to-kickstart-and-scale-a-marketplace</a></li>
+<li>Rachitsky, L. (2019). &quot;What they&#39;d do differently.&quot; Lenny&#39;s Newsletter. <a href="https://www.lennysnewsletter.com/p/what-theyd-do-differently-kickstarting">https://www.lennysnewsletter.com/p/what-theyd-do-differently-kickstarting</a></li>
+<li>Currier, J. / NFX (2019). &quot;19 Tactics to Solve the Chicken-or-Egg Problem and Grow Your Marketplace.&quot; <a href="https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem">https://www.nfx.com/post/19-marketplace-tactics-for-overcoming-the-chicken-or-egg-problem</a></li>
+<li>Dixon, C. (2015). &quot;Come for the tool, stay for the network.&quot; <a href="https://cdixon.org/2015/01/31/come-for-the-tool-stay-for-the-network">https://cdixon.org/2015/01/31/come-for-the-tool-stay-for-the-network</a></li>
+<li>Rochet, J.-C. &amp; Tirole, J. (2001 working paper; published 2003 in <em>JEEA</em>). &quot;Platform Competition in Two-Sided Markets.&quot; <a href="https://www.tse-fr.eu/sites/default/files/medias/doc/wp/2002/platformnov26_abs.pdf">https://www.tse-fr.eu/sites/default/files/medias/doc/wp/2002/platformnov26_abs.pdf</a></li>
+<li>Gurley, B. (2012). &quot;All Markets Are Not Created Equal.&quot; <a href="https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/">https://abovethecrowd.com/2012/11/13/all-markets-are-not-created-equal-10-factors-to-consider-when-evaluating-digital-marketplaces/</a></li>
+<li>Kaplan, K. / Nielsen Norman Group (2021). &quot;Designing Empty States in Complex Applications: 3 Guidelines.&quot; <a href="https://www.nngroup.com/articles/empty-state-interface-design/">https://www.nngroup.com/articles/empty-state-interface-design/</a></li>
+<li>Jordan, J., Jin, L., Coolican, D. &amp; Chen, A. (2020). &quot;13 Metrics for Marketplace Companies.&quot; a16z. <a href="https://a16z.com/13-metrics-for-marketplace-companies/">https://a16z.com/13-metrics-for-marketplace-companies/</a></li>
+</ul>

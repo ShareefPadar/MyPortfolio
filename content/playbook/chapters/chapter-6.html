@@ -1,0 +1,245 @@
+<h1>Chapter 6: Reviews and Reputation Systems</h1>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Reviews decide who gets picked on a marketplace. This chapter shows why they break, and how to design them so they stay honest and useful.</p>
+</blockquote>
+<p>Apostolos Filippas, John Horton and Joseph Golden studied an online job market. They watched ratings creep up and up over time until almost everyone had top marks, and the ratings no longer told good workers from bad ones.</p>
+<p>Their paper is called <em>Reputation Inflation</em>. They wrote: &quot;As the potential to harm is what makes ratings effective, reputation systems, as currently designed, sow the seeds of their own irrelevance.&quot;</p>
+<p>Ratings work because a bad one can hurt. But people don&#39;t like to hurt others, so over time, ratings stop meaning much.</p>
+<p>Reviews look simple: some stars, a text box, an average. But on a marketplace, they decide which sellers get picked, which ones improve, and which ones leave. And they break easily. How you design them shapes how they break.</p>
+<p>Chapter 5 showed where reviews fit among other trust tools. This chapter looks closely at the reviews themselves.</p>
+<h3>Key terms in this chapter</h3>
+<ul>
+<li><strong>Reputation system:</strong> everything that records how a person behaved in past deals. Stars, reviews, badges and on-time records are all part of it.</li>
+<li><strong>Rating inflation:</strong> when ratings creep up until nearly everyone has top marks. Example: if every Shift mover has 4.9 stars, the stars stop helping you choose.</li>
+<li><strong>Reciprocity:</strong> returning a favour, or getting even. &quot;You gave me five stars, so I&#39;ll give you five stars.&quot;</li>
+<li><strong>Simultaneous reveal:</strong> both sides&#39; reviews stay hidden until both have written one, or until time runs out.</li>
+<li><strong>Behavioural signals:</strong> what someone actually did, not what people said about them. Example: how often a mover cancels.</li>
+</ul>
+<h3>In this chapter</h3>
+<ul>
+<li>The four jobs of a reputation system, and the four ways it breaks.</li>
+<li>The review lifecycle, from who can review to how reviews get used.</li>
+<li>Airbnb&#39;s simultaneous-reveal test, and what it did and didn&#39;t fix.</li>
+<li>How to show reviews, how ranking uses them, and how to help new sellers who have none yet.</li>
+</ul>
+<h2>6.1 What a reputation system is for</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Reviews have four jobs: inform buyers, push sellers to behave well, help sort sellers, and flag problems.</p>
+</blockquote>
+<p>Tadelis&#39;s review of the research (Chapter 5) also points out &quot;problems of bias in feedback and reputation systems as they appear today.&quot;</p>
+<p>A reputation system has four jobs. A choice that helps one job can hurt another.</p>
+<ol>
+<li><strong>Inform the next buyer (or seller).</strong> &quot;Is this mover any good?&quot;</li>
+<li><strong>Encourage good behaviour.</strong> Sellers behave well because future work depends on it.</li>
+<li><strong>Sort sellers.</strong> Reviews feed search ranking, who qualifies for programmes, and quality badges (Chapter 4).</li>
+<li><strong>Detect problems the platform must act on.</strong> That includes safety issues, fraud and service that is poor again and again.</li>
+</ol>
+<p>Say nearly every rating is five stars. That may still push sellers to behave well. But the ratings no longer inform buyers or help sort sellers.</p>
+<h2>6.2 How reputation systems break</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Reviews break in four ways: too few people leave them, people trade favours, ratings creep up, and some reviews are fake.</p>
+</blockquote>
+<p><strong>1. Too few reviews.</strong> Many people never write a review, and the ones who do are not a fair sample of everyone. Talking about Airbnb&#39;s early system, Gebbia said: &quot;It&#39;s hard for people to leave bad reviews.&quot;</p>
+<p><strong>2. Trading favours, or getting even.</strong> Sometimes both sides review each other. If one side sees the other&#39;s review first, things go wrong: good reviews get returned as favours, and bad reviews get punished.</p>
+<p>Bolton, Greiner and Ockenfels studied this, using eBay data and lab tests. They found that &quot;reciprocal feedback distorts the production and content of reputation information, hampering trust and trade efficiency&quot;.</p>
+<p>They also found a fix. Changing &quot;the way feedback information flows through the system&quot; can lead to more accurate reviews, more trust and better trade.</p>
+<p><strong>3. Ratings creep up (inflation).</strong> Filippas, Horton and Golden found that public ratings do work, but &quot;their effectiveness deteriorates over time.&quot; Why? Because of &quot;raters feeling pressure to leave &#39;above average&#39; ratings, which in turn pushes the average higher.&quot; People feel this pressure because they don&#39;t want to harm the person they are rating.</p>
+<p>So a rating scale is a social tool. People aren&#39;t just measuring quality. They are deciding how much they are willing to hurt someone.</p>
+<p><strong>4. Fake reviews (fraud).</strong> Luca and Zervas studied this in <em>Fake It Till You Make It</em>. They looked at reviews that Yelp&#39;s system filtered out as suspicious. About 16% of restaurant reviews were filtered, and these tended to be more extreme, either very good or very bad.</p>
+<p>A restaurant was more likely to cheat &quot;when its reputation is weak, i.e., when it has few reviews, or it has recently received bad reviews.&quot; And with more competitors nearby, &quot;they become more likely to receive unfavorable fake reviews.&quot;</p>
+<p>So the businesses most tempted to cheat are the ones with the shortest history. And fake reviews can also be used to attack rivals.</p>
+<p><strong>Fake reviews are now a legal issue.</strong> In the US, the Federal Trade Commission (FTC) made a final rule on consumer reviews and testimonials. It was announced on August 14, 2024, and took effect on October 21, 2024. Among other things, it bans:</p>
+<ul>
+<li><strong>Fake or false reviews.</strong> This includes reviews by people who don&#39;t exist (the FTC links this to AI-written reviews). It also includes reviews by people who never used the product or service.</li>
+<li><strong>Rewards that depend on what the review says.</strong> For example, &quot;Leave five stars and get 10% off.&quot;</li>
+<li><strong>Some hidden insider reviews.</strong> For example, reviews by staff that don&#39;t say so.</li>
+<li><strong>Hiding bad reviews.</strong> This includes suggesting that the reviews you show are all or most of them, when you hid some for being negative.</li>
+</ul>
+<p>This is not legal advice, and rules are different in each country. But several of these rules affect design directly.</p>
+<p><strong>AI changes both sides.</strong> The FTC says the rule is partly meant to &quot;deter AI-generated fake reviews.&quot;</p>
+<p>AI can also help. Amazon shows an AI-written &quot;Customers say&quot; paragraph that highlights shared positive, neutral and negative opinions. Amazon says it uses Verified Purchase reviews, and that several customers must share an opinion before it shows up.</p>
+<p>If you use AI to sum up reviews:</p>
+<ul>
+<li>Use only reviews from real, completed deals.</li>
+<li>Only show a theme when enough people mention it.</li>
+<li>Link each theme to the reviews behind it. NN/g&#39;s diary study of chatbots found users rarely check AI answers on their own.</li>
+<li>Keep the negative themes. A summary that drops criticism is a way of hiding bad reviews.</li>
+</ul>
+<h2>6.3 Framework: the review lifecycle</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> A review goes through nine stages, from &quot;who can write one&quot; to &quot;how it gets used.&quot; Design each stage on purpose.</p>
+</blockquote>
+<ol>
+<li><strong>Eligibility:</strong> Who can review? For what? Does one side review, or both?</li>
+<li><strong>Prompt:</strong> When do you ask? Through which channel? How many reminders?</li>
+<li><strong>Input:</strong> What do you ask for? An overall star, category scores, tags, text, photos, private notes?</li>
+<li><strong>Reveal:</strong> When does a review become visible? Can it be edited?</li>
+<li><strong>Moderation:</strong> What gets removed? Who decides? How can people appeal?</li>
+<li><strong>Response:</strong> Can the person reviewed reply?</li>
+<li><strong>Aggregation:</strong> How do you combine reviews? A simple average, more weight on recent ones, the spread of scores, a ranking against others, or badges?</li>
+<li><strong>Display:</strong> Where do reviews show? On search results, listing pages, profiles, checkout?</li>
+<li><strong>Use:</strong> What do reviews affect? Ranking, who qualifies for programmes, quality badges, penalties?</li>
+</ol>
+<figure><img src="/playbook/fig-071-010.png" alt="Nine stages from eligibility to use, and the failure modes that attack each one."><figcaption>Nine stages from eligibility to use, and the failure modes that attack each one.</figcaption></figure>
+<h2>6.4 Eligibility: tie reviews to real transactions</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Only let people review after a real, completed deal on your platform. It&#39;s the simplest strong defence against fakes.</p>
+</blockquote>
+<p>The simplest strong defence against fake reviews is to allow reviews only from real deals that were completed on your platform. Label these reviews as &quot;verified,&quot; and explain what &quot;verified&quot; means.</p>
+<p>Decide how people can review cancelled bookings. Usually you should allow it, but ask different questions.</p>
+<p>Decide whether both sides review each other. Two-way reviews help sellers say yes to jobs where both sides take a risk (Chapter 5). For example, a Shift mover may want to know if a customer describes their items honestly. But two-way reviews also invite trading favours.</p>
+<p>There is one more benefit. If a reputation earned on your platform only counts on your platform, people have a reason to stay. This supports Chapter 10&#39;s ideas on stopping leakage.</p>
+<h2>6.5 Prompt and reveal: the simultaneous-reveal experiment</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Airbnb hid reviews until both sides wrote one. More people reviewed, and fewer traded favours. But ratings stayed high.</p>
+</blockquote>
+<p>Fradkin, Grewal and Holtz reported a test that Airbnb ran. Their paper is <em>Reciprocity and Unveiling in Two-Sided Reputation Systems</em> (<em>Marketing Science</em>, 2021).</p>
+<p>The test had two groups:</p>
+<ul>
+<li><strong>Control group (the old way):</strong> reviews showed up as soon as someone wrote them.</li>
+<li><strong>Treatment group (the new way):</strong> reviews stayed hidden until both sides reviewed, or until the 14-day window ended. After that, no one could change them. The authors note this &quot;makes it impossible for users in the treatment group to retaliate against a negative review.&quot;</li>
+</ul>
+<p>With simultaneous reveal:</p>
+<ul>
+<li><strong>More people reviewed.</strong> Review rates rose 1.7% for guests and 9.8% for hosts.</li>
+<li><strong>People reviewed faster.</strong> Time to review fell 17% for guests and 9.9% for hosts.</li>
+<li><strong>Ratings got a little lower.</strong> The average guest rating was 0.25% lower. The authors call these effects small.</li>
+<li><strong>Less favour-trading.</strong> How closely guest and host ratings matched dropped 48%.</li>
+<li><strong>No clear change in bookings.</strong> The authors &quot;do not detect causal effects of the treatment on subsequent listing demand.&quot;</li>
+</ul>
+<p>The authors also describe a desire to unveil: people are curious to see what the other side wrote. The change cut the time from checkout to the first review by 9.7%, but it cut the time between the first and second review by 35%. Once one side had written, the other side hurried to see it.</p>
+<p>What to learn from this:</p>
+<ul>
+<li><strong>The reveal timing is a cheap tool.</strong> Airbnb changed the rule, not the screen.</li>
+<li><strong>Curiosity is an honest nudge.</strong> For example: &quot;Your host has reviewed you. Leave your review to see it.&quot;</li>
+<li><strong>Fixing favour-trading does not fix inflation.</strong> Ratings still stayed high.</li>
+<li><strong>Better data alone won&#39;t change what buyers do.</strong> Your display and ranking must use it.</li>
+</ul>
+<p>Gebbia describes the change: &quot;Eventually, we learned to wait until both guests and hosts left the review before we reveal them.&quot;</p>
+<p>Other choices about when and how to ask:</p>
+<ul>
+<li>Ask soon after the job is really done.</li>
+<li>Ask in the channel each side uses most.</li>
+<li>Send only a few reminders, and give a clear deadline.</li>
+<li>Keep the shortest possible review quick to do.</li>
+<li>Never give rewards that depend on a good review. It gives you bad data, and in the US the FTC rule also bans it.</li>
+</ul>
+<h2>6.6 Input: scales people will use honestly</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Make it easy to be honest without feeling mean. Ask specific, factual questions and explain what each star means.</p>
+</blockquote>
+<p>The way you ask can make honest feedback feel less like an attack. Some ideas:</p>
+<ul>
+<li><strong>Split private and public feedback.</strong> People may share problems privately that they won&#39;t post in public.</li>
+<li><strong>Ask about specific areas, or offer tags.</strong> Don&#39;t ask only for one overall star.</li>
+<li><strong>Say what each level means.</strong> For example: &quot;4 = good, met expectations.&quot;</li>
+<li><strong>Ask factual questions.</strong> For example: &quot;Did the mover arrive within the agreed window?&quot;</li>
+<li><strong>Give weight to photos and details.</strong></li>
+</ul>
+<p>These are ideas to test, not proven fixes. Test them, then check two things: how are ratings spread out, and do ratings predict what actually happens later?</p>
+<h2>6.7 Moderation and response</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Publish clear rules for removing reviews. Never remove a review just because it&#39;s negative.</p>
+</blockquote>
+<ul>
+<li><strong>Publish your removal rules.</strong> Good reasons include fraud, abuse, off-topic content, personal data, or a review on the wrong booking.</li>
+<li><strong>Don&#39;t remove reviews for being negative.</strong> It makes reviews less useful, and it can get you into legal trouble.</li>
+<li><strong>Give sellers a way to dispute a review</strong>, with a clear outcome.</li>
+<li><strong>Watch for warning signs.</strong> These include sudden bursts of reviews, odd timing, and groups of extreme ratings.</li>
+<li><strong>Allow one public reply per review.</strong> Show it under the review. Set rules for how people behave.</li>
+</ul>
+<h2>6.8 Aggregation and display</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> A single average hides a lot. Show the number of reviews, the spread of scores, and scores for each area.</p>
+</blockquote>
+<ul>
+<li><strong>Show the spread, not just the average.</strong> Does a 4.6 mean &quot;always good&quot;? Or &quot;mostly great, with some serious problems&quot;?</li>
+<li><strong>Always show the number of reviews</strong> next to the rating.</li>
+<li><strong>Show what&#39;s recent.</strong> Show recent ratings, or give them more weight, and say that you do.</li>
+<li><strong>Show how a seller compares.</strong> When everyone&#39;s ratings are high, a ranking like &quot;top 10%&quot; or a clearly defined badge says more than a raw number.</li>
+<li><strong>Show scores for each area.</strong> &quot;Communication 4.9, Punctuality 4.2&quot; tells you more than a single 4.6.</li>
+</ul>
+<p>On search results, show the rating, the number of reviews, and an honest &quot;New&quot; label for new sellers. On listing pages, show the spread, the scores for each area, and recent, useful reviews, both good and bad. Make criticism easy to find. Explain every badge.</p>
+<p>Nosko and Tadelis&#39;s reputational externality (Chapter 5) is the reason not to rely on star averages alone. Combine reviews with behavioural signals, such as cancellations, disputes, response times and repeat bookings, and use both for sorting sellers and for quality programmes.</p>
+<figure><img src="/playbook/fig-075-011.png" alt="The same 4.6 means more with a count, a distribution and category scores."><figcaption>The same 4.6 means more with a count, a distribution and category scores.</figcaption></figure>
+<h2>6.9 Use: ranking, eligibility and enforcement</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> If reviews affect ranking, sellers will chase them. Use more than the average, and set clear, fair rules.</p>
+</blockquote>
+<p>If reviews affect search ranking, sellers will chase high ratings, and some may even pressure buyers. So use more than the average.</p>
+<ul>
+<li>Give badges and programmes public rules that use several signals.</li>
+<li>Let low ratings and specific complaints trigger a check by the platform. Set clear limits. Give sellers a chance to improve, unless safety is at risk.</li>
+<li>If sellers review buyers, decide what that record is used for. Let buyers see it and dispute it.</li>
+<li>Be careful with hard cut-offs. When ratings are inflated, 4.7 vs. 4.8 may say more about who left reviews than about quality.</li>
+</ul>
+<h2>6.10 New sellers and low-frequency markets</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> New sellers have no reviews, so they get few bookings, so they get no reviews. Break the loop with other signals and fair exposure.</p>
+</blockquote>
+<p>New sellers face a loop: no reviews means fewer bookings, and fewer bookings means no reviews. And Luca and Zervas showed that businesses with weak reputations are more tempted to fake reviews.</p>
+<p>To help:</p>
+<ul>
+<li>Label new sellers &quot;New,&quot; honestly.</li>
+<li>Show other signals, such as ID checks, a complete profile and fast replies.</li>
+<li>Give them a fair, controlled share of views in search (Chapter 4).</li>
+<li>Lower the buyer&#39;s risk with protections.</li>
+<li>Ask for early reviews, but never reward good ones.</li>
+<li>Watch new sellers&#39; reviews closely for fakes.</li>
+</ul>
+<p>Some B2B markets run on long contracts. A warehouse storage contract might last a year. In these markets, star averages stay thin for a long time, so lean on behavioural reputation: response time, how accurate quotes are, being on time, how often disputes happen, and how often clients renew. Also ask for structured feedback in the middle of a contract. Don&#39;t wait until renewal.</p>
+<div class="shift">
+
+<p><strong>Running example: Shift</strong> <em>(fictional composite; numbers illustrative)</em></p>
+<p>A move takes a day. But it starts weeks before, and the effects show days later, when boxes are unpacked. One review at the end would mix everything together. So Shift uses the review lifecycle at three moments:</p>
+<ol>
+<li><strong>After the survey or quote (before the move):</strong> a two-question check. &quot;Did the mover respond when promised?&quot; and &quot;Did the quote match what you described?&quot; Both are facts, and both link to records.</li>
+<li><strong>On move day:</strong> a one-tap check. &quot;Did the crew arrive in the agreed window?&quot; This links to the truck&#39;s recorded arrival time.</li>
+<li><strong>Three days after delivery:</strong> a full review. It has scores for care with items, punctuality, value and communication. The mover sees it only after both sides submit, or after 14 days pass. This is the simultaneous-reveal rule from 6.5. Movers rate customers too: was access as described, were items as listed, did they pay on time?</li>
+</ol>
+<p>On profiles, Shift shows the number of completed moves next to any rating. It also shows behavioural signals: the median time to send a quote, the share of moves started on time, and damage claims in the last 12 months. A new mover shows &quot;New on Shift: mover checked&quot; instead of an empty row of stars.</p>
+</div>
+
+<p>Reviews carry the familiar trade-offs from Chapter 1, plus three of their own:</p>
+<ul>
+<li>Honesty vs. the seller&#39;s goodwill.</li>
+<li>More reviews vs. better reviews.</li>
+<li>Moderation vs. hiding reviews. Clear, published rules are where you draw the line.</li>
+</ul>
+<h3>Key takeaways</h3>
+<ul>
+<li>A reputation system must inform, encourage, sort and detect. Check each job on its own.</li>
+<li>Ratings creep up because rating someone is social. Design your questions so honest feedback doesn&#39;t feel like an attack.</li>
+<li>Simultaneous reveal cut favour-trading and got more people to review. But it didn&#39;t fix inflation.</li>
+<li>Show counts, the spread of scores and scores per area. Keep negative reviews easy to find. Never hide honest criticism.</li>
+<li>For ranking, and in markets where deals are rare, combine reviews with behavioural signals.</li>
+</ul>
+<h2>6.11 Chapter checklist: Reputation Health</h2>
+<p>The full version is in the Appendix.</p>
+<ul class="checklist">
+<li>☐ You&#39;ve written down how your system does each job: inform, encourage, sort, detect.</li>
+<li>☐ Only real, completed deals on your platform can be reviewed. Reviews are labelled as verified.</li>
+<li>☐ No reward depends on whether a review is good or bad.</li>
+<li>☐ For two-sided reviews, you use (or have tested) simultaneous reveal. Reviews are locked after they are revealed.</li>
+<li>☐ Your review form has a private channel, specific areas or factual questions, and a clear meaning for each level.</li>
+<li>☐ Your removal rules are published. You don&#39;t remove reviews for being negative. You&#39;ve checked your practices against rules such as the FTC&#39;s.</li>
+<li>☐ You watch for signs of fraud, including sudden spikes for new sellers and attacks by rivals.</li>
+<li>☐ Ratings always show the number of reviews. Listings show the spread, area scores and easy-to-find negative reviews.</li>
+<li>☐ Ranking and programmes combine reviews with behavioural signals. Your cut-offs allow for inflation.</li>
+<li>☐ New sellers have an honest &quot;New&quot; label and a path to their first reviews.</li>
+</ul>
+<p>If your average is very high, and nearly every seller is above it, assume inflation. Stop relying on the average for decisions that matter.</p>
+<h3 class="sources">Sources cited in this chapter</h3>
+<ul>
+<li>Fradkin, A., Grewal, E. &amp; Holtz, D. (2021). &quot;Reciprocity and Unveiling in Two-Sided Reputation Systems: Evidence from an Experiment on Airbnb.&quot; <em>Marketing Science</em>, 40(6), 1013–1029. <a href="https://andreyfradkin.com/assets/reviews_paper.pdf">https://andreyfradkin.com/assets/reviews_paper.pdf</a> (journal: <a href="https://pubsonline.informs.org/doi/10.1287/mksc.2021.1311">https://pubsonline.informs.org/doi/10.1287/mksc.2021.1311</a>)</li>
+<li>Filippas, A., Horton, J. J. &amp; Golden, J. M. &quot;Reputation Inflation.&quot; NBER Working Paper 25857. <a href="https://www.nber.org/papers/w25857">https://www.nber.org/papers/w25857</a> (published in <em>Marketing Science</em>, 2022: <a href="https://doi.org/10.1287/mksc.2022.1350">https://doi.org/10.1287/mksc.2022.1350</a>)</li>
+<li>Bolton, G., Greiner, B. &amp; Ockenfels, A. &quot;Engineering Trust: Reciprocity in the Production of Reputation Information.&quot; <a href="https://doi.org/10.2139/ssrn.1355583">https://doi.org/10.2139/ssrn.1355583</a> (published in <em>Management Science</em>, 2013: <a href="https://doi.org/10.1287/mnsc.1120.1609">https://doi.org/10.1287/mnsc.1120.1609</a>)</li>
+<li>Luca, M. &amp; Zervas, G. &quot;Fake It Till You Make It: Reputation, Competition, and Yelp Review Fraud.&quot; <a href="https://doi.org/10.2139/ssrn.2293164">https://doi.org/10.2139/ssrn.2293164</a></li>
+<li>Tadelis, S. (2016). &quot;Reputation and Feedback Systems in Online Platform Markets.&quot; <em>Annual Review of Economics</em>. <a href="https://doi.org/10.1146/annurev-economics-080315-015325">https://doi.org/10.1146/annurev-economics-080315-015325</a></li>
+<li>Nosko, C. &amp; Tadelis, S. (2015). &quot;The Limits of Reputation in Platform Markets.&quot; NBER Working Paper 20830. <a href="https://www.nber.org/papers/w20830">https://www.nber.org/papers/w20830</a></li>
+<li>Federal Trade Commission (2024). &quot;Federal Trade Commission Announces Final Rule Banning Fake Reviews and Testimonials.&quot; <a href="https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials">https://www.ftc.gov/news-events/news/press-releases/2024/08/federal-trade-commission-announces-final-rule-banning-fake-reviews-testimonials</a></li>
+<li>Federal Register (2024). &quot;Trade Regulation Rule on the Use of Consumer Reviews and Testimonials.&quot; <a href="https://www.federalregister.gov/documents/2024/08/22/2024-18519/trade-regulation-rule-on-the-use-of-consumer-reviews-and-testimonials">https://www.federalregister.gov/documents/2024/08/22/2024-18519/trade-regulation-rule-on-the-use-of-consumer-reviews-and-testimonials</a></li>
+<li>Gebbia, J. (2016). &quot;How Airbnb designs for trust.&quot; TED2016. <a href="https://www.ted.com/talks/joe_gebbia_how_airbnb_designs_for_trust/transcript">https://www.ted.com/talks/joe_gebbia_how_airbnb_designs_for_trust/transcript</a></li>
+<li>Amazon. &quot;Here&#39;s how Amazon&#39;s AI-generated review highlights help you make better shopping decisions.&quot; <a href="https://www.aboutamazon.com/news/retail/amazon-ai-generated-review-highlights">https://www.aboutamazon.com/news/retail/amazon-ai-generated-review-highlights</a></li>
+<li>Nielsen Norman Group. &quot;Information Foraging with Generative AI: A Study of 3 Chatbots.&quot; <a href="https://www.nngroup.com/articles/generative-ai-diary/">https://www.nngroup.com/articles/generative-ai-diary/</a></li>
+</ul>

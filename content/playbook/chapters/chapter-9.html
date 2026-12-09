@@ -1,0 +1,378 @@
+<h1>Chapter 9: Fulfilment UX: SLAs, ETAs and Proof of Delivery</h1>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> After someone books, they wait. This chapter shows how to make that wait calm and clear, and how to prove the job was done.</p>
+</blockquote>
+<p>In 1985, David Maister wrote about waiting in line. He said that not knowing how long a wait will last is &quot;the most profound source of anxiety in waiting.&quot; He was writing about bank queues.</p>
+<p>Forty years later, the same is true online. Picture a Shift customer looking at &quot;In progress&quot; on the app, with no idea whether the movers have even left yet.</p>
+<p>Checkout is a promise. Fulfilment, doing the job itself (the move, the delivery, the service), is where you find out if you can keep it.</p>
+<p>On a marketplace, this is tricky. The seller does the work, but the platform made the promise, takes the blame and handles the complaint. So the platform must:</p>
+<ul>
+<li>set expectations it does not fully control,</li>
+<li>keep both sides informed, and</li>
+<li>keep a record both sides will accept if they disagree.</li>
+</ul>
+<h3>Key terms in this chapter</h3>
+<ul>
+<li><strong>SLA (service level agreement):</strong> a clear promise about service. Example: &quot;Movers confirm the crew 48 hours before the move.&quot;</li>
+<li><strong>ETA (estimated time of arrival):</strong> your best guess of when something will arrive. Example: &quot;Truck arriving 8:40–9:00.&quot;</li>
+<li><strong>Proof of delivery:</strong> evidence the job was done. Example: a photo of the sofa in the new living room.</li>
+</ul>
+<h3>In this chapter</h3>
+<ul>
+<li>Why waiting feels the way it does, and how to show real work.</li>
+<li>The fulfilment promise chain: SLA, ETA, status and proof (Worksheet 6).</li>
+<li>Proof that fits the risk, including business handovers and long storage contracts.</li>
+<li>Messages to both sides, tools for your support team, and what to do when things fail.</li>
+</ul>
+<h2>9.1 Why fulfilment is a UX problem</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> The buyer is waiting and unsure. The seller is working and being watched. Good tracking helps both.</p>
+</blockquote>
+<p>For the buyer, fulfilment means waiting without knowing. For the seller, it means doing work while being watched.</p>
+<p>NN/g&#39;s guide to status trackers and progress updates makes this point. After buying online, people &quot;don&#39;t have control over the completion of that process.&quot; That &quot;can cause some anxiety, even more so when the product is expensive, sensitive or sentimental, or is needed urgently.&quot;</p>
+<p>A move is all of those things. Your furniture is expensive, your family photos are sentimental, and you need to be out by a set date.</p>
+<p>Good tracking lowers that worry. NN/g notes it can also &quot;reduce customer-service requests.&quot;</p>
+<p>Marketplaces have two extra jobs:</p>
+<ol>
+<li>Get correct status updates from the seller.</li>
+<li>Show them honestly, even when the seller is late.</li>
+</ol>
+<h2>9.2 The psychology of waiting</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Waits feel shorter when people know how long, know why, and can see real work happening.</p>
+</blockquote>
+<p>Maister listed several rules of waiting. Here are some in his own words:</p>
+<ul>
+<li>&quot;Occupied Time Feels Shorter Than Unoccupied Time&quot;</li>
+<li>&quot;Uncertain Waits Are Longer than Known, Finite Waits&quot;</li>
+<li>&quot;Unexplained Waits Are Longer than Explained Waits&quot;</li>
+<li>&quot;Unfair Waits Are Longer than Equitable Waits&quot;</li>
+<li>&quot;Solo Waits Feel Longer than Group Waits&quot;</li>
+</ul>
+<p>What this means for design:</p>
+<ul>
+<li>A clear time beats &quot;soon.&quot; Even a range like &quot;8:40–9:00&quot; is better.</li>
+<li>A reason turns a mystery into something people understand. &quot;Your truck is waiting at the building gate&quot; is far better than silence.</li>
+<li>If the wait looks unfair, it feels worse.</li>
+</ul>
+<p><strong>The labour illusion.</strong> Buell and Norton studied this in <em>The Labor Illusion</em> (Management Science, 2011). They found that &quot;when websites engage in operational transparency by signaling that they are exerting effort, people can actually prefer websites with longer waits to those that return instantaneous results&quot;, even &quot;when those results are identical.&quot;</p>
+<p>They ran five experiments. Seeing the effort &quot;induce[d] feelings of reciprocity&quot;: people felt they should give something back.</p>
+<p>The lesson is operational transparency: showing the real work behind the scenes. For example:</p>
+<ul>
+<li>&quot;Your items have been loaded.&quot;</li>
+<li>&quot;Three movers are looking at your request.&quot;</li>
+</ul>
+<p>Never add fake delays to look busy. The paper also looks at when this effect stops working, so test it with your own users.</p>
+<h2>9.3 Framework: the fulfilment promise chain</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Fulfilment is four linked promises: what you promise, when it will arrive, what is happening now, and proof it was done.</p>
+</blockquote>
+<p>There are four linked promises (Worksheet 6 at the back of the book):</p>
+<ol>
+<li><strong>SLA:</strong> what you promise before booking.</li>
+<li><strong>ETA:</strong> your current best guess of the time. You update it as things change.</li>
+<li><strong>Status and updates:</strong> what is happening now. Users can check it, and you also send it to them.</li>
+<li><strong>Proof:</strong> evidence the work was done as promised.</li>
+</ol>
+<p>Problems come when the links don&#39;t match:</p>
+<ul>
+<li>A generous SLA with no ETA updates leaves buyers guessing.</li>
+<li>An exact ETA with no proof leaves fights unsolved.</li>
+<li>Proof with no SLA gives you nothing to measure against.</li>
+</ul>
+<figure><img src="/playbook/fig-106-017.png" alt="SLA, ETA, status and proof: four linked promises."><figcaption>SLA, ETA, status and proof: four linked promises.</figcaption></figure>
+<h2>9.4 Link 1: SLAs that you can keep</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Only promise what your data says you can deliver, say it clearly, and say what happens if you miss.</p>
+</blockquote>
+<ul>
+<li><strong>Base SLAs on data, not hope.</strong> Set them by category, area and time. When you are just starting out, promise less, or label it as an estimate.</li>
+<li><strong>Show the SLA where people decide.</strong> Always show it at the moment they commit to book (Chapter 8).</li>
+<li><strong>Be specific.</strong> Say &quot;Delivered by Thursday.&quot; Don&#39;t say &quot;Fast delivery.&quot;</li>
+<li><strong>Say who is promising.</strong> If the seller sets the SLA, show it as theirs. Show their track record too.</li>
+<li><strong>Say what happens if you miss it.</strong> That could be a refund, a credit or a call from support. Make it happen automatically.</li>
+</ul>
+<p>Sellers need SLAs too. They need deadlines to accept, confirm, start and upload proof. Give them reminders. Tell them clearly what happens if they miss (see Chapter 6 on performance and ranking).</p>
+<h2>9.5 Link 2: ETAs, ranges and asymmetric costs</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Decide what your ETA means, show a range when you&#39;re unsure, and lean a little late because being late hurts more than being early.</p>
+</blockquote>
+<p>Uber&#39;s engineers wrote a post called DeepETA (2022). It says Uber uses ETAs &quot;to calculate fares, estimate pickup times, match riders to drivers, plan deliveries, and more.&quot; It also warns that &quot;the map is not the terrain: a road graph is just a model, and it can&#39;t perfectly capture conditions on the ground.&quot;</p>
+<p>Two points matter for design.</p>
+<p>First, &quot;different business use cases require different types of ETA point estimates.&quot; For example, Uber uses &quot;a mean ETA for fare computation.&quot; For other jobs, it may use a different kind of estimate.</p>
+<p>Second, being early and being late do not cost the same. Uber&#39;s model can set &quot;the relative cost of underprediction vs overprediction, which is useful in situations where being a minute late is worse than being a minute early.&quot; This is what &quot;asymmetric&quot; means here: the two mistakes have different costs.</p>
+<p>So, for your design:</p>
+<ul>
+<li><strong>Decide what the ETA on screen means.</strong> For promises to buyers, lean a little on the safe, later side.</li>
+<li><strong>Use ranges when you are truly unsure.</strong> Show &quot;2:00–2:30,&quot; not &quot;2:14.&quot; Narrow the range as you learn more.</li>
+<li><strong>Explain big changes.</strong> In our judgment, small changes with a reason are easier to accept than sudden jumps. We know of no direct study on this for ETAs.</li>
+<li><strong>Keep the ETA the same everywhere.</strong> The app, the SMS and the email should all match.</li>
+<li><strong>Measure accuracy the way buyers feel it.</strong> How often did it arrive within the range shown? When it didn&#39;t, how late was it?</li>
+</ul>
+<p>Some jobs take days or weeks: freight, storage or installing equipment. For these:</p>
+<ul>
+<li>Show milestones, which are key steps, with expected dates.</li>
+<li>Give time windows for appointments. Confirm them closer to the day.</li>
+<li>Update the estimate at each milestone.</li>
+</ul>
+<h2>9.6 Link 3: Status tracking and progress updates</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Give people a page they can check any time, and send them a message when something changes.</p>
+</blockquote>
+<p>NN/g describes two tools that work together:</p>
+<ul>
+<li>A <strong>status tracker</strong> is &quot;pull&quot;. Users check it when they want to.</li>
+<li><strong>Progress updates</strong> are &quot;push.&quot; You send them &quot;when the status of the delivery has changed.&quot;</li>
+</ul>
+<p>Together, &quot;users are informed and in control.&quot; NN/g gives examples: FedEx&#39;s tracker, with a delivery date and progress bar; SMS updates that link back to it; and food delivery updates sent on WhatsApp.</p>
+<p>For the tracker:</p>
+<ul>
+<li>Lead with &quot;when.&quot;</li>
+<li>Show a short list of stages.</li>
+<li>Keep the history lower down.</li>
+<li>Turn internal codes into plain words. Nobody knows what &quot;Exception 07&quot; means.</li>
+<li>Show who is doing the work. Let users contact them inside the app.</li>
+<li>Explain problems. For example: &quot;Delayed: weather at the departure hub. New estimate: Friday.&quot;</li>
+</ul>
+<p>For the updates:</p>
+<ul>
+<li>Send them only when something real changes.</li>
+<li>Always link back to the tracker.</li>
+<li>Respect the channels each user prefers, like SMS or email.</li>
+<li>Send bad news early, before the user asks.</li>
+<li>Make each message easy to recognise. NN/g mentions an email that shows a photo of the product. On a marketplace, also show the seller&#39;s name and the booking details.</li>
+</ul>
+<p>Only show stages that really happen. A fake &quot;preparing your order&quot; step is a made-up signal, which Chapter 2 warned against.</p>
+<h2>9.7 Link 4: Proof of delivery</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Collect proof that fits the risk. Low-value jobs need a quick photo; high-value ones may need a signature or ID.</p>
+</blockquote>
+<p>Proof matters to everyone:</p>
+<ul>
+<li>The buyer asks: &quot;Did it arrive?&quot;</li>
+<li>The seller says: &quot;Pay me.&quot;</li>
+<li>The platform asks: &quot;Who is right?&quot;</li>
+</ul>
+<p>FedEx&#39;s signature services show a range of options:</p>
+<ul>
+<li><strong>Direct Signature Required:</strong> FedEx &quot;delivers only to the address on the label, and someone there must sign to receive it.&quot;</li>
+<li><strong>Indirect:</strong> &quot;Someone at or near the delivery address can sign, like a neighbor or building manager.&quot;</li>
+<li><strong>Adult:</strong> someone 21 or older must sign, with valid government-issued photo ID. The 21+ age threshold is a US rule.</li>
+<li><strong>No Signature Required:</strong> used &quot;if avoiding a missed delivery matters most.&quot;</li>
+</ul>
+<p>When FedEx scans an ID, it keeps the person&#39;s name. It says &quot;no additional personal data (such as driver&#39;s license number, birth date, or home address) is recorded or stored.&quot;</p>
+<p>Onfleet makes delivery software. Its proof of delivery tools can take &quot;a photo, obtaining a customer&#39;s signature, or ID verification.&quot; They can also scan barcodes, and you can make that scan required. Other tools include contactless signatures, age checks and driver notes. Onfleet says the aim is &quot;reducing disputes, improving accountability, and deepening customer trust.&quot;</p>
+<p>In the UAE, delivery photos and ID capture are personal data under the Personal Data Protection Law (PDPL), so collect only what the risk needs.</p>
+<p>Match proof to risk. Stronger proof has a cost.</p>
+<table>
+<thead>
+<tr>
+<th>Risk level</th>
+<th>Example</th>
+<th>Suitable proof</th>
+<th>Cost to experience</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Low</td>
+<td>Low-value, replaceable items</td>
+<td>Timestamp + location, optional photo</td>
+<td>Minimal</td>
+</tr>
+<tr>
+<td>Medium</td>
+<td>Standard goods, routine services</td>
+<td>Photo at delivery point, completion checklist</td>
+<td>Small: a few seconds for the supplier</td>
+</tr>
+<tr>
+<td>High</td>
+<td>High-value goods, sensitive items</td>
+<td>Signature (direct or indirect), barcode scan</td>
+<td>Missed deliveries if no one is present</td>
+</tr>
+<tr>
+<td>Regulated</td>
+<td>Age-restricted or controlled items</td>
+<td>ID verification + signature</td>
+<td>Requires the right person present</td>
+</tr>
+</tbody></table>
+<p>For sellers:</p>
+<ul>
+<li>Let them take proof with one tap. Add the time and place automatically.</li>
+<li>Make proof required where it matters. They can&#39;t mark the job done without it.</li>
+<li>Show an example of good proof.</li>
+<li>Let it work offline.</li>
+<li>Collect only the data you need.</li>
+</ul>
+<p>For buyers:</p>
+<ul>
+<li>Show the proof in the tracker and in the &quot;delivered&quot; message.</li>
+<li>Let them report a problem right from it, like &quot;This isn&#39;t my door.&quot;</li>
+<li>Keep it available for as long as they can make a claim.</li>
+</ul>
+<p>Business and warehouse handovers need proof that matches business records. That includes:</p>
+<ul>
+<li>A count and condition check against the delivery note (the paper or file listing what was sent).</li>
+<li>The PO number, delivery note number, booking number and vehicle number.</li>
+<li>The name and job title of the person who signs.</li>
+<li>A clear way to record gaps, like &quot;received 38 of 40,&quot; with a reason. This should open an issue right away.</li>
+<li>A record the buyer can download for their own client or insurer.</li>
+</ul>
+<p>Link proof into the dispute flow (Chapter 5). Both sides should see the proof, and any decision should point to it.</p>
+<p>Chapter 5 talks about eBay&#39;s Money Back Guarantee. It shows how delivery dates are used when an item doesn&#39;t arrive.</p>
+<h2>9.8 Long-running fulfilment: storage and warehousing</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Storage lasts for months, so treat each event, like a drop-off or a monthly bill, as its own small promise.</p>
+</blockquote>
+<p>Storage runs for months. It is a series of events, and each event needs its own small promise chain.</p>
+<table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>What the buyer needs to see</th>
+<th>What the supplier needs</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Inbound receiving</td>
+<td>Booked arrival slot, receiving status, count vs. delivery note, discrepancies, photos of damage</td>
+<td>Expected arrivals, slot capacity, quick capture of counts and exceptions</td>
+</tr>
+<tr>
+<td>Inventory visibility</td>
+<td>What is stored, where it stands (available, on hold, damaged), as of when</td>
+<td>A simple way to keep the record current; tools to reconcile counts</td>
+</tr>
+<tr>
+<td>Periodic statements</td>
+<td>Monthly charges broken into storage and handling, matched to the quote and to events (inbounds, outbounds)</td>
+<td>Statement generation from recorded events, not manual typing</td>
+</tr>
+<tr>
+<td>Outbound requests</td>
+<td>Request form with lead time, confirmation, picking status, proof of release</td>
+<td>Request queue with SLA timers</td>
+</tr>
+<tr>
+<td>Move-out</td>
+<td>Final count, final statement, deposit return, confirmation that the contract is closed</td>
+<td>A checklist to close the contract and release capacity</td>
+</tr>
+</tbody></table>
+<p>&quot;Inbound&quot; means goods coming in, &quot;outbound&quot; goods going out, and &quot;inventory&quot; is the list of what is stored.</p>
+<ul>
+<li><strong>Show &quot;as of&quot; on the inventory.</strong> People need to know how fresh the count is.</li>
+<li><strong>Link every charge to an event.</strong> This is fee clarity after the sale (Chapter 7).</li>
+<li><strong>Treat the monthly statement as the main status update.</strong></li>
+<li><strong>Set an SLA for each type of event.</strong></li>
+<li><strong>Plan the ending.</strong> Move-out is when people leave reviews (Chapter 6) and decide whether to renew.</li>
+</ul>
+<figure><img src="/playbook/fig-111-018.png" alt="Each step of move day carries its own promise; the item check flags a missing piece before payment is released. Example values."><figcaption>Each step of move day carries its own promise; the item check flags a missing piece before payment is released. Example values.</figcaption></figure>
+<div class="shift">
+
+<p><strong>Running example: Shift</strong> <em>(fictional composite; numbers illustrative)</em></p>
+<p>Shift uses the promise chain for each event in a move:</p>
+<ul>
+<li><strong>SLA:</strong> movers promise three things. They confirm the crew and truck 48 hours before the move. They arrive within a 1-hour window. And they log any damage at the moment it happens.</li>
+<li><strong>ETA:</strong> on move day the customer sees &quot;Truck left the depot 8:10, arriving 8:40–9:00.&quot; It updates live. The customer gets a heads-up if the truck is held at the building gate.</li>
+<li><strong>Status:</strong> a move page shows each stage: crew confirmed, permit uploaded, loading, in transit, unloading, complete. It also shows the item list with a count: &quot;Loaded 46 of 48 items.&quot;</li>
+<li><strong>Proof:</strong> movers photograph each item at pickup and at delivery. At the end, the customer checks the list and signs. If an item is marked &quot;damaged&quot; or &quot;missing,&quot; an issue opens. Both sides can see it, with the before and after photos attached.</li>
+</ul>
+<p>The final receipt lists the move, the extras and any changes agreed on the day, each on its own line. Every change links to the moment it was agreed in the app. When the move is done, the deposit settles. The customer pays the rest by card or cash. Then both sides are asked to leave a review.</p>
+</div>
+
+<h2>9.9 Communication and operations tools</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Keep every message tied to a booking, cut useless alerts, and give your support team one screen that shows everything.</p>
+</blockquote>
+<p>Messages during the job are about getting things done. So:</p>
+<ul>
+<li>Tie each chat thread to a booking.</li>
+<li>Offer quick buttons like &quot;Running late,&quot; &quot;Arrived,&quot; &quot;Can&#39;t access the building&quot; and &quot;Need to reschedule.&quot; These can update the status too.</li>
+<li>Hide phone numbers and emails (Chapters 5 and 10).</li>
+<li>Support translation and plain language.</li>
+<li>Let people escalate to support right from the chat.</li>
+</ul>
+<p>Sellers need their own alerts too. These should be useful, linked to the booking, and easy to turn on or off.</p>
+<p>Run a <strong>notification inventory</strong> for both sides. List every message with:</p>
+<ul>
+<li>what triggers it,</li>
+<li>which channel it uses, and</li>
+<li>what the user should do next.</li>
+</ul>
+<p>Then remove the ones that need no action, combine the duplicates, and make sure every important event has a message.</p>
+<p>Seller dashboards should answer three questions. What do I do now? What is at risk? How am I doing?</p>
+<p>Platform ops tools are the tools your own support and operations team uses. They need:</p>
+<ul>
+<li>a queue of problems, sorted by how urgent they are,</li>
+<li>one view of each booking, with both sides, the timeline, messages, proof and payments,</li>
+<li>buttons to act right there, and</li>
+<li>an audit trail, which is a record of who did what and when.</li>
+</ul>
+<p>Buyers feel the quality of these tools in how fast and how fairly problems get solved.</p>
+<figure><img src="/playbook/fig-113-019.png" alt="Exception queue, booking timeline and actions in one view."><figcaption>Exception queue, booking timeline and actions in one view.</figcaption></figure>
+<h2>9.10 When things go wrong</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Spot problems early, tell the buyer first, give them choices, and learn from the pattern.</p>
+</blockquote>
+<ol>
+<li><strong>Spot it early.</strong> Use ETAs and SLA deadlines to catch problems.</li>
+<li><strong>Tell the buyer first.</strong> Give a reason and a new estimate. This is Maister&#39;s &quot;explained wait.&quot;</li>
+<li><strong>Give options.</strong> Wait, reschedule, switch to another seller, or cancel with a refund.</li>
+<li><strong>Apply the SLA result automatically.</strong></li>
+<li><strong>Follow up with the seller.</strong> Separate the seller&#39;s fault from the buyer&#39;s fault or outside causes.</li>
+<li><strong>Learn.</strong> Look for patterns by seller, category and area.</li>
+</ol>
+<p>What to measure:</p>
+<ul>
+<li>How often SLAs are met.</li>
+<li>The share of deliveries within the ETA range shown, and how late the rest were.</li>
+<li>How often ETAs change.</li>
+<li>How many delays you told buyers about before the first ETA passed.</li>
+<li>&quot;Where is my order?&quot; contacts per booking.</li>
+<li>How many people turn off notifications.</li>
+<li>How often sellers capture proof.</li>
+<li>How often disputes happen, and how long they take to solve, with and without proof.</li>
+<li>How often sellers are on time.</li>
+</ul>
+<p>Fulfilment brings three trade-offs of its own, on top of Chapter 1&#39;s:</p>
+<ul>
+<li><strong>Safe vs. hopeful ETAs.</strong> Being late usually costs more than being early.</li>
+<li><strong>Strong proof vs. getting the delivery done.</strong> A signature means someone must be home.</li>
+<li><strong>Openness vs. the seller&#39;s privacy.</strong></li>
+</ul>
+<h3>Key takeaways</h3>
+<ul>
+<li>Waits feel longest when people don&#39;t know how long or why. Give clear times, reasons and signs of real work.</li>
+<li>Fulfilment is a chain: SLA, ETA, status and proof. Check that the links agree.</li>
+<li>Base SLAs on data. Use honest ranges. Tell buyers about delays before they notice.</li>
+<li>Match the strength of proof to the risk. Business proof must match business records.</li>
+<li>For long services, link every charge to an event. Show &quot;as of&quot; on every count.</li>
+</ul>
+<h2>9.11 Chapter checklist: Promise-Keeping Audit</h2>
+<p>The full audit is in the Appendix.</p>
+<ul class="checklist">
+<li>☐ SLAs are based on real performance data. They are shown before people commit, with a clear owner (platform or seller).</li>
+<li>☐ What happens when an SLA is missed is clear, shown and applied automatically.</li>
+<li>☐ You&#39;ve decided what the ETA on screen means. You show ranges when unsure. You measure accuracy the way buyers feel it.</li>
+<li>☐ The tracker leads with &quot;when,&quot; uses plain-language stages, and shows only real steps.</li>
+<li>☐ You tell people about delays early, before the first ETA passes.</li>
+<li>☐ Proof rules match the risk for each category. Sellers can&#39;t mark a job done without required proof.</li>
+<li>☐ Buyers see proof in the tracker and can report problems. Proof feeds into the dispute flow.</li>
+<li>☐ For long services, every charge links to an event. The inventory shows &quot;as of&quot; dates.</li>
+<li>☐ You&#39;ve done a notification inventory for both sides.</li>
+<li>☐ Your ops team has a problem queue and one view of each booking.</li>
+</ul>
+<p>If you fix one thing, fix the delay message.</p>
+<h3 class="sources">Sources cited in this chapter</h3>
+<ul>
+<li>Binaykiya, T. &amp; Hu, X. / Uber Engineering (2022). &quot;DeepETA: How Uber Predicts Arrival Times Using Deep Learning.&quot; <a href="https://www.uber.com/blog/deepeta-how-uber-predicts-arrival-times/">https://www.uber.com/blog/deepeta-how-uber-predicts-arrival-times/</a></li>
+<li>Nielsen Norman Group. &quot;Status Trackers and Progress Updates: 16 Design Guidelines.&quot; <a href="https://www.nngroup.com/articles/status-tracker-progress-update/">https://www.nngroup.com/articles/status-tracker-progress-update/</a></li>
+<li>Maister, D. (1985). &quot;The Psychology of Waiting Lines.&quot; <a href="https://davidmaister.com/articles/the-psychology-of-waiting-lines/">https://davidmaister.com/articles/the-psychology-of-waiting-lines/</a></li>
+<li>Buell, R. W. &amp; Norton, M. I. (2011). &quot;The Labor Illusion: How Operational Transparency Increases Perceived Value.&quot; <em>Management Science</em>. <a href="https://doi.org/10.1287/mnsc.1110.1376">https://doi.org/10.1287/mnsc.1110.1376</a></li>
+<li>FedEx. &quot;Signature services.&quot; <a href="https://www.fedex.com/en-us/delivery-options/signature-services.html">https://www.fedex.com/en-us/delivery-options/signature-services.html</a></li>
+<li>Onfleet. &quot;Proof of Delivery Software.&quot; <a href="https://onfleet.com/proof-of-delivery">https://onfleet.com/proof-of-delivery</a></li>
+<li>eBay. &quot;eBay Money Back Guarantee policy.&quot; <a href="https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210">https://www.ebay.com/help/policies/ebay-money-back-guarantee-policy/ebay-money-back-guarantee-policy?id=4210</a></li>
+</ul>

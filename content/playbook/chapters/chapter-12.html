@@ -1,0 +1,388 @@
+<h1>Chapter 12: Scaling: New Categories, Regions and B2B</h1>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> When you grow into a new category, country or kind of customer, a lot of what worked turns out to be local. This chapter shows what to keep, what to adjust and what to rebuild.</p>
+</blockquote>
+<p>Picture a team that flips its whole app for Arabic and launches it. The back arrows now point right. That is correct. But the clock icon flips too, so it now runs backwards, and the phone numbers now read in the wrong order.</p>
+<p>Material Design, Google&#39;s design guide, is blunt about the clock: &quot;Clocks still turn clockwise for RTL languages.&quot;</p>
+<p>Say your marketplace works in one city, for one category, and for one kind of customer. When it grows, you find out that much of what made it work was local. That includes:</p>
+<ul>
+<li>liquidity (Chapter 11),</li>
+<li>trust signals (Chapter 5),</li>
+<li>how people like to pay (Chapter 8),</li>
+<li>how addresses are written (Chapter 9),</li>
+<li>and even which way people read.</li>
+</ul>
+<p>This chapter spends the most time on the Gulf and on Arabic. They pack many of the hardest local problems into one market.</p>
+<h3>Key terms in this chapter</h3>
+<ul>
+<li><strong>GCC (Gulf Cooperation Council):</strong> the six Gulf countries: the UAE, Saudi Arabia, Qatar, Kuwait, Bahrain and Oman.</li>
+<li><strong>RTL (right-to-left):</strong> languages like Arabic that are read from right to left. LTR (left-to-right) languages, like English, go the other way.</li>
+<li><strong>Localisation:</strong> changing a product so it fits a new place. Language is only one part. Dates, money, addresses and laws are others.</li>
+<li><strong>Mirroring:</strong> flipping a layout from left-to-right to right-to-left.</li>
+<li><strong>VAT (value added tax):</strong> a tax added to the price of most goods and services.</li>
+<li><strong>TRN (Tax Registration Number):</strong> the 15-digit number the UAE Federal Tax Authority issues when a business registers for VAT and, since UAE corporate tax began in 2023, for corporate tax.</li>
+<li><strong>Vertical:</strong> a marketplace for one specific industry or need. Example: a marketplace only for home moves.</li>
+</ul>
+<h3>In this chapter</h3>
+<ul>
+<li>The expansion template: what stays the same, what you can adjust, and what you rebuild for each place (Worksheet 9).</li>
+<li>Arabic and RTL: mixed-direction text, choosing what to flip, and type.</li>
+<li>Gulf details: calendars, work weeks, payments, addresses, VAT and e-invoicing, consumer laws and accessibility.</li>
+<li>Designing for business customers, both with a helping hand and on their own.</li>
+</ul>
+<h2>12.1 Framework: the expansion template</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Treat your first market as a template. Mark each part as fixed, adjustable, or rebuilt for each new place.</p>
+</blockquote>
+<p>Treat your first market as a template. For each part of the product, be clear about which group it falls into:</p>
+<ul>
+<li><strong>Fixed:</strong> stays the same everywhere.</li>
+<li><strong>Configurable:</strong> the same feature, but with settings you change per market. For example, the currency.</li>
+<li><strong>Rebuilt locally:</strong> made fresh for each new place.</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Usually fixed</th>
+<th>Usually configurable</th>
+<th>Usually rebuilt locally</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Core model</td>
+<td>Booking model, review mechanics, dispute process</td>
+<td>Fees, cancellation windows, SLAs</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Supply</td>
+<td>Onboarding stages (Chapter 3)</td>
+<td>Verification documents, payout methods</td>
+<td>Supply acquisition, seeded inventory</td>
+</tr>
+<tr>
+<td>Discovery</td>
+<td>Ranking approach (Chapter 4)</td>
+<td>Filters, categories, units</td>
+<td>Category taxonomy for local needs</td>
+</tr>
+<tr>
+<td>Trust</td>
+<td>Trust layers (Chapter 5)</td>
+<td>ID and business checks</td>
+<td>Local trust signals</td>
+</tr>
+<tr>
+<td>Money</td>
+<td>Price disclosure rules (Chapter 7)</td>
+<td>Currency, tax display, payment methods</td>
+<td>Local payment partners</td>
+</tr>
+<tr>
+<td>Logistics</td>
+<td>Promise chain (Chapter 9)</td>
+<td>Address format, working days, ETAs</td>
+<td>Local carriers and proof</td>
+</tr>
+<tr>
+<td>Language and layout</td>
+<td>Design system components</td>
+<td>Strings, number and date formats</td>
+<td>RTL mirroring, typography</td>
+</tr>
+</tbody></table>
+<p>An SLA (service level agreement) in the table is a clear service promise.</p>
+<p>The more of your product is settings rather than code, the cheaper each new market gets. The right-hand column always needs research in that place.</p>
+<p>Ask the cold-start questions (Chapter 2) again for each new market. Worksheet 9 at the back of the book is a fill-in version of this table.</p>
+<figure><img src="/playbook/fig-140-024.png" alt="A fixed core template with market-specific configuration slotted in."><figcaption>A fixed core template with market-specific configuration slotted in.</figcaption></figure>
+<h2>12.2 Expanding into new categories</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> A new category is like a new marketplace. Treat it as its own thing, not just a new option in a menu.</p>
+</blockquote>
+<p>A new category can change a lot:</p>
+<ul>
+<li><strong>What details matter.</strong> Think size, certificates or temperature control.</li>
+<li><strong>What builds trust</strong> (Chapters 5, 8 and 9).</li>
+<li><strong>Who the sellers are.</strong></li>
+<li><strong>Liquidity.</strong> It starts thin again (Chapters 2 and 4).</li>
+</ul>
+<p>Say Shift adds piano moving. Pianos need special skills and special insurance. It is almost a new marketplace.</p>
+<p>Linxin Wen, a co-founder of the food-delivery marketplace Chowbus, argues in <em>My Marketplace Strategy: Go Niche</em>, a guest essay on a16z&#39;s site, for &quot;verticalized marketplaces that succeed by better serving an industry niche.&quot; So treat each new category as its own vertical, not just a new option in a dropdown menu.</p>
+<h2>12.3 Expanding into new regions: what changes</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> A new country changes much more than the language.</p>
+</blockquote>
+<p>A new region changes much more than language. Sections 12.4 to 12.13 cover the Gulf. Also check local trust documents, and any rules for your category.</p>
+<h2>12.4 Arabic and RTL: bidirectional text</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Arabic screens mix right-to-left words with left-to-right numbers and names. Set the direction on purpose, or things land in the wrong place.</p>
+</blockquote>
+<p>Arabic screens are rarely all right-to-left. Numbers, brand names, emails and web links still run left-to-right. Text that mixes both directions is called bidirectional (bidi) text, and it causes many RTL bugs.</p>
+<p>The W3C&#39;s guide to <em>Unicode Bidirectional Algorithm basics</em> explains where the trouble comes from: the neutral characters, like punctuation and spaces. They have no direction of their own, so they take it from the text around them.</p>
+<p>For example, put an Arabic title that ends in &quot;!&quot; inside an English sentence. The &quot;!&quot; can show up on the wrong side.</p>
+<ul>
+<li><strong>Set the base direction on purpose</strong> for each page and component. See W3C&#39;s guide to the HTML <code>dir</code> attribute.</li>
+<li><strong>Wrap text that users write.</strong> You don&#39;t know which language it will be in. W3C recommends <code>dir=&quot;auto&quot;</code> for this. Then &quot;the first strongly-typed character in the element will determine the direction of that element&#39;s content.&quot; It also recommends the <code>bdi</code> element for short bits of text like user names. On a marketplace, that means every listing, review and message.</li>
+<li><strong>Test with real mixed text.</strong> Try English brand names inside Arabic text, prices with currency codes, and phone numbers.</li>
+</ul>
+<h2>12.5 Mirroring: what flips and what doesn&#39;t</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Flip things that show direction. Don&#39;t flip numbers, clocks, maps, charts or photos.</p>
+</blockquote>
+<p>An RTL layout mostly mirrors the LTR one. Menus start on the right. Back arrows point right. The exceptions are where most RTL designs go wrong.</p>
+<p>Material Design&#39;s bidirectionality guide says not to mirror:</p>
+<ul>
+<li>numbers (&quot;such as the clock and phone numbers&quot;),</li>
+<li>text that isn&#39;t translated,</li>
+<li>icons that don&#39;t show direction, like a camera,</li>
+<li>charts and graphs.</li>
+</ul>
+<p>It explains that &quot;The circular direction of time is not&quot; mirrored. &quot;Clocks still turn clockwise for RTL languages.&quot; Icons of real objects, like keyboards and media players, also stay the same, because those objects &quot;look the same everywhere in the world.&quot;</p>
+<p>But time along a line is mirrored. In RTL, &quot;forward&quot; points left.</p>
+<p>Apple&#39;s Human Interface Guidelines on right to left agree. They add:</p>
+<ul>
+<li>&quot;Don&#39;t reverse the order of numerals in a specific number.&quot; Phone or card numbers &quot;always appear in the same order.&quot;</li>
+<li>&quot;Reverse the order of numerals that show progress or a counting direction; never flip the numerals themselves.&quot;</li>
+<li>Flip progress bars and fixed-order navigation, like the back button.</li>
+<li>Keep controls that point to a real-world direction as they are.</li>
+<li>&quot;Avoid flipping images like photographs, illustrations, and general artwork.&quot;</li>
+<li>Reverse the order of images when the order has meaning.</li>
+</ul>
+<p>Marketplace cases:</p>
+<ul>
+<li><strong>Maps</strong> don&#39;t flip, but their buttons do.</li>
+<li><strong>Phone and order numbers</strong> are never reversed. Wrap them so &quot;+&quot; and &quot;-&quot; land in the right place.</li>
+<li><strong>Price sliders</strong> flip. But each price still reads left to right.</li>
+<li><strong>Status trackers</strong> (Chapter 9) show time along a line, so they flip.</li>
+<li><strong>Dashboard charts</strong> don&#39;t flip by default. Test with users.</li>
+<li><strong>Star ratings</strong> show a counting direction, so Apple&#39;s rule says they flip.</li>
+<li><strong>Listing photos</strong> never flip.</li>
+</ul>
+<figure><img src="/playbook/fig-143-025.png" alt="Directional elements flip; numbers, prices, maps and clocks don't."><figcaption>Directional elements flip; numbers, prices, maps and clocks don't.</figcaption></figure>
+<h2>12.6 Arabic typography</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Use fonts made for Arabic, give Arabic a little more size and room, and don&#39;t space out the letters.</p>
+</blockquote>
+<p><strong>Size and balance.</strong> Apple&#39;s guide notes that Arabic and Hebrew &quot;don&#39;t include uppercase letters,&quot; so they &quot;can appear too small when next to uppercased Latin text.&quot; It suggests making the RTL font bigger &quot;by about 2 points.&quot; That often balances the two.</p>
+<p><strong>Pick fonts made for Arabic.</strong> Choose ones with a matching English (Latin) design. Allow for Arabic being a different length and height. Fixed-height buttons, tight line spacing and English rules for cutting off text can all clip Arabic.</p>
+<p><strong>Be careful with letter-spacing.</strong> In Arabic, the letters join together. The W3C&#39;s <em>Arabic and Persian Layout Requirements</em> explain how Arabic stretches lines and adds emphasis by stretching letters along the line they sit on. This does &quot;not correspond to letter-spacing in non-cursive scripts.&quot; In our view, English-style letter-spacing is rarely right for Arabic. Test text effects with native readers.</p>
+<p><strong>Icons with letters.</strong> Apple notes that icons with letters in them need local versions. Its SF Symbols icon set has Latin, Hebrew and Arabic ones.</p>
+<p><strong>Numbers.</strong> Apple notes that &quot;Arabic text might use either Western or Eastern Arabic numerals.&quot; Western numerals look like 1, 2, 3. Eastern Arabic numerals look like <bdi dir="rtl">١، ٢، ٣</bdi>. The choice varies &quot;among countries and regions and even among areas within the same country or region.&quot; So make it a setting for each market.</p>
+<h2>12.7 Dates and calendars: Hijri and Gregorian</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> The Gulf uses two calendars, and some holidays are set by the moon. Store dates one way, show them the way people need.</p>
+</blockquote>
+<p>The Gulf uses two calendars: the Gregorian calendar, which most of the world uses, and the Hijri, or Islamic, calendar. Which one is used depends on the country and the situation.</p>
+<p>Unicode CLDR, a shared database of local formats, lists <code>islamic-umalqura</code> (&quot;Hijri calendar, Umm al-Qura&quot;) among other Islamic calendar versions.</p>
+<ul>
+<li><strong>Store dates in one system.</strong> Use Gregorian, or a timestamp, then format them for display. Never store a Hijri date as plain text.</li>
+<li><strong>Check which calendar counts</strong> for contracts and invoices in each country. Think about showing both.</li>
+<li><strong>Plan for holidays that move.</strong> The UAE&#39;s public holidays page says &quot;Islamic holidays are determined according to moon sighting.&quot; So the exact date may only be confirmed close to the day. Your availability, SLAs and ETAs (Chapter 9) must allow for this.</li>
+</ul>
+<h2>12.8 Working weeks and weekends</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Work weeks differ by country, emirate and employer, and can change. Make working days a setting, and count promises in working days.</p>
+</blockquote>
+<p>Working days drive your SLAs, ETAs and seller payments. And they can change.</p>
+<p>The UAE government portal has a page on public-sector working hours. It describes a four-and-a-half-day week for the federal government:</p>
+<ul>
+<li>Monday to Thursday, 7.30 am to 3.30 pm.</li>
+<li>Friday, 7.30 am to 12.00 pm.</li>
+<li>&quot;Saturdays and Sundays&quot; are &quot;the official weekends for the federal government sector.&quot;</li>
+</ul>
+<p>This was announced in December 2021 and was &quot;effective from 1 January 2022.&quot; The Dubai Government Media Office announced the same for Dubai government departments.</p>
+<p>Other governments and employers differ. Sharjah&#39;s government moved to a four-day week from January 2022: Monday to Thursday, with a three-day weekend from Friday to Sunday. UAE private companies set their own working week, so some follow the Saturday-and-Sunday weekend and others keep Friday and Saturday. Saudi Arabia&#39;s official weekend has been Friday and Saturday since 2013.</p>
+<p>So make working days a setting for each market and each seller. Count SLAs in working days, like &quot;2 working days.&quot;</p>
+<h2>12.9 Payment methods</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Offer the ways people actually pay in each place, and treat cash as an operations job, not just a button.</p>
+</blockquote>
+<p><strong>Local card networks.</strong> In Saudi Arabia, mada is the national payment network. It is owned by the Saudi Central Bank (SAMA) and operated by Saudi Payments, a SAMA subsidiary. It connects cash machines, card terminals in shops and online payments. Show the main local networks next to international ones like Visa.</p>
+<p><strong>Cash on delivery is not just a switch you turn on.</strong> It is an operations decision. It needs:</p>
+<ul>
+<li>someone to collect the cash,</li>
+<li>a way to match cash to bookings,</li>
+<li>proof of payment (Chapter 9), and</li>
+<li>confirmation before the job goes ahead.</li>
+</ul>
+<p>It also weakens one reason to stay on the platform: paying through it (Chapter 10).</p>
+<p><strong>Bank transfers and invoices</strong> are common in B2B (Chapter 8).</p>
+<p>Show payment methods early, with any fees (Chapter 7).</p>
+<h2>12.10 Addresses</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Gulf countries have official address codes. Accept them, check them, and turn them into a map pin.</p>
+</blockquote>
+<p><strong>Makani (UAE).</strong> Makani&#39;s official site calls it &quot;the official geographic addressing system&quot; in Dubai, Ajman, Fujairah, Ras Al Khaimah and Umm Al Quwain. A Makani Number has &quot;10 digit numbers only,&quot; and &quot;each Makani Number gives you the location of the entrance of a building&quot;. The app page shows the format &quot;30032 95320.&quot;</p>
+<p><strong>National Address (Saudi Arabia).</strong> Saudi Post (SPL) describes the National Address as a &quot;unified and comprehensive addressing system for all regions, cities, villages in Saudi Arabia.&quot; It has a Building Number, Street Name, District, City, Postal Code and Secondary Number.</p>
+<p>There is also a Short Address. It is &quot;4 Letters ... assigned based on the postal codes and 4 Digits (Building Number).&quot; An example is RAGI2929. SPL offers a National Address API to check addresses.</p>
+<p>What to do:</p>
+<ul>
+<li>Accept the official codes.</li>
+<li>Check them for each market.</li>
+<li>Turn them into a map pin, with notes about the gate.</li>
+<li>Don&#39;t require fields that don&#39;t exist in that place.</li>
+</ul>
+<h2>12.11 Tax display, e-invoicing and business verification</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> VAT rates differ by country, so make them a setting and show VAT clearly. Treat invoices as structured data. Check business tax numbers and licences when sellers join.</p>
+</blockquote>
+<p><strong>VAT rates.</strong> The UAE Ministry of Finance says VAT &quot;was introduced across the UAE on 1st January 2018 at a standard rate of 5%&quot;. The Federal Tax Authority (FTA) confirms this in its FAQ.</p>
+<p>In Saudi Arabia, the tax authority is ZATCA. It announced that VAT rose to 15% from 1 July 2020. This was done by Royal Order A/638, which changed Article 2 of the VAT Law. The changed article, in the official law database, sets a basic rate of 15%, unless an exemption or zero rate applies.</p>
+<p>These are standard rates. Some goods and services are zero-rated or exempt, so set the rate for each item.</p>
+<ul>
+<li>Be consistent about whether prices include VAT.</li>
+<li>Show the VAT line at checkout and on tax invoices.</li>
+<li>Make rates a setting.</li>
+</ul>
+<p>ZATCA&#39;s guidance on the change notes that invoice templates and computer systems had to be updated.</p>
+<p><strong>E-invoicing.</strong> Both countries now require structured electronic invoices between businesses. In Saudi Arabia, ZATCA&#39;s e-invoicing programme (FATOORA) has required resident VAT taxpayers to generate and store tax invoices through compliant electronic systems since 4 December 2021, with a second, integration phase rolling out in waves from 1 January 2023. In the UAE, Ministerial Decisions No. 243 and 244 of 2025 set up a national e-invoicing system for business-to-business and business-to-government transactions; sales to consumers are outside its scope. A pilot started on 1 July 2026. Businesses with annual revenue of AED 50 million or more must go live by 1 January 2027, and smaller businesses by 1 July 2027. For a marketplace, the invoice stops being a PDF you lay out and becomes data. Capture the fields as structured data at onboarding and checkout: legal names, tax identifiers for seller and business buyer, invoice type, line items and VAT per line. Decide who issues the invoice when the platform bills on a seller&#39;s behalf, and give business buyers statements that reconcile invoices, credit notes and payments. Confirm the details with an adviser.</p>
+<p><strong>Trade licences and TRNs.</strong> A trade licence is the official permit to run a business. A TRN is a UAE business&#39;s tax number.</p>
+<p>The FTA has a TRN/TIN check tool. It takes a Tax Registration Number &quot;15 characters long.&quot; The Ministry of Finance&#39;s <em>UAE Electronic Invoicing Guidelines</em> define the Tax Identification Number (TIN) as &quot;the first 10 digits of the 15-digit TRN.&quot; The FTA&#39;s VAT pages cover the rules for registering.</p>
+<p>A TRN is not always a VAT number. The UAE introduced a federal corporate tax for financial years starting on or after 1 June 2023: 9% on taxable income above AED 375,000. Registering for corporate tax also gives a business a TRN, which can differ from its VAT TRN. So when you collect a TRN, ask which tax it belongs to, and use the VAT TRN on tax invoices.</p>
+<p>When a business seller joins:</p>
+<ul>
+<li>Check the TRN is in the right format. Verify it where an approved way exists.</li>
+<li>Collect the trade licence and its expiry date. Remind the seller before it runs out.</li>
+<li>Show a &quot;verified&quot; status (Chapter 5).</li>
+<li>Print TRNs on invoices where the law requires it.</li>
+</ul>
+<p>Confirm what is required with the tax authority and a local adviser.</p>
+<h2>12.12 Consumer protection and e-commerce rules</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Gulf consumer laws read like design rules: show who the seller is, show the full price up front, and give a clear invoice.</p>
+</blockquote>
+<p>Gulf rules read like design requirements, as do the FTC rules in Chapters 6 and 7. This is not legal advice.</p>
+<p><strong>UAE.</strong> The government portal&#39;s consumer protection page sums up Federal Decree Law No. 5 of 2023, which changed Federal Law No. 15 of 2020. It includes the right to goods and services &quot;at the declared price.&quot;</p>
+<p>It covers online shopping platforms registered in the UAE. But it &quot;does not apply to eCommerce activities that are carried out between customers in the UAE and eCommerce businesses registered outside the UAE.&quot; It is written for consumers; business-to-business deals may fall under other rules.</p>
+<p><strong>Saudi Arabia.</strong> The E-Commerce Law is Royal Decree M/126, from 2019. The Arabic version is on the official law database. It requires:</p>
+<ul>
+<li><strong>Who the seller is</strong> (Article 6): name, address, contact details, and commercial registration name and number, if any.</li>
+<li><strong>A statement before the contract</strong> (Article 7): the terms and the &quot;total price, including all charges and taxes, and delivery fees, if any.&quot;</li>
+<li><strong>An itemised invoice</strong> (Article 8): the total price, and the date and place of delivery.</li>
+<li><strong>Limits on keeping personal data</strong> (Article 5).</li>
+</ul>
+<p>So:</p>
+<ul>
+<li>Show the seller&#39;s identity and registration on listings and invoices (Chapter 5).</li>
+<li>Show the full total before people commit (Chapter 7&#39;s ladder).</li>
+<li>Give itemised invoices people can download.</li>
+<li>Put a date on all legal text.</li>
+</ul>
+<h2>12.13 Accessibility</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Follow WCAG 2.2, test in Arabic with screen readers, and design seller tools for real-world use.</p>
+</blockquote>
+<p>Accessibility means everyone can use your product, including people with disabilities.</p>
+<ul>
+<li><strong>Design to WCAG 2.2.</strong> WCAG is the main web accessibility standard. The W3C&#39;s WCAG 2 overview covers WCAG 2.0, 2.1 and 2.2. WCAG 2.2 came out in October 2023 and is the latest. W3C &quot;encourages you to use the latest version of WCAG.&quot;</li>
+<li><strong>Know the local policies.</strong> The UAE&#39;s National Digital Accessibility Policy aims to give people of determination (the UAE&#39;s term for people with disabilities) and older people easy access to digital products, and its scope includes private companies that provide digital services, not only government. Saudi Arabia&#39;s Digital Government Authority (DGA) publishes a guideline for the web accessibility of government websites, built on WCAG. Designing to WCAG 2.2 AA covers the common ground.</li>
+<li><strong>Test with screen readers in Arabic, not just English.</strong> A screen reader reads the screen out loud. Check that it reads in the right RTL order. Check that mixed text (12.4) and numbers (12.6) read correctly. Check that flipped icons have the right labels.</li>
+<li><strong>Design seller tools for real life.</strong> Movers use phones outdoors, and in loading areas. Use big tap targets, strong contrast, offline capture (Chapter 9) and short flows.</li>
+<li><strong>Don&#39;t use colour alone to show status,</strong> like holds, approvals or delivery states. Add text and icons.</li>
+<li><strong>Check text resizing in both languages.</strong> Arabic often needs a bigger size to balance English text (12.6).</li>
+</ul>
+<h2>12.14 B2B: designing for business customers</h2>
+<blockquote class="oneline">
+<p><strong>In one line:</strong> Businesses stay on a marketplace for the tools that save them work and help with money, not just for the match.</p>
+</blockquote>
+<p>a16z&#39;s Anish Acharya wrote <em>The Big Ideas Fintech Will Tackle in 2020</em>. He notes that B2B marketplaces &quot;have struggled to gain traction,&quot; because the model is &quot;inherently price-sensitive&quot;: &quot;why pay a markup to the middle man?&quot;</p>
+<p>He argues the new B2B marketplace will be &quot;more like a vertical operating system&quot;: a full toolkit for one industry. It gives value by &quot;solving cash flow issues, automating workflow, and boosting efficiency with free software.&quot; It makes money through payments or factoring (paying a seller early for an invoice, for a fee).</p>
+<p>He gives Faire as an example. Faire &quot;onboards retailers, handles payments and logistics.&quot;</p>
+<p>So tools and money keep business customers on the platform (Chapter 10). Other chapters cover the details:</p>
+<ul>
+<li>Accounts, approvals, holds and payment terms: Chapter 8 (8.4).</li>
+<li>Quotes and rate cards: Chapter 7 (7.7).</li>
+<li>Tax invoices, e-invoicing and verification: 12.11.</li>
+</ul>
+<p><strong>Managed vs. self-serve.</strong> a16z&#39;s <em>What&#39;s Next for Marketplace Startups?</em>, by Li Jin and Andrew Chen, describes a &quot;Managed Marketplace Era&quot; in service marketplaces, where the platform does more of the work for the customer.</p>
+<ul>
+<li>Use self-serve for standard, repeat bookings.</li>
+<li>Use assisted flows, with a real person helping, for large or complex requests.</li>
+<li>Either way, let the buyer see the status, and keep one booking record for both.</li>
+</ul>
+<div class="shift">
+
+<p><strong>Running example: Shift</strong> <em>(fictional composite; numbers illustrative)</em></p>
+<p>Shift launches in Arabic and English. It runs the expansion template before entering Saudi Arabia:</p>
+<ul>
+<li><strong>Language:</strong> Shift flips only what should flip. It uses Western Arabic numerals (1, 2, 3) as a written-down default for each locale. Addresses accept a Makani number. Each one becomes a map pin, with notes on the building, gate and parking for the crew.</li>
+<li><strong>Calendar:</strong> dates are stored as timestamps and shown in Gregorian. Hijri shows alongside if asked. Holiday closures stay &quot;to be confirmed&quot; until they are announced. End-of-month peaks, when leases end, show as busy days.</li>
+<li><strong>Working week:</strong> SLAs count each mover&#39;s working days. Building move-in permits follow each community&#39;s own rules, so Shift asks the customer to confirm the allowed hours.</li>
+<li><strong>Tax:</strong> VAT is a separate line. It is 5% in the UAE, and a setting for Saudi Arabia. A TRN is format-checked and verified before the &quot;Tax registered&quot; badge appears.</li>
+<li><strong>Payment:</strong> card, or cash on the day, in both markets. Cash shows on the mover&#39;s statement.</li>
+<li><strong>Rules:</strong> the mover&#39;s name, address and registration are on every profile and invoice.</li>
+<li><strong>Accessibility:</strong> the crew app is tested with Arabic screen readers, one-handed, while carrying boxes.</li>
+</ul>
+</div>
+
+<p>Growing into new places adds three trade-offs to the general ones in Chapter 1:</p>
+<ul>
+<li><strong>Same everywhere vs. fitting each place.</strong></li>
+<li><strong>Flipping everything vs. flipping only some things.</strong> Flipping everything is simple, and wrong.</li>
+<li><strong>Settings vs. code.</strong> Making tax rates, working days and address formats into settings costs more at first. It saves you releases later.</li>
+</ul>
+<h3>Key takeaways</h3>
+<ul>
+<li>Treat your first market as a template. Decide what&#39;s fixed, what&#39;s a setting, and what must be rebuilt in each place.</li>
+<li>Treat each new category as its own vertical, with its own details, trust needs and cold start.</li>
+<li>RTL means flipping some things, not all. Direction and timelines flip. Numbers, clocks, maps, charts and photos don&#39;t.</li>
+<li>Make calendars, work weeks, numerals, payments, addresses and VAT settings for each market. Check them against official sources.</li>
+<li>Business customers stay for tools and money: verification, tax invoices (now structured e-invoices in the UAE and Saudi Arabia), approvals and payment terms.</li>
+</ul>
+<h2>12.15 Chapter checklist: Expansion Readiness</h2>
+<p>The Appendix collects this checklist with those from every other chapter.</p>
+<ul class="checklist">
+<li>☐ You&#39;ve marked each part of the product as fixed, a setting, or rebuilt locally. New categories have their own details and trust rules.</li>
+<li>☐ The base direction is set on every page. Text that users write is wrapped (<code>dir=&quot;auto&quot;</code>, <code>bdi</code>) and tested with real mixed Arabic/English content.</li>
+<li>☐ You have a flip rule for every component. Direction icons and timelines flip. Numbers, phone numbers, clocks, charts, maps and photos don&#39;t.</li>
+<li>☐ Arabic text uses a font made for Arabic, balanced against English. The number style is a setting for each market.</li>
+<li>☐ Dates are stored in one system. They show in the calendar each situation needs, with Hijri where people expect it.</li>
+<li>☐ Working days are a setting for each market and seller. SLAs count working days.</li>
+<li>☐ Local card networks (e.g. mada) and methods (e.g. cash on delivery) work where people expect them.</li>
+<li>☐ Official address codes (e.g. Makani, Saudi National Address) are accepted, checked and turned into a map pin.</li>
+<li>☐ VAT rates are settings. Invoices show VAT on its own line. Every rate and legal rule has been checked against an official source.</li>
+<li>☐ Invoice data is captured as structured fields that can meet UAE and Saudi e-invoicing rules where they apply.</li>
+<li>☐ You test in Arabic with screen readers, and to WCAG 2.2. This includes seller tools on mobile.</li>
+<li>☐ Business sign-up checks tax registration (e.g. a 15-digit UAE TRN, noting whether it is for VAT or corporate tax) and trade licences, with expiry reminders.</li>
+</ul>
+<p>Every market you add tests one thing: how much of your product was a decision, and how much was an assumption?</p>
+<h3 class="sources">Sources cited in this chapter</h3>
+<ul>
+<li>W3C. &quot;Unicode Bidirectional Algorithm basics.&quot; <a href="https://www.w3.org/International/articles/inline-bidi-markup/uba-basics">https://www.w3.org/International/articles/inline-bidi-markup/uba-basics</a></li>
+<li>W3C. &quot;Structural markup and right-to-left text in HTML&quot; (the dir attribute). <a href="https://www.w3.org/International/questions/qa-html-dir">https://www.w3.org/International/questions/qa-html-dir</a></li>
+<li>Material Design. &quot;Bidirectionality.&quot; <a href="https://m1.material.io/usability/bidirectionality.html">https://m1.material.io/usability/bidirectionality.html</a></li>
+<li>Apple. Human Interface Guidelines, &quot;Right to left.&quot; <a href="https://developer.apple.com/design/human-interface-guidelines/right-to-left">https://developer.apple.com/design/human-interface-guidelines/right-to-left</a></li>
+<li>Unicode CLDR. Calendar identifiers (bcp47/calendar.xml). <a href="https://github.com/unicode-org/cldr/blob/main/common/bcp47/calendar.xml">https://github.com/unicode-org/cldr/blob/main/common/bcp47/calendar.xml</a></li>
+<li>UAE Government portal. &quot;Working hours in the public sector.&quot; <a href="https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector">https://u.ae/en/information-and-services/jobs/Sector-of-employment/working-in-uae-government-sector/working-hours-in-the-public-sector</a></li>
+<li>Dubai Government Media Office (2021). &quot;Dubai Government announces changes to the working week across its departments.&quot; <a href="https://www.mediaoffice.ae/en/news/2021/december/07-12/the-changes-to-the-working-week-system">https://www.mediaoffice.ae/en/news/2021/december/07-12/the-changes-to-the-working-week-system</a></li>
+<li>Gulf News (2021). &quot;New UAE weekend: Sharjah clarifies timings, shifts for government departments.&quot; <a href="https://gulfnews.com/uae/government/new-uae-weekend-sharjah-clarifies-timings-shifts-for-government-departments-1.84638602">https://gulfnews.com/uae/government/new-uae-weekend-sharjah-clarifies-timings-shifts-for-government-departments-1.84638602</a></li>
+<li>The National (2021). &quot;Sharjah to adopt three-day weekend.&quot; <a href="https://www.thenationalnews.com/uae/2021/12/09/breaking-sharjah-to-adopt-three-day-weekend/">https://www.thenationalnews.com/uae/2021/12/09/breaking-sharjah-to-adopt-three-day-weekend/</a></li>
+<li>Crowell &amp; Moring (2013). &quot;Saudi Arabia Changes Weekend to Friday/Saturday from 29 June 2013.&quot; <a href="https://www.crowell.com/en/insights/client-alerts/saudi-arabia-changes-weekend-to-friday-saturday-from-29-june-2013">https://www.crowell.com/en/insights/client-alerts/saudi-arabia-changes-weekend-to-friday-saturday-from-29-june-2013</a></li>
+<li>Saudi Central Bank (SAMA). &quot;mada.&quot; <a href="https://www.sama.gov.sa/en-US/payment/Pages/mada.aspx">https://www.sama.gov.sa/en-US/payment/Pages/mada.aspx</a></li>
+<li>Saudipedia. &quot;Saudi Payments.&quot; <a href="https://saudipedia.com/en/article/982/economy-and-business/companies/saudi-payments">https://saudipedia.com/en/article/982/economy-and-business/companies/saudi-payments</a></li>
+<li>Makani (Dubai Municipality GIS Center). <a href="https://makani.ae/desktop">https://makani.ae/desktop</a></li>
+<li>Saudi Post (SPL). &quot;Door Step&quot; (National Address components): <a href="https://splonline.com.sa/en/door-step/">https://splonline.com.sa/en/door-step/</a>; &quot;National Address API&quot;: <a href="https://splonline.com.sa/en/national-address-api/">https://splonline.com.sa/en/national-address-api/</a></li>
+<li>UAE Ministry of Finance. &quot;Value Added Tax (VAT).&quot; <a href="https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/">https://mof.gov.ae/en/public-finance/tax/value-added-tax-vat/</a></li>
+<li>UAE Federal Tax Authority. FAQ, standard rate of VAT. <a href="https://tax.gov.ae/en/faq.aspx?keyword=What+is+the+standard+rate+of+VAT+in+the+UAE%3F">https://tax.gov.ae/en/faq.aspx?keyword=What+is+the+standard+rate+of+VAT+in+the+UAE%3F</a></li>
+<li>ZATCA (2020). VAT of 15% enters into force. <a href="https://zatca.gov.sa/en/MediaCenter/News/Pages/News-342.aspx">https://zatca.gov.sa/en/MediaCenter/News/Pages/News-342.aspx</a></li>
+<li>Bureau of Experts at the Council of Ministers (Saudi Arabia). &quot;Law of Value Added Tax,&quot; Article 2 as amended. <a href="https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f98f4238-0289-4891-8a22-a9a700f1f538/1">https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/f98f4238-0289-4891-8a22-a9a700f1f538/1</a></li>
+<li>ZATCA. E-invoicing (FATOORA), &quot;Roll out phases.&quot; <a href="https://zatca.gov.sa/en/E-Invoicing/Introduction/Pages/Roll-out-phases.aspx">https://zatca.gov.sa/en/E-Invoicing/Introduction/Pages/Roll-out-phases.aspx</a></li>
+<li>UAE Ministry of Finance (2025). &quot;Ministry of Finance announces the issuance of two Ministerial Decisions on the scope of obligations and the timelines for implementing the Electronic Invoicing System.&quot; <a href="https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2/">https://mof.gov.ae/en/news/ministry-of-finance-announces-the-issuance-of-two-ministerial-decisions-on-the-scope-of-obligations-and-the-timelines-for-implementing-the-electronic-invoicing-system-2/</a></li>
+<li>UAE Ministry of Finance. &quot;UAE Electronic Invoicing Guidelines,&quot; Version 2.1, 25 November 2026. <a href="https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf">https://mof.gov.ae/wp-content/uploads/2026/10/UAE-Electronic-Invoicing-Guidelines_En.pdf</a> (all e-invoicing documents: <a href="https://mof.gov.ae/einvoicing">https://mof.gov.ae/einvoicing</a>)</li>
+<li>UAE Ministry of Finance. &quot;Corporate Tax.&quot; <a href="https://mof.gov.ae/corporate-tax/">https://mof.gov.ae/corporate-tax/</a></li>
+<li>UAE Federal Tax Authority. &quot;Corporate Tax Registration.&quot; <a href="https://tax.gov.ae/en/services/corporate.tax.registration.aspx">https://tax.gov.ae/en/services/corporate.tax.registration.aspx</a></li>
+<li>UAE Federal Tax Authority. TRN/TIN status check: <a href="https://tax.gov.ae/en/statuscheck.aspx">https://tax.gov.ae/en/statuscheck.aspx</a>; VAT: <a href="https://tax.gov.ae/en/taxes/Vat.aspx">https://tax.gov.ae/en/taxes/Vat.aspx</a></li>
+<li>Acharya, A. / a16z. &quot;The Big Ideas Fintech Will Tackle in 2020.&quot; <a href="https://a16z.com/newsletter/the-big-ideas-fintech-will-tackle-in-2020/">https://a16z.com/newsletter/the-big-ideas-fintech-will-tackle-in-2020/</a></li>
+<li>Wen, L. (2021). &quot;My Marketplace Strategy: Go Niche.&quot; Guest essay, a16z. <a href="https://a16z.com/my-marketplace-strategy-go-niche/">https://a16z.com/my-marketplace-strategy-go-niche/</a></li>
+<li>Jin, L. &amp; Chen, A. / a16z (2018). &quot;What&#39;s Next for Marketplace Startups?&quot; <a href="https://a16z.com/whats-next-for-marketplace-startups/">https://a16z.com/whats-next-for-marketplace-startups/</a></li>
+<li>W3C. &quot;Arabic &amp; Persian Layout Requirements.&quot; <a href="https://www.w3.org/TR/alreq/">https://www.w3.org/TR/alreq/</a></li>
+<li>UAE Government portal. &quot;Public holidays.&quot; <a href="https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays">https://u.ae/en/information-and-services/public-holidays-and-religious-affairs/public-holidays</a></li>
+<li>UAE Government portal. &quot;Consumer protection.&quot; <a href="https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection">https://u.ae/en/information-and-services/justice-safety-and-the-law/consumer-protection</a></li>
+<li>Kingdom of Saudi Arabia. E-Commerce Law, Royal Decree M/126 (2019). English: <a href="https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf">https://misa.gov.sa/app/uploads/2025/07/E-Commerce-Law.pdf</a>; Arabic: <a href="https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/360de590-0286-4fa5-a243-aa9100c31979/1">https://laws.boe.gov.sa/BoeLaws/Laws/LawDetails/360de590-0286-4fa5-a243-aa9100c31979/1</a></li>
+<li>ZATCA. VAT rate increase guideline (VAT15). <a href="https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/VAT15.pdf">https://zatca.gov.sa/ar/HelpCenter/guidelines/Documents/VAT15.pdf</a></li>
+<li>Makani app (Google Play). <a href="https://play.google.com/store/apps/details?id=com.dm.makani">https://play.google.com/store/apps/details?id=com.dm.makani</a></li>
+<li>W3C WAI. &quot;WCAG 2 Overview.&quot; <a href="https://www.w3.org/WAI/standards-guidelines/wcag/">https://www.w3.org/WAI/standards-guidelines/wcag/</a></li>
+<li>UAE Government portal. &quot;National Digital Accessibility Policy.&quot; <a href="https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/government-services-and-digital-transformation/national-digital-accessibility-policy">https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/policies/government-services-and-digital-transformation/national-digital-accessibility-policy</a></li>
+<li>Saudi Digital Government Authority (DGA). &quot;Web Accessibility of Government Websites.&quot; <a href="https://dga.gov.sa/en/Web_Accessibility_of_Government_Websites">https://dga.gov.sa/en/Web_Accessibility_of_Government_Websites</a></li>
+</ul>

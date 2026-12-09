@@ -257,12 +257,12 @@
   "label": "The playbook",
   "title": "The Marketplace UX Playbook",
   "text": "A practical guide to designing two-sided marketplaces: trust, liquidity, pricing, booking and payments, with 12 frameworks, a 72-item audit and printable worksheets.",
-  "meta": "171 pages · Revised edition, December 2026",
+  "meta": "171 pages · Free · Revised edition, December 2026",
   "cover": "/playbook/cover.png",
   "coverAlt": "Cover of The Marketplace UX Playbook",
   "read": {
-   "label": "Read chapter 8",
-   "href": "/playbook#chapter-8"
+   "label": "Read online",
+   "href": "/playbook/read/chapter-1"
   },
   "download": {
    "label": "Download PDF",
