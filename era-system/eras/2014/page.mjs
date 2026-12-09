@@ -54,6 +54,7 @@ export default function render(args) {
 .tint-purple .badge { box-shadow: ${longShadow('#4E3597')}; }`;
 
   const B = c.playbook;
+  const W = c.writing;
   const book = `<section class="band grey" id="playbook" aria-labelledby="b-h"><div class="wrap">
     <div class="band-head reveal"><span class="num" aria-hidden="true">02</span><h2 id="b-h">${esc(B.label)}</h2></div>
     <article class="card book reveal">
@@ -66,6 +67,7 @@ export default function render(args) {
           <a class="btn btn-flat" href="${esc(B.read.href)}">${esc(B.read.label)}</a>
           <a class="btn btn-flat" href="${esc(B.download.href)}" download>${esc(B.download.label)} ${ic('download')}</a>
         </div>
+        <p class="meta also"><a href="${esc(W.href)}">${esc(W.label)}</a></p>
       </div>
     </article>
   </div></section>`;

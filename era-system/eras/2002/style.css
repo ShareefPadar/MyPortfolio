@@ -531,3 +531,6 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .b-sys .item { grid-template-columns: 260px minmax(0, 1fr); }
 @media (max-width: 560px) { .b-sys .item { grid-template-columns: minmax(0, 1fr); } .b-sys .cover { max-width: none; } }
 .b-book .cover { align-self: start; }
+
+/* Newsletter link under the book */
+.b-book .also { margin: 10px 0 0; }

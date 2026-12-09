@@ -15,6 +15,10 @@ import Button from "@/components/px/Button";
 
 export const PDF_HREF = "/assets/The-Marketplace-UX-Playbook.pdf";
 
+/** Shareef's LinkedIn newsletter; the eras read the same link from site.json `writing`. */
+const NEWSLETTER_HREF =
+  "https://www.linkedin.com/newsletters/other-side-of-the-marketplace-7515418795776286720";
+
 const BookPlate = () => (
   <div className="border-[3px] border-ink bg-plate shadow-[inset_3px_3px_0_var(--hi),inset_-3px_-3px_0_var(--sh)]">
     <div className="grid gap-0 sm:grid-cols-[200px_1fr] md:grid-cols-[240px_1fr]">
@@ -51,6 +55,15 @@ const BookPlate = () => (
             DOWNLOAD PDF
           </Button>
         </div>
+        <p className="mt-24 font-sans text-[15px] leading-[1.6] text-ink">
+          <a
+            href={NEWSLETTER_HREF}
+            className="underline decoration-2 underline-offset-4 hover:text-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+          >
+            Also writing: Other Side of the Marketplace, a newsletter on LinkedIn, every second
+            Tuesday
+          </a>
+        </p>
       </div>
     </div>
   </div>

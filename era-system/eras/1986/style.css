@@ -512,3 +512,7 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 /* Mizan: the bonus-item box, with a landscape screen in the frame */
 @media (min-width: 760px) { .book.sys { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
 .book.sys .cover { max-width: none; }
+
+/* Newsletter link under the book */
+.book .also { margin-top: 12px; }
+.book .also a { color: inherit; }

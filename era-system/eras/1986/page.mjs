@@ -43,6 +43,7 @@ export default function render(args) {
     </section>` : '';
 
   const B = c.playbook;
+  const W = c.writing;
   const book = `<section class="section" id="playbook" aria-labelledby="b-h">
       <div class="section-head"><span class="flavour" aria-hidden="true">Bonus item</span><h2 id="b-h">${esc(B.label)}</h2></div>
       <div class="box book reveal">
@@ -55,6 +56,7 @@ export default function render(args) {
             <a class="btn primary cursor" href="${esc(B.read.href)}">${esc(B.read.label)}</a>
             <a class="btn" href="${esc(B.download.href)}" download>${esc(B.download.label)} ${ic('download')}</a>
           </div>
+          <p class="meta also"><a href="${esc(W.href)}">${esc(W.label)}</a></p>
         </div>
       </div>
     </section>`;

@@ -454,3 +454,6 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 20
 /* Mizan: the book's glass panel, with a landscape screen */
 @media (min-width: 760px) { .book.sys { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
 .book.sys .coverwell { max-width: none; }
+
+/* Newsletter link under the book */
+.book .also { margin: 14px 0 0; }
