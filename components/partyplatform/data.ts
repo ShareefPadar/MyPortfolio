@@ -9,13 +9,8 @@ export const CLOCK_MS = Date.parse(CLOCK_ISO);
 export const CLOCK_DATE = "2026-12-07";
 
 /**
- * TODO(photo sources): none of these files carry a source, author or licence.
- * Checked 8 Dec 2026: no credit in the repo, and the only embedded copyright strings
- * are colour-profile notices (HP, Apple, Adobe), not photo credits. Each needs a
- * source and licence note before the case study is published:
- * bayloft.jpg, capital.jpg, catering.jpg, creek.jpg, garden.jpg, horizon.jpg,
- * jbr.jpg, lumen.jpg, marsa.jpg, noura.jpg, palm.jpg, pearl.jpg, photo.jpg,
- * quarry.jpg, rak.jpg, room.jpg, saffron.jpg (all in public/prototypes/partyplatform/).
+ * Photos: all from Unsplash, used under the Unsplash License. Photographer and
+ * source for each file are listed in public/prototypes/PHOTO-CREDITS.md.
  */
 const photo = (file: string) => `/prototypes/partyplatform/${file}`;
 

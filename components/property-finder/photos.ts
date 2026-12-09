@@ -1,3 +1,4 @@
+/** Photos: all from Unsplash, used under the Unsplash License. Credits: public/prototypes/PHOTO-CREDITS.md. */
 import type { AgentId } from "./types";
 
 export const BANNER = "/prototypes/property-finder/banner.jpg";

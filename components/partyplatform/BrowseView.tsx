@@ -11,6 +11,7 @@ import type { Group } from "./types";
 export default function BrowseView() {
   const pp = usePp();
   const [query, setQuery] = useState("");
+  const [showFilters, setShowFilters] = useState(false);
   const { filters } = pp;
   const result = collect(filters, pp.saved);
   const band = spendMatchesBand(filters.spendMin, filters.spendMax);
@@ -30,7 +31,7 @@ export default function BrowseView() {
         <div>
           <p className="pp-kicker">UAE</p>
           <h1 className="pp-h1">{categoryLabel(filters.category)}</h1>
-          <p className="pp-lede">One card is one business. Packages sit inside it, each with a price and a unit.</p>
+          <p className="pp-lede">Compare venues by guests, budget and reply time. Each business shows its packages with a price.</p>
           <p className="pp-count" aria-live="polite">
             Showing {countLine(filters.category, result.businesses, result.packages)}
           </p>
@@ -40,7 +41,7 @@ export default function BrowseView() {
             <WhatsAppIcon /> Need help choosing?
           </h2>
           <p>Tell the WhatsApp concierge what you need. They match you with vendors.</p>
-          <button type="button" className="pp-gradient" onClick={() => pp.setDialog("concierge")}>
+          <button type="button" className="pp-btn-line" onClick={() => pp.setDialog("concierge")}>
             <WhatsAppIcon /> Let us choose for you
           </button>
           <p className="pp-fine">Free to use. In this concept, nothing is sent.</p>
@@ -76,7 +77,11 @@ export default function BrowseView() {
         </button>
       </div>
 
-      <div className="pp-filters">
+      <button type="button" className="pp-filter-toggle" aria-expanded={showFilters} aria-controls="pp-filters" onClick={() => setShowFilters(!showFilters)}>
+        {showFilters ? "Hide filters" : "Filters"}
+        {active && !showFilters ? <span className="pp-filter-n">On</span> : null}
+      </button>
+      <div id="pp-filters" className={`pp-filters ${showFilters ? "open" : ""}`}>
         <label className="pp-field">
           <span>Guests</span>
           <input
@@ -269,7 +274,7 @@ export function Card({ group, wide = false }: { group: Group; wide?: boolean }) 
                 {pkg.capacityMin}–{pkg.capacityMax} guests
               </div>
             </div>
-            <div>
+            <div className="pp-pkg-end">
               <div className="pp-pkg-price">{packagePrice(pkg)}</div>
               <button type="button" className="pp-link" onClick={() => pp.openListing(pkg.id)}>
                 View

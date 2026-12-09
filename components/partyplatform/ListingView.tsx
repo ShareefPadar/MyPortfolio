@@ -133,20 +133,23 @@ export default function ListingView() {
               </div>
             </dl>
             <figure className="pp-map">
-              <svg viewBox="0 0 320 180" role="img" aria-label={`Area map, ${pkg.area}`}>
-                <rect width="320" height="180" fill="#e4eef6" />
-                <path
-                  d="M0 48 C 50 90, 90 30, 150 78 C 190 108, 210 50, 270 96 C 300 118, 320 90, 320 90 L 320 180 L 0 180 Z"
-                  fill="#e7f0df"
-                />
-                <path
-                  d="M0 48 C 50 90, 90 30, 150 78 C 190 108, 210 50, 270 96 C 300 118, 320 90, 320 90"
-                  fill="none"
-                  stroke="#7c5cff"
-                  strokeWidth="2"
-                />
-                <circle cx={pin[0]} cy={pin[1]} r="7" fill="#ff5a5f" />
-                <circle cx={pin[0]} cy={pin[1]} r="14" fill="none" stroke="#ff5a5f" strokeWidth="2" />
+              <svg viewBox="0 0 320 180" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`Area map, ${pkg.area}`}>
+                <rect width="320" height="180" fill="#f3f2ef" />
+                <path d="M0 0 H 320 V 22 L 220 40 L 120 52 L 40 64 L 0 70 Z" fill="#d9e6f2" />
+                <g stroke="#fff" strokeWidth="6" fill="none" strokeLinecap="round">
+                  <path d="M0 104 L 320 76" />
+                  <path d="M0 150 L 320 122" />
+                  <path d="M70 60 L 92 180" />
+                  <path d="M170 46 L 196 180" />
+                  <path d="M262 32 L 290 180" />
+                </g>
+                <g stroke="#e4e1db" strokeWidth="1.5" fill="none">
+                  <path d="M0 128 L 320 100" />
+                  <path d="M120 54 L 144 180" />
+                  <path d="M220 40 L 244 180" />
+                </g>
+                <circle cx={pin[0]} cy={pin[1]} r="16" fill="#7c5cff" fillOpacity=".15" />
+                <circle cx={pin[0]} cy={pin[1]} r="6" fill="#7c5cff" stroke="#fff" strokeWidth="2" />
               </svg>
               <figcaption>
                 {pkg.area}, {pkg.emirate}. The street address is shared after you accept a quote.

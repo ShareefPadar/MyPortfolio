@@ -25,7 +25,7 @@ interface DeviceFrameProps {
  */
 const DeviceFrame = ({ children, url = "prototype", label, caption }: DeviceFrameProps) => {
   return (
-    <figure className="not-prose wide my-48">
+    <figure className="not-prose wide my-48" data-guide-avoid="">
       {label && (
         <div className="mb-12 flex items-center gap-8">
           <span className="led inline-block h-8 w-8 bg-lime" aria-hidden="true" />
