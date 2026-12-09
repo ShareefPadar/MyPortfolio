@@ -466,4 +466,8 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 20
 /* Under 400px the stepped-left tab bar reaches the corner, so the year pill rises above it instead of covering About. */
 @media (max-width: 400px) {
   .eraswitch { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
+  .cpill { bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }   /* and Shareef's pill rises above the year pill */
 }
+
+/* In-page jumps (e.g. the hero's Playbook link) clear the floating Résumé button and toolbar. */
+section[id] { scroll-margin-top: 96px; }
