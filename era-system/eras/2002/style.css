@@ -543,3 +543,6 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 
 /* The playbook meta line never leaves "2026" alone on a line. */
 .b-book .meta { text-wrap: pretty; }
+
+/* In-page jumps (e.g. the hero's Playbook link) land with a little air above the panel. */
+section[id] { scroll-margin-top: 16px; }
