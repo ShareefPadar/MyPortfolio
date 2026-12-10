@@ -1,32 +1,39 @@
 import BeforeAfter from "@/components/BeforeAfter";
+import Callout from "@/components/Callout";
+import Summary from "@/components/Summary";
 
-## The approach: evolution, not revolution
+<Summary
+  title="At a glance"
+  readTime="3 min"
+  rows={[
+    {
+      label: "The problem",
+      text: "Two screens in Almosafer's booking funnel asked people to choose between options of equal weight: a homepage with every service competing for the first tap, and room cards with two buttons in the same red.",
+    },
+    {
+      label: "What I did",
+      text: "A short, self-initiated audit. I reworked both screens with layout logic alone, inside the existing brand guidelines, colour palette and type.",
+    },
+    {
+      label: "Where it stands",
+      text: "An outside-in audit and concept. Not shipped, and I have no data on how either change would perform. Since then, the homepage has moved in the same direction.",
+    },
+  ]}
+/>
 
-Almosafer is a major travel platform in the region, and it has done the hard work of localising a complex global industry for the Middle East. This was a short, self-initiated audit of two screens in its booking funnel. Everything below describes the product as I found it at the time of the audit. I looked again on 8 December 2026, logged out on desktop, and noted what has changed.
+<Callout label="Self-initiated audit" tone="flag">
 
-Two constraints shaped every decision:
+Almosafer is a major travel platform in the region, and it has done the hard work of localising a complex global industry for the Middle East. This audit describes the product as I found it at the time. I looked again later, logged out on desktop, and noted what has changed.
 
-**Brand integrity.** No changes to the brand guidelines, colour palette, or type. I wanted to show what layout logic alone can do.
+</Callout>
 
-**Rapid iteration.** Focus on high-impact, low-effort fixes: things a dev could ship quickly that still move the booking funnel.
+## Three decisions
 
----
+### 1. One search on the homepage, niche services grouped below
 
-## Issue 1. The homepage: every service asking for the first tap
+At the time of the audit, Flights, Stays and Activities appeared **three times** in the top 40% of the homepage: in the nav, the hero tabs and the icon row. Secondary services like "VIP Meet & Greet" and "Lounge Passes" sat at the same weight. I removed the icons that duplicated the hero tabs and moved niche services under a "Travel Essentials" group.
 
-At the time of the audit, the primary services (Flights, Stays, Activities) appeared **three times** in the top 40% of the homepage: in the nav, the hero tabs, and the icon row below. Underneath, secondary services like "VIP Meet & Greet" and "Lounge Passes" sat at the same visual weight as the main actions.
-
-**Since then.** On 8 December 2026 the homepage had moved in the same direction as this proposal: Flights, Stays, Activities and Rides appeared once, as tabs above the search, and the icon row below held niche services such as eSIM, Theme Parks and Gift Cards, with a "More services" entry.
-
-On a marketplace, the homepage has one commercial job: get the visitor into a search, because a search is where supply gets matched to demand and the funnel starts. Every competing entry point above the fold takes attention away from that first step. Hick's Law points the same way, since more equal-weight options slow the first decision.
-
-### One search, and a home for the niche services
-
-**Consolidate the funnels.** I removed the redundant service icons that duplicated the hero tabs.
-
-**Categorise the rest.** Niche services moved under a "Travel Essentials" group, still discoverable, no longer fighting the primary search above the fold.
-
-The visitor's first job is to search. Everything else can wait.
+**Why it matters:** a search is where supply meets demand, and every equal-weight entry point above the fold takes attention from it.
 
 <BeforeAfter
   before="/assets/work/almosafer-homepage-before.png"
@@ -35,22 +42,11 @@ The visitor's first job is to search. Everything else can wait.
   aspect="aspect-[3/2]"
 />
 
----
+### 2. One primary action per room card
 
-## Issue 2. Room selection: two buttons in the same red
+The floating "Show rooms" button and each room card's "Select" button used the same high-saturation red. "Select" stays solid red: it's the tap that leads to a booking. "Show rooms" becomes a ghost button, so it still works as navigation.
 
-At the time of the audit, two buttons in the room selection flow used the same high-saturation red: the floating "Show rooms" button and the "Select" button on each room card. On 8 December 2026, before choosing dates, a hotel page still gave every room the same solid red "See rooms" button; I did not re-check the dated room-selection view.
-
-On a travel marketplace, every room card is a supplier competing for one tap, so the hierarchy decides which offer wins. When a navigation button looks as important as the booking action, people have to stop and read both to tell them apart, and that pause lands at the moment closest to revenue.
-
-### One primary action per room
-
-I applied primary and secondary signifiers:
-
-- **Primary action.** "Select" stays solid red. This is the happy path, the tap that leads to a booking.
-- **Secondary action.** "Show rooms" becomes a ghost button.
-
-The eye now goes straight to "Select" on each card, and "Show rooms" still works as navigation.
+**Why it matters:** when navigation looks as important as booking, people pause to read both, and that pause lands at the moment closest to revenue.
 
 <BeforeAfter
   before="/assets/work/almosafer-room-before-detail.png"
@@ -61,17 +57,37 @@ The eye now goes straight to "Select" on each card, and "Show rooms" still works
   aspect="aspect-[16/8]"
 />
 
+### 3. Change the layout, not the brand
+
+I made no changes to the brand guidelines, colour palette or type, and added no new components. I wanted to show what layout logic alone can do, and I picked high-impact, low-effort fixes a developer could ship quickly.
+
+**Why it matters:** both fixes live inside Almosafer's existing design system, with no brand risk.
+
 ---
 
-## How I'd validate it
+## The full story
+
+For anyone who wants the reasoning, what has changed since, and how I'd measure each fix.
+
+### Why the homepage has one job
+
+On a marketplace, the homepage has one commercial job: get the visitor into a search, because that's where the funnel starts. Hick's Law points the same way, since more equal-weight options slow the first decision. The visitor's first job is to search. Everything else can wait.
+
+### Why room hierarchy matters on a marketplace
+
+On a travel marketplace, every room card is a supplier competing for one tap, so the hierarchy decides which offer wins.
+
+### Since the audit
+
+On that later visit the homepage showed Flights, Stays, Activities and Rides once, as tabs above the search. The icon row below held niche services such as eSIM, Theme Parks and Gift Cards, with a "More services" entry. Before choosing dates, a hotel page still gave every room the same solid red "See rooms" button. I did not re-check the dated room-selection view.
+
+### How I'd validate it
 
 This was an outside-in audit, so I have no data on how either change would perform. If I were on the team, I would test before shipping:
 
 1. **Homepage.** Measure the share of homepage visits that start a search, and whether that changes once the duplicate entry points are gone. Watch that the Travel Essentials services keep their traffic.
 2. **Room selection.** Run an A/B test of the ghost "Show rooms" button against the current solid red. The primary metric is room card "Select" taps per property page view, followed through to completed bookings so a lift in taps is not mistaken for a lift in revenue.
 
----
+### What this audit taught me
 
-## What this audit taught me
-
-A lot of business impact comes from refining what is already there: both fixes live inside Almosafer's existing design system, with no new components and no brand risk.
+A lot of business impact comes from refining what is already there.
