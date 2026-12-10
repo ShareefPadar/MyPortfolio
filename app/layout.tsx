@@ -44,6 +44,8 @@ const silkscreen = Silkscreen({
   variable: "--font-silkscreen",
 });
 
+const SHARE_ALT = "Time Machine: Shareef Padar's portfolio. A figure walks into a glowing time portal. Product designer, marketplaces.";
+
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.shareefpadar.com'),
   title: 'Shareef Padar | Marketplace Product Designer, Dubai',
@@ -58,11 +60,14 @@ export const metadata: Metadata = {
     siteName: 'Shareef Padar Portfolio',
     locale: 'en_US',
     type: 'website',
+    /* The Time Machine card (Shareef's design). Case studies keep their own cards. */
+    images: [{ url: '/og/time-machine.jpg', width: 1200, height: 630, alt: SHARE_ALT }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Shareef Padar | Marketplace Product Designer',
     description: 'Seven years designing marketplaces and B2B products, from research to shipped interfaces.',
+    images: [{ url: '/og/time-machine.jpg', alt: SHARE_ALT }],
   },
 };
 
