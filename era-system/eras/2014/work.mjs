@@ -15,7 +15,7 @@ export default function render(args) {
   const w = c.workIndex;
 
   const card = p => `
-      <a class="card" href="${esc(p.href)}" data-domain="${esc(p.domain)}">
+      <a class="card" href="${esc(p.href)}" data-domain="${esc(p.domain)}" data-industry="${esc(p.industry)}">
         <div class="thumb"><span class="chip${p.relevant ? ' rel' : ''}">${esc(p.domain)}</span>${p.image ? `<img src="${assetBase}${esc(p.image)}" alt="" loading="lazy">` : ''}</div>
         <div class="card-body">
           <p class="meta">${esc(p.status)}</p>
@@ -27,7 +27,7 @@ export default function render(args) {
       </a>`;
 
   const item = p => `
-        <li data-domain="${esc(p.domain)}"><a class="mitem" href="${esc(p.href)}">
+        <li data-domain="${esc(p.domain)}" data-industry="${esc(p.industry)}"><a class="mitem" href="${esc(p.href)}">
           ${p.image
             ? `<span class="mavatar"><img src="${assetBase}${esc(p.image)}" alt="" loading="lazy"></span>`
             : `<span class="mavatar letter" style="background:${TILE[p.domain] ?? '#1668C4'}" aria-hidden="true">${esc(p.domain.slice(0, 1))}</span>`}

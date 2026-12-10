@@ -2,10 +2,10 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import PixelIcon from "@/components/px/PixelIcon";
-import type { Domain } from "@/lib/work";
+import { industrySlug, type Industry } from "@/lib/work";
 
 /**
- * Domain filter chips (spec §7.2). Deep-linkable via ?filter=trust, so a
+ * Industry filter chips (spec §7.2). Deep-linkable via ?filter=fintech, so a
  * filtered view can be shared or bookmarked rather than only clicked into.
  *
  * A small client island. The page around it stays static — this is wrapped in
@@ -15,17 +15,18 @@ import type { Domain } from "@/lib/work";
  * Chips reuse the sprite: raised means selectable, sunk means current, the
  * same bevel language as everything else.
  */
-const WorkFilter = ({ domains }: { domains: Domain[] }) => {
+const WorkFilter = ({ industries }: { industries: Industry[] }) => {
   const router = useRouter();
   const params = useSearchParams();
-  const active = params.get("filter")?.toUpperCase() ?? null;
+  const want = params.get("filter")?.toLowerCase();
+  const active = industries.find((i) => industrySlug(i) === want) ?? null;
 
-  const set = (d: Domain | null) => {
-    router.replace(d ? `/work?filter=${d.toLowerCase()}` : "/work", { scroll: false });
+  const set = (d: Industry | null) => {
+    router.replace(d ? `/work?filter=${industrySlug(d)}` : "/work", { scroll: false });
   };
 
   return (
-    <div className="flex flex-wrap items-center gap-8" role="group" aria-label="Filter by domain">
+    <div className="flex flex-wrap items-center gap-8" role="group" aria-label="Filter by industry">
       <span className="focusable">
         <button
           type="button"
@@ -39,7 +40,7 @@ const WorkFilter = ({ domains }: { domains: Domain[] }) => {
         </button>
       </span>
 
-      {domains.map((d) => {
+      {industries.map((d) => {
         const on = active === d;
         return (
           <span key={d} className="focusable">

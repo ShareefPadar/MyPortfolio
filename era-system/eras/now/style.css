@@ -249,7 +249,7 @@ button { font: inherit; color: inherit; }
 .lens { position: absolute; z-index: 0; top: 2px; left: 0; height: calc(100% - 4px); width: 0; border-radius: 8px; background: var(--thumb);
   box-shadow: 0 3px 8px rgba(0, 0, 0, .12), 0 3px 1px rgba(0, 0, 0, .04); transition: transform .35s var(--era-ease), width .35s var(--era-ease); }
 .count { margin: 12px 0 0; font-size: 14px; color: var(--text-muted); }
-.wgroup[hidden], [data-domain][hidden] { display: none; }
+.wgroup[hidden], [data-industry][hidden] { display: none; }
 .wrows .row { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 18px; color: var(--text); }
 .wrows .row:hover { text-decoration: none; }
 .wrows .row .txt { display: grid; gap: 4px; min-width: 0; }

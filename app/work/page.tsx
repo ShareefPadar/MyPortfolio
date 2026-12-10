@@ -6,16 +6,16 @@ import WorkFilter from "@/components/px/WorkFilter";
 import PixelIcon from "@/components/px/PixelIcon";
 import Button from "@/components/px/Button";
 import Reveal from "@/components/px/Reveal";
-import { allStudies, DOMAIN_ORDER } from "@/lib/work";
+import { allStudies, INDUSTRY_ORDER, industrySlug } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Work | Shareef Padar, Senior Product Designer",
   description:
-    "Marketplace and B2B case studies: trust, onboarding, booking and payments, plus shipped side projects by Shareef Padar, Senior Product Designer based in Dubai.",
+    "Marketplace and fintech case studies, a design system and shipped side projects by Shareef Padar, Senior Product Designer based in Dubai.",
 };
 
-/* Only domains that have a project, in the order a marketplace deal moves through. */
-const DOMAINS = DOMAIN_ORDER.filter((d) => allStudies.some((s) => s.domain === d));
+/* Only industries that have a project, in a fixed order (the same tabs as the other eras). */
+const INDUSTRIES = INDUSTRY_ORDER.filter((i) => allStudies.some((s) => s.industry === i));
 
 const Marker = ({ n, title }: { n: string; title: string }) => (
   <div className="mb-24 flex items-baseline gap-12">
@@ -30,9 +30,10 @@ export default async function WorkIndex({
   searchParams: Promise<{ filter?: string }>;
 }) {
   const { filter } = await searchParams;
-  const active = filter?.toUpperCase() ?? null;
+  /* ?filter=fintech. An unknown value (old ?filter=trust links included) shows everything. */
+  const active = INDUSTRIES.find((i) => industrySlug(i) === filter?.toLowerCase()) ?? null;
 
-  const visible = active ? allStudies.filter((s) => s.domain === active) : allStudies;
+  const visible = active ? allStudies.filter((s) => s.industry === active) : allStudies;
   const tier1 = visible.filter((s) => s.tier === 1);
   const tier2 = visible.filter((s) => s.tier === 2);
 
@@ -54,7 +55,7 @@ export default async function WorkIndex({
           isolated behind Suspense and the page around it stays static. */}
       <div className="mb-48">
         <Suspense fallback={<div className="h-[44px]" />}>
-          <WorkFilter domains={DOMAINS} />
+          <WorkFilter industries={INDUSTRIES} />
         </Suspense>
       </div>
 
@@ -63,7 +64,7 @@ export default async function WorkIndex({
         <div className="border-[3px] border-ink bg-panel p-48 text-center">
           <PixelIcon name="search" size={32} className="mx-auto mb-16 text-mute" />
           <p className="mb-24 font-sans text-[16px] leading-[1.7] text-ink">
-            Nothing in that domain yet.
+            Nothing in that industry yet.
           </p>
           <Button level="secondary" href="/work">
             RESET FILTER

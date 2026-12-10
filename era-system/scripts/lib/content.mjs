@@ -13,11 +13,12 @@ export function loadContent(root) {
   // leave the homepage without leaving the work index.
   c.selectedWork.items = c.selectedWork.ids.map(get).filter(p => p.showOnHome);
   c.workIndex.groups.forEach(g => { g.items = g.ids.map(get); });
-  // filter chips: "All" + every domain in first-appearance order across the index
+  // filter chips: "All" + every industry used across the index (Marketplaces, Fintech…)
   {
-    const used = new Set(c.workIndex.groups.flatMap(g => g.items.map(p => p.domain)));
+    for (const g of c.workIndex.groups) for (const p of g.items) if (!p.industry) throw new Error(`content: project "${p.id}" has no industry`);
+    const used = new Set(c.workIndex.groups.flatMap(g => g.items.map(p => p.industry)));
     const order = c.workIndex.filterOrder ?? [];
-    // listed order first (the stages of a marketplace deal), then anything not listed
+    // listed order first, then anything not listed
     c.workIndex.filters = [...order.filter(d => used.has(d)), ...[...used].filter(d => !order.includes(d))];
   }
   // case studies: content/studies/<project id>.json, extracted from the live pages

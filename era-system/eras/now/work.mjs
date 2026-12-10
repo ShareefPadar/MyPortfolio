@@ -13,9 +13,9 @@ export default function render(args) {
   const total = w.groups.reduce((n, g) => n + g.items.length, 0);
 
   const card = p => `
-        <a class="work" href="${esc(p.href)}" data-domain="${esc(p.domain)}">
+        <a class="work" href="${esc(p.href)}" data-domain="${esc(p.domain)}" data-industry="${esc(p.industry)}">
           <div class="shotwell">${p.image ? `<img src="${assetBase}${esc(p.image)}" alt="" loading="lazy">` : ''}</div>
-          <p class="kicker">${esc(p.status)}</p>
+          <p class="kicker">${esc(p.domain)} · ${esc(p.status)}</p>
           <h3>${esc(p.title)}</h3>
           <p class="meta">${esc(p.meta)}</p>
           ${p.summary ? `<p class="sum">${esc(p.summary)}</p>` : ''}
@@ -23,8 +23,8 @@ export default function render(args) {
         </a>`;
 
   const row = p => `
-        <a class="row" href="${esc(p.href)}" data-domain="${esc(p.domain)}">
-          <span class="txt"><span class="kicker">${esc(p.status)}</span><span class="rt">${esc(p.title)}</span><span class="rm">${esc(p.meta)}</span><span class="sr">${esc(c.ui.readCaseStudy)}</span></span>
+        <a class="row" href="${esc(p.href)}" data-domain="${esc(p.domain)}" data-industry="${esc(p.industry)}">
+          <span class="txt"><span class="kicker">${esc(p.domain)} · ${esc(p.status)}</span><span class="rt">${esc(p.title)}</span><span class="rm">${esc(p.meta)}</span><span class="sr">${esc(c.ui.readCaseStudy)}</span></span>
           ${p.image ? `<span class="thumb"><img src="${assetBase}${esc(p.image)}" alt="" loading="lazy"></span>` : ''}
         </a>`;
 

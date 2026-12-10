@@ -145,24 +145,30 @@ export const arriveHeadJS = `<script>try{if(sessionStorage.getItem('era-arrive')
 
 /**
  * Work-index filter — behaviour only. Inside root:
- *   button[data-filter="*"|<domain>]   aria-pressed; single select (as live)
- *   [data-domain="<domain>"]           a project; hidden when it doesn't match
- *   [data-group]                       a group; hidden when none of its projects show
+ *   button[data-filter="*"|<industry>]   aria-pressed; single select (as live)
+ *   [data-industry="<industry>"]         a project; hidden when it doesn't match
+ *   [data-group]                         a group; hidden when none of its projects show
+ * ?filter=fintech (an industry, lower case, spaces as hyphens) opens on that tab, and the URL follows each click,
+ * so a filtered view can be shared, as on 1995.
  * Fires a "filter" event on root ({ detail: { filter, shown } }) so an era can move an indicator or update a count.
  */
 export const filterJS = `
 function workFilter(root) {
   if (!root) return;
   const chips = [...root.querySelectorAll('[data-filter]')];
-  const apply = f => {
+  const slug = f => f.toLowerCase().replace(/\\s+/g, '-');
+  const apply = (f, push) => {
     chips.forEach(x => { const on = x.dataset.filter === f; x.setAttribute('aria-pressed', on); x.classList.toggle('on', on); });
     let shown = 0;
-    root.querySelectorAll('[data-domain]').forEach(el => { el.hidden = f !== '*' && el.dataset.domain !== f; if (!el.hidden) shown++; });
-    root.querySelectorAll('[data-group]').forEach(g => { g.hidden = ![...g.querySelectorAll('[data-domain]')].some(x => !x.hidden); });
+    root.querySelectorAll('[data-industry]').forEach(el => { el.hidden = f !== '*' && el.dataset.industry !== f; if (!el.hidden) shown++; });
+    root.querySelectorAll('[data-group]').forEach(g => { g.hidden = ![...g.querySelectorAll('[data-industry]')].some(x => !x.hidden); });
+    if (push) { const u = new URL(location.href); f === '*' ? u.searchParams.delete('filter') : u.searchParams.set('filter', slug(f)); history.replaceState(history.state, '', u); }
     root.dispatchEvent(new CustomEvent('filter', { detail: { filter: f, shown } }));
   };
-  chips.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter)));
-  apply('*');
+  chips.forEach(b => b.addEventListener('click', () => apply(b.dataset.filter, true)));
+  const want = new URLSearchParams(location.search).get('filter');
+  const start = want && chips.find(x => x.dataset.filter !== '*' && slug(x.dataset.filter) === want.toLowerCase());
+  apply(start ? start.dataset.filter : '*');
 }`;
 
 /**

@@ -143,6 +143,7 @@
  "projects": {
   "property-finder": {
    "id": "property-finder",
+   "industry": "Marketplaces",
    "showOnHome": true,
    "domain": "Trust",
    "relevant": true,
@@ -155,6 +156,7 @@
   },
   "partyplatform": {
    "id": "partyplatform",
+   "industry": "Marketplaces",
    "showOnHome": true,
    "domain": "Booking",
    "relevant": true,
@@ -167,6 +169,7 @@
   },
   "freelax": {
    "id": "freelax",
+   "industry": "Fintech",
    "showOnHome": true,
    "domain": "Payments",
    "relevant": true,
@@ -179,6 +182,7 @@
   },
   "sanad": {
    "id": "sanad",
+   "industry": "Fintech",
    "showOnHome": true,
    "domain": "Onboarding",
    "relevant": true,
@@ -191,6 +195,7 @@
   },
   "wio": {
    "id": "wio",
+   "industry": "Fintech",
    "showOnHome": false,
    "domain": "Payments",
    "relevant": true,
@@ -203,6 +208,7 @@
   },
   "almosafer": {
    "id": "almosafer",
+   "industry": "Marketplaces",
    "showOnHome": false,
    "domain": "Booking",
    "relevant": false,
@@ -215,6 +221,7 @@
   },
   "mizan": {
    "id": "mizan",
+   "industry": "Design system",
    "showOnHome": false,
    "domain": "Design system",
    "relevant": true,
@@ -227,6 +234,7 @@
   },
   "google-maps": {
    "id": "google-maps",
+   "industry": "Other",
    "showOnHome": false,
    "domain": "Other",
    "relevant": false,
@@ -420,12 +428,10 @@
    "href": "/"
   },
   "allLabel": "All",
+  "_filterNote": "The work-index tabs filter by industry (each project's industry), in this order. A project's domain (its stage of a marketplace deal) still shows on its card.",
   "filterOrder": [
-   "Onboarding",
-   "Discovery",
-   "Trust",
-   "Booking",
-   "Payments",
+   "Marketplaces",
+   "Fintech",
    "Design system",
    "Other"
   ],
