@@ -17,7 +17,7 @@ export default function render(args) {
   const total = w.groups.reduce((n, g) => n + g.items.length, 0);
 
   const featured = p => `
-        <article class="item" data-domain="${esc(p.domain)}">
+        <article class="item" data-domain="${esc(p.domain)}" data-industry="${esc(p.industry)}">
           <div class="thumb">${p.image ? `<img src="${assetBase}${esc(p.image)}" alt="" loading="lazy">` : ''}</div>
           <div>
             <span class="domain">${esc(p.domain)}</span>
@@ -30,7 +30,7 @@ export default function render(args) {
         </article>`;
 
   const row = p => `
-          <li class="dir-row" data-domain="${esc(p.domain)}">
+          <li class="dir-row" data-domain="${esc(p.domain)}" data-industry="${esc(p.industry)}">
             ${p.image
               ? `<span class="dir-thumb"><img src="${assetBase}${esc(p.image)}" alt="" loading="lazy"></span>`
               : `<span class="dir-thumb gelicon ${TINT[p.domain] ?? 'blue'}" aria-hidden="true">${esc(p.domain.slice(0, 1))}</span>`}

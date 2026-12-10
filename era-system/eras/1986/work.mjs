@@ -14,7 +14,7 @@ export default function render(args) {
   const w = c.workIndex;
 
   const stage = (p, world, i, compact) => `
-        <a class="box stage${compact ? ' mini' : ''}" href="${esc(p.href)}" data-domain="${esc(p.domain)}">
+        <a class="box stage${compact ? ' mini' : ''}" href="${esc(p.href)}" data-domain="${esc(p.domain)}" data-industry="${esc(p.industry)}">
           <div class="top"><span class="badge" aria-hidden="true">${world}-${i + 1}</span><span class="tag">${p.relevant ? '<span aria-hidden="true">★ </span>' : ''}${esc(p.domain)}</span></div>
           ${p.image
             ? `<div class="preview"><img src="${assetBase}${esc(p.image)}" alt="" loading="lazy"></div>`

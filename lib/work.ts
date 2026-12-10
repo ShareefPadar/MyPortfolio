@@ -36,6 +36,18 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   OTHER: "Other",
 };
 
+/**
+ * Work-index filter: by industry, the way a recruiter looks ("show me fintech"),
+ * not by deal stage. The domain still shows on each card's tab. Same four as the
+ * other eras (era-system/content/site.json workIndex.filterOrder).
+ */
+export type Industry = "MARKETPLACES" | "FINTECH" | "DESIGN SYSTEM" | "OTHER";
+
+export const INDUSTRY_ORDER: Industry[] = ["MARKETPLACES", "FINTECH", "DESIGN SYSTEM", "OTHER"];
+
+/** ?filter= value for an industry: lower case, spaces as hyphens (fintech, design-system). */
+export const industrySlug = (i: Industry) => i.toLowerCase().replace(/\s+/g, "-");
+
 /** Work index tiering (spec §7.2). Tier 1 is the "START HERE" pair. */
 export type Tier = 1 | 2;
 
@@ -97,6 +109,7 @@ export interface CaseStudy {
   };
 
   domain: Domain;
+  industry: Industry;
   tier: Tier;
   /** Homepage Selected Work. False keeps the study on /work. */
   showOnHome: boolean;
@@ -141,6 +154,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       thumbnail: "/assets/work/property-finder-cover.png",
     },
     domain: "TRUST",
+    industry: "MARKETPLACES",
     tier: 1,
     order: 0,
     nextOrder: 10,
@@ -175,6 +189,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       thumbnail: "/assets/work/freelax-thumb.webp",
     },
     domain: "PAYMENTS",
+    industry: "FINTECH",
     tier: 1,
     showOnHome: false,
     order: 3,
@@ -207,6 +222,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       thumbnail: "/assets/work/partyplatform-cover.png",
     },
     domain: "BOOKING",
+    industry: "MARKETPLACES",
     tier: 1,
     showOnHome: true,
     order: 1,
@@ -245,6 +261,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       thumbnail: "/assets/work/sanad-thumb.png",
     },
     domain: "ONBOARDING",
+    industry: "FINTECH",
     tier: 1,
     showOnHome: false,
     order: 2,
@@ -278,6 +295,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       thumbnail: "/assets/work/harbor-thumb.png",
     },
     domain: "PAYMENTS",
+    industry: "FINTECH",
     tier: 1,
     showOnHome: false,
     order: 4,
@@ -309,6 +327,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       thumbnail: "/assets/work/mizan-cover.png",
     },
     domain: "SYSTEMS",
+    industry: "DESIGN SYSTEM",
     tier: 1,
     showOnHome: false,
     order: 6,
@@ -336,6 +355,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       thumbnail: "/assets/almosafer-preview.png",
     },
     domain: "BOOKING",
+    industry: "MARKETPLACES",
     tier: 2,
     showOnHome: false,
     order: 5,
@@ -364,6 +384,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       thumbnail: "/assets/google-maps-preview.png",
     },
     domain: "OTHER",
+    industry: "OTHER",
     tier: 2,
     showOnHome: false,
     order: 7,

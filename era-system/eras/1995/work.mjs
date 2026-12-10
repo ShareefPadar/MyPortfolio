@@ -11,7 +11,7 @@ export default function render(args) {
   const w = c.workIndex;
 
   const card = (p, compact) => `
-        <a class="card frame-raised" href="${esc(p.href)}" data-domain="${esc(p.domain)}">
+        <a class="card frame-raised" href="${esc(p.href)}" data-domain="${esc(p.domain)}" data-industry="${esc(p.industry)}">
           <span class="tab">${esc(p.domain)}</span>
           ${p.image
             ? `<div class="well frame-sunk"><img src="${assetBase}${esc(p.image)}" alt="" loading="lazy"></div>`
@@ -45,7 +45,7 @@ export default function render(args) {
   chips.forEach(b => b.addEventListener('click', () => {
     const f = b.dataset.filter;
     chips.forEach(x => { const on = x === b; x.setAttribute('aria-pressed', on); if (on) x.dataset.state = 'pressed'; else delete x.dataset.state; });
-    document.querySelectorAll('.workpage .card').forEach(card => { card.hidden = f !== '*' && card.dataset.domain !== f; });
+    document.querySelectorAll('.workpage .card').forEach(card => { card.hidden = f !== '*' && card.dataset.industry !== f; });
     document.querySelectorAll('.workpage .group').forEach(g => { g.hidden = ![...g.querySelectorAll('.card')].some(x => !x.hidden); });
   }));`;
 
