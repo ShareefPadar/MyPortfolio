@@ -8,7 +8,7 @@
  "ogImage": "https://www.shareefpadar.com/assets/work/partyplatform-cover.png",
  "head": {
   "number": "01",
-  "label": "The question",
+  "label": "At a glance",
   "title": "Make the vendor fee earn itself.",
   "meta": [
    {
@@ -24,132 +24,28 @@
     "v": "Product Designer"
    }
   ],
-  "lead": "A clickable concept of both sides of the lead funnel, with request fit and Premium renewal as the numbers to test. Not shipped, and not tested with hosts or vendors.",
+  "lead": "A clickable concept of both sides, with request fit and Premium renewal to test. Not shipped or tested with users.",
   "statement": "An unsolicited concept for The PartyPlatform. Not affiliated with The PartyPlatform. Not client work."
  },
  "blocks": [
   {
    "type": "short",
-   "tab": "The question",
-   "note": "",
+   "tab": "At a glance",
+   "note": "3 min read",
    "rows": [
     {
      "k": "The problem",
-     "v": "Early-stage marketplaces face a specific problem: vendors pay before the platform has proven its leads are worth it. How do you design the model so the fee earns itself?"
+     "v": "On The PartyPlatform, a UAE events marketplace, hosts use it free and vendors pay before the platform has proven its leads are worth it. Every vendor pays on trust."
     },
     {
-     "k": "What I audited",
-     "v": "The PartyPlatform’s public pages on 7 December 2026, rechecked on 8 December, on desktop and on a phone, walked as a personal host, an office organiser and a small vendor. I submitted nothing and created no account."
+     "k": "What I did",
+     "v": "I audited its public pages and designed both sides of the lead funnel: a host flow that qualifies a request before it reaches a vendor, and a vendor view of what a paid plan buys."
     },
     {
-     "k": "What I designed",
-     "v": "A host flow that qualifies a request before it reaches a vendor, and a vendor side that shows what a paid plan buys: an inbox with one-tap quotes, and a listing tab with plan, rank, lead fit and a labelled Sponsored slot."
+     "k": "Where it stands",
+     "v": "A clickable concept of both sides, with request fit and Premium renewal as the numbers to test. Not shipped, and not tested with hosts or vendors."
     }
    ]
-  },
-  {
-   "type": "callout",
-   "rule": "blue",
-   "label": "Unsolicited concept",
-   "paras": [
-    "This is my own work and nobody asked for it. I name The PartyPlatform so you know which live product I studied. The prototype’s screens, businesses and prices are made up for the concept, and no host or vendor has used it."
-   ]
-  },
-  {
-   "type": "p",
-   "html": "My Property Finder study keeps a mature marketplace honest at scale. This one asks how a young marketplace proves its model while both sides decide whether to stay."
-  },
-  {
-   "type": "h2",
-   "text": "Why an early-stage marketplace"
-  },
-  {
-   "type": "p",
-   "html": "The PartyPlatform connects UAE hosts with event vendors. Hosts use it free and vendors pay, so the platform needs enough vendors to look useful and enough hosts to make the fee feel worth it. That is cold start with a price attached: until the second half is true, every vendor pays on trust. The design work sits in the model as much as the screens: what the fee buys, how a lead is qualified, and how trust is shown before there is scale to lean on."
-  },
-  {
-   "type": "h2",
-   "text": "What vendors pay for"
-  },
-  {
-   "type": "p",
-   "html": "On the public plans page:"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>Free:</strong> AED 0 with a 10% referral fee. It excludes the quote request system.",
-    "<strong>Premium:</strong> AED 1,500 a year, shown as 50% off AED 3,000. Unlimited leads, website and app placement, and a Verified badge.",
-    "<strong>Ultra:</strong> from AED 4,500 a year, with homepage placement.",
-    "The page says “Cancel any time.”"
-   ]
-  },
-  {
-   "type": "p",
-   "html": "The vendor FAQ says the team aims to send “high quality leads that will cover the cost of your subscription fee.” That is the business case: a Premium vendor renews if last year’s leads covered AED 1,500 in work, and what a host sees before “Request quote” decides it."
-  },
-  {
-   "type": "p",
-   "html": "Some signals pull against each other:"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "Hosts are told “Every vendor is verified” (a valid UAE trade licence plus a check of Google reviews), while the plans page lists the Verified badge as a Premium feature.",
-    "Free excludes quote requests, and every card I opened offered “Request quote.”",
-    "I found no label marking paid placement, and the order of the first cards changed between visits.",
-    "The plans page says “Cancel any time,” and the Terms say annual plans cancelled part way through are not refunded."
-   ]
-  },
-  {
-   "type": "p",
-   "html": "Each is easy to fix. Together they blur what the fee bought."
-  },
-  {
-   "type": "p",
-   "html": "<strong>What already works, and what I kept.</strong> The three-step quote reaches several vendors at once. A WhatsApp concierge shortlists for hosts who would rather ask. The free event page handles RSVPs. The host’s number stays private until they accept a quote. My concept builds on all four."
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Who I walked it as"
-  },
-  {
-   "type": "p",
-   "html": "No interviews; these proto-personas come from what the site says it is for. The concept serves a personal host planning a 30-guest Dubai birthday on a phone, an office organiser who needs three comparable quotes for a manager, and a small vendor deciding whether AED 1,500 a year brings leads they can win."
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "The lead funnel"
-  },
-  {
-   "type": "p",
-   "html": "Both sides form one funnel. Each stage adds quality to a lead or lets it leak."
-  },
-  {
-   "type": "h3",
-   "text": "1. Discover"
-  },
-  {
-   "type": "p",
-   "html": "<strong>The problem (host).</strong> The Venues page, “128 Verified Options,” promises capacity, pricing and included services before booking, but the only filter is occasion and there is no sort. A host with a date, guest count and budget opens cards one by one."
-  },
-  {
-   "type": "p",
-   "html": "<strong>What I designed.</strong> One card per business with its packages inside, and a count of both. Filters for date, guests, area and budget; sort by rating, price or reply time. Paid placement sits in one labelled Sponsored slot above the list, and that business is not repeated below."
-  },
-  {
-   "type": "p",
-   "html": "<strong>For the business.</strong> Filtered requests already match a vendor’s capacity and price, which lifts <strong>request fit</strong>. A labelled slot gives Premium something concrete to sell."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Trade-off.</strong> Vendors favoured by today’s order may lose impressions, and the platform gives up quietly boosting payers. A visible placement is worth more at renewal."
   },
   {
    "type": "figure",
@@ -163,24 +59,28 @@
    "zoom": true
   },
   {
+   "type": "callout",
+   "rule": "blue",
+   "label": "Unsolicited concept",
+   "paras": [
+    "This is my own work and nobody asked for it. I name The PartyPlatform so you know which live product I studied. The prototype’s screens, businesses and prices are made up, and no host or vendor has used it."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "Three decisions"
+  },
+  {
    "type": "h3",
-   "text": "2. Qualify"
+   "text": "1. Every package says whether it fits before the host asks"
   },
   {
    "type": "p",
-   "html": "<strong>The problem (host).</strong> Package pages show a “From AED” price with no unit, or no price. None I opened showed capacity, inclusions, a calendar or cancellation terms. Reviews come from the business’s Google profile, so a bakery’s corporate catering page shows “From AED 999” above reviews of cakes."
+   "html": "Package pages show a “From AED” price with no unit, or no price. None I opened showed capacity, inclusions or cancellation terms. Reviews come from the business’s Google profile, so a bakery’s catering page shows reviews of cakes. I gave every package the same fact sheet: a price with its unit or a deliberate “Price on request,” capacity, inclusions, area, deposit and cancellation, plus a date check. Reviews are tagged by occasion."
   },
   {
    "type": "p",
-   "html": "<strong>What I designed.</strong> The same fact sheet on every package: a price with its unit (per guest, hour or event) or a deliberate “Price on request,” plus capacity, inclusions, area, deposit and cancellation, with a date check before the brief. Reviews are tagged by occasion; Verified states what was checked and when."
-  },
-  {
-   "type": "p",
-   "html": "<strong>For the business.</strong> A host who can answer “does this fit?” moves on or sends a priceable request. Both protect <strong>request fit</strong> and <strong>quote reply rate</strong>."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Trade-off.</strong> Volume drops as some hosts rule themselves out, and structured fields are real work for a small business updating its listing over WhatsApp. The concierge could seed the first fact sheets."
+   "html": "<strong>Why it matters:</strong> hosts who don’t fit rule themselves out, so the requests vendors pay for are ones they can price."
   },
   {
    "type": "figure",
@@ -195,23 +95,15 @@
   },
   {
    "type": "h3",
-   "text": "3. Request"
+   "text": "2. The request asks the four facts a vendor prices against, first"
   },
   {
    "type": "p",
-   "html": "<strong>The problem (host).</strong> Step 1 of 3 has nine required fields and does not name the vendor. Continue stays disabled without saying what is missing. On 7 December, step 3 asked for a phone number and a WhatsApp code. The Terms say date, time, duration and emirate can’t be changed after sending; the form doesn’t say so."
+   "html": "Step 1 of 3 has nine required fields and doesn’t name the vendor. Continue stays disabled without saying what is missing, and the form doesn’t say that date, time, duration and emirate lock after sending. My step 1 names the vendor and package and asks date, guests, area and budget. The rest follows in short pieces, each saying why. The form states the lock, and hosts can still add similar vendors."
   },
   {
    "type": "p",
-   "html": "<strong>What I designed.</strong> Step 1 names the vendor and package and asks four things first: date, guests, area and budget. The rest follows in short pieces, each saying why. The form states the lock, and a reply-time promise sits above the phone field. Hosts can add similar vendors that fit, keeping the several-vendor reach."
-  },
-  {
-   "type": "p",
-   "html": "<strong>For the business.</strong> The four facts a vendor prices against arrive first and complete, raising <strong>quote reply rate</strong>. Stating the lock heads off disputes."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Trade-off.</strong> A shorter first step can raise completion but thin the brief, and the vendor pays with less context. So I lock only what they quote against."
+   "html": "<strong>Why it matters:</strong> vendors get briefs they can quote on, and stating the lock heads off disputes."
   },
   {
    "type": "figure",
@@ -226,23 +118,124 @@
   },
   {
    "type": "h3",
-   "text": "4. Reply"
+   "text": "3. Vendors can see what their plan is doing for them"
   },
   {
    "type": "p",
-   "html": "<strong>The problem (host).</strong> Cards say “Replies within 24h.” The Terms say a vendor’s reply is not guaranteed. I did not submit a request, so I could not see what follows."
+   "html": "No screen shows a vendor what the fee buys, and listing updates go through the team on WhatsApp. I designed two tabs. <strong>Requests</strong> is an inbox with a one-tap quote prefilled with the package rate. <strong>Your listing</strong> shows the card as hosts see it, its rank under each sort, and a lead-fit line. Verified is free on every plan. Premium buys a labelled Sponsored slot and a monthly read of lead fit and reply time against similar businesses, not a higher rank."
   },
   {
    "type": "p",
-   "html": "<strong>What I designed.</strong> A status page per request with one tracker per vendor: sent, seen, quote received, expires. A vendor’s quote lands here and moves the tracker. If the window passes, the host can ask the concierge to nudge that vendor. A quote past its valid-until date shows as expired. Quotes sit side by side, so an organiser has something to forward."
+   "html": "<strong>Why it matters:</strong> a vendor who can see that most requests fit has a reason to renew."
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/pp-vendor.png",
+     "alt": "Concept vendor inbox with the event brief and a one-tap quote of AED 18,000 per event"
+    }
+   ],
+   "caption": "The brief, what is locked, and the rate ready to send.",
+   "zoom": true
+  },
+  {
+   "type": "h2",
+   "text": "Try both sides"
   },
   {
    "type": "p",
-   "html": "<strong>For the business.</strong> Visible progress gives hosts less reason to message the team, lowering <strong>concierge load</strong>; each nudge targets one vendor."
+   "html": "The prototype uses sample businesses. Send a request as a host, switch to Vendor, quote it, then switch back to see it arrive. Or open <a href=\"/prototypes/partyplatform\">the full prototype</a>."
+  },
+  {
+   "type": "prototype",
+   "label": "Live prototype · host and vendor",
+   "url": "",
+   "caption": "Browse, the listing, the quote request, status after send, and the vendor view. One list, shared in memory."
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "The full story"
   },
   {
    "type": "p",
-   "html": "<strong>Trade-off.</strong> Operations pays for the nudge, which is also what keeps “Replies within 24h” honest. I have not seen the live vendor tools, so the seen state needs checking with vendors."
+   "html": "For anyone who wants the audit behind it, the trade-offs and how I’d test each decision."
+  },
+  {
+   "type": "h3",
+   "text": "Why an early-stage marketplace"
+  },
+  {
+   "type": "p",
+   "html": "The platform needs enough vendors to look useful and enough hosts to make the fee feel worth it. That is cold start with a price attached. So the design work sits in the model as much as the screens: what the fee buys, how a lead is qualified, and how trust is shown before there is scale to lean on."
+  },
+  {
+   "type": "h3",
+   "text": "What vendors pay for"
+  },
+  {
+   "type": "p",
+   "html": "On the public plans page:"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>Free:</strong> AED 0 with a 10% referral fee. It excludes the quote request system.",
+    "<strong>Premium:</strong> AED 1,500 a year, shown as 50% off AED 3,000. Unlimited leads, website and app placement, and a Verified badge.",
+    "<strong>Ultra:</strong> from AED 4,500 a year, with homepage placement."
+   ]
+  },
+  {
+   "type": "p",
+   "html": "The vendor FAQ aims to send “high quality leads that will cover the cost of your subscription fee.” So a Premium vendor renews if last year’s leads covered AED 1,500 in work. Some signals pull against that:"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "Hosts are told “Every vendor is verified” (a valid UAE trade licence plus a check of Google reviews), while the plans page lists Verified as a Premium feature.",
+    "Free excludes quote requests, yet every card I opened offered “Request quote.”",
+    "I found no label marking paid placement, and the order of the first cards changed between visits.",
+    "The plans page says “Cancel any time”; the Terms say annual plans cancelled part way through are not refunded."
+   ]
+  },
+  {
+   "type": "p",
+   "html": "Each is easy to fix. Together they blur what the fee bought."
+  },
+  {
+   "type": "h3",
+   "text": "What I kept"
+  },
+  {
+   "type": "p",
+   "html": "The three-step quote reaches several vendors at once. A WhatsApp concierge shortlists for hosts who would rather ask. The free event page handles RSVPs. The host’s number stays private until they accept a quote."
+  },
+  {
+   "type": "h3",
+   "text": "How I walked it"
+  },
+  {
+   "type": "p",
+   "html": "Based on the public, logged-out product at the time of the audit. It may have changed since."
+  },
+  {
+   "type": "p",
+   "html": "No interviews. I walked the public pages on desktop and a phone as three proto-personas drawn from what the site says it is for: a personal host planning a 30-guest Dubai birthday, an office organiser who needs three comparable quotes for a manager, and a small vendor deciding whether AED 1,500 a year brings leads they can win. I submitted nothing and created no account."
+  },
+  {
+   "type": "h3",
+   "text": "Two more stages of the funnel"
+  },
+  {
+   "type": "p",
+   "html": "<strong>Discover.</strong> The Venues page, “128 Verified Options,” filters only by occasion and has no sort. I made one card per business with its packages inside, filters for date, guests, area and budget, sort by rating, price or reply time, and one labelled Sponsored slot whose business isn’t repeated below."
+  },
+  {
+   "type": "p",
+   "html": "<strong>Reply.</strong> Cards say “Replies within 24h”; the Terms say a reply is not guaranteed. I designed a status page with one tracker per vendor (sent, seen, quote received, expires), a concierge nudge when the window passes, and quotes side by side for an organiser to forward."
   },
   {
    "type": "figure",
@@ -257,45 +250,25 @@
   },
   {
    "type": "h3",
-   "text": "5. Renew"
+   "text": "The trade-offs"
   },
   {
-   "type": "p",
-   "html": "<strong>The problem (vendor).</strong> The plan signals above, plus an FAQ that routes listing updates through the team on WhatsApp. No screen shows a vendor what their plan is doing for them."
+   "type": "ul",
+   "items": [
+    "<strong>Labelled placement.</strong> Vendors favoured by today’s order may lose impressions, and the platform gives up quietly boosting payers. A visible placement is worth more at renewal.",
+    "<strong>Fact sheets.</strong> Volume drops as some hosts rule themselves out, and structured fields are real work for a small business updating its listing over WhatsApp. The concierge could seed the first ones.",
+    "<strong>A shorter first step</strong> can raise completion but thin the brief, so I lock only what vendors quote against.",
+    "<strong>The nudge</strong> costs operations time, which is also what keeps “Replies within 24h” honest.",
+    "<strong>Free Verified and a labelled slot</strong> make Premium look thinner on day one. The pitch becomes labelled reach and leads that fit. If leads don’t fit, the screen shows it before renewal."
+   ]
   },
   {
-   "type": "p",
-   "html": "<strong>What I designed.</strong> Two tabs. <strong>Requests</strong> is an inbox: the brief with locked fields marked, and a one-tap quote prefilled with the package rate. <strong>Your listing</strong> shows the card as hosts see it, then Free and Premium side by side. Verified is free on every plan and shows its check date. Premium buys the labelled Sponsored slot and a monthly read of lead fit and reply time against similar businesses; it does not move the business up the list. A rank table shows its position under each sort, and a lead-fit line counts requests that matched its capacity and price."
-  },
-  {
-   "type": "p",
-   "html": "<strong>For the business.</strong> A vendor who can see that most requests fit has a reason to renew, the number that matters most: <strong>Premium renewal</strong>."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Trade-off.</strong> Free Verified and a labelled Sponsored slot make Premium look thinner on day one, a risk the platform carries in early sales. The pitch becomes labelled reach and leads that fit. If leads do not fit, the screen shows it before renewal."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/pp-vendor.png",
-     "alt": "Concept vendor inbox with the event brief and a one-tap quote of AED 18,000 per event"
-    }
-   ],
-   "caption": "The brief, what is locked, and the rate ready to send.",
-   "zoom": true
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
+   "type": "h3",
    "text": "What I would measure"
   },
   {
    "type": "p",
-   "html": "Nothing is live, so there are no results; these are the numbers I would agree before a test."
+   "html": "Nothing is live, so there are no results. These are the numbers I’d agree before a test:"
   },
   {
    "type": "ul",
@@ -311,41 +284,17 @@
    "html": "<strong>Guardrail.</strong> Raw requests and Sponsored clicks may dip first. Success is more usable quotes and more renewals."
   },
   {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Limits, and how I would validate"
+   "type": "h3",
+   "text": "Limits, and how I’d validate"
   },
   {
    "type": "ul",
    "items": [
-    "<strong>Not shipped, no interviews, no analytics.</strong> Targets are hypotheses until baselines exist. I would start with five to eight recent UAE hosts and five vendors on Free and Premium, walking the live site and then the concept.",
-    "<strong>Nothing after sending.</strong> I did not see the vendor dashboard, checkout, the Free-plan quote path, or whether card order is paid. One consented test request and a vendor’s inbox would cover most of it.",
-    "<strong>Order of tests.</strong> Fact sheets on listings that already have the data, then the four qualifying facts first, then the labelled Sponsored slot. I would hold any reply-time promise until operations can keep it.",
+    "<strong>Not shipped, no interviews, no analytics.</strong> Targets are hypotheses until baselines exist. I’d start with five to eight recent UAE hosts and five vendors on Free and Premium, walking the live site and then the concept.",
+    "<strong>Nothing after sending.</strong> I didn’t see the vendor dashboard, checkout, the Free-plan quote path, or whether card order is paid. One consented test request and a vendor’s inbox would cover most of it, and the seen state needs checking with vendors.",
+    "<strong>Order of tests.</strong> Fact sheets on listings that already have the data, then the four facts first, then the Sponsored slot. I’d hold any reply-time promise until operations can keep it.",
     "<strong>Where I could be wrong.</strong> A visible price may shrink volume longer than fit improves, a short brief can still arrive thin, and a broken reply promise costs more trust than none."
    ]
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Try both sides"
-  },
-  {
-   "type": "p",
-   "html": "The prototype uses sample businesses. Open it on its own page: <a href=\"/prototypes/partyplatform\">the full prototype</a>."
-  },
-  {
-   "type": "p",
-   "html": "Send a request as a host, switch to Vendor, quote it, then switch back to see it arrive."
-  },
-  {
-   "type": "prototype",
-   "label": "Live prototype · host and vendor",
-   "url": "",
-   "caption": "Browse, the listing, the quote request, status after send, and the vendor view. One list, shared in memory."
   }
  ],
  "ending": null,

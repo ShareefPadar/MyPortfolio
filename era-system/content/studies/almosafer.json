@@ -4,11 +4,11 @@
  "slug": "almosafer-audit",
  "url": "/work/almosafer-audit",
  "pageTitle": "Almosafer UX Audit | Shareef Padar",
- "description": "A short UX audit of two booking-funnel screens on a major travel platform in the region, fixed with layout alone inside the existing design system.",
+ "description": "A self-initiated UX audit of two screens in Almosafer's booking funnel: one search on the homepage and one primary button per room card, using layout alone inside the existing design system.",
  "ogImage": "https://www.shareefpadar.com/assets/almosafer-preview.png",
  "head": {
   "number": "01",
-  "label": "The audit",
+  "label": "At a glance",
   "title": "Cutting decision fatigue in Almosafer's booking funnel.",
   "meta": [
    {
@@ -24,64 +24,52 @@
     "v": "1 week"
    }
   ],
-  "lead": "Two high-stakes friction points in the booking funnel, both fixed inside the existing design system with no brand changes.",
+  "lead": "Two booking-funnel fixes with no brand changes; an unshipped concept, though the homepage has since moved the same way.",
   "statement": "On a travel marketplace, every room card is a supplier competing for one tap, so the hierarchy decides which offer wins."
  },
  "blocks": [
   {
+   "type": "short",
+   "tab": "At a glance",
+   "note": "3 min read",
+   "rows": [
+    {
+     "k": "The problem",
+     "v": "Two screens in Almosafer's booking funnel asked people to choose between options of equal weight: a homepage with every service competing for the first tap, and room cards with two buttons in the same red."
+    },
+    {
+     "k": "What I did",
+     "v": "A short, self-initiated audit. I reworked both screens with layout logic alone, inside the existing brand guidelines, colour palette and type."
+    },
+    {
+     "k": "Where it stands",
+     "v": "An outside-in audit and concept. Not shipped, and I have no data on how either change would perform. Since then, the homepage has moved in the same direction."
+    }
+   ]
+  },
+  {
+   "type": "callout",
+   "rule": "blue",
+   "label": "Self-initiated audit",
+   "paras": [
+    "Almosafer is a major travel platform in the region, and it has done the hard work of localising a complex global industry for the Middle East. This audit describes the product as I found it at the time. I looked again later, logged out on desktop, and noted what has changed."
+   ]
+  },
+  {
    "type": "h2",
-   "text": "The approach: evolution, not revolution"
-  },
-  {
-   "type": "p",
-   "html": "Almosafer is a major travel platform in the region, and it has done the hard work of localising a complex global industry for the Middle East. This was a short, self-initiated audit of two screens in its booking funnel. Everything below describes the product as I found it at the time of the audit. I looked again on 8 December 2026, logged out on desktop, and noted what has changed."
-  },
-  {
-   "type": "p",
-   "html": "Two constraints shaped every decision:"
-  },
-  {
-   "type": "p",
-   "html": "<strong>Brand integrity.</strong> No changes to the brand guidelines, colour palette, or type. I wanted to show what layout logic alone can do."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Rapid iteration.</strong> Focus on high-impact, low-effort fixes: things a dev could ship quickly that still move the booking funnel."
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Issue 1. The homepage: every service asking for the first tap"
-  },
-  {
-   "type": "p",
-   "html": "At the time of the audit, the primary services (Flights, Stays, Activities) appeared <strong>three times</strong> in the top 40% of the homepage: in the nav, the hero tabs, and the icon row below. Underneath, secondary services like \"VIP Meet &amp; Greet\" and \"Lounge Passes\" sat at the same visual weight as the main actions."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Since then.</strong> On 8 December 2026 the homepage had moved in the same direction as this proposal: Flights, Stays, Activities and Rides appeared once, as tabs above the search, and the icon row below held niche services such as eSIM, Theme Parks and Gift Cards, with a \"More services\" entry."
-  },
-  {
-   "type": "p",
-   "html": "On a marketplace, the homepage has one commercial job: get the visitor into a search, because a search is where supply gets matched to demand and the funnel starts. Every competing entry point above the fold takes attention away from that first step. Hick's Law points the same way, since more equal-weight options slow the first decision."
+   "text": "Three decisions"
   },
   {
    "type": "h3",
-   "text": "One search, and a home for the niche services"
+   "text": "1. One search on the homepage, niche services grouped below"
   },
   {
    "type": "p",
-   "html": "<strong>Consolidate the funnels.</strong> I removed the redundant service icons that duplicated the hero tabs."
+   "html": "At the time of the audit, Flights, Stays and Activities appeared <strong>three times</strong> in the top 40% of the homepage: in the nav, the hero tabs and the icon row. Secondary services like \"VIP Meet &amp; Greet\" and \"Lounge Passes\" sat at the same weight. I removed the icons that duplicated the hero tabs and moved niche services under a \"Travel Essentials\" group."
   },
   {
    "type": "p",
-   "html": "<strong>Categorise the rest.</strong> Niche services moved under a \"Travel Essentials\" group, still discoverable, no longer fighting the primary search above the fold."
-  },
-  {
-   "type": "p",
-   "html": "The visitor's first job is to search. Everything else can wait."
+   "html": "<strong>Why it matters:</strong> a search is where supply meets demand, and every equal-weight entry point above the fold takes attention from it."
   },
   {
    "type": "gallery",
@@ -101,38 +89,16 @@
    "caption": "Before: primary services repeated across the nav, hero tabs, and icon row. After: consolidated into a single search widget, niche services grouped under Travel Essentials. Click either screen to view full size."
   },
   {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Issue 2. Room selection: two buttons in the same red"
-  },
-  {
-   "type": "p",
-   "html": "At the time of the audit, two buttons in the room selection flow used the same high-saturation red: the floating \"Show rooms\" button and the \"Select\" button on each room card. On 8 December 2026, before choosing dates, a hotel page still gave every room the same solid red \"See rooms\" button; I did not re-check the dated room-selection view."
-  },
-  {
-   "type": "p",
-   "html": "On a travel marketplace, every room card is a supplier competing for one tap, so the hierarchy decides which offer wins. When a navigation button looks as important as the booking action, people have to stop and read both to tell them apart, and that pause lands at the moment closest to revenue."
-  },
-  {
    "type": "h3",
-   "text": "One primary action per room"
+   "text": "2. One primary action per room card"
   },
   {
    "type": "p",
-   "html": "I applied primary and secondary signifiers:"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>Primary action.</strong> \"Select\" stays solid red. This is the happy path, the tap that leads to a booking.",
-    "<strong>Secondary action.</strong> \"Show rooms\" becomes a ghost button."
-   ]
+   "html": "The floating \"Show rooms\" button and each room card's \"Select\" button used the same high-saturation red. \"Select\" stays solid red: it's the tap that leads to a booking. \"Show rooms\" becomes a ghost button, so it still works as navigation."
   },
   {
    "type": "p",
-   "html": "The eye now goes straight to \"Select\" on each card, and \"Show rooms\" still works as navigation."
+   "html": "<strong>Why it matters:</strong> when navigation looks as important as booking, people pause to read both, and that pause lands at the moment closest to revenue."
   },
   {
    "type": "gallery",
@@ -152,10 +118,54 @@
    "caption": "Before: 'Show rooms' and 'Select' compete as the same solid red. After: 'Select' stays solid red as the primary CTA, 'Show rooms' becomes a ghost button. Cropped to the CTA row; click either screen for the full booking flow."
   },
   {
+   "type": "h3",
+   "text": "3. Change the layout, not the brand"
+  },
+  {
+   "type": "p",
+   "html": "I made no changes to the brand guidelines, colour palette or type, and added no new components. I wanted to show what layout logic alone can do, and I picked high-impact, low-effort fixes a developer could ship quickly."
+  },
+  {
+   "type": "p",
+   "html": "<strong>Why it matters:</strong> both fixes live inside Almosafer's existing design system, with no brand risk."
+  },
+  {
    "type": "hr"
   },
   {
    "type": "h2",
+   "text": "The full story"
+  },
+  {
+   "type": "p",
+   "html": "For anyone who wants the reasoning, what has changed since, and how I'd measure each fix."
+  },
+  {
+   "type": "h3",
+   "text": "Why the homepage has one job"
+  },
+  {
+   "type": "p",
+   "html": "On a marketplace, the homepage has one commercial job: get the visitor into a search, because that's where the funnel starts. Hick's Law points the same way, since more equal-weight options slow the first decision. The visitor's first job is to search. Everything else can wait."
+  },
+  {
+   "type": "h3",
+   "text": "Why room hierarchy matters on a marketplace"
+  },
+  {
+   "type": "p",
+   "html": "On a travel marketplace, every room card is a supplier competing for one tap, so the hierarchy decides which offer wins."
+  },
+  {
+   "type": "h3",
+   "text": "Since the audit"
+  },
+  {
+   "type": "p",
+   "html": "On that later visit the homepage showed Flights, Stays, Activities and Rides once, as tabs above the search. The icon row below held niche services such as eSIM, Theme Parks and Gift Cards, with a \"More services\" entry. Before choosing dates, a hotel page still gave every room the same solid red \"See rooms\" button. I did not re-check the dated room-selection view."
+  },
+  {
+   "type": "h3",
    "text": "How I'd validate it"
   },
   {
@@ -170,15 +180,12 @@
    ]
   },
   {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
+   "type": "h3",
    "text": "What this audit taught me"
   },
   {
    "type": "p",
-   "html": "A lot of business impact comes from refining what is already there: both fixes live inside Almosafer's existing design system, with no new components and no brand risk."
+   "html": "A lot of business impact comes from refining what is already there."
   }
  ],
  "ending": null,

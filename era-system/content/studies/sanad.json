@@ -8,7 +8,7 @@
  "ogImage": "https://www.shareefpadar.com/assets/work/sanad-thumb.png",
  "head": {
   "number": "01",
-  "label": "The wall",
+  "label": "At a glance",
   "title": "Making business verification feel fast without making it less rigorous.",
   "meta": [
    {
@@ -24,114 +24,28 @@
     "v": "2026"
    }
   ],
-  "lead": "I designed the full KYB onboarding flow for Sanad, a concept UAE business bank, after going through UK Companies House myself, and built it as a working React prototype. One rule shaped everything: you can't make the process easier by making it less rigorous.",
+  "lead": "Business verification that people start and abandon. I designed a six-screen KYB flow for Sanad, a concept UAE business bank, and built it as a working React prototype without making it less rigorous.",
   "statement": "A real problem, a concept product. The frustration, the research, and the working prototype are all real. Sanad, the business-banking brand they're wrapped in, is the part I invented so I could solve the whole problem."
  },
  "blocks": [
   {
    "type": "short",
-   "tab": "The wall",
-   "note": "",
+   "tab": "At a glance",
+   "note": "3 min read",
    "rows": [
     {
      "k": "The problem",
-     "v": "Business verification that people start and abandon. Regulators fix the steps, so the design work is in how each step feels."
+     "v": "Business verification (KYB) that people start and abandon, so the bank loses a customer it already paid to acquire. Regulators fix the steps, so the design work is in how each step feels."
     },
     {
-     "k": "What I built",
-     "v": "A six-screen KYB flow for Sanad, a concept UAE business bank, built as a working React prototype and audited twice against its own claims."
+     "k": "What I did",
+     "v": "I designed a six-screen KYB flow for Sanad, a concept UAE business bank, and built it as a working React prototype. One rule: you can't make the process easier by making it less rigorous."
+    },
+    {
+     "k": "Where it stands",
+     "v": "A concept, so what I have is design intent, not results. The prototype works, and I audited it twice against its own claims."
     }
    ]
-  },
-  {
-   "type": "p",
-   "html": "Before a bank or fintech lets a new business move money, it has to prove the business is real and legitimate. The check is called KYB, Know Your Business. It's slow, document-heavy and legally mandatory, so businesses start it, hit friction and give up. The company loses a customer it already paid to acquire, at the worst possible moment."
-  },
-  {
-   "type": "p",
-   "html": "Every two-sided marketplace runs this flow on its supply side: before a seller, host or vendor gets a first payout, the platform has to verify the business, and every drop-off is a seller it already paid to recruit."
-  },
-  {
-   "type": "p",
-   "html": "I hit this wall myself, going through UK Companies House verification. Companies House is a registrar, not a bank, so the KYB wall itself sits with banks and fintechs, but its verification had the same shape. I didn't know how many steps were coming. I was missing one document. There was no way to save and come back, so stopping halfway meant starting over. And when a document got rejected, I was back at the beginning again, with no way to set aside the one thing I still needed time to track down."
-  },
-  {
-   "type": "p",
-   "html": "The frustration came from the UK registrar. I set the concept in the UAE, where I work and where the same verification wall exists, which is why the prototype asks for an FZ-LLC trade licence and a DEWA bill. Sanad, the business-banking brand, is the one invented part. I designed its full KYB onboarding flow and built it as a working React prototype, with one rule on every screen: you're not allowed to make the process easier by making it less rigorous."
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "p",
-   "html": "You cannot delete steps. Regulators require this verification, so \"reduce friction\" in the usual sense is off the table. The real problem is narrower and harder than that:"
-  },
-  {
-   "type": "quote",
-   "html": "How do you make a legally rigid, unavoidable process feel fast, clear, and trustworthy, without weakening what it's legally required to do?",
-   "rule": "lime"
-  },
-  {
-   "type": "p",
-   "html": "Every decision below had to earn its place against a constraint I couldn't move."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Who I designed for:</strong> a founder or ops lead completing verification for their company. Busy. Not a compliance expert. Often doesn't have every document on hand. And a little distrustful, because they're handing sensitive company and personal data to a product they met ten minutes ago. I designed for someone impatient, under-informed and slightly guarded, who won't read instructions."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Scope:</strong> the verification journey only. Six screens: onboarding overview, business details, beneficial owners, document upload, verification pending, and rejection/resubmit. Out of scope, deliberately: the banking product itself, back-office review tooling and pricing. I chose to go deep on one journey and leave the rest of the product alone."
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Research: the waiting and rejection screens get the least design"
-  },
-  {
-   "type": "p",
-   "html": "I ran focused desk research on how three leaders handle business onboarding, Stripe, Mercury and Airwallex, through their docs, help centres and an annotated teardown of Mercury's live flow. Three findings shaped the design."
-  },
-  {
-   "type": "p",
-   "html": "<strong>The best pattern</strong> I saw was Mercury's. It splits onboarding into two phases: create the account with light info first, then do the heavy KYB. Commitment builds before documents get asked for, and a drop-off isn't a dead loss, because there's enough info left behind to re-engage the user."
-  },
-  {
-   "type": "p",
-   "html": "<strong>The weakest pattern</strong> showed up in all three. The waiting state after submission is thin. Users get told review takes days, then handed a vague \"we'll be in touch.\" The moment that most needs reassurance gets the least design."
-  },
-  {
-   "type": "p",
-   "html": "<strong>The gap</strong> was rejection. All three document what to resubmit and why. In the public docs and help centres I read, the guidance stops there; I found nothing on how the rejection message itself should read to the person receiving it. That gap became the screen I put the most into."
-  },
-  {
-   "type": "p",
-   "html": "Beyond the patterns, I studied screenshots of Mercury's live signup and pulled four interaction signatures into the build. The oversized step numeral (\"01 / 04\") for instant orientation. Field labels that take on the brand color on focus. Inline green validation checks as each field completes. Helper hints right at the point of typing (\"Numbers, letters, and dashes only please\"). Small things, but they're a big part of why that flow feels calm, and adapting them was cheaper than reinventing them."
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Six decisions for a process that can't be shortened"
-  },
-  {
-   "type": "p",
-   "html": "I worked through each key decision the same way: the problem, the options I weighed, and what I chose. Where it matters I've kept the rejected option visible, because what I decided against explains the choice as much as what I shipped."
-  },
-  {
-   "type": "h3",
-   "text": "1. Show the whole path up front"
-  },
-  {
-   "type": "p",
-   "html": "An anxious, busy user needs to know what they're in for before they'll commit. The process genuinely is long, and I can't pretend it's two fields. So the choice was between revealing steps one at a time to make it feel shorter, or showing the entire map, every step with time estimates, before they start."
-  },
-  {
-   "type": "p",
-   "html": "I showed the full map. My bet is that revealing it piece by piece only moves the drop-off to the moment the user feels misled. Being honest about the length up front (\"four steps, about 10 minutes, then 1 to 2 days to verify\") is what earns the first click."
   },
   {
    "type": "figure",
@@ -145,16 +59,24 @@
    "zoom": true
   },
   {
+   "type": "p",
+   "html": "<strong>About this concept:</strong> the frustration is real. I hit it going through UK Companies House verification. I set the concept in the UAE, where I work and where the same wall exists, which is why the prototype asks for an FZ-LLC trade licence and a DEWA bill. Sanad, the business-banking brand, is the one invented part."
+  },
+  {
+   "type": "h2",
+   "text": "Three decisions"
+  },
+  {
    "type": "h3",
-   "text": "2. Explain why at every sensitive request"
+   "text": "1. Explain why at every sensitive request"
   },
   {
    "type": "p",
-   "html": "Non-experts abandon when they're asked for something invasive with no reason given. Some of these requests really are invasive, registration numbers and owner IDs, and they can't be removed. The options were a generic \"we take privacy seriously\" line up top, or an inline \"why we ask\" tied to each specific request."
+   "html": "Some requests really are invasive, like registration numbers and owner IDs, and they can't be removed. Non-experts abandon when they're asked for something like that with no reason given. A generic \"we take privacy seriously\" line is wallpaper; nobody reads it. So each sensitive field gets its own one-line reason right beside it (\"this confirms your company legally exists\")."
   },
   {
    "type": "p",
-   "html": "I went inline and specific. Blanket reassurance is wallpaper; nobody reads it. A one-line reason sitting next to the scary field (\"this confirms your company legally exists\") answers the worry exactly where it starts."
+   "html": "<strong>Why it matters:</strong> the worry is answered exactly where it starts, so trust gets built request by request."
   },
   {
    "type": "figure",
@@ -169,38 +91,15 @@
   },
   {
    "type": "h3",
-   "text": "3. Build momentum before the heavy lifting"
+   "text": "2. Never hard-block a willing user"
   },
   {
    "type": "p",
-   "html": "Confidence early keeps people moving into the hard parts, and the hard parts, documents and multiple owners, are unavoidable. I could ask for everything in one long form, or sequence it easy-to-hard and pre-fill what's already known so the user just confirms it."
+   "html": "The most common reason I'd expect for dropping off is \"I don't have that document right now.\" The document is still required, and I can't waive it. So instead of blocking until every file is uploaded, the user can mark a document \"add later\", keep moving, and the flow saves automatically. This is the exact wall I hit at Companies House."
   },
   {
    "type": "p",
-   "html": "I sequenced it, with pre-filled fields the user only has to confirm. That last bit is borrowed straight from Mercury. Front-loading effort before any sense of progress is the fastest way to lose someone at step one."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/sanad-owners.png",
-     "alt": "Owners screen with the applicant already added as primary owner"
-    }
-   ],
-   "caption": "The applicant is pre-added from sign-up, so the user confirms what is already there.",
-   "zoom": true
-  },
-  {
-   "type": "h3",
-   "text": "4. Never hard-block a willing user"
-  },
-  {
-   "type": "p",
-   "html": "The most common reason I'd expect for dropping off is \"I don't have that document right now.\" The document is still required, and I can't waive it. So the choice was to block progress until every required file is uploaded, or let the user mark a document \"add later,\" keep moving, and save automatically."
-  },
-  {
-   "type": "p",
-   "html": "I built the escape hatch. A hard block turns a temporary problem, missing a file today, into a permanent one: never coming back. Save-and-resume keeps a willing user from turning into a lost one. This is the exact wall I hit at Companies House, so it wasn't a hypothetical to me."
+   "html": "<strong>Why it matters:</strong> missing a file today stays a temporary problem instead of turning into never coming back."
   },
   {
    "type": "figure",
@@ -215,15 +114,127 @@
   },
   {
    "type": "h3",
-   "text": "5. Make the wait honest"
+   "text": "3. Make rejection a small task, not an accusation"
   },
   {
    "type": "p",
-   "html": "Verification takes days on the backend, and a silent \"pending\" screen quietly erodes the trust the flow just built. I can't make the review faster; that's a compliance-team reality. So the choice was a spinner and \"we'll be in touch,\" or an honest status: a real timeline, plain-language \"here's what's happening,\" what to do in the meantime, and how they'll be told."
+   "html": "\"Verification failed, please resubmit\" reads as an accusation and a dead end, and the user quits right at the finish line. My screen names the exact document and reason (\"Your proof of address is a little out of date\"), says what's already saved, and drops the user straight into fixing that one thing. It's the gap I found in my research, and the screen I'm proudest of."
   },
   {
    "type": "p",
-   "html": "I built the honest status, turning the weakest pattern from my research into the screen's job. A cheerful \"almost done!\" breaks trust the second it turns out not to be true. If the user skipped a required document, the screen says the review has started and names exactly what it's still waiting on."
+   "html": "<strong>Why it matters:</strong> the same fact becomes a task the user can finish in a minute, at the point where most would give up."
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/sanad-rejection.png",
+     "alt": "Rejection screen naming the exact document and reason, with everything else marked verified and saved"
+    }
+   ],
+   "caption": "Names the exact document and reason, says what's already saved, and offers one clear action that lands on the flagged item.",
+   "zoom": true
+  },
+  {
+   "type": "h2",
+   "text": "Try the whole flow yourself"
+  },
+  {
+   "type": "p",
+   "html": "Its Mercury-inspired visual system is deliberate: working inside an established fintech design language is closer to the real job than inventing a new one. I built it with AI coding tools; the research, decisions and every line of copy are mine."
+  },
+  {
+   "type": "prototype",
+   "label": "Live prototype · click through the real flow",
+   "url": "sanad.app/verify",
+   "caption": "The actual working prototype. Try skipping a document with 'I don't have this', then simulate a rejection on the pending screen."
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "The full story"
+  },
+  {
+   "type": "p",
+   "html": "For anyone who wants the context, the research and how I'd test it."
+  },
+  {
+   "type": "h3",
+   "text": "The problem"
+  },
+  {
+   "type": "p",
+   "html": "Before a bank or fintech lets a new business move money, it has to prove the business is real and legitimate. The check is called KYB, Know Your Business. It's slow, document-heavy and legally mandatory. Every two-sided marketplace runs the same flow on its supply side: before a seller, host or vendor gets a first payout, the platform has to verify the business, and every drop-off is a seller it already paid to recruit."
+  },
+  {
+   "type": "p",
+   "html": "At Companies House I didn't know how many steps were coming. I was missing one document. I couldn't save and come back, and a rejected document sent me back to the beginning. Companies House is a registrar, not a bank, but its verification had the same shape."
+  },
+  {
+   "type": "p",
+   "html": "Regulators require every step, so I couldn't delete any. The question became:"
+  },
+  {
+   "type": "quote",
+   "html": "How do you make a legally rigid, unavoidable process feel fast, clear, and trustworthy, without weakening what it's legally required to do?",
+   "rule": "lime"
+  },
+  {
+   "type": "h3",
+   "text": "Who it's for, and the scope"
+  },
+  {
+   "type": "p",
+   "html": "A founder or ops lead verifying their company. Busy, not a compliance expert, often without every document on hand, and a little distrustful of a product they met ten minutes ago."
+  },
+  {
+   "type": "p",
+   "html": "Six screens: onboarding overview, business details, beneficial owners, document upload, verification pending, and rejection/resubmit. Out of scope on purpose: the banking product itself, back-office review tooling and pricing."
+  },
+  {
+   "type": "h3",
+   "text": "Research: the waiting and rejection screens get the least design"
+  },
+  {
+   "type": "p",
+   "html": "Desk research on Stripe, Mercury and Airwallex: their docs, help centres and an annotated teardown of Mercury's live flow."
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>Best pattern:</strong> Mercury splits onboarding in two. Light account creation first, heavy KYB after. Commitment builds before documents get asked for, and a drop-off leaves enough behind to re-engage the user.",
+    "<strong>Weakest pattern, in all three:</strong> a thin waiting state. Review takes days, then a vague \"we'll be in touch\" at the moment that most needs reassurance.",
+    "<strong>The gap:</strong> all three document what to resubmit and why. In the docs and help centres I read, I found nothing on how the rejection message itself should read."
+   ]
+  },
+  {
+   "type": "p",
+   "html": "From Mercury's live signup I adapted four details: the oversized step numeral (\"01 / 04\"), labels that take the brand color on focus, inline green checks as each field completes, and helper hints at the point of typing."
+  },
+  {
+   "type": "h3",
+   "text": "Three more decisions"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>Show the whole path up front.</strong> Every step with time estimates: \"four steps, about 10 minutes, then 1 to 2 days to verify\". Revealing it piece by piece only moves the drop-off to the moment the user feels misled.",
+    "<strong>Build momentum before the heavy lifting.</strong> Easy to hard, with fields pre-filled so the user only confirms them, borrowed from Mercury.",
+    "<strong>Make the wait honest.</strong> Instead of a spinner, a real timeline, plain-language status, what to do meanwhile and how they'll be told. A cheerful \"almost done!\" breaks trust the second it turns out not to be true. If a required document was skipped, the screen names what the review is still waiting on."
+   ]
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/sanad-owners.png",
+     "alt": "Owners screen with the applicant already added as primary owner"
+    }
+   ],
+   "caption": "The applicant is pre-added from sign-up, so the user confirms what is already there.",
+   "zoom": true
   },
   {
    "type": "figure",
@@ -238,113 +249,45 @@
   },
   {
    "type": "h3",
-   "text": "6. Handle rejection with dignity"
-  },
-  {
-   "type": "p",
-   "html": "A document gets rejected. Told badly, the user feels accused and quits right at the finish line. I still have to be specific about what failed, because vagueness helps no one fix it. The options were a generic \"verification failed, please resubmit,\" or naming the exact item and reason, saying what's already saved, and dropping them straight into fixing that one thing."
-  },
-  {
-   "type": "p",
-   "html": "I went specific, blameless and one tap forward. This is the gap from my research, and it's the screen I'm proudest of. \"Verification failed\" reads as an accusation and a dead end. \"Your proof of address is a little out of date\" states the same fact as a small task the user can finish in a minute. The screen only says \"everything else is verified\" when everything else was actually sent."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/sanad-rejection.png",
-     "alt": "Rejection screen naming the exact document and reason, with everything else marked verified and saved"
-    }
-   ],
-   "caption": "Names the exact document and reason, says what's already saved, and offers one clear action that lands on the flagged item.",
-   "zoom": true
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
    "text": "Auditing my own build, twice"
   },
   {
    "type": "p",
-   "html": "Because the prototype is real working code, I could hold it to the same standard as the writing. After the first build I audited it against best practice, and it failed in four places."
+   "html": "Because the prototype runs, I could hold it to the standard of the writing. The first audit found four failures:"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>The consent checkbox was a dark pattern:</strong> pre-checked and non-interactive. Consent has to be an affirmative act, so it's now a real checkbox, with Submit disabled until it's ticked.",
+    "<strong>The build contradicted \"never hard-block a willing user\".</strong> \"Add later\" only existed on the optional document. I extended it to required documents.",
+    "<strong>\"Saved automatically\" was a lie.</strong> Going back wiped uploads and owners. I moved state up so the promise holds.",
+    "<strong>A date that didn't add up:</strong> a June bill rejected as \"issued in January\". Fixed, along with accessibility gaps: unlinked labels, a step rail you couldn't reach by keyboard, missing focus states."
+   ]
   },
   {
    "type": "p",
-   "html": "<strong>The consent checkbox was a dark pattern.</strong> V1 had the \"I confirm this is accurate\" box pre-checked and non-interactive. Legal consent has to be an affirmative act, so the fix was a real checkbox with Submit disabled until it's ticked."
+   "html": "A review of v2 found four more, all fixed in the version above:"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>The rejection screen blamed documents I never sent.</strong> It now flags a document that was actually uploaded and names anything still outstanding.",
+    "<strong>The review screen invented data,</strong> filling empty fields with sample values. Required fields are now checked, and gaps show as \"Missing\" with a link back.",
+    "<strong>You could submit with zero documents.</strong> Now you can't, with a plain explanation and a save-and-exit route.",
+    "<strong>Dead clicks.</strong> \"Contact support\" and \"Explore your dashboard\" now open a short panel saying what the live product would do."
+   ]
   },
   {
    "type": "p",
-   "html": "<strong>The build contradicted my own Decision 4.</strong> \"Never hard-block a willing user,\" and yet the \"add later\" escape hatch only existed on the optional document, where it does nothing. I extended it to required documents, which was the entire point."
+   "html": "None of these showed up in a screenshot. Designing in code made my claims testable, including against myself."
+  },
+  {
+   "type": "h3",
+   "text": "What I'd test first"
   },
   {
    "type": "p",
-   "html": "<strong>\"Saved automatically\" was a lie.</strong> The label was right there on screen, but going back actually wiped uploads and owners. I moved state up so the promise the UI makes is one the prototype actually keeps."
-  },
-  {
-   "type": "p",
-   "html": "<strong>A date that didn't add up.</strong> The rejected address document was named as a June bill while the rejection reason said \"issued in January, older than 3 months.\" A compliance reviewer would catch that in seconds, so I should too. Fixed, along with a set of accessibility gaps: unlinked labels, a step rail you couldn't reach by keyboard, missing focus states."
-  },
-  {
-   "type": "p",
-   "html": "A later review of the v2 build found four more, all fixed in the version below:"
-  },
-  {
-   "type": "p",
-   "html": "<strong>The rejection screen blamed documents I never sent.</strong> It always said \"the document you sent\" and \"everything else is verified,\" even if the user had marked that document \"add later.\" It now flags a document that was actually uploaded and names anything still outstanding."
-  },
-  {
-   "type": "p",
-   "html": "<strong>The review screen invented data.</strong> Empty business fields were quietly filled with sample values, and the business step had no validation. Required fields are now checked, and anything missing shows as \"Missing\" with a link straight back to fix it."
-  },
-  {
-   "type": "p",
-   "html": "<strong>You could submit with zero documents.</strong> Submit is now blocked until at least one document is uploaded, with a plain explanation and a save-and-exit route. Required documents marked \"add later\" carry through to the pending screen as what the review is waiting on."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Dead clicks.</strong> \"Contact support\" and \"Explore your dashboard\" did nothing. Each now opens a short panel saying what the live product would do."
-  },
-  {
-   "type": "p",
-   "html": "None of these showed up in a screenshot. They only surfaced because the thing runs, which is the whole argument for designing in code: it makes your claims testable, including against yourself."
-  },
-  {
-   "type": "p",
-   "html": "I built the prototype with AI coding tools; the research, decisions and every line of copy are mine."
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Where this leaves it"
-  },
-  {
-   "type": "p",
-   "html": "Every screen comes back to two ideas. <strong>Explain why at every sensitive request</strong>, because trust gets built request by request. And <strong>never hard-block a willing user</strong>, because momentum is the scarcest resource in onboarding and it needs protecting everywhere."
-  },
-  {
-   "type": "p",
-   "html": "This is a concept, so what I have is design intent. I don't have results, and I'd rather say so plainly than invent a \"40% lift.\" Three things I'd test first: whether the \"add later\" hatch actually recovers droppers or just defers them; whether the per-field \"why we ask\" cuts abandonment on the owners step specifically; and whether the honest waiting screen lowers support tickets during the review window."
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Try the whole flow yourself"
-  },
-  {
-   "type": "p",
-   "html": "<strong>A note on the visual language:</strong> the prototype is built in a Mercury-inspired system on purpose. Lavender canvas, white cards, indigo accents, geometric sans, all pulled from my desk research. Working inside an established fintech design language is closer to the actual job of joining a fintech design team than inventing a new one."
-  },
-  {
-   "type": "prototype",
-   "label": "Live prototype · click through the real flow",
-   "url": "sanad.app/verify",
-   "caption": "The actual working prototype. Try skipping a document with 'I don't have this', then simulate a rejection on the pending screen."
+   "html": "I don't have results, and I'd rather say so plainly than invent a \"40% lift\". First, whether the \"add later\" hatch recovers droppers or just defers them. Second, whether the per-field \"why we ask\" cuts abandonment on the owners step. Third, whether the honest waiting screen lowers support tickets during the review window."
   }
  ],
  "ending": null,

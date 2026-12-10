@@ -8,7 +8,7 @@
  "ogImage": "https://www.shareefpadar.com/assets/work/property-finder-cover.png",
  "head": {
   "number": "01",
-  "label": "The short version",
+  "label": "At a glance",
   "title": "Trust the listing before you enquire.",
   "meta": [
    {
@@ -24,28 +24,39 @@
     "v": "Product Designer"
    }
   ],
-  "lead": "A clickable concept of both sides in English and Arabic. Not shipped, no interviews, and not tested with renters or agents.",
+  "lead": "A clickable concept of both sides in English and Arabic. Not shipped, no interviews, not user-tested.",
   "statement": "An unsolicited concept. Not affiliated with Property Finder, and not client work."
  },
  "blocks": [
   {
    "type": "short",
-   "tab": "The short version",
-   "note": "",
+   "tab": "At a glance",
+   "note": "3 min read",
    "rows": [
     {
-     "k": "Thesis",
-     "v": "At scale, the job is keeping supply fresh and trustworthy without breaking what works. Freshness is a liquidity problem, Arabic and English parity is part of trust, and the agent loop is how supply stays true."
+     "k": "The problem",
+     "v": "Property Finder already has trust signals: Verified, SuperAgent, a listed date. A seeker still can't tell whether a home is free today, at this price, in either language."
     },
     {
-     "k": "What I looked at",
-     "v": "Property Finder in English and Arabic, logged out, on 1 and 8 December 2026. I built on the trust signals already there."
+     "k": "What I did",
+     "v": "I looked at Property Finder in English and Arabic, logged out. Then I built a clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, from both sides."
     },
     {
-     "k": "What I built",
-     "v": "A clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, in both languages and from both sides."
+     "k": "Where it stands",
+     "v": "A clickable concept in English and Arabic. Not shipped, no interviews, and not tested with renters or agents."
     }
    ]
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/pf-listing.png",
+     "alt": "Concept listing with the price, a confirmed-available date beside the listed date, and the licence summary next to the trust badges"
+    }
+   ],
+   "caption": "Listed and last confirmed side by side, with the licence summary beside the badges.",
+   "zoom": true
   },
   {
    "type": "callout",
@@ -56,119 +67,47 @@
    ]
   },
   {
-   "type": "p",
-   "html": "My PartyPlatform study is about an early-stage marketplace that still has to create liquidity. This one is the other end: a mature marketplace that already has it and has to protect it."
-  },
-  {
    "type": "h2",
-   "text": "Freshness is a liquidity problem"
+   "text": "Three decisions"
   },
   {
    "type": "p",
-   "html": "A marketplace is as liquid as the share of its listings someone can actually rent. A home let last week that still looks available absorbs an enquiry meant for a real one, and a seeker who hits a few of those starts discounting every listing. A paid slot that can hold a stale ad is also worth less to every agency that buys one."
-  },
-  {
-   "type": "p",
-   "html": "Property Finder already does much of the hard trust work: a Verified badge, SuperAgent, \"Listed X days ago\" on cards, agent ratings and \"Usually responds within …\". I asked what a seeker still could not tell from those: whether this home is free today, at this price, in either language."
-  },
-  {
-   "type": "h2",
-   "text": "What I saw"
-  },
-  {
-   "type": "p",
-   "html": "Logged out, 1 and 8 December 2026. Some of this may since have changed."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Search.</strong> A Dubai rentals search on 1 December showed 91,969 results. Paid Spotlight and Premium ads sit at the top. The filter panel ends at Live Viewings, with no filter for Verified, SuperAgent or freshness. Cards show a first-listed date and no last-confirmed date."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Trust signals.</strong> Clicking the Verified badge opens no explanation. Licence details sit near the bottom of the listing page."
-  },
-  {
-   "type": "p",
-   "html": "<strong>The enquiry.</strong> The listing offers Call and WhatsApp. After the tap the conversation leaves the marketplace, and nothing visible shows whether the agent replied or whether the home was still free."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Reporting.</strong> Reporting a listing asks you to log in first, with a WhatsApp number, email, Google or Facebook."
-  },
-  {
-   "type": "p",
-   "html": "<strong>Arabic.</strong> Several trust labels say less than their English versions."
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>Licence block</strong>: what the Arabic page showed, <code>رخصة الوسيط</code> for both the broker licence and the agent licence; what the concept uses, <code>رخصة شركة الوساطة</code> and <code>رخصة الوسيط العقاري</code>",
-    "<strong>Agent badge</strong>: what the Arabic page showed, SUPERAGENT, left in English; what the concept uses, <code>وسيط مميز</code>",
-    "<strong>Listing media</strong>: what the Arabic page showed, Floor plan, left in English; what the concept uses, <code>مخطط الطابق</code>",
-    "<strong>Result count</strong>: what the Arabic page showed, \"91,969 عقارات أخرى\" (1 December), which reads as \"91,969 other properties\"; what the concept uses, A plain count that agrees with its number, Western digits in both languages"
-   ]
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Five decisions"
-  },
-  {
-   "type": "p",
-   "html": "Each covers whose problem it is, what I designed, the business metric it should move, and who pays. Every screen also exists in Arabic, right to left."
+   "html": "Every screen also exists in Arabic, right to left."
   },
   {
    "type": "h3",
-   "text": "1. One product in two languages"
+   "text": "1. Show when a home was last confirmed, and let seekers filter for it"
   },
   {
    "type": "p",
-   "html": "<strong>The problem (seeker).</strong> An Arabic reader gets a weaker trust signal than an English reader on the same home."
+   "html": "A seeker can see a Verified badge but can't filter for it, ask for recently confirmed homes, or learn what it checked. I added filters for Verified, SuperAgent and confirmed this week, plus a sort by latest confirmation. Spotlight keeps the top of search in a tray labelled as paid. Cards show the listed date beside the confirmed date. Tapping a badge opens what was checked, when, and what it doesn't promise."
   },
   {
    "type": "p",
-   "html": "<strong>What I designed.</strong> The labels in the table above, Western digits for prices in both languages, and a fully mirrored layout."
-  },
-  {
-   "type": "p",
-   "html": "<strong>For the business.</strong> Enquiry-to-viewing should match across the two languages. A gap between the funnels is the cost of weaker trust."
-  },
-  {
-   "type": "p",
-   "html": "<strong>The trade-off.</strong> Every new trust label needs a reviewed Arabic version before it ships, which the localisation team carries."
+   "html": "<strong>Why it matters:</strong> fewer wasted enquiries should lift enquiry-to-viewing, and filterable badges give agents a reason to earn them."
   },
   {
    "type": "figure",
    "images": [
     {
-     "src": "/assets/work/pf-arabic.png",
-     "alt": "The concept's Dubai rentals search in Arabic, right to left, with translated badges and distinct licence labels"
+     "src": "/assets/work/pf-search.png",
+     "alt": "Concept search for Dubai rentals, with Verified, Confirmed this week, and SuperAgent filters, and a separate Spotlight tray"
     }
    ],
-   "caption": "The same search in Arabic, with translated badges and two distinct licence labels.",
+   "caption": "Paid Spotlight sits in its own labelled tray above the recently confirmed list.",
    "zoom": true
   },
   {
    "type": "h3",
-   "text": "2. A weekly tap for the agent"
+   "text": "2. Give agents one weekly tap to keep listings true"
   },
   {
    "type": "p",
-   "html": "<strong>The problem (agent).</strong> Seekers cannot see when a home was last re-confirmed, so keeping a listing accurate earns the agent no visible credit."
+   "html": "Seekers can't see when a home was last re-confirmed, so keeping a listing accurate earns the agent no visible credit. I designed a short weekly queue. One tap confirms a home is available and refreshes the seeker's card; another marks it rented and removes it from search. Seeker reports land in the same queue. A listing unconfirmed for 14 days warns that it will pause and lose its Spotlight boost."
   },
   {
    "type": "p",
-   "html": "<strong>What I designed.</strong> A short queue of the agent's listings. One tap confirms a home is available and refreshes the seeker's card; another marks it rented and removes it from search. Seeker reports land in the same queue. A listing unconfirmed for 14 days warns that it will pause and lose its Spotlight boost."
-  },
-  {
-   "type": "p",
-   "html": "<strong>For the business.</strong> This is the supply side of the dead-lead rate, and it protects Spotlight value: the cheapest way to keep a paid slot is to keep the listing true."
-  },
-  {
-   "type": "p",
-   "html": "<strong>The trade-off.</strong> Agents take on a weekly task, and agencies that let listings go stale lose impressions they paid for."
+   "html": "<strong>Why it matters:</strong> stale homes leave search sooner, and Spotlight keeps its value, because the cheapest way to keep a paid slot is to keep the listing true."
   },
   {
    "type": "figure",
@@ -187,19 +126,11 @@
   },
   {
    "type": "p",
-   "html": "<strong>The problem (seeker).</strong> Once the chat leaves the marketplace, a seeker who finds the home already gone has nowhere to say so."
+   "html": "Call and WhatsApp take the conversation out of the marketplace, so a seeker who finds the home already gone has nowhere to say so. Both stay. Before either opens, one sheet names the unit reference, building and advertised price, with optional move-in and budget pills, and those go into the message. The next day the seeker gets one question: did the agent confirm that unit at that price?"
   },
   {
    "type": "p",
-   "html": "<strong>What I designed.</strong> Call and WhatsApp stay. Before either opens, one sheet names the unit reference, building and advertised price, with optional move-in and budget pills, and those go into the message. The next day the seeker gets one question: did the agent confirm that unit at that price?"
-  },
-  {
-   "type": "p",
-   "html": "<strong>For the business.</strong> Those answers make the dead-lead rate measurable and let the marketplace follow an enquiry toward a viewing."
-  },
-  {
-   "type": "p",
-   "html": "<strong>The trade-off.</strong> One extra step before the chat, so raw enquiry volume may dip. Agents also lose some room to redirect a lead to another unit."
+   "html": "<strong>Why it matters:</strong> the answers make the dead-lead rate measurable and let the marketplace follow an enquiry toward a viewing."
   },
   {
    "type": "figure",
@@ -213,89 +144,124 @@
    "zoom": true
   },
   {
-   "type": "h3",
-   "text": "4. Freshness in search, and badges that explain themselves"
+   "type": "h2",
+   "text": "Try both sides"
+  },
+  {
+   "type": "callout",
+   "rule": "blue",
+   "label": "About the prototype",
+   "paras": [
+    "My drawing of the flows, under a neutral name and palette. It holds eight sample listings, so the counts are tiny on purpose. Greyed-out header sections are outside the concept. Language and role switches share the same listings."
+   ]
   },
   {
    "type": "p",
-   "html": "<strong>The problem (seeker).</strong> A seeker can see a Verified badge but cannot filter for it, ask for recently confirmed homes, or learn what the badge checked."
+   "html": "<strong>Where to start:</strong> search as a renter and lock an enquiry on any home, then switch to Agent, mark a home as rented, and switch back to see it gone from search. Or open <a href=\"/prototypes/property-finder\">the full prototype</a> on its own page."
   },
   {
-   "type": "p",
-   "html": "<strong>What I designed.</strong> Filters for Verified, SuperAgent and confirmed this week, plus a sort by latest confirmation. Spotlight keeps the top of search in a tray labelled as paid. Cards show the listed date beside the confirmed date. Tapping a badge opens what was checked, when, and what it does not promise. The licence summary moves up beside the badges."
-  },
-  {
-   "type": "p",
-   "html": "<strong>For the business.</strong> Fewer wasted enquiries lift enquiry-to-viewing, and filterable badges give agents a reason to earn them, which supports renewal."
-  },
-  {
-   "type": "p",
-   "html": "<strong>The trade-off.</strong> Some paid clicks could move to confirmed listings. The commercial team carries that risk and has to agree to the test."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/pf-search.png",
-     "alt": "Concept search for Dubai rentals, with Verified, Confirmed this week, and SuperAgent filters, and a separate Spotlight tray"
-    }
-   ],
-   "caption": "Paid Spotlight sits in its own labelled tray above the recently confirmed list.",
-   "zoom": true
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/pf-listing.png",
-     "alt": "Concept listing with the price, a confirmed-available date beside the listed date, and the licence summary next to the trust badges"
-    }
-   ],
-   "caption": "Listed and last confirmed side by side, with the licence summary beside the badges.",
-   "zoom": true
-  },
-  {
-   "type": "h3",
-   "text": "5. Report without an account"
-  },
-  {
-   "type": "p",
-   "html": "<strong>The problem (seeker).</strong> A seeker who has just found a stale listing has to log in before saying so."
-  },
-  {
-   "type": "p",
-   "html": "<strong>What I designed.</strong> Report opens straight away with four reasons and an optional line of text. After sending, a tracker shows that the report arrived, that the agent has 24 hours to confirm, and that the listing pauses if they do not."
-  },
-  {
-   "type": "p",
-   "html": "<strong>For the business.</strong> More reports feed the agent queue, so stale homes leave search sooner and the dead-lead rate falls."
-  },
-  {
-   "type": "p",
-   "html": "<strong>The trade-off.</strong> Anonymous reports invite bad faith, and honest agents pay unless reports are capped and a listing moves only when several seekers agree."
+   "type": "prototype",
+   "label": "Live prototype · seeker and agent, English and Arabic",
+   "url": "",
+   "caption": "Search, the listing, the enquiry handshake, reporting and the agent check-in, with a sample of eight listings. The language switch flips the whole interface."
   },
   {
    "type": "hr"
   },
   {
    "type": "h2",
-   "text": "How I would judge it"
+   "text": "The full story"
   },
   {
    "type": "p",
-   "html": "<strong>Dead-lead rate first.</strong> The share of next-day answers that come back as already rented or at a different price, watched beside the answer rate, since a skipped question is missing data."
+   "html": "For anyone who wants the evidence, the trade-offs and how I'd measure it."
+  },
+  {
+   "type": "h3",
+   "text": "Freshness is a liquidity problem"
   },
   {
    "type": "p",
-   "html": "<strong>Enquiry-to-viewing.</strong> Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing, split by language."
+   "html": "A mature marketplace already has liquidity and has to protect it. It is as liquid as the share of its listings someone can actually rent. A home let last week that still looks available absorbs an enquiry meant for a real one, and a seeker who hits a few of those starts discounting every listing. A paid slot that can hold a stale ad is worth less to every agency that buys one. Arabic and English parity is part of trust too, and the agent loop is how supply stays true."
   },
   {
    "type": "p",
-   "html": "<strong>Confirmed share of supply.</strong> Active listings confirmed within 7 days, and how long a rented home takes to leave search."
+   "html": "Property Finder already does much of the hard trust work, down to agent ratings and \"Usually responds within …\". I built on it."
+  },
+  {
+   "type": "h3",
+   "text": "What I saw"
   },
   {
    "type": "p",
-   "html": "<strong>Agent renewal and Spotlight value.</strong> Whether agencies renew and keep buying Spotlight once stale ads can pause."
+   "html": "Based on the public, logged-out product at the time of the audit. It may have changed since."
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>Search.</strong> A Dubai rentals search showed 91,969 results. Paid Spotlight and Premium ads sit at the top. The filter panel ends at Live Viewings, with no filter for Verified, SuperAgent or freshness. Cards show a first-listed date and no last-confirmed date.",
+    "<strong>Trust signals.</strong> Clicking the Verified badge opens no explanation. Licence details sit near the bottom of the listing page.",
+    "<strong>The enquiry.</strong> After the Call or WhatsApp tap, nothing visible shows whether the agent replied or whether the home was still free.",
+    "<strong>Reporting.</strong> Reporting a listing asks you to log in first, with a WhatsApp number, email, Google or Facebook.",
+    "<strong>Arabic.</strong> Several trust labels say less than their English versions."
+   ]
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>Licence block</strong>: what the Arabic page showed, <code>رخصة الوسيط</code> for both the broker licence and the agent licence; what the concept uses, <code>رخصة شركة الوساطة</code> and <code>رخصة الوسيط العقاري</code>",
+    "<strong>Agent badge</strong>: what the Arabic page showed, SUPERAGENT, left in English; what the concept uses, <code>وسيط مميز</code>",
+    "<strong>Listing media</strong>: what the Arabic page showed, Floor plan, left in English; what the concept uses, <code>مخطط الطابق</code>",
+    "<strong>Result count</strong>: what the Arabic page showed, \"91,969 عقارات أخرى\", which reads as \"91,969 other properties\"; what the concept uses, A plain count that agrees with its number, Western digits in both languages"
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "Two more decisions"
+  },
+  {
+   "type": "p",
+   "html": "<strong>One product in two languages.</strong> An Arabic reader gets a weaker trust signal than an English reader on the same home. I used the labels above, Western digits for prices in both languages, and a fully mirrored layout. A gap in enquiry-to-viewing between the languages is the cost of weaker trust. The trade-off: every new trust label needs a reviewed Arabic version before it ships, which the localisation team carries."
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/pf-arabic.png",
+     "alt": "The concept's Dubai rentals search in Arabic, right to left, with translated badges and distinct licence labels"
+    }
+   ],
+   "caption": "The same search in Arabic, with translated badges and two distinct licence labels.",
+   "zoom": true
+  },
+  {
+   "type": "p",
+   "html": "<strong>Report without an account.</strong> Report opens straight away with four reasons and an optional line of text. A tracker then shows it arrived, that the agent has 24 hours to confirm, and that the listing pauses if they don't. More reports feed the agent queue, so stale homes leave search sooner. The trade-off: anonymous reports invite bad faith, so honest agents pay unless reports are capped and a listing moves only when several seekers agree."
+  },
+  {
+   "type": "h3",
+   "text": "The trade-offs in the three decisions"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>Freshness in search.</strong> Some paid clicks could move to confirmed listings. The commercial team carries that risk and has to agree to the test.",
+    "<strong>The weekly tap.</strong> Agents take on a weekly task, and agencies that let listings go stale lose impressions they paid for.",
+    "<strong>The pinned unit.</strong> One extra step before the chat, so raw enquiry volume may dip. Agents also lose some room to redirect a lead to another unit."
+   ]
+  },
+  {
+   "type": "h3",
+   "text": "How I'd judge it"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>Dead-lead rate first.</strong> The share of next-day answers that come back as already rented or at a different price, watched beside the answer rate, since a skipped question is missing data.",
+    "<strong>Enquiry-to-viewing.</strong> Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing, split by language.",
+    "<strong>Confirmed share of supply.</strong> Active listings confirmed within 7 days, and how long a rented home takes to leave search.",
+    "<strong>Agent renewal and Spotlight value.</strong> Whether agencies renew and keep buying Spotlight once stale ads can pause."
+   ]
   },
   {
    "type": "callout",
@@ -306,41 +272,12 @@
    ]
   },
   {
-   "type": "h2",
+   "type": "h3",
    "text": "What this is and what it is not"
   },
   {
    "type": "p",
    "html": "None of this has shipped. I have not interviewed renters or agents, and nobody has tested the flows, so every decision above is a hypothesis. The weekly tap suits an agent with around 15 listings; an agency with 200 would need a bulk confirm or a CRM feed. The next-day question depends on seekers answering honestly."
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Try both sides"
-  },
-  {
-   "type": "callout",
-   "rule": "blue",
-   "label": "About the prototype",
-   "paras": [
-    "This is my drawing of the flows, under a neutral name and palette. It holds a small sample of eight listings, so the counts are tiny on purpose, and greyed-out sections in the header are outside the concept. Language and role switches share the same listings, so a change on one side shows on the other."
-   ]
-  },
-  {
-   "type": "p",
-   "html": "<strong>Where to start:</strong> search as a renter and lock an enquiry on any home, then switch to Agent, mark a home as rented, and switch back to see it gone from search."
-  },
-  {
-   "type": "p",
-   "html": "You can also open it on its own page: <a href=\"/prototypes/property-finder\">the full prototype</a>."
-  },
-  {
-   "type": "prototype",
-   "label": "Live prototype · seeker and agent, English and Arabic",
-   "url": "",
-   "caption": "Search, the listing, the enquiry handshake, reporting and the agent check-in, with a sample of eight listings. The language switch flips the whole interface."
   }
  ],
  "ending": null,
