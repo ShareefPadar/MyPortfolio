@@ -534,8 +534,8 @@
   "share": {
    "title": "Shareef Padar | Marketplace Product Designer",
    "description": "Seven years designing marketplaces and B2B products, from research to shipped interfaces.",
-   "image": "/opengraph-image",
-   "imageAlt": "Shareef Padar, Senior Product Designer in Dubai"
+   "image": "/og/time-machine.jpg",
+   "imageAlt": "Time Machine: Shareef Padar's portfolio. A figure walks into a glowing time portal. Product designer, marketplaces."
   },
   "pages": {
    "/": {
@@ -548,9 +548,7 @@
    },
    "/about": {
     "title": "About Shareef Padar | Marketplace Product Designer",
-    "description": "Senior Product Designer specialising in marketplaces, seven years in B2B, usually the only designer in the room. Based in Dubai.",
-    "image": "/about/opengraph-image",
-    "imageAlt": "About Shareef Padar"
+    "description": "Senior Product Designer specialising in marketplaces, seven years in B2B, usually the only designer in the room. Based in Dubai."
    }
   }
  },
