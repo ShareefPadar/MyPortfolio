@@ -235,7 +235,7 @@ export default async function WorkItem({
             Next story
           </span>
           <span className="mt-8 block font-sans text-[23px] font-medium leading-[1.3] text-ink">
-            {next.title}
+            {next.headline}
           </span>
         </Link>
       </div>

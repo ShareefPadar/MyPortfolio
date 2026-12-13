@@ -55,9 +55,12 @@ export interface CaseStudy {
   slug: string;
 
   /* ── page voice ─────────────────────────────────────────────── */
-  /** Short. Drives the browser tab, metadata, and the next-story link. */
+  /** Short. Drives the browser tab and metadata when metaTitle is unset. */
   title: string;
-  /** The H1. States the problem solved rather than naming the product. */
+  /**
+   * The H1, the share image and the next-story link. The story's hook, the
+   * same as card.headline (content/work/STORYTELLING.md, "The work card").
+   */
   headline: string;
   /**
    * The on-page overview paragraph, rendered verbatim under the H1. Also the
@@ -70,9 +73,8 @@ export interface CaseStudy {
   description: string;
   /**
    * Overrides the <title> tag and OG/Twitter title. Falls back to
-   * `${title} | Shareef Padar` when unset. Exists because `title` also drives
-   * the next-story link text elsewhere, so it has to stay short and
-   * link-shaped — it can't also carry a longer, keyword-bearing SEO title.
+   * `${title} | Shareef Padar` when unset, for a longer, keyword-bearing SEO
+   * title than the short `title`.
    */
   metaTitle?: string;
   /** Overrides the meta/OG/Twitter description. See the note on `description`. */
@@ -269,8 +271,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "wio",
-    // `title` drives the next-story link text elsewhere on the site; the
-    // SEO-facing title lives in metaTitle. The concept bank's prototype files
+    // The SEO-facing title lives in metaTitle. The concept bank's prototype files
     // are named "harbor-*" (Harbor Business); "Mizan" is Shareef's design system.
     title: "When the Bank Knows and the Customer Doesn't",
     headline: "“Please wait another 24 hours”",
