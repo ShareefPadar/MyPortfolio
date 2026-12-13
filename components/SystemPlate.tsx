@@ -17,7 +17,7 @@ const SystemPlate = () => (
       <div className="well relative m-12 self-start overflow-hidden bg-panel">
         <Image
           src="/assets/work/mizan-cover.png"
-          alt="The Mizan partner home, in English and Arabic"
+          alt="The Mizan demo, a partner portal, in English and Arabic"
           width={1600}
           height={1000}
           sizes="(min-width: 768px) 480px, 100vw"
@@ -30,12 +30,12 @@ const SystemPlate = () => (
           THE DESIGN SYSTEM
         </p>
         <h3 className="mb-12 font-sans text-[19px] font-semibold leading-[1.4] text-ink md:text-[23px]">
-          Mizan, for the seller side of a marketplace
+          Mizan, a design system for B2B products
         </h3>
         <p className="mb-24 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
-          My own bilingual design system for the portals a marketplace gives its sellers, agents
-          and suppliers: calm screens, Arabic from the first line, and automatic checks on every
-          release.
+          My own design system for professional B2B products: calm screens, English and Arabic
+          from the first line, and automatic checks on every release. A playful theme for
+          customer-facing products comes next.
         </p>
         <p className="mb-24 font-mono text-[11px] leading-[1.5] tracking-[0.02em] text-mute">
           English and Arabic · light and dark · Version 0.1, in active development

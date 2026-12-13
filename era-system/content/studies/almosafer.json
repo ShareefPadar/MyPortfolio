@@ -9,7 +9,7 @@
  "head": {
   "number": "",
   "label": "",
-  "title": "Three ways to start the same search.",
+  "title": "Almosafer: a UX audit of the booking funnel",
   "meta": [
    {
     "k": "Type",
@@ -229,7 +229,7 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Halfway through, one document missing",
+  "title": "Sanad: a six-screen business verification flow for a UAE bank",
   "href": "/work/sanad"
  },
  "progressSegments": 10

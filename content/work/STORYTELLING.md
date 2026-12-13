@@ -37,7 +37,7 @@ A story starts with a person who has a problem, shows what it costs, and lets th
 This is the default shape. Keep the order of the ideas, but name and size each part for the problem in front of you. Leave out a part rather than fake it.
 
 1. **At a glance** (`<Summary>`). Three rows: the problem, what I did, where it stands. "Where it stands" is honest: shipped, beta, concept, tested or not. This is the only part written for the skimmer alone.
-2. **The cold open.** One person, one moment, the thing going wrong. Concrete: the screen, the number, the step where it breaks. Say which parts you observed and which you imagined.
+2. **The cold open.** Its heading is the story's hook. One person, one moment, the thing going wrong. Concrete: the screen, the number, the step where it breaks. Say which parts you observed and which you imagined.
 3. **The stakes.** Why it matters to both sides of the marketplace and to the business. Short lines, one cost each.
 4. **The evidence.** What you saw, heard or measured. Real quotes, real numbers, the audit table. Don't repeat what the cold open already showed.
 5. **The turn.** The one question the work answers, as a pull quote. It's the line a reader remembers.
@@ -62,7 +62,7 @@ Optional, when they're real: stakeholder pushback ("Engineering worried about X,
 The studies must not all look the same. An earlier clean-up broke a shared shell on purpose, and it stays broken.
 
 - **Vary the cold open.** Pick the one that fits: a numbered storyboard (`<Storyboard>`), a quote from a real user, a single number, a screenshot of the broken thing, or a short scene. Two studies next to each other on the work index never open the same way.
-- **Name sections in the problem's words.** "Where it breaks", not "Problem". "Who pays for each decision", not "Trade-offs".
+- **Name sections in the problem's words.** "The home was already gone", not "Problem". "Who pays for each decision", not "Trade-offs".
 - **Size chapters to the decision.** A small decision gets three paragraphs. Don't pad it to match the others.
 
 ---
@@ -113,12 +113,11 @@ These came out in earlier clean-ups. Don't bring them back.
 
 ## The work card
 
-The card on the home page and the work index is the trailer for the story. It lives in `lib/work.ts` (`card.headline`, `card.description`) and, for the other eras, in `era-system/content/site.json` (`projects.<id>.title`, `summary`). Change both together.
+The card on the home page and the work index tells a skimmer what the project is and what I did. It lives in `lib/work.ts` (`card.headline`, `card.description`) and, for the other eras, in `era-system/content/site.json` (`projects.<id>.title`, `summary`). Change both together.
 
-- **Headline:** the cold open in a few words. A moment, a number or a quote from the story: "The home was already gone", "860,000 people, one tax deadline", "“Please wait another 24 hours”". Not a summary of the solution.
+- **Headline (the title):** the product, then what I designed, in plain words: "Property Finder: showing which listings are still available", "Mizan: a design system for professional B2B products". A recruiter should know what it is and what I did from the title alone. The hook ("The home was already gone") belongs to the story, as its first section heading, not to the title.
 - **Description:** two sentences, about 30 words. The first is the problem as someone lives it. The second is what I made. The badge already says Concept or Live, so don't repeat it.
-- Neighbouring cards don't share a headline shape, the same rule as the cold opens.
-- **The page title is the same hook.** `headline` in `lib/work.ts` is the H1, and it matches `card.headline`, so the click lands where the card promised. The page adds a full stop unless the hook already ends in punctuation or a closing quote. The first section heading must not repeat the title.
+- **The page title is the same title.** `headline` in `lib/work.ts` is the H1, the share image and the next-story link, and it matches `card.headline`, so the click lands where the card promised. No full stop.
 
 ---
 

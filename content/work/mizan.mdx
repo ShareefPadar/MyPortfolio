@@ -8,32 +8,32 @@ import { MIZAN_URL } from "@/lib/work";
   rows={[
     {
       label: "The problem",
-      text: "Partner portals, where a marketplace's sellers answer orders, update listings and read payouts, get built last: crowded tables, colour on every status, and Arabic added at the end by flipping the English.",
+      text: "B2B tools, the portals and dashboards people run their work from all day, often get built last: crowded tables, colour on every status, and Arabic added at the end by flipping the English.",
     },
     {
       label: "What I did",
-      text: "I designed and built Mizan, my own design system for the portals a marketplace gives its sellers, agents and suppliers. English and Arabic, light and dark, with automatic checks. I built it with AI coding tools; the rules, decisions and review are mine.",
+      text: "I designed and built Mizan, my own design system for professional B2B products. English and Arabic, light and dark, with automatic checks. I built it with AI coding tools; the rules, decisions and review are mine.",
     },
     {
       label: "Where it stands",
-      text: "Live, so you can use every component and screen yourself. Version 0.1, in active development, not yet used by a team, and it changes every week.",
+      text: "Live, so you can use every component and screen yourself. Version 0.1, with one professional theme, in active development, not yet used by a team, and it changes every week.",
     },
   ]}
 />
 
-## The one built last
+## Built last, used all day
 
-The one shoppers see gets the design team, the research and the polish.
+Most companies put their design effort into what customers see first.
 
-The one partners use usually gets built last, by whoever is free.
+The tools people work in all day, the portals, back offices and dashboards, usually get built last, by whoever is free.
 
 You can tell. Crowded tables. Colour on every status, so nothing stands out. Arabic added at the end by flipping the English.
 
-But that second product is where the supply side lives. A seller who can't find the next order, or doesn't trust the payout number, stops putting effort into the platform.
+But people run their business from those screens. A seller who can't find the next order, or doesn't trust the payout number, stops putting effort in.
 
-> What would a partner portal look like if it got the same care as the shopping app?
+> What would a work tool look like if it got the same care as the customer app?
 
-<Shot src="/assets/work/mizan-home.png" alt="The Mizan partner home in English: a greeting with today's orders, key numbers and a list of what needs the partner's action" caption="The partner home: what needs your action first, then the numbers." />
+<Shot src="/assets/work/mizan-home.png" alt="The Mizan partner home in English: a greeting with today's orders, key numbers and a list of what needs the partner's action" caption="The demo is a partner portal. Its home puts what needs your action first, then the numbers." />
 
 ## Ten rules, and the three that settle arguments
 
@@ -55,13 +55,13 @@ Red only ever means a problem. So when the deal badge on a discounted product ke
 
 Numbers got the same discipline. Every number goes through one formatter, with tabular figures, two decimals for money and one for percentages. Two payout figures are never formatted two ways.
 
-A partner sees what needs attention at a glance, and trusts the numbers.
+Whoever works in it sees what needs attention at a glance, and trusts the numbers.
 
-In the Gulf, that partner is often reading them in two languages.
+In the Gulf, that person is often reading them in two languages.
 
 ## 2. Arabic from the first line
 
-A partner moves between Arabic and English in the same day, often on the same screen. So every component was built for both from the start.
+People in the Gulf move between Arabic and English in the same day, often on the same screen. So every component was built for both from the start.
 
 Layout uses start and end instead of left and right, so right to left needs no second stylesheet.
 
@@ -73,19 +73,19 @@ The Arabic lab page tests the details that usually break: mixed-direction lines,
 
 <Shot src="/assets/work/mizan-arabic-lab.png" alt="The Arabic lab: Arabic and English text, prices and dates set side by side" caption="The Arabic lab, where the hard bilingual cases live on one page." />
 
-A bilingual kit is still only a kit, though. Partners need screens for their actual jobs.
+A kit in two languages is still only a kit, though. It has to hold up on real work.
 
-## 3. Build for the jobs partners do
+## 3. Test it on real work
 
-The components are general. The screens are marketplace work: a partner home, orders, listings, adding a product, creating an offer and reading reviews.
+The components are general. To test them, the demo screens are one kind of B2B product, a partner portal: a home, orders, listings, adding a product, creating an offer and reading reviews.
 
-The parts a generic kit doesn't have are the ones partners lean on. Money with small decimals. A listing card. A deal badge. A countdown for offers. An order timeline.
+The parts a generic kit doesn't have are the ones daily work leans on. Money with small decimals. A listing card. A deal badge. A countdown for offers. An order timeline.
 
 Three patterns hold the screens together.
 
 - **One main action per page.** The page header holds the actions for the record you're on.
 - **A list leads to a record, and a record opens a drawer for one task.** Creating an offer happens in a drawer on Listings. It really publishes, and it can be undone.
-- **Every record shows one named owner,** so a partner always knows who to ask.
+- **Every record shows one named owner,** so people always know who to ask.
 
 Behaviour has its own standard too. Menus open on press. Escape closes one layer at a time. Toasts offer Undo. Loading placeholders wait about 300 ms, so nothing flickers.
 
@@ -95,7 +95,9 @@ All of that only stays true if the values underneath can't drift.
 
 Every value is written once, in one token file in the W3C format, and the CSS is generated from it.
 
-A theme swaps colour roles only. Not one line of component code changes. That matters for a marketplace, which often runs several portals, sometimes under its partners' own brands.
+A theme swaps colour roles only. Not one line of component code changes.
+
+Today there's one theme: professional, for B2B work. The plan is a second, playful theme for customer-facing products, with a switch so any product can pick one. Writing every value once is what makes that switch possible to build.
 
 Every edge sits on a 4px grid. Every control is 32, 36 or 40px tall, so a button, an input and a select of the same size line up without nudging.
 
@@ -132,6 +134,6 @@ The thirteen icons Mizan draws itself were drawn as code to my grid, then checke
 
 ## What this is, and what it isn't
 
-Mizan is my own system, at version 0.1. It's live, and it changes every week. No team has built on it yet.
+Mizan is my own system, at version 0.1, with one professional theme. It's live, and it changes every week. No team has built on it yet.
 
-Next: a Figma library linked to the same token file, and more of the partner portal on tablet and phone.
+Next: the playful theme and the switch between the two, a Figma library linked to the same token file, and more of the demo screens on tablet and phone.
