@@ -1,10 +1,11 @@
 import BeforeAfter from "@/components/BeforeAfter";
 import Callout from "@/components/Callout";
+import Shot from "@/components/Shot";
 import Summary from "@/components/Summary";
 
 <Summary
   title="At a glance"
-  readTime="3 min"
+  readTime="4 min"
   rows={[
     {
       label: "The problem",
@@ -21,73 +22,85 @@ import Summary from "@/components/Summary";
   ]}
 />
 
-<Callout label="Self-initiated audit" tone="flag">
+## Flights, Stays, Activities. Three times.
 
-Almosafer is a major travel platform in the region, and it has done the hard work of localising a complex global industry for the Middle East. This audit describes the product as I found it at the time. I looked again later, logged out on desktop, and noted what has changed.
+<Shot src="/assets/work/almosafer-homepage-before.png" alt="Almosafer's homepage at the time of the audit, with Flights, Stays and Activities in the nav, the hero tabs and an icon row, beside services like VIP Meet & Greet and Lounge Passes" caption="The homepage at the time of the audit. Count the ways to start a flight search." />
 
-</Callout>
+At the time of the audit, Flights, Stays and Activities appeared three times in the top 40% of Almosafer's homepage. In the nav. In the hero tabs. In the icon row.
 
-## Three decisions
+Beside them, at the same weight, sat "VIP Meet & Greet" and "Lounge Passes".
 
-### 1. One search on the homepage, niche services grouped below
+Every option asked for the first tap equally. And on a marketplace, the homepage has one commercial job: get the visitor into a search, because that's where the funnel starts.
 
-At the time of the audit, Flights, Stays and Activities appeared **three times** in the top 40% of the homepage: in the nav, the hero tabs and the icon row. Secondary services like "VIP Meet & Greet" and "Lounge Passes" sat at the same weight. I removed the icons that duplicated the hero tabs and moved niche services under a "Travel Essentials" group.
+Further down the funnel, the room page had the same problem in a smaller space.
 
-**Why it matters:** a search is where supply meets demand, and every equal-weight entry point above the fold takes attention from it.
+> What can layout alone fix, without touching the brand?
+
+## The rule I set myself
+
+Almosafer has done the hard work of localising a complex global industry for the Middle East. Its brand is fine.
+
+So I made no changes to the brand guidelines, the colour palette or the type, and added no new components. Only layout, and only fixes a developer could ship quickly.
+
+## 1. One search, and the niche services grouped below
+
+Hick's Law says more equal-weight options slow the first decision. The visitor's first job is to search. Everything else can wait.
+
+I removed the icons that repeated the hero tabs, and moved the niche services under a "Travel Essentials" group.
 
 <BeforeAfter
   before="/assets/work/almosafer-homepage-before.png"
   after="/assets/work/almosafer-homepage-after.png"
-  caption="Before: primary services repeated across the nav, hero tabs, and icon row. After: consolidated into a single search widget, niche services grouped under Travel Essentials. Click either screen to view full size."
+  caption="Before: the same services in the nav, the hero tabs and the icon row. After: one search widget, with niche services grouped under Travel Essentials. Click either screen to view full size."
   aspect="aspect-[3/2]"
 />
 
-### 2. One primary action per room card
+A search is where supply meets demand. Every equal-weight entry point above the fold takes attention from it.
 
-The floating "Show rooms" button and each room card's "Select" button used the same high-saturation red. "Select" stays solid red: it's the tap that leads to a booking. "Show rooms" becomes a ghost button, so it still works as navigation.
+Once a visitor has searched and picked a hotel, the room page asks them to choose again.
 
-**Why it matters:** when navigation looks as important as booking, people pause to read both, and that pause lands at the moment closest to revenue.
+## 2. One primary action per room card
+
+The floating "Show rooms" button and each room card's "Select" button used the same high-saturation red.
+
+On a travel marketplace, every room card is a supplier competing for one tap. When navigation looks as important as booking, people pause to read both. That pause lands at the moment closest to revenue.
+
+So "Select" stays solid red, because it's the tap that leads to a booking. "Show rooms" becomes a ghost button, and still works as navigation.
 
 <BeforeAfter
   before="/assets/work/almosafer-room-before-detail.png"
   after="/assets/work/almosafer-room-after-detail.png"
   beforeFull="/assets/work/almosafer-room-before.png"
   afterFull="/assets/work/almosafer-room-after.png"
-  caption="Before: 'Show rooms' and 'Select' compete as the same solid red. After: 'Select' stays solid red as the primary CTA, 'Show rooms' becomes a ghost button. Cropped to the CTA row; click either screen for the full booking flow."
+  caption="Before: 'Show rooms' and 'Select' compete in the same solid red. After: 'Select' stays solid red, 'Show rooms' becomes a ghost button. Cropped to the button row; click either screen for the full booking flow."
   aspect="aspect-[16/8]"
 />
 
-### 3. Change the layout, not the brand
-
-I made no changes to the brand guidelines, colour palette or type, and added no new components. I wanted to show what layout logic alone can do, and I picked high-impact, low-effort fixes a developer could ship quickly.
-
-**Why it matters:** both fixes live inside Almosafer's existing design system, with no brand risk.
+Both fixes live inside Almosafer's existing design system, with no brand risk.
 
 ---
 
-## The full story
+## Since the audit
 
-For anyone who wants the reasoning, what has changed since, and how I'd measure each fix.
+I looked again later, logged out on desktop.
 
-### Why the homepage has one job
+The homepage now shows Flights, Stays, Activities and Rides once, as tabs above the search. The icon row below holds niche services such as eSIM, Theme Parks and Gift Cards, with a "More services" entry. It moved the same way as the audit.
 
-On a marketplace, the homepage has one commercial job: get the visitor into a search, because that's where the funnel starts. Hick's Law points the same way, since more equal-weight options slow the first decision. The visitor's first job is to search. Everything else can wait.
+Before you choose dates, a hotel page still gives every room the same solid red "See rooms" button. I didn't re-check the dated room-selection view.
 
-### Why room hierarchy matters on a marketplace
+## How I'd validate it
 
-On a travel marketplace, every room card is a supplier competing for one tap, so the hierarchy decides which offer wins.
+This was an outside-in audit, so I have no data on how either change would perform. On the team, I'd test before shipping.
 
-### Since the audit
+1. **Homepage.** The share of homepage visits that start a search, and whether it changes once the duplicate entry points are gone. And whether the Travel Essentials services keep their traffic.
+2. **Room selection.** An A/B test of the ghost "Show rooms" button against the current solid red. The main metric is "Select" taps per property page view, followed through to completed bookings, so a lift in taps isn't mistaken for a lift in revenue.
 
-On that later visit the homepage showed Flights, Stays, Activities and Rides once, as tabs above the search. The icon row below held niche services such as eSIM, Theme Parks and Gift Cards, with a "More services" entry. Before choosing dates, a hotel page still gave every room the same solid red "See rooms" button. I did not re-check the dated room-selection view.
+## What this is, and what it isn't
 
-### How I'd validate it
+<Callout label="Self-initiated audit" tone="flag">
 
-This was an outside-in audit, so I have no data on how either change would perform. If I were on the team, I would test before shipping:
+Nobody at Almosafer asked for this. It describes the product as I found it at the time, and it may have changed since.
 
-1. **Homepage.** Measure the share of homepage visits that start a search, and whether that changes once the duplicate entry points are gone. Watch that the Travel Essentials services keep their traffic.
-2. **Room selection.** Run an A/B test of the ghost "Show rooms" button against the current solid red. The primary metric is room card "Select" taps per property page view, followed through to completed bookings so a lift in taps is not mistaken for a lift in revenue.
+</Callout>
 
-### What this audit taught me
-
-A lot of business impact comes from refining what is already there.
+A week of outside-in work on two screens. Not shipped, and not tested.

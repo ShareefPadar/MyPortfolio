@@ -83,7 +83,7 @@ const HEADER: Record<string, HeaderShape> = {
   freelax: { layout: "grid", fields: ["duration", "role", "type"], outcome: "omit" },
   sanad: { layout: "line", fields: ["role", "type", "duration"], outcome: "omit" },
   wio: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
-  "almosafer-audit": { layout: "line", fields: ["type", "role", "duration"], outcome: "plain" },
+  "almosafer-audit": { layout: "line", fields: ["type", "role", "duration"], outcome: "omit" },
   "google-maps-route-pass": { layout: "line", fields: ["duration", "role", "type"], outcome: "plain" },
   "property-finder": { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
   partyplatform: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
