@@ -15,3 +15,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
 
 <!-- END:nextjs-agent-upgrade -->
+
+## Case studies
+
+Before writing or editing any case study in `content/work/`, read `content/work/STORYTELLING.md` and follow it: the story arc, the honesty rules, the banned AI tells and the publish checklist.
