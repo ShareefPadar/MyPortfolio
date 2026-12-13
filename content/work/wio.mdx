@@ -7,7 +7,7 @@ import Summary from "@/components/Summary";
 
 <Summary
   title="At a glance"
-  readTime="3 min"
+  readTime="7 min"
   rows={[
     {
       label: "The problem",
@@ -24,37 +24,105 @@ import Summary from "@/components/Summary";
   ]}
 />
 
-<Shot src="/assets/work/harbor-tracker.png" alt="A four-stage review tracker showing the current stage, who owns it, and when it started" caption="The four-stage tracker: current stage, who holds it, and when it started." />
+## “Please wait another 24 hours”
 
-<Callout label="What's real, what's mine" tone="flag">
+> "Our business account has been frozen since 17 February 2026 due to an ownership change request. We submitted all required documents on the same day... We were clearly told the process would take a maximum of 10 working days... Today is 16 March 2026... we have called customer support every 2–3 days, and each time we receive the same response: 'Please wait another 24 hours.'... this account is linked with our POS system."
+>
+> [Trustpilot review of wio.io](https://www.trustpilot.com/review/wio.io), March 2026
 
-The complaints are real and public, and cited below. The bank in the prototype, Harbor, is invented, and so are its screens, the case and its dates. Nothing here is affiliated with or endorsed by any bank.
+A month. A call every two or three days. The same sentence every time.
 
-</Callout>
+And because the account was linked to their POS, the freeze reached the shop counter too.
 
-## Three decisions for the wait
+A second company, whose director change went in early in March, describes the same shape:
 
-### 1. Show the stage and the clock, even when the reason stays confidential
+> "Till this day the director change was not finalised and our account frozen. No explanation. Every time we call support they say it's in process and will be done within 24h. Also cant move the money out of the account or do transactions."
+>
+> [Trustpilot review of wio.io](https://www.trustpilot.com/reviews/6a1fe84ee66ef03fda054b1f), posted 3 June 2026, experience dated 12 March 2026
 
-Compliance rules often prohibit saying why a review is running, and the bank can't always predict the end date. So customers can't tell whether their case is moving or forgotten, and hear "wait another 24 hours" on every call. I put what is disclosable on screen: the stage, who holds it, and working days against the stated maximum. "Working day 6 of up to 10" stays true tomorrow, which a rolling 24-hour promise never does.
+Other details come up again and again. Documents confirmed complete by the call centre, then weeks of silence. A call promising same-day activation that didn't happen. Requests for documents already sent. Different answers from different agents.
 
-**Why it matters:** a rolling promise destroys trust faster than bad news, and a clock that stays true doesn't.
+Wio has real advocates, and its onboarding and app are widely praised. This isn't a verdict on the bank. It's the moment the reviews keep describing.
 
-<Shot src="/assets/work/harbor-clock.png" alt="A persistent strip reading Working day 6 of up to 10" caption="The day counter sits at the top of every screen." />
+## The freeze itself can't move
 
-### 2. Admit the missed estimate before the customer notices
+The freeze is often mandatory. Compliance rules can stop a bank from even explaining why it happened.
 
-In the reviews, the stated maximum of 10 working days passes and nobody acknowledges it. In the prototype, on day 11 the page says the estimate slipped, gives a revised range of 4 to 6 more working days, names the case owner and the date of the next update, and states that the earlier "within 24 hours" wasn't accurate. Support sees the same stage as the customer.
+So making it faster was never the brief.
 
-**Why it matters:** a new number only carries weight if the old ones are acknowledged.
+> How do you keep a business informed, oriented and able to act, when you can't remove the freeze and sometimes can't even explain it?
 
-### 3. Keep the business trading while the account is held
+**Who I designed for:** an SME owner or finance lead whose business is down. Payroll, suppliers, the POS. They call every two days because there's nothing else they can do.
 
-Customers report POS systems linked to the frozen account, so a review stops them taking payment. The account must stay restricted, but a total lockout is often more restrictive than the regulation requires. Card takings are collected and held, not rejected. The business can nominate another account in its own name to receive POS settlement until the hold lifts. The exact list of what's restricted is on screen from the first notice.
+**Scope:** what the customer is told during the hold. The compliance decision, back-office review tools and account opening are out of scope.
 
-**Why it matters:** a delay stops being a threat to the business, and its own customers never see a failed payment.
+Marketplaces hit the same moment when they hold a seller's payout for review. Swap "account" for "payout" and everything below carries over.
 
-<Shot src="/assets/work/wio-access.png" alt="A published checklist of what stays available during a hold (balances, statements, incoming transfers, team access) against what's restricted: outgoing transfers, card spending, POS settlement, closing the account" caption="The access scope, published up front." />
+## 1. Put the stage and the clock on screen
+
+The bank can't always say why, or predict the end date. So customers can't tell if their case is moving or forgotten.
+
+But some things can always be said. Which stage the case is in. Who holds it. How many working days have passed, against the stated maximum.
+
+<Shot src="/assets/work/harbor-tracker.png" alt="A four-stage review tracker showing the current stage, who owns it, and when it started" caption="Four stages: where the case is, who holds it, and when that stage started." />
+
+"Working day 6 of up to 10" is still true tomorrow. "Another 24 hours" never is.
+
+<Shot src="/assets/work/harbor-clock.png" alt="A persistent strip reading Working day 6 of up to 10" caption="The day count sits at the top of every screen, so the promise can't quietly reset." />
+
+A clock says how long. People kept calling anyway, to ask whether anything had happened today.
+
+## 2. Answer "has anything changed?" without a phone call
+
+That's the question behind every support call, and most days the answer is no.
+
+An unchanged status page could be stale, or it could be accurate. The customer can't tell which.
+
+So the page keeps a dated activity log, including the days nothing moved: "No change, still with the registry". The footer says a call to support will show the same information.
+
+<Shot src="/assets/work/harbor-log.png" alt="An activity log with dated entries from the hold being applied on day 1 to a request for two further documents today, and a note that calling won't reveal more" caption="Every change lands here first. If nothing is new, nothing has changed." />
+
+Some days, though, the case isn't waiting on the bank at all.
+
+## 3. Name the blocker honestly, and ask once
+
+"In progress with our compliance team" is misleading when the bank is actually waiting on the customer.
+
+My first build defaulted to that neutral state anyway. The blocked state was less comfortable to show.
+
+I changed it. The status now names the customer as the blocker, and shows the clock stopped on the day the request went out.
+
+<Shot src="/assets/work/harbor-paused.png" alt="Review tracker with documents received on day 1 and compliance review paused, waiting on documents from the customer" caption="Paused, and it says on whom." />
+
+It asks for one thing. It says this is the first time the bank has asked, and why. And it confirms that everything sent on day one was accepted, because requests for documents already sent came up again and again in the reviews.
+
+Then day 10 comes and goes.
+
+## 4. Admit the missed estimate before the customer notices
+
+In the reviews, the 10 working days pass and nobody says a word.
+
+In the prototype, on day 11 the page says the estimate slipped. It gives a revised range of 4 to 6 more working days. It names the case owner and the date of the next update. And it says the earlier "within 24 hours" wasn't accurate.
+
+<Shot src="/assets/work/harbor-slipped.png" alt="A notice saying the bank missed its estimate, with a revised range of 4 to 6 working days, what it told the customer before and why it was wrong, the case owner and the next update date" caption="The slip, the new range, and what the bank said before and why it was wrong." />
+
+Support sees the same stage as the customer, so the next call can't contradict the page.
+
+A new number only carries weight once the old ones are owned.
+
+All of this keeps the customer informed. The shop still can't take a card payment.
+
+## 5. Keep the business trading while the account is held
+
+Customers report POS systems linked to the frozen account, so a review stops them taking payment.
+
+The account has to stay restricted. But a total lockout is often stricter than the regulation requires.
+
+So card takings are collected and held, not rejected. The business can nominate another account in its own name to receive POS settlement until the hold lifts. And the exact list of what's restricted is on screen from the first notice.
+
+<Shot src="/assets/work/wio-access.png" alt="A published checklist of what stays available during a hold (balances, statements, incoming transfers, team access) against what's restricted: outgoing transfers, card spending, POS settlement, closing the account" caption="What still works and what doesn't, published from the first notice." />
+
+The delay stops threatening the business, and its own customers never see a failed payment.
 
 ## Try the whole flow
 
@@ -70,60 +138,28 @@ The prototype opens on working day 6. The switcher at the top moves the case bet
 
 ---
 
-## The full story
+## What I weighed and turned down
 
-For anyone who wants the reviews, the trade-offs and what I'd test next.
+- **Saying nothing until there's a decision.** "We can't discuss it" gets heard as "nobody is working on it". Knowing the case sits with external registry checks means something even when the reason stays confidential.
+- **Staying quiet about the miss and giving a better estimate from now on.** When the delay is outside the bank's control, the communication has to carry the load.
+- **A full lockout.** The requirement is about this account, not the customer's ability to operate. Balances, statements, exports for the accountant and incoming funds stay available.
 
-### The problem, in customers' own words
+Two rules settled most close calls. An uncomfortable fact beat a comfortable vagueness: a running clock over a rolling promise, an admitted miss over silence, a named blocker over a neutral "in progress". And the weeks before the decision got as much attention as the decision, because that's where the reviews say the damage happened.
 
-I found this problem in public reviews of Wio, a UAE digital bank, and designed against them. Wio has genuine advocates and its onboarding and app are widely praised, so this isn't a verdict on the bank.
+## What I'd test next
 
-> "Our business account has been frozen since 17 February 2026 due to an ownership change request. We submitted all required documents on the same day... We were clearly told the process would take a maximum of 10 working days... Today is 16 March 2026... we have called customer support every 2–3 days, and each time we receive the same response: 'Please wait another 24 hours.'... this account is linked with our POS system."
->
-> [Trustpilot review of wio.io](https://www.trustpilot.com/review/wio.io), March 2026
+1. Whether the activity log cuts support calls during a hold.
+2. Whether the paused state feels fairer when the customer is the blocker.
+3. Whether publishing what still works reduces account closures during long reviews.
 
-A second company, whose director change went in early in March, reports the same shape:
+## What this is, and what it isn't
 
-> "Till this day the director change was not finalised and our account frozen. No explanation. Every time we call support they say it's in process and will be done within 24h. Also cant move the money out of the account or do transactions."
->
-> [Trustpilot review of wio.io](https://www.trustpilot.com/reviews/6a1fe84ee66ef03fda054b1f), posted 3 June 2026, experience dated 12 March 2026
+<Callout label="What's real, what's mine" tone="flag">
 
-That last line shaped the third decision. Other details recur: documents confirmed complete by the call centre, then weeks of silence; a call promising same-day activation that didn't happen; repeat requests for documents already sent; contradictory answers between agents.
+The complaints are real and public, and cited above. The bank in the prototype, Harbor, is invented, and so are its screens, the case and its dates. Nothing here is affiliated with or endorsed by any bank.
 
-Sources: [Trustpilot, wio.io](https://www.trustpilot.com/review/wio.io) · [aggregated reviews](https://masarif.ae/banks/wio-bank/reviews). These reviews are dated, so this study is a snapshot of what they documented through mid-2026. It makes no claim about the bank's service today.
+</Callout>
 
-### The constraint
+The reviews are dated, so this is a snapshot of what they described through mid-2026. It says nothing about the bank's service today. Sources: [Trustpilot, wio.io](https://www.trustpilot.com/review/wio.io) · [aggregated reviews](https://masarif.ae/banks/wio-bank/reviews).
 
-The freeze itself is frequently mandatory, and compliance rules can prohibit a bank from explaining why. Making it faster was never the brief.
-
-> How do you keep a business informed, oriented, and able to act when you cannot remove the freeze and sometimes cannot even explain it?
-
-**Who I designed for:** an SME owner or finance lead whose business is operationally down: payroll, suppliers and POS. They call every two days because there is nothing else they can do.
-
-**Scope:** the hold communication experience only. Out of scope: the compliance decision itself, back-office review tooling, and account opening.
-
-Marketplaces face the same moment when they hold a seller's payout for review. Swap "account" for "payout" and the stage, the clock and the published scope carry over.
-
-### The other two decisions
-
-**Answer "has anything changed?" without a phone call.** It's the question behind every support call, and most days there is no news. An unchanged status page could be stale or accurate. I chose a dated activity log that also records the days nothing moved, such as "No change, still with the registry". The footer says a call to support will show the same information.
-
-**Name the blocker honestly, and ask only once.** "In progress with our compliance team" is misleading when the bank is waiting on the customer. My first build defaulted to that neutral state, because the blocked one is less comfortable to display. The final status names the customer as the blocker, shows the clock stopped the day the request went out, and asks for one thing. It says it's the first time the bank has asked and why, and confirms that everything sent on day one was accepted.
-
-### The trade-offs
-
-- **Stage and clock:** I weighed saying nothing until there's a decision. But "we can't discuss it" gets heard as "nobody is working on it", and knowing the case sits with external registry verification means something even when the reason stays confidential.
-- **The missed estimate:** I weighed staying quiet and simply giving a better estimate from now on. When delays are outside the bank's control, the communication has to carry the load.
-- **Access:** the requirement is about this account, not the customer's ability to operate. Balances, statements, exports for the accountant and incoming funds stay available.
-
-### What held it together
-
-Two rules settled most close calls. An uncomfortable fact beat a comfortable ambiguity: a running clock over a rolling promise, an admitted miss over silence, a named blocker over a neutral "in progress". And the weeks before the decision got as much attention as the decision, because that's where the reviews say the damage happened.
-
-I built the prototype with AI coding tools; the research, decisions and every line of copy are mine.
-
-### What I'd test next
-
-I'd test whether the activity log cuts inbound support calls during a hold, whether the paused state feels fairer when the customer is the blocker, and whether a published access scope reduces account closures during long reviews.
-
-> A review always has a stage, an owner and a clock, even when nobody tells the customer what they are. This design puts them on the screen.
+No customer has used the prototype. I built it with AI coding tools; the research, the decisions and every line of copy are mine.
