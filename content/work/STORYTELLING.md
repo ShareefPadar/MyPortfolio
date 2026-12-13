@@ -62,7 +62,7 @@ Optional, when they're real: stakeholder pushback ("Engineering worried about X,
 The studies must not all look the same. An earlier clean-up broke a shared shell on purpose, and it stays broken.
 
 - **Vary the cold open.** Pick the one that fits: a numbered storyboard (`<Storyboard>`), a quote from a real user, a single number, a screenshot of the broken thing, or a short scene. Two studies next to each other on the work index never open the same way.
-- **Name sections in the problem's words.** "The home was already gone", not "Problem". "Who pays for each decision", not "Trade-offs".
+- **Name sections in the problem's words.** "Where it breaks", not "Problem". "Who pays for each decision", not "Trade-offs".
 - **Size chapters to the decision.** A small decision gets three paragraphs. Don't pad it to match the others.
 
 ---
@@ -118,6 +118,7 @@ The card on the home page and the work index is the trailer for the story. It li
 - **Headline:** the cold open in a few words. A moment, a number or a quote from the story: "The home was already gone", "860,000 people, one tax deadline", "“Please wait another 24 hours”". Not a summary of the solution.
 - **Description:** two sentences, about 30 words. The first is the problem as someone lives it. The second is what I made. The badge already says Concept or Live, so don't repeat it.
 - Neighbouring cards don't share a headline shape, the same rule as the cold opens.
+- **The page title is the same hook.** `headline` in `lib/work.ts` is the H1, and it matches `card.headline`, so the click lands where the card promised. The page adds a full stop unless the hook already ends in punctuation or a closing quote. The first section heading must not repeat the title.
 
 ---
 

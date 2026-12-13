@@ -9,7 +9,7 @@
  "head": {
   "number": "",
   "label": "",
-  "title": "A design system for the seller side of a marketplace.",
+  "title": "Every marketplace has two products.",
   "meta": [
    {
     "k": "My role",
@@ -45,7 +45,7 @@
   },
   {
    "type": "h2",
-   "text": "Every marketplace has two products"
+   "text": "The one built last"
   },
   {
    "type": "p",

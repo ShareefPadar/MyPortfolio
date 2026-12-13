@@ -6,7 +6,7 @@ import Reveal from "@/components/px/Reveal";
 import ScrollProgress from "@/components/px/ScrollProgress";
 import Button from "@/components/px/Button";
 import { notFound } from "next/navigation";
-import { getStudy, nextStory, slugs, type CaseStudy } from "@/lib/work";
+import { asSentence, getStudy, nextStory, slugs, type CaseStudy } from "@/lib/work";
 
 /* Server component. The MDX map resolves through the root mdx-components.tsx,
    which works in RSC where MDXProvider did not. */
@@ -156,7 +156,7 @@ export default async function WorkItem({
         <header className="pb-48">
           {/* Geist, not Silkscreen: this is a sentence, whatever tag it uses. */}
           <h1 className="mb-32 font-sans text-[28px] font-medium leading-[1.15] tracking-[-0.022em] text-ink md:text-[40px]">
-            {project.headline}.
+            {asSentence(project.headline)}
           </h1>
 
           {header.layout === "grid" ? (
