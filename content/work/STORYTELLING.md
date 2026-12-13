@@ -137,7 +137,17 @@ These came out in earlier clean-ups. Don't bring them back.
 
 ## Other eras
 
-The 1995 era (this Next.js app) is the source. The 1986, 2002, 2014 and Now eras read `era-system/content/studies/<id>.json`, extracted from the built 1995 page (`era-system/scripts/sync-studies.py` with `scripts/lib/extract-study.js`). After rewriting a study, re-sync its JSON, or the other eras keep the old copy.
+The 1995 era (this Next.js app) is the source. The 1986, 2002, 2014 and Now eras read `era-system/content/studies/<id>.json`, extracted from the rendered 1995 page by `era-system/scripts/sync-studies.py` (with `scripts/lib/extract-study.js`). Never hand-edit those files. After rewriting a study, with the dev server running:
+
+```bash
+cd era-system && python3 scripts/sync-studies.py http://localhost:3000
+```
+
+```bash
+node scripts/build-eras.mjs && node scripts/check-content.mjs
+```
+
+The sync needs Playwright (`pip install playwright && playwright install chromium`). The check must end with "Every era renders all shared content". If it crashes on a study that no longer exists, delete that study's old pages from the git-ignored `design-reference/eras/`.
 
 `<Storyboard>` renders as a card with a `<dl>`, the same markup as `<Summary>`, so the extractor reads it as a summary-style block with numbered rows.
 

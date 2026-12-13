@@ -7,8 +7,8 @@
  "description": "A multi-stop route planned in Google Maps stays stuck on the passenger's phone. I designed a privacy-first QR handshake that passes the whole route to the driver in one scan.",
  "ogImage": "https://www.shareefpadar.com/assets/google-maps-preview.png",
  "head": {
-  "number": "01",
-  "label": "At a glance",
+  "number": "",
+  "label": "",
   "title": "Passing a full multi-stop route between phones in one scan.",
   "meta": [
    {
@@ -24,14 +24,14 @@
     "v": "Product concept"
    }
   ],
-  "lead": "Concept, not shipped. Of 19 Dubai commuters surveyed, 74% rated their comfort sharing a number with drivers at 1 or 2.",
+  "lead": "A multi-stop route planned in Google Maps stays stuck on the passenger's phone. I designed a privacy-first QR handshake that passes the whole route to the driver in one scan.",
   "statement": "Treat privacy as the core feature instead of an afterthought, and Route Pass works for commuters everywhere."
  },
  "blocks": [
   {
    "type": "short",
    "tab": "At a glance",
-   "note": "3 min read",
+   "note": "6 min read",
    "rows": [
     {
      "k": "The problem",
@@ -46,6 +46,81 @@
      "v": "A concept. Google never shipped it, and the scan flow and driver screen stay hypotheses until they're tested with real drivers."
     }
    ]
+  },
+  {
+   "type": "h2",
+   "text": "“I usually just take the driver's phone”"
+  },
+  {
+   "type": "quote",
+   "html": "\"I usually just take the driver's phone and type the location myself. It feels invasive, but it's the only way to be sure he gets the right pin.\"",
+   "rule": "lime",
+   "cite": "Research participant, Dubai"
+  },
+  {
+   "type": "p",
+   "html": "A passenger plans a route with three stops in Google Maps. The route stays on their phone."
+  },
+  {
+   "type": "p",
+   "html": "So they read it out across a language barrier, turn by turn. Or they hand over their phone number. Or, like this participant, they take the driver's phone."
+  },
+  {
+   "type": "p",
+   "html": "In my survey of 19 Dubai commuters:"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>63%</strong> rely only on spoken directions to share where they're going.",
+    "<strong>53%</strong> had avoided a multi-stop route because it was too hard to explain.",
+    "<strong>74%</strong> rated their comfort sharing a number with a driver at 1 or 2 out of 5."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "I thought the job was speed"
+  },
+  {
+   "type": "p",
+   "html": "I went in expecting to design a faster way to share a route."
+  },
+  {
+   "type": "p",
+   "html": "The interviews changed that. People called handing over a phone invasive, and anxious. Not merely inconvenient."
+  },
+  {
+   "type": "p",
+   "html": "So I stopped treating speed as the main job. The handshake had to exchange no personal data at all, and then be fast."
+  },
+  {
+   "type": "quote",
+   "html": "How do you pass a whole route to a stranger's phone without passing anything personal?",
+   "rule": "lime"
+  },
+  {
+   "type": "h2",
+   "text": "Who I designed for"
+  },
+  {
+   "type": "p",
+   "html": "I ran two phases: the survey (Google Forms, January 2026), then guerrilla interviews with passengers and drivers about what actually goes wrong."
+  },
+  {
+   "type": "p",
+   "html": "<strong>Maya</strong> is a privacy-conscious commuter. She doesn't want to hand over her phone or her number."
+  },
+  {
+   "type": "p",
+   "html": "<strong>Samuel</strong> is a driver. He'll adopt anything faster than typing in traffic, as long as it works the first time, every time."
+  },
+  {
+   "type": "p",
+   "html": "Without a way to pass the route, passengers become human GPS units, tense and watching every turn."
+  },
+  {
+   "type": "p",
+   "html": "The tools people already have don't fit. AirDrop is Apple-only. WhatsApp means sharing your number. Uber and Careem only work inside their own apps. Google Maps runs everywhere, and can put privacy first by default."
   },
   {
    "type": "gallery",
@@ -68,36 +143,44 @@
    "caption": "The passenger plans the route as usual, taps Route Pass in the share menu, and Maps packs every stop into a temporary, encrypted QR code. Click any screen to view full size."
   },
   {
-   "type": "p",
-   "html": "<strong>About the screens.</strong> These are my own high-fidelity mockups, built to Material Design 3. Google never shipped this concept, so none of them are product screenshots."
-  },
-  {
    "type": "h2",
-   "text": "Three decisions"
-  },
-  {
-   "type": "h3",
    "text": "1. Send the route by QR, so nothing personal crosses"
   },
   {
    "type": "p",
-   "html": "74% of the commuters I surveyed rated their comfort sharing a number with a driver at 1 or 2 out of 5. They used risky workarounds because nothing safer existed. I compared three handshakes. NFC isn't on every device and needs contact. Bluetooth is a two-way link that can leak device IDs. A QR code works with any camera, broadcasts one way, reads from the back seat, and sends only the route the passenger chooses to share."
+   "html": "I compared three handshakes."
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>NFC</strong> isn't on every device, and needs contact.",
+    "<strong>Bluetooth</strong> is a two-way link that can leak device IDs.",
+    "<strong>A QR code</strong> works with any camera, broadcasts one way, reads from the back seat, and sends only the route the passenger chooses to share."
+   ]
   },
   {
    "type": "p",
-   "html": "<strong>Why it matters:</strong> the passenger shares a route, not a phone number or the phone itself."
-  },
-  {
-   "type": "h3",
-   "text": "2. Every privacy control is on by default"
+   "html": "The passenger shares a route. Not a phone number, and not the phone."
   },
   {
    "type": "p",
-   "html": "The design starts from zero data exchange: no account syncing, no contact sharing. On top of that, the exact final stop stays hidden until the driver is within 500m. The link expires the moment the trip is marked complete. Route data is wiped from the driver's device 30 minutes after arrival. The passenger configures nothing before their first Route Pass."
+   "html": "A one-way code is a good start. What's inside it still has to be safe."
+  },
+  {
+   "type": "h2",
+   "text": "2. Turn every privacy control on by default"
   },
   {
    "type": "p",
-   "html": "<strong>Why it matters:</strong> privacy was the real blocker, and defaults make the safe choice the easy one."
+   "html": "The design starts from zero data exchange. No account syncing. No contact sharing."
+  },
+  {
+   "type": "p",
+   "html": "On top of that, the exact final stop stays hidden until the driver is within 500m. The link expires the moment the trip is marked complete. The route is wiped from the driver's device 30 minutes after arrival."
+  },
+  {
+   "type": "p",
+   "html": "The passenger configures nothing before their first Route Pass."
   },
   {
    "type": "gallery",
@@ -111,19 +194,31 @@
      "badge": "4"
     }
    ],
-   "caption": "Every control defaults on."
-  },
-  {
-   "type": "h3",
-   "text": "3. Load every stop at once, faster than saying it aloud"
+   "caption": "Every control starts switched on."
   },
   {
    "type": "p",
-   "html": "53% had avoided a multi-stop route because it was too hard to explain. So one scan loads the whole itinerary, and the driver never asks \"where to next?\" The driver's screen has one job: <em>\"3 stops detected. 45 mins. Start?\"</em> and one button. The QR screen jumps to full brightness so it scans in under two seconds. The whole handoff takes under five."
+   "html": "Privacy was the real blocker, and defaults make the safe choice the easy one."
   },
   {
    "type": "p",
-   "html": "<strong>Why it matters:</strong> if it's slower than saying an address out loud, nobody uses it."
+   "html": "Now it had to beat the fastest option there is: saying the address out loud."
+  },
+  {
+   "type": "h2",
+   "text": "3. Load every stop at once"
+  },
+  {
+   "type": "p",
+   "html": "One scan loads the whole itinerary, so the driver never asks \"where to next?\""
+  },
+  {
+   "type": "p",
+   "html": "The driver's screen has one job: <em>\"3 stops detected. 45 mins. Start?\"</em> And one button."
+  },
+  {
+   "type": "p",
+   "html": "That matters because 42% of the people I surveyed worried most that the driver wouldn't know how to scan."
   },
   {
    "type": "gallery",
@@ -140,86 +235,47 @@
    "caption": "The driver scans from the dashboard mount. Nothing to install, nothing to pair."
   },
   {
-   "type": "hr"
+   "type": "p",
+   "html": "The QR screen jumps to full brightness, so it scans in under two seconds. The whole handoff takes under five."
+  },
+  {
+   "type": "p",
+   "html": "If it were slower than saying an address, nobody would use it."
+  },
+  {
+   "type": "p",
+   "html": "And a real cab is dark, tinted, and often out of signal."
   },
   {
    "type": "h2",
-   "text": "The full story"
-  },
-  {
-   "type": "p",
-   "html": "For anyone who wants the research, the trade-offs and the limits of a concept."
-  },
-  {
-   "type": "h3",
-   "text": "The research"
-  },
-  {
-   "type": "p",
-   "html": "I ran a two-phase study: a survey of 19 Dubai commuters (Google Forms, January 2026), then guerrilla interviews with both passengers and drivers about what actually goes wrong. Beyond the two figures above:"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>63%</strong> rely only on verbal directions to share where they're going",
-    "<strong>42%</strong> worried most that the driver wouldn't know how to scan",
-    "<strong>100%</strong> said they'd use Route Pass (\"definitely\" or \"if it's fast\")"
-   ]
-  },
-  {
-   "type": "quote",
-   "html": "\"I usually just take the driver's phone and type the location myself. It feels invasive, but it's the only way to be sure he gets the right pin.\"",
-   "rule": "lime",
-   "cite": "Research participant"
-  },
-  {
-   "type": "h3",
-   "text": "Who I designed for"
-  },
-  {
-   "type": "p",
-   "html": "Maya is a privacy-conscious commuter who doesn't want to hand over her phone or her number. Samuel is a driver who'll adopt anything faster than typing in traffic, as long as it works the first time, every time. Without a way to pass the route, passengers become human GPS units, tense and watching every turn."
-  },
-  {
-   "type": "h3",
-   "text": "Why not the tools people already use"
-  },
-  {
-   "type": "p",
-   "html": "AirDrop is Apple-only. WhatsApp means sharing your number. Uber and Careem only work inside their own apps. Google Maps runs everywhere and can put privacy first by default."
-  },
-  {
-   "type": "h3",
-   "text": "The trade-offs"
+   "text": "4. Make it work in a dark cab, with no signal"
   },
   {
    "type": "ul",
    "items": [
     "<strong>Dense codes.</strong> Long URLs make dense QR codes that fail in low light. Route Pass compresses each route into a short link that scans cleanly in a dark cab.",
-    "<strong>Brightness.</strong> Opening the screen forces the phone to 100% brightness, so the driver's camera can read it through tinted glass or direct sun.",
-    "<strong>Offline.</strong> The QR carries Plus Codes for every waypoint, so turn-by-turn works with no signal. If the driver has Google Maps it opens there; a partner app or built-in meter gets the coordinates through an API."
+    "<strong>Brightness.</strong> Opening the screen forces the phone to 100% brightness, so the driver's camera can read it through tinted glass or in direct sun.",
+    "<strong>Offline.</strong> The QR carries Plus Codes for every waypoint, so turn-by-turn works with no signal. If the driver has Google Maps it opens there. A partner app or a built-in meter gets the coordinates through an API."
    ]
   },
   {
-   "type": "h3",
-   "text": "What this is and isn't"
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "What this is, and what it isn't"
   },
   {
    "type": "p",
-   "html": "19 respondents gives direction, not statistical confidence. A study of 100+ across several cities would put this on firmer ground. The scan flow and driver screen need testing with real drivers, in moving cars, in different light, on different phones."
-  },
-  {
-   "type": "h3",
-   "text": "What I learned"
+   "html": "<strong>About the screens.</strong> These are my own high-fidelity mockups, built to Material Design 3. Google never shipped this concept, so none of them are product screenshots."
   },
   {
    "type": "p",
-   "html": "The biggest surprise was the emotional weight of handing over a phone. People called it invasive and anxious, not merely inconvenient. I stopped treating speed as the main job and designed the handshake to exchange no personal data."
+   "html": "Every respondent said they'd use Route Pass, \"definitely\" or \"if it's fast\". But 19 respondents give direction, not statistical confidence. A study of 100 or more across several cities would put this on firmer ground."
   },
   {
-   "type": "quote",
-   "html": "Treat privacy as the core feature instead of an afterthought, and Route Pass works for commuters everywhere. Any device, any city, any language.",
-   "rule": "lime"
+   "type": "p",
+   "html": "The scan flow and the driver screen need testing with real drivers, in moving cars, in different light, on different phones."
   }
  ],
  "ending": null,
