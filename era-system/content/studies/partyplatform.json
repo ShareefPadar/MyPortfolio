@@ -9,7 +9,7 @@
  "head": {
   "number": "",
   "label": "",
-  "title": "AED 1,500 a year, paid on trust.",
+  "title": "The PartyPlatform: a booking flow that qualifies leads for vendors",
   "meta": [
    {
     "k": "Type",
@@ -49,7 +49,7 @@
   },
   {
    "type": "h2",
-   "text": "The vendor’s maths"
+   "text": "AED 1,500, paid on trust"
   },
   {
    "type": "p",
@@ -381,7 +381,7 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Every marketplace has two products",
+  "title": "Mizan: a design system for professional B2B products",
   "href": "/work/mizan"
  },
  "progressSegments": 10

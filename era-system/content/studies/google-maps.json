@@ -9,7 +9,7 @@
  "head": {
   "number": "",
   "label": "",
-  "title": "Stop handing the driver your phone.",
+  "title": "Google Maps: handing a multi-stop route to the driver by QR",
   "meta": [
    {
     "k": "Period",
@@ -281,7 +281,7 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Three ways to start the same search",
+  "title": "Almosafer: a UX audit of the booking funnel",
   "href": "/work/almosafer-audit"
  },
  "progressSegments": 10

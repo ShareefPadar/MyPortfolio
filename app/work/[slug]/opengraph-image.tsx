@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 import { Card, LIME, NTEXT, SIZE, ogFonts } from "@/lib/og";
-import { asSentence, getStudy, slugs } from "@/lib/work";
+import { getStudy, slugs } from "@/lib/work";
 
 export const alt = "Case study by Shareef Padar";
 export const size = SIZE;
@@ -47,7 +47,7 @@ export default async function Image({ params }: { params: Promise<{ slug: string
               color: "#FFFFFF",
             }}
           >
-            {asSentence(study?.headline ?? "Case study")}
+            {study?.headline ?? "Case study"}
           </span>
 
           <span style={{ fontFamily: "Geist", fontSize: 26, color: NTEXT }}>

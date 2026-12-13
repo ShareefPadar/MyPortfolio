@@ -9,7 +9,7 @@
  "head": {
   "number": "",
   "label": "",
-  "title": "“Please wait another 24 hours”",
+  "title": "Business banking: status updates for a frozen account",
   "meta": [
    {
     "k": "Type",
@@ -49,7 +49,7 @@
   },
   {
    "type": "h2",
-   "text": "In the customer’s own words"
+   "text": "“Please wait another 24 hours”"
   },
   {
    "type": "quote",
@@ -355,7 +355,7 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "860,000 people, one tax deadline",
+  "title": "Freelax: a UK tax app for freelancers, which I co-founded",
   "href": "/work/freelax"
  },
  "progressSegments": 10

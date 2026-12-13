@@ -9,7 +9,7 @@
  "head": {
   "number": "",
   "label": "",
-  "title": "The home was already gone.",
+  "title": "Property Finder: showing which listings are still available",
   "meta": [
    {
     "k": "Type",
@@ -49,7 +49,7 @@
   },
   {
    "type": "h2",
-   "text": "Where it breaks"
+   "text": "The home was already gone"
   },
   {
    "type": "short",
@@ -413,7 +413,7 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "AED 1,500 a year, paid on trust",
+  "title": "The PartyPlatform: a booking flow that qualifies leads for vendors",
   "href": "/work/partyplatform"
  },
  "progressSegments": 10

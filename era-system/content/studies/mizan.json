@@ -3,13 +3,13 @@
  "id": "mizan",
  "slug": "mizan",
  "url": "/work/mizan",
- "pageTitle": "Mizan | A bilingual design system for marketplace partner portals | Shareef Padar",
- "description": "Mizan is Shareef Padar's own design system for marketplace partner portals: English and Arabic, light and dark, tokens in one file, and automatic checks. Version 0.1.",
+ "pageTitle": "Mizan | A design system for professional B2B products | Shareef Padar",
+ "description": "Mizan is Shareef Padar's own design system for professional B2B products: English and Arabic, light and dark, tokens in one file, and automatic checks. Version 0.1.",
  "ogImage": "https://www.shareefpadar.com/assets/work/mizan-cover.png",
  "head": {
   "number": "",
   "label": "",
-  "title": "Every marketplace has two products.",
+  "title": "Mizan: a design system for professional B2B products",
   "meta": [
    {
     "k": "My role",
@@ -20,8 +20,8 @@
     "v": "Own design system"
    }
   ],
-  "lead": "Partner portals usually get built last, so I designed and built Mizan, my own bilingual design system for them: calm screens, Arabic from the first line, and automatic checks on every release.",
-  "statement": "Partners run their business from these screens all day. They deserve the same care as the shopping app."
+  "lead": "B2B tools usually get built last, so I designed and built Mizan, my own design system for them: calm screens, English and Arabic from the first line, and automatic checks on every release.",
+  "statement": "People run their work from these screens all day. They deserve the same care as the customer app."
  },
  "blocks": [
   {
@@ -31,29 +31,29 @@
    "rows": [
     {
      "k": "The problem",
-     "v": "Partner portals, where a marketplace's sellers answer orders, update listings and read payouts, get built last: crowded tables, colour on every status, and Arabic added at the end by flipping the English."
+     "v": "B2B tools, the portals and dashboards people run their work from all day, often get built last: crowded tables, colour on every status, and Arabic added at the end by flipping the English."
     },
     {
      "k": "What I did",
-     "v": "I designed and built Mizan, my own design system for the portals a marketplace gives its sellers, agents and suppliers. English and Arabic, light and dark, with automatic checks. I built it with AI coding tools; the rules, decisions and review are mine."
+     "v": "I designed and built Mizan, my own design system for professional B2B products. English and Arabic, light and dark, with automatic checks. I built it with AI coding tools; the rules, decisions and review are mine."
     },
     {
      "k": "Where it stands",
-     "v": "Live, so you can use every component and screen yourself. Version 0.1, in active development, not yet used by a team, and it changes every week."
+     "v": "Live, so you can use every component and screen yourself. Version 0.1, with one professional theme, in active development, not yet used by a team, and it changes every week."
     }
    ]
   },
   {
    "type": "h2",
-   "text": "The one built last"
+   "text": "Built last, used all day"
   },
   {
    "type": "p",
-   "html": "The one shoppers see gets the design team, the research and the polish."
+   "html": "Most companies put their design effort into what customers see first."
   },
   {
    "type": "p",
-   "html": "The one partners use usually gets built last, by whoever is free."
+   "html": "The tools people work in all day, the portals, back offices and dashboards, usually get built last, by whoever is free."
   },
   {
    "type": "p",
@@ -61,11 +61,11 @@
   },
   {
    "type": "p",
-   "html": "But that second product is where the supply side lives. A seller who can't find the next order, or doesn't trust the payout number, stops putting effort into the platform."
+   "html": "But people run their business from those screens. A seller who can't find the next order, or doesn't trust the payout number, stops putting effort in."
   },
   {
    "type": "quote",
-   "html": "What would a partner portal look like if it got the same care as the shopping app?",
+   "html": "What would a work tool look like if it got the same care as the customer app?",
    "rule": "lime"
   },
   {
@@ -76,7 +76,7 @@
      "alt": "The Mizan partner home in English: a greeting with today's orders, key numbers and a list of what needs the partner's action"
     }
    ],
-   "caption": "The partner home: what needs your action first, then the numbers.",
+   "caption": "The demo is a partner portal. Its home puts what needs your action first, then the numbers.",
    "zoom": true
   },
   {
@@ -128,11 +128,11 @@
   },
   {
    "type": "p",
-   "html": "A partner sees what needs attention at a glance, and trusts the numbers."
+   "html": "Whoever works in it sees what needs attention at a glance, and trusts the numbers."
   },
   {
    "type": "p",
-   "html": "In the Gulf, that partner is often reading them in two languages."
+   "html": "In the Gulf, that person is often reading them in two languages."
   },
   {
    "type": "h2",
@@ -140,7 +140,7 @@
   },
   {
    "type": "p",
-   "html": "A partner moves between Arabic and English in the same day, often on the same screen. So every component was built for both from the start."
+   "html": "People in the Gulf move between Arabic and English in the same day, often on the same screen. So every component was built for both from the start."
   },
   {
    "type": "p",
@@ -178,19 +178,19 @@
   },
   {
    "type": "p",
-   "html": "A bilingual kit is still only a kit, though. Partners need screens for their actual jobs."
+   "html": "A kit in two languages is still only a kit, though. It has to hold up on real work."
   },
   {
    "type": "h2",
-   "text": "3. Build for the jobs partners do"
+   "text": "3. Test it on real work"
   },
   {
    "type": "p",
-   "html": "The components are general. The screens are marketplace work: a partner home, orders, listings, adding a product, creating an offer and reading reviews."
+   "html": "The components are general. To test them, the demo screens are one kind of B2B product, a partner portal: a home, orders, listings, adding a product, creating an offer and reading reviews."
   },
   {
    "type": "p",
-   "html": "The parts a generic kit doesn't have are the ones partners lean on. Money with small decimals. A listing card. A deal badge. A countdown for offers. An order timeline."
+   "html": "The parts a generic kit doesn't have are the ones daily work leans on. Money with small decimals. A listing card. A deal badge. A countdown for offers. An order timeline."
   },
   {
    "type": "p",
@@ -201,7 +201,7 @@
    "items": [
     "<strong>One main action per page.</strong> The page header holds the actions for the record you're on.",
     "<strong>A list leads to a record, and a record opens a drawer for one task.</strong> Creating an offer happens in a drawer on Listings. It really publishes, and it can be undone.",
-    "<strong>Every record shows one named owner,</strong> so a partner always knows who to ask."
+    "<strong>Every record shows one named owner,</strong> so people always know who to ask."
    ]
   },
   {
@@ -222,7 +222,11 @@
   },
   {
    "type": "p",
-   "html": "A theme swaps colour roles only. Not one line of component code changes. That matters for a marketplace, which often runs several portals, sometimes under its partners' own brands."
+   "html": "A theme swaps colour roles only. Not one line of component code changes."
+  },
+  {
+   "type": "p",
+   "html": "Today there's one theme: professional, for B2B work. The plan is a second, playful theme for customer-facing products, with a switch so any product can pick one. Writing every value once is what makes that switch possible to build."
   },
   {
    "type": "p",
@@ -301,17 +305,17 @@
   },
   {
    "type": "p",
-   "html": "Mizan is my own system, at version 0.1. It's live, and it changes every week. No team has built on it yet."
+   "html": "Mizan is my own system, at version 0.1, with one professional theme. It's live, and it changes every week. No team has built on it yet."
   },
   {
    "type": "p",
-   "html": "Next: a Figma library linked to the same token file, and more of the partner portal on tablet and phone."
+   "html": "Next: the playful theme and the switch between the two, a Figma library linked to the same token file, and more of the demo screens on tablet and phone."
   }
  ],
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Stop handing the driver your phone",
+  "title": "Google Maps: handing a multi-stop route to the driver by QR",
   "href": "/work/google-maps-route-pass"
  },
  "progressSegments": 10

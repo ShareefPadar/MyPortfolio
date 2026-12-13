@@ -9,7 +9,7 @@
  "head": {
   "number": "",
   "label": "",
-  "title": "860,000 people, one tax deadline.",
+  "title": "Freelax: a UK tax app for freelancers, which I co-founded",
   "meta": [
    {
     "k": "Period",
@@ -49,7 +49,7 @@
   },
   {
    "type": "h2",
-   "text": "A product with a date"
+   "text": "860,000 people, one date"
   },
   {
    "type": "p",
@@ -385,7 +385,7 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "The home was already gone",
+  "title": "Property Finder: showing which listings are still available",
   "href": "/work/property-finder"
  },
  "progressSegments": 10
