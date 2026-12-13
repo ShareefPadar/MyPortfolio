@@ -9,14 +9,17 @@ page). This script normalises the result:
   - Next.js image-resizer URLs (/_next/image?url=…) → the original /assets/… path
   - keeps the page's share image (og:image) for the share preview
 
-Usage:  python3 scripts/sync-studies.py            (needs: pip install playwright && playwright install chromium)
+Usage:  python3 scripts/sync-studies.py [base url]   (needs: pip install playwright && playwright install chromium)
+        Default base is the live site. Pass http://localhost:3000 to sync from the dev server before a deploy.
 """
-import asyncio, json, os, re, urllib.parse
+import asyncio, json, os, re, sys, urllib.parse
 from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = open(os.path.join(ROOT, 'scripts', 'lib', 'extract-study.js')).read()
-SLUGS = {'freelax': 'freelax', 'sanad': 'sanad', 'wio': 'wio', 'almosafer-audit': 'almosafer', 'google-maps-route-pass': 'google-maps'}
+SLUGS = {'property-finder': 'property-finder', 'partyplatform': 'partyplatform', 'sanad': 'sanad', 'freelax': 'freelax', 'wio': 'wio',
+         'almosafer-audit': 'almosafer', 'mizan': 'mizan', 'google-maps-route-pass': 'google-maps'}
+BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://www.shareefpadar.com').rstrip('/')
 
 def sc(t):
     return t[:1].upper() + t[1:].lower() if t and t.upper() == t and re.search('[A-Z]', t) else t
@@ -57,13 +60,18 @@ async def main():
         b = await p.chromium.launch()
         for slug, pid in SLUGS.items():
             pg = await b.new_page(viewport={'width': 1280, 'height': 900})
-            await pg.goto(f'https://www.shareefpadar.com/work/{slug}', wait_until='networkidle', timeout=60000); await pg.wait_for_timeout(800)
+            await pg.goto(f'{BASE}/work/{slug}?era=1995', wait_until='networkidle', timeout=90000); await pg.wait_for_timeout(800)
             h = await pg.evaluate('document.documentElement.scrollHeight')
             for y in range(0, h, 700): await pg.evaluate(f'scrollTo(0,{y})'); await pg.wait_for_timeout(70)   # lazy figures render on scroll
             await pg.wait_for_timeout(500)
             d = await pg.evaluate(JS); await pg.close()
             if d['unknown']: print(f'  ⚠ {slug}: unrecognised blocks — extend extract-study.js:', d['unknown'])
-            json.dump(convert(slug, pid, d), open(os.path.join(out, f'{pid}.json'), 'w'), indent=1, ensure_ascii=False)
+            path = os.path.join(out, f'{pid}.json'); new = convert(slug, pid, d)
+            new['head'].pop('metaLine', None)
+            # a "line" header has no <dl>: keep the facts from the previous JSON
+            if os.path.exists(path) and not new['head'].get('meta'): new['head']['meta'] = json.load(open(path))['head'].get('meta', [])
+            if BASE != 'https://www.shareefpadar.com': new['_source'] = new['_source'].replace('the live DOM', 'the local build')
+            json.dump(new, open(path, 'w'), indent=1, ensure_ascii=False)
             print(f'✓ {pid:12s} {len(d["blocks"]):>3} blocks')
         await b.close()
 

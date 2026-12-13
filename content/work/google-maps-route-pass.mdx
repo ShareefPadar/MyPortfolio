@@ -4,7 +4,7 @@ import Summary from "@/components/Summary";
 
 <Summary
   title="At a glance"
-  readTime="3 min"
+  readTime="6 min"
   rows={[
     {
       label: "The problem",
@@ -21,6 +21,44 @@ import Summary from "@/components/Summary";
   ]}
 />
 
+## “I usually just take the driver's phone”
+
+> "I usually just take the driver's phone and type the location myself. It feels invasive, but it's the only way to be sure he gets the right pin."
+>
+> Research participant, Dubai
+
+A passenger plans a route with three stops in Google Maps. The route stays on their phone.
+
+So they read it out across a language barrier, turn by turn. Or they hand over their phone number. Or, like this participant, they take the driver's phone.
+
+In my survey of 19 Dubai commuters:
+
+- **63%** rely only on spoken directions to share where they're going.
+- **53%** had avoided a multi-stop route because it was too hard to explain.
+- **74%** rated their comfort sharing a number with a driver at 1 or 2 out of 5.
+
+## I thought the job was speed
+
+I went in expecting to design a faster way to share a route.
+
+The interviews changed that. People called handing over a phone invasive, and anxious. Not merely inconvenient.
+
+So I stopped treating speed as the main job. The handshake had to exchange no personal data at all, and then be fast.
+
+> How do you pass a whole route to a stranger's phone without passing anything personal?
+
+## Who I designed for
+
+I ran two phases: the survey (Google Forms, January 2026), then guerrilla interviews with passengers and drivers about what actually goes wrong.
+
+**Maya** is a privacy-conscious commuter. She doesn't want to hand over her phone or her number.
+
+**Samuel** is a driver. He'll adopt anything faster than typing in traffic, as long as it works the first time, every time.
+
+Without a way to pass the route, passengers become human GPS units, tense and watching every turn.
+
+The tools people already have don't fit. AirDrop is Apple-only. WhatsApp means sharing your number. Uber and Careem only work inside their own apps. Google Maps runs everywhere, and can put privacy first by default.
+
 <Flow
   steps={[
     { src: "/assets/work/routepass-plan.png", label: "Plan → Share", number: "1" },
@@ -29,35 +67,45 @@ import Summary from "@/components/Summary";
   caption="The passenger plans the route as usual, taps Route Pass in the share menu, and Maps packs every stop into a temporary, encrypted QR code. Click any screen to view full size."
 />
 
-**About the screens.** These are my own high-fidelity mockups, built to Material Design 3. Google never shipped this concept, so none of them are product screenshots.
+## 1. Send the route by QR, so nothing personal crosses
 
-## Three decisions
+I compared three handshakes.
 
-### 1. Send the route by QR, so nothing personal crosses
+- **NFC** isn't on every device, and needs contact.
+- **Bluetooth** is a two-way link that can leak device IDs.
+- **A QR code** works with any camera, broadcasts one way, reads from the back seat, and sends only the route the passenger chooses to share.
 
-74% of the commuters I surveyed rated their comfort sharing a number with a driver at 1 or 2 out of 5. They used risky workarounds because nothing safer existed. I compared three handshakes. NFC isn't on every device and needs contact. Bluetooth is a two-way link that can leak device IDs. A QR code works with any camera, broadcasts one way, reads from the back seat, and sends only the route the passenger chooses to share.
+The passenger shares a route. Not a phone number, and not the phone.
 
-**Why it matters:** the passenger shares a route, not a phone number or the phone itself.
+A one-way code is a good start. What's inside it still has to be safe.
 
-### 2. Every privacy control is on by default
+## 2. Turn every privacy control on by default
 
-The design starts from zero data exchange: no account syncing, no contact sharing. On top of that, the exact final stop stays hidden until the driver is within 500m. The link expires the moment the trip is marked complete. Route data is wiped from the driver's device 30 minutes after arrival. The passenger configures nothing before their first Route Pass.
+The design starts from zero data exchange. No account syncing. No contact sharing.
 
-**Why it matters:** privacy was the real blocker, and defaults make the safe choice the easy one.
+On top of that, the exact final stop stays hidden until the driver is within 500m. The link expires the moment the trip is marked complete. The route is wiped from the driver's device 30 minutes after arrival.
+
+The passenger configures nothing before their first Route Pass.
 
 <Flow
   steps={[
     { src: "/assets/work/routepass-privacy.png", label: "Privacy Controls", number: "4" },
   ]}
   aspect="aspect-[9/16]"
-  caption="Every control defaults on."
+  caption="Every control starts switched on."
 />
 
-### 3. Load every stop at once, faster than saying it aloud
+Privacy was the real blocker, and defaults make the safe choice the easy one.
 
-53% had avoided a multi-stop route because it was too hard to explain. So one scan loads the whole itinerary, and the driver never asks "where to next?" The driver's screen has one job: *"3 stops detected. 45 mins. Start?"* and one button. The QR screen jumps to full brightness so it scans in under two seconds. The whole handoff takes under five.
+Now it had to beat the fastest option there is: saying the address out loud.
 
-**Why it matters:** if it's slower than saying an address out loud, nobody uses it.
+## 3. Load every stop at once
+
+One scan loads the whole itinerary, so the driver never asks "where to next?"
+
+The driver's screen has one job: *"3 stops detected. 45 mins. Start?"* And one button.
+
+That matters because 42% of the people I surveyed worried most that the driver wouldn't know how to scan.
 
 <Flow
   steps={[
@@ -66,44 +114,24 @@ The design starts from zero data exchange: no account syncing, no contact sharin
   caption="The driver scans from the dashboard mount. Nothing to install, nothing to pair."
 />
 
----
+The QR screen jumps to full brightness, so it scans in under two seconds. The whole handoff takes under five.
 
-## The full story
+If it were slower than saying an address, nobody would use it.
 
-For anyone who wants the research, the trade-offs and the limits of a concept.
+And a real cab is dark, tinted, and often out of signal.
 
-### The research
-
-I ran a two-phase study: a survey of 19 Dubai commuters (Google Forms, January 2026), then guerrilla interviews with both passengers and drivers about what actually goes wrong. Beyond the two figures above:
-
-- **63%** rely only on verbal directions to share where they're going
-- **42%** worried most that the driver wouldn't know how to scan
-- **100%** said they'd use Route Pass ("definitely" or "if it's fast")
-
-> "I usually just take the driver's phone and type the location myself. It feels invasive, but it's the only way to be sure he gets the right pin."
->
-> Research participant
-
-### Who I designed for
-
-Maya is a privacy-conscious commuter who doesn't want to hand over her phone or her number. Samuel is a driver who'll adopt anything faster than typing in traffic, as long as it works the first time, every time. Without a way to pass the route, passengers become human GPS units, tense and watching every turn.
-
-### Why not the tools people already use
-
-AirDrop is Apple-only. WhatsApp means sharing your number. Uber and Careem only work inside their own apps. Google Maps runs everywhere and can put privacy first by default.
-
-### The trade-offs
+## 4. Make it work in a dark cab, with no signal
 
 - **Dense codes.** Long URLs make dense QR codes that fail in low light. Route Pass compresses each route into a short link that scans cleanly in a dark cab.
-- **Brightness.** Opening the screen forces the phone to 100% brightness, so the driver's camera can read it through tinted glass or direct sun.
-- **Offline.** The QR carries Plus Codes for every waypoint, so turn-by-turn works with no signal. If the driver has Google Maps it opens there; a partner app or built-in meter gets the coordinates through an API.
+- **Brightness.** Opening the screen forces the phone to 100% brightness, so the driver's camera can read it through tinted glass or in direct sun.
+- **Offline.** The QR carries Plus Codes for every waypoint, so turn-by-turn works with no signal. If the driver has Google Maps it opens there. A partner app or a built-in meter gets the coordinates through an API.
 
-### What this is and isn't
+---
 
-19 respondents gives direction, not statistical confidence. A study of 100+ across several cities would put this on firmer ground. The scan flow and driver screen need testing with real drivers, in moving cars, in different light, on different phones.
+## What this is, and what it isn't
 
-### What I learned
+**About the screens.** These are my own high-fidelity mockups, built to Material Design 3. Google never shipped this concept, so none of them are product screenshots.
 
-The biggest surprise was the emotional weight of handing over a phone. People called it invasive and anxious, not merely inconvenient. I stopped treating speed as the main job and designed the handshake to exchange no personal data.
+Every respondent said they'd use Route Pass, "definitely" or "if it's fast". But 19 respondents give direction, not statistical confidence. A study of 100 or more across several cities would put this on firmer ground.
 
-> Treat privacy as the core feature instead of an afterthought, and Route Pass works for commuters everywhere. Any device, any city, any language.
+The scan flow and the driver screen need testing with real drivers, in moving cars, in different light, on different phones.

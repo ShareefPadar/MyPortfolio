@@ -2,11 +2,12 @@ import PropertyFinderEmbed from "@/components/property-finder/PropertyFinderEmbe
 import Shot from "@/components/Shot";
 import Callout from "@/components/Callout";
 import Summary from "@/components/Summary";
+import Storyboard from "@/components/Storyboard";
 
 
 <Summary
   title="At a glance"
-  readTime="3 min"
+  readTime="7 min"
   rows={[
     {
       label: "The problem",
@@ -18,46 +19,131 @@ import Summary from "@/components/Summary";
     },
     {
       label: "Where it stands",
-      text: "A clickable concept in English and Arabic. Not shipped, no interviews, and not tested with renters or agents.",
+      text: "An unsolicited concept, in English and Arabic. Not shipped, no interviews, and not tested with renters or agents.",
     },
   ]}
 />
 
+## Where it breaks
+
+<Storyboard
+  title="One enquiry, through the public product"
+  steps={[
+    "A seeker searches Dubai rentals. 91,969 results, with paid Spotlight and Premium ads on top.",
+    "She opens a flat with a Verified badge and a first-listed date. She taps the badge. Nothing explains what it checked.",
+    "She taps WhatsApp. From here, the conversation happens outside Property Finder.",
+    "The agent replies that the flat has gone, and offers her a different one.",
+    "She tries to report the listing. The report asks her to log in first.",
+    "She gives up. Property Finder never learns the listing was dead, and the next seeker enquires about it too.",
+  ]}
+/>
+
+Steps 1, 2, 3 and 5 are what I saw on the live site. Step 4 is the part the product can't see.
+
+Property Finder already does a lot of the hard trust work. Agent ratings. "Usually responds within …". A Verified badge.
+
+Every one of those is about the agent. The seeker's question is about the home: is it free today, at this price?
+
+## Why one stale listing costs everyone
+
+A home let last week that still looks available takes an enquiry meant for a real one.
+
+A seeker who hits a few of those starts discounting every listing, the true ones included.
+
+A paid Spotlight slot that can hold a stale ad is worth less to every agency that buys one.
+
+So freshness is a liquidity problem. A mature marketplace is only as liquid as the share of its listings someone can actually rent.
+
+## What I saw
+
+Beyond the enquiry above, on the public, logged-out product, in English and Arabic. It may have changed since.
+
+- **Search.** No filter for Verified, SuperAgent or freshness. The filter panel ends at Live Viewings. Cards show a first-listed date and no last-confirmed date.
+- **Licences.** The broker and agent licence details sit near the bottom of the listing page.
+- **After the tap.** Once Call or WhatsApp opens, nothing on Property Finder shows whether the agent replied.
+- **Reporting.** Login takes a WhatsApp number, email, Google or Facebook account.
+- **Arabic.** Several trust labels say less than their English versions.
+
+Agents had no reason to keep listings true, and seekers had no way to tell when they weren't. That turned the brief into one question.
+
+> What if keeping a listing true were the cheapest way for an agent to keep paying for it?
+
+## 1. Let seekers see freshness, and filter for it
+
+A seeker could see a Verified badge but couldn't filter for it, ask for recently confirmed homes, or find out what it checked.
+
+So search gets three filters: Verified, SuperAgent and Confirmed this week, plus a sort by latest confirmation.
+
+Every card shows the listed date beside the last-confirmed date. Tapping a badge opens what was checked, when, and what it doesn't promise.
+
 <Shot src="/assets/work/pf-listing.png" alt="Concept listing with the price, a confirmed-available date beside the listed date, and the licence summary next to the trust badges" caption="Listed and last confirmed side by side, with the licence summary beside the badges." />
 
-<Callout label="Unsolicited concept" tone="flag">
-
-Nobody at Property Finder asked for this, and I have no connection to the company. I name it so each observation can be checked against the live product. The concept uses a neutral name and palette.
-
-</Callout>
-
-## Three decisions
-
-Every screen also exists in Arabic, right to left.
-
-### 1. Show when a home was last confirmed, and let seekers filter for it
-
-A seeker can see a Verified badge but can't filter for it, ask for recently confirmed homes, or learn what it checked. I added filters for Verified, SuperAgent and confirmed this week, plus a sort by latest confirmation. Spotlight keeps the top of search in a tray labelled as paid. Cards show the listed date beside the confirmed date. Tapping a badge opens what was checked, when, and what it doesn't promise.
-
-**Why it matters:** fewer wasted enquiries should lift enquiry-to-viewing, and filterable badges give agents a reason to earn them.
+Spotlight stays at the top of search, in its own tray, labelled as paid.
 
 <Shot src="/assets/work/pf-search.png" alt="Concept search for Dubai rentals, with Verified, Confirmed this week, and SuperAgent filters, and a separate Spotlight tray" caption="Paid Spotlight sits in its own labelled tray above the recently confirmed list." />
 
-### 2. Give agents one weekly tap to keep listings true
+Fewer wasted enquiries should lift enquiry-to-viewing. Filterable badges give agents a reason to earn them.
 
-Seekers can't see when a home was last re-confirmed, so keeping a listing accurate earns the agent no visible credit. I designed a short weekly queue. One tap confirms a home is available and refreshes the seeker's card; another marks it rented and removes it from search. Seeker reports land in the same queue. A listing unconfirmed for 14 days warns that it will pause and lose its Spotlight boost.
+But a confirmed date is only as honest as the agent who confirms it, and agents still had no reason to.
 
-**Why it matters:** stale homes leave search sooner, and Spotlight keeps its value, because the cheapest way to keep a paid slot is to keep the listing true.
+## 2. Give agents one weekly tap
+
+Keeping a listing accurate earned an agent no visible credit, because seekers couldn't see when it was last re-confirmed.
+
+So I designed a short weekly queue.
+
+One tap confirms a home is still available and refreshes its card in search. Another marks it rented and takes it out.
+
+Seeker reports land in the same queue.
+
+A listing nobody confirms for 14 days gets a warning: it will pause, and lose its Spotlight boost.
 
 <Shot src="/assets/work/pf-agent.png" alt="Agent queue with one listing due, one flagged by a seeker, and a warning that a stale Spotlight ad will pause" caption="One queue for the week: what is due, what a seeker flagged, and which paid ad is about to pause." />
 
-### 3. Pin the unit before WhatsApp, then ask the next day
+That is the incentive. The cheapest way to keep a paid slot is to keep the listing true.
 
-Call and WhatsApp take the conversation out of the marketplace, so a seeker who finds the home already gone has nowhere to say so. Both stay. Before either opens, one sheet names the unit reference, building and advertised price, with optional move-in and budget pills, and those go into the message. The next day the seeker gets one question: did the agent confirm that unit at that price?
+Search stays honest now. The seeker is still lost the moment she taps WhatsApp.
 
-**Why it matters:** the answers make the dead-lead rate measurable and let the marketplace follow an enquiry toward a viewing.
+## 3. Pin the unit before WhatsApp
+
+Call and WhatsApp take the conversation off the marketplace. I kept both.
+
+Before either opens, one sheet names the unit reference, the building and the advertised price. Optional pills add a move-in date and a budget. All of it goes into the message.
 
 <Shot src="/assets/work/pf-handshake.png" alt="Enquiry sheet naming the unit reference, the building, and the advertised price before WhatsApp" caption="One step before WhatsApp pins down the unit, the reference and the price." />
+
+The next day, the seeker gets one question: did the agent confirm that unit, at that price?
+
+Those answers make the dead-lead rate measurable, and let the marketplace follow an enquiry toward a viewing.
+
+Three decisions, all checked in English. On the same home, an Arabic reader was still getting a weaker signal.
+
+## 4. One product in two languages
+
+These are the four labels that said less in Arabic.
+
+| Where | What the Arabic page showed | What the concept uses |
+|---|---|---|
+| Licence block | `رخصة الوسيط` for both the broker licence and the agent licence | `رخصة شركة الوساطة` and `رخصة الوسيط العقاري` |
+| Agent badge | SUPERAGENT, left in English | `وسيط مميز` |
+| Listing media | Floor plan, left in English | `مخطط الطابق` |
+| Result count | "91,969 عقارات أخرى", which reads as "91,969 other properties" | A plain count that agrees with its number, Western digits in both languages |
+
+Every screen in the concept exists in Arabic, fully mirrored, with the labels above and Western digits for prices in both languages.
+
+<Shot src="/assets/work/pf-arabic.png" alt="The concept's Dubai rentals search in Arabic, right to left, with translated badges and distinct licence labels" caption="The same search in Arabic, with translated badges and two distinct licence labels." />
+
+A gap in enquiry-to-viewing between the two languages is what weaker trust costs.
+
+One gap was left. A seeker who finds a dead listing still has to log in to say so.
+
+## 5. Report without an account
+
+Report opens straight away, with four reasons and an optional line of text.
+
+A tracker then shows that it arrived, that the agent has 24 hours to confirm, and that the listing pauses if they don't.
+
+Reports feed the weekly queue from decision 2, so a stale home leaves search sooner.
 
 ## Try both sides
 
@@ -73,53 +159,15 @@ My drawing of the flows, under a neutral name and palette. It holds eight sample
 
 ---
 
-## The full story
+## Who pays for each decision
 
-For anyone who wants the evidence, the trade-offs and how I'd measure it.
+Every one of these moves a cost onto someone.
 
-### Freshness is a liquidity problem
-
-A mature marketplace already has liquidity and has to protect it. It is as liquid as the share of its listings someone can actually rent. A home let last week that still looks available absorbs an enquiry meant for a real one, and a seeker who hits a few of those starts discounting every listing. A paid slot that can hold a stale ad is worth less to every agency that buys one. Arabic and English parity is part of trust too, and the agent loop is how supply stays true.
-
-Property Finder already does much of the hard trust work, down to agent ratings and "Usually responds within …". I built on it.
-
-### What I saw
-
-Based on the public, logged-out product at the time of the audit. It may have changed since.
-
-- **Search.** A Dubai rentals search showed 91,969 results. Paid Spotlight and Premium ads sit at the top. The filter panel ends at Live Viewings, with no filter for Verified, SuperAgent or freshness. Cards show a first-listed date and no last-confirmed date.
-- **Trust signals.** Clicking the Verified badge opens no explanation. Licence details sit near the bottom of the listing page.
-- **The enquiry.** After the Call or WhatsApp tap, nothing visible shows whether the agent replied or whether the home was still free.
-- **Reporting.** Reporting a listing asks you to log in first, with a WhatsApp number, email, Google or Facebook.
-- **Arabic.** Several trust labels say less than their English versions.
-
-| Where | What the Arabic page showed | What the concept uses |
-|---|---|---|
-| Licence block | `رخصة الوسيط` for both the broker licence and the agent licence | `رخصة شركة الوساطة` and `رخصة الوسيط العقاري` |
-| Agent badge | SUPERAGENT, left in English | `وسيط مميز` |
-| Listing media | Floor plan, left in English | `مخطط الطابق` |
-| Result count | "91,969 عقارات أخرى", which reads as "91,969 other properties" | A plain count that agrees with its number, Western digits in both languages |
-
-### Two more decisions
-
-**One product in two languages.** An Arabic reader gets a weaker trust signal than an English reader on the same home. I used the labels above, Western digits for prices in both languages, and a fully mirrored layout. A gap in enquiry-to-viewing between the languages is the cost of weaker trust. The trade-off: every new trust label needs a reviewed Arabic version before it ships, which the localisation team carries.
-
-<Shot src="/assets/work/pf-arabic.png" alt="The concept's Dubai rentals search in Arabic, right to left, with translated badges and distinct licence labels" caption="The same search in Arabic, with translated badges and two distinct licence labels." />
-
-**Report without an account.** Report opens straight away with four reasons and an optional line of text. A tracker then shows it arrived, that the agent has 24 hours to confirm, and that the listing pauses if they don't. More reports feed the agent queue, so stale homes leave search sooner. The trade-off: anonymous reports invite bad faith, so honest agents pay unless reports are capped and a listing moves only when several seekers agree.
-
-### The trade-offs in the three decisions
-
-- **Freshness in search.** Some paid clicks could move to confirmed listings. The commercial team carries that risk and has to agree to the test.
-- **The weekly tap.** Agents take on a weekly task, and agencies that let listings go stale lose impressions they paid for.
+- **Freshness in search.** Some paid clicks could move to confirmed listings. The commercial team carries that risk and would have to agree to the test.
+- **The weekly tap.** Agents take on a weekly task. Agencies that let listings go stale lose impressions they paid for.
 - **The pinned unit.** One extra step before the chat, so raw enquiry volume may dip. Agents also lose some room to redirect a lead to another unit.
-
-### How I'd judge it
-
-- **Dead-lead rate first.** The share of next-day answers that come back as already rented or at a different price, watched beside the answer rate, since a skipped question is missing data.
-- **Enquiry-to-viewing.** Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing, split by language.
-- **Confirmed share of supply.** Active listings confirmed within 7 days, and how long a rented home takes to leave search.
-- **Agent renewal and Spotlight value.** Whether agencies renew and keep buying Spotlight once stale ads can pause.
+- **Arabic parity.** Every new trust label needs a reviewed Arabic version before it ships. The localisation team carries that.
+- **Anonymous reports.** They invite bad faith. Honest agents pay for it unless reports are capped and a listing moves only when several seekers agree.
 
 <Callout label="The tension to watch" tone="note">
 
@@ -127,6 +175,19 @@ Freshness and paid placement pull against each other, and short-term clicks may 
 
 </Callout>
 
-### What this is and what it is not
+## How I'd judge it
 
-None of this has shipped. I have not interviewed renters or agents, and nobody has tested the flows, so every decision above is a hypothesis. The weekly tap suits an agent with around 15 listings; an agency with 200 would need a bulk confirm or a CRM feed. The next-day question depends on seekers answering honestly.
+- **Dead-lead rate first.** The share of next-day answers that come back as already rented or at a different price, watched beside the answer rate, since a skipped question is missing data.
+- **Enquiry-to-viewing.** Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing, split by language.
+- **Confirmed share of supply.** Active listings confirmed within 7 days, and how long a rented home takes to leave search.
+- **Agent renewal and Spotlight value.** Whether agencies renew and keep buying Spotlight once stale ads can pause.
+
+## What this is, and what it isn't
+
+Nobody at Property Finder asked for this, and I have no connection to the company. I name it so each observation can be checked against the live product.
+
+None of it has shipped. I haven't interviewed renters or agents, and nobody has tested the flows, so every decision here is a hypothesis.
+
+The weekly tap suits an agent with around 15 listings. An agency with 200 would need a bulk confirm or a CRM feed.
+
+The next-day question only works if seekers answer it honestly.

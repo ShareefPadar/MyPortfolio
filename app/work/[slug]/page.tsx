@@ -6,7 +6,7 @@ import Reveal from "@/components/px/Reveal";
 import ScrollProgress from "@/components/px/ScrollProgress";
 import Button from "@/components/px/Button";
 import { notFound } from "next/navigation";
-import { getStudy, nextStory, slugs, type CaseStudy } from "@/lib/work";
+import { asSentence, getStudy, nextStory, slugs, type CaseStudy } from "@/lib/work";
 
 /* Server component. The MDX map resolves through the root mdx-components.tsx,
    which works in RSC where MDXProvider did not. */
@@ -80,13 +80,14 @@ type HeaderShape = {
  * block; tools, including any AI assistant, sit in the study as a footnote.
  */
 const HEADER: Record<string, HeaderShape> = {
-  freelax: { layout: "grid", fields: ["duration", "role", "type"], outcome: "plain" },
+  freelax: { layout: "grid", fields: ["duration", "role", "type"], outcome: "omit" },
   sanad: { layout: "line", fields: ["role", "type", "duration"], outcome: "omit" },
-  wio: { layout: "grid", fields: ["type", "duration", "role"], outcome: "plain" },
-  "almosafer-audit": { layout: "line", fields: ["type", "role", "duration"], outcome: "plain" },
-  "google-maps-route-pass": { layout: "line", fields: ["duration", "role", "type"], outcome: "plain" },
-  "property-finder": { layout: "grid", fields: ["type", "duration", "role"], outcome: "plain" },
-  partyplatform: { layout: "grid", fields: ["type", "duration", "role"], outcome: "plain" },
+  wio: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
+  "almosafer-audit": { layout: "line", fields: ["type", "role", "duration"], outcome: "omit" },
+  "google-maps-route-pass": { layout: "line", fields: ["duration", "role", "type"], outcome: "omit" },
+  "property-finder": { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
+  partyplatform: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
+  mizan: { layout: "line", fields: ["role", "type"], outcome: "omit" },
 };
 
 const DEFAULT_HEADER: HeaderShape = {
@@ -155,7 +156,7 @@ export default async function WorkItem({
         <header className="pb-48">
           {/* Geist, not Silkscreen: this is a sentence, whatever tag it uses. */}
           <h1 className="mb-32 font-sans text-[28px] font-medium leading-[1.15] tracking-[-0.022em] text-ink md:text-[40px]">
-            {project.headline}.
+            {asSentence(project.headline)}
           </h1>
 
           {header.layout === "grid" ? (
@@ -234,7 +235,7 @@ export default async function WorkItem({
             Next story
           </span>
           <span className="mt-8 block font-sans text-[23px] font-medium leading-[1.3] text-ink">
-            {next.title}
+            {next.headline}
           </span>
         </Link>
       </div>

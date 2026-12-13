@@ -55,9 +55,12 @@ export interface CaseStudy {
   slug: string;
 
   /* ── page voice ─────────────────────────────────────────────── */
-  /** Short. Drives the browser tab, metadata, and the next-story link. */
+  /** Short. Drives the browser tab and metadata when metaTitle is unset. */
   title: string;
-  /** The H1. States the problem solved rather than naming the product. */
+  /**
+   * The H1, the share image and the next-story link. The story's hook, the
+   * same as card.headline (content/work/STORYTELLING.md, "The work card").
+   */
   headline: string;
   /**
    * The on-page overview paragraph, rendered verbatim under the H1. Also the
@@ -70,9 +73,8 @@ export interface CaseStudy {
   description: string;
   /**
    * Overrides the <title> tag and OG/Twitter title. Falls back to
-   * `${title} | Shareef Padar` when unset. Exists because `title` also drives
-   * the next-story link text elsewhere, so it has to stay short and
-   * link-shaped — it can't also carry a longer, keyword-bearing SEO title.
+   * `${title} | Shareef Padar` when unset, for a longer, keyword-bearing SEO
+   * title than the short `title`.
    */
   metaTitle?: string;
   /** Overrides the meta/OG/Twitter description. See the note on `description`. */
@@ -131,7 +133,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "property-finder",
     title: "Trust the listing before you enquire",
-    headline: "Trust the listing before you enquire",
+    headline: "The home was already gone",
     description: "A seeker on Property Finder can't tell if a home is still free, so I designed an unsolicited concept: freshness in search, an enquiry the marketplace can follow up, and a weekly agent check-in.",
     metaTitle: "Trust the listing before you enquire | Property Finder concept",
     metaDescription: "An unsolicited concept for Property Finder on supply quality at scale: freshness as liquidity, Arabic and English parity, and the agent loop. Not client work.",
@@ -146,11 +148,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     liveUrl: "/prototypes/property-finder",
     liveLabel: "Open the prototype",
     card: {
-      headline: "Trust the listing before you enquire",
+      headline: "The home was already gone",
       title: "Property Finder · trust before you enquire",
       category: "Marketplace",
       badge: "Concept",
-      description: "A concept for a mature marketplace: keeping listings fresh and trustworthy in Arabic and English without breaking what works. Built on Verified and SuperAgent.",
+      description: "A seeker enquires about a Verified flat and hears it has already gone. An unsolicited concept that shows freshness in search and gives agents a reason to keep listings true.",
       thumbnail: "/assets/work/property-finder-cover.png",
     },
     domain: "TRUST",
@@ -163,7 +165,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "freelax",
     title: "Freelax: Tax That Stops Being a Surprise",
-    headline: "Tax that stops being a surprise",
+    headline: "860,000 people, one tax deadline",
     description:
       "From April 2026, UK sole traders and landlords with qualifying income over £50,000 must file quarterly to HMRC, with tools built for businesses with payroll. I co-founded Freelax and designed it for one person.",
     metaTitle: "Building tax software for one person, not a small business",
@@ -181,11 +183,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     liveUrl: "https://app.freelax.co.uk",
     repoUrl: "https://github.com/Freelax1/Freelax",
     card: {
-      headline: "Tax that stops being a surprise",
+      headline: "860,000 people, one tax deadline",
       title: "Freelax · UK tax for freelancers",
       category: "Fintech",
       badge: "Live beta",
-      description: "A legal deadline, more than 860,000 people in the first wave (HMRC), and accounting tools built for someone bigger. Co-founded, designed end to end, live in beta.",
+      description: "From April 2026, UK sole traders must file quarterly, and the tools waiting for them are built for businesses with payroll. I co-founded Freelax and designed it for one person.",
       thumbnail: "/assets/work/freelax-thumb.webp",
     },
     domain: "PAYMENTS",
@@ -198,7 +200,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "partyplatform",
     title: "Make the vendor fee earn itself",
-    headline: "Make the vendor fee earn itself",
+    headline: "AED 1,500 a year, paid on trust",
     description: "An early-stage UAE events marketplace asks vendors to pay before its leads are proven. I audited The PartyPlatform and redesigned both sides of the lead funnel so those leads fit.",
     metaTitle: "Make the vendor fee earn itself | The PartyPlatform concept",
     metaDescription: "An unsolicited concept for an early-stage UAE events marketplace: qualifying host requests so the leads vendors pay for fit. Not client work.",
@@ -214,11 +216,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     liveUrl: "/prototypes/partyplatform",
     liveLabel: "Open the prototype",
     card: {
-      headline: "Make the vendor fee earn itself",
+      headline: "AED 1,500 a year, paid on trust",
       title: "The PartyPlatform · lead quality concept",
       category: "Marketplace",
       badge: "Concept",
-      description: "An unsolicited concept for a young UAE events marketplace where vendors pay for leads up front. I redesigned the funnel that decides whether those leads fit.",
+      description: "Vendors on a young UAE events marketplace pay before its leads are proven. An unsolicited concept that qualifies every host request, so the leads a vendor pays for are ones they can price.",
       thumbnail: "/assets/work/partyplatform-cover.png",
     },
     domain: "BOOKING",
@@ -231,7 +233,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "sanad",
     title: "Sanad: KYB Onboarding",
-    headline: "Making business verification feel fast without making it less rigorous",
+    headline: "Halfway through, one document missing",
     // Reordered so the real experience leads and the invented wrapper follows
     // as a clarification, not the headline fact. Every existing disclosure
     // (Companies House, the concept-brand admission, the rigor rule) is kept
@@ -253,11 +255,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     imageUrl: "/assets/work/sanad-thumb.png",
     bgColor: "#EEF0FD",
     card: {
-      headline: "Onboarding that feels fast without cutting corners",
+      headline: "Halfway through, one document missing",
       title: "Sanad · KYB verification",
       category: "Fintech",
       badge: "Concept",
-      description: "Every marketplace runs this check on its sellers before a first payout. A six-screen KYB flow for a concept UAE business bank, built as a working prototype.",
+      description: "The verification every marketplace runs before a seller’s first payout, and the point where people quit. A six-screen KYB flow, built as a working prototype and audited against its own promises.",
       thumbnail: "/assets/work/sanad-thumb.png",
     },
     domain: "ONBOARDING",
@@ -269,11 +271,10 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "wio",
-    // `title` drives the next-story link text elsewhere on the site; the
-    // SEO-facing title lives in metaTitle. The concept bank's prototype files
+    // The SEO-facing title lives in metaTitle. The concept bank's prototype files
     // are named "harbor-*" (Harbor Business); "Mizan" is Shareef's design system.
     title: "When the Bank Knows and the Customer Doesn't",
-    headline: "When the bank knows and the customer doesn't",
+    headline: "“Please wait another 24 hours”",
     description: "When a business account is frozen for review, support says “another 24 hours” on every call while the POS stops settling. I designed and prototyped what the customer is told during the wait.",
     metaTitle: "When the bank knows and the customer doesn't | Business account holds",
     metaDescription: "A concept communication layer for business accounts frozen mid-review: stage, clock, honest slips and a scope that keeps the business trading. Designed against dated public reviews.",
@@ -287,11 +288,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     imageUrl: "/assets/work/harbor-thumb.png",
     bgColor: "#F7F7F5",
     card: {
-      headline: "Telling a frozen business where it actually stands",
+      headline: "“Please wait another 24 hours”",
       title: "Business banking · account-hold communication",
       category: "Fintech",
       badge: "Concept",
-      description: "Business accounts frozen for weeks with no stage and no clock, the same silence sellers face when a payout is held. A communication layer designed against dated public complaints about UAE business banking.",
+      description: "A business account frozen for a month, and the same answer on every call. I designed what the customer sees during the hold, the wait a seller also faces when a payout is held.",
       thumbnail: "/assets/work/harbor-thumb.png",
     },
     domain: "PAYMENTS",
@@ -304,7 +305,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "mizan",
     title: "Mizan, a design system for partner portals",
-    headline: "A design system for the seller side of a marketplace",
+    headline: "Every marketplace has two products",
     description: "Partner portals usually get built last, so I designed and built Mizan, my own bilingual design system for them: calm screens, Arabic from the first line, and automatic checks on every release.",
     metaTitle: "Mizan | A bilingual design system for marketplace partner portals",
     metaDescription: "Mizan is Shareef Padar's own design system for marketplace partner portals: English and Arabic, light and dark, tokens in one file, and automatic checks. Version 0.1.",
@@ -319,11 +320,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     liveUrl: MIZAN_URL,
     liveLabel: "Open Mizan",
     card: {
-      headline: "A design system for the seller side of a marketplace",
+      headline: "Every marketplace has two products",
       title: "Mizan · design system",
       category: "Design system",
       badge: "Live beta",
-      description: "My own bilingual design system for marketplace partner portals: calm, precise, Arabic from the first line, and checked automatically. Version 0.1.",
+      description: "The shopping app gets the polish, and the partner portal gets built last. My own bilingual design system for the seller side, with Arabic from the first line and every rule checked. Version 0.1.",
       thumbnail: "/assets/work/mizan-cover.png",
     },
     domain: "SYSTEMS",
@@ -336,7 +337,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "almosafer-audit",
     title: "Almosafer UX Audit",
-    headline: "Cutting decision fatigue in Almosafer's booking funnel",
+    headline: "Three ways to start the same search",
     description: "A self-initiated UX audit of two screens in Almosafer's booking funnel: one search on the homepage and one primary button per room card, using layout alone inside the existing design system.",
     role: "Product Designer",
     type: "Self-initiated UX audit",
@@ -347,11 +348,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     imageUrl: "/assets/almosafer-preview.png",
     bgColor: "#FEFCE8",
     card: {
-      headline: "Cutting decision fatigue in a travel marketplace's booking funnel",
+      headline: "Three ways to start the same search",
       title: "Almosafer · UX audit",
       category: "Marketplace",
       badge: "Concept",
-      description: "Two booking-funnel screens on a travel marketplace, reworked so one search and one Select button win attention, inside the existing design system.",
+      description: "Almosafer’s homepage showed Flights, Stays and Activities three times above the fold. Two booking screens reworked with layout alone, inside the existing brand.",
       thumbnail: "/assets/almosafer-preview.png",
     },
     domain: "BOOKING",
@@ -364,7 +365,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "google-maps-route-pass",
     title: "Google Maps Route Pass",
-    headline: "Passing a full multi-stop route between phones in one scan",
+    headline: "Stop handing the driver your phone",
     description:
       "A multi-stop route planned in Google Maps stays stuck on the passenger's phone. I designed a privacy-first QR handshake that passes the whole route to the driver in one scan.",
     role: "Product Designer (solo concept)",
@@ -375,12 +376,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     imageUrl: "/assets/google-maps-preview.png",
     bgColor: "#E1F2ED",
     card: {
-      headline: "Handing off a full route between phones in one scan",
+      headline: "Stop handing the driver your phone",
       title: "Google Maps · Route Pass",
       category: "Mobility",
       badge: "Concept",
-      description:
-        "An encrypted QR handshake for multi-stop navigation, with destination privacy built in.",
+      description: "Passengers with a multi-stop route hand over their phone or their number to explain it. A privacy-first QR handshake that passes the whole route to the driver in one scan.",
       thumbnail: "/assets/google-maps-preview.png",
     },
     domain: "OTHER",
@@ -398,6 +398,13 @@ const byOrder = [...CASE_STUDIES].sort((a, b) => a.order - b.order);
 
 export const allStudies = byOrder;
 export const slugs = byOrder.map((s) => s.slug);
+
+/**
+ * The H1 and share image read the headline as a sentence and add a full stop,
+ * unless it already ends in punctuation or a closing quote ("“Please wait
+ * another 24 hours”" stays as it is).
+ */
+export const asSentence = (s: string) => (/[.?!"”’]$/.test(s) ? s : `${s}.`);
 
 export const getStudy = (slug: string): CaseStudy | undefined =>
   CASE_STUDIES.find((s) => s.slug === slug);
