@@ -80,7 +80,7 @@ type HeaderShape = {
  * block; tools, including any AI assistant, sit in the study as a footnote.
  */
 const HEADER: Record<string, HeaderShape> = {
-  freelax: { layout: "grid", fields: ["duration", "role", "type"], outcome: "plain" },
+  freelax: { layout: "grid", fields: ["duration", "role", "type"], outcome: "omit" },
   sanad: { layout: "line", fields: ["role", "type", "duration"], outcome: "omit" },
   wio: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
   "almosafer-audit": { layout: "line", fields: ["type", "role", "duration"], outcome: "plain" },
