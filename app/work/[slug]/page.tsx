@@ -84,7 +84,7 @@ const HEADER: Record<string, HeaderShape> = {
   sanad: { layout: "line", fields: ["role", "type", "duration"], outcome: "omit" },
   wio: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
   "almosafer-audit": { layout: "line", fields: ["type", "role", "duration"], outcome: "omit" },
-  "google-maps-route-pass": { layout: "line", fields: ["duration", "role", "type"], outcome: "plain" },
+  "google-maps-route-pass": { layout: "line", fields: ["duration", "role", "type"], outcome: "omit" },
   "property-finder": { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
   partyplatform: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
   mizan: { layout: "line", fields: ["role", "type"], outcome: "omit" },
