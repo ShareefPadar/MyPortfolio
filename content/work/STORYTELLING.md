@@ -111,6 +111,16 @@ These came out in earlier clean-ups. Don't bring them back.
 
 ---
 
+## The work card
+
+The card on the home page and the work index is the trailer for the story. It lives in `lib/work.ts` (`card.headline`, `card.description`) and, for the other eras, in `era-system/content/site.json` (`projects.<id>.title`, `summary`). Change both together.
+
+- **Headline:** the cold open in a few words. A moment, a number or a quote from the story: "The home was already gone", "860,000 people, one tax deadline", "“Please wait another 24 hours”". Not a summary of the solution.
+- **Description:** two sentences, about 30 words. The first is the problem as someone lives it. The second is what I made. The badge already says Concept or Live, so don't repeat it.
+- Neighbouring cards don't share a headline shape, the same rule as the cold opens.
+
+---
+
 ## Length
 
 - At a glance plus the cold open: readable in about 60 seconds.

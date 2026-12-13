@@ -148,11 +148,11 @@
    "domain": "Trust",
    "relevant": true,
    "status": "Marketplace · Concept",
-   "title": "Trust the listing before you enquire",
+   "title": "The home was already gone",
    "meta": "Property Finder · trust before you enquire",
    "href": "/work/property-finder",
    "image": "/assets/work/property-finder-cover.png",
-   "summary": "A concept for a mature marketplace: keeping listings fresh and trustworthy in Arabic and English without breaking what works. Built on Verified and SuperAgent."
+   "summary": "A seeker enquires about a Verified flat and hears it has already gone. An unsolicited concept that shows freshness in search and gives agents a reason to keep listings true."
   },
   "partyplatform": {
    "id": "partyplatform",
@@ -161,11 +161,11 @@
    "domain": "Booking",
    "relevant": true,
    "status": "Marketplace · Concept",
-   "title": "Make the vendor fee earn itself",
+   "title": "AED 1,500 a year, paid on trust",
    "meta": "The PartyPlatform · lead quality concept",
    "href": "/work/partyplatform",
    "image": "/assets/work/partyplatform-cover.png",
-   "summary": "An unsolicited concept for a young UAE events marketplace where vendors pay for leads up front. I redesigned the funnel that decides whether those leads fit."
+   "summary": "Vendors on a young UAE events marketplace pay before its leads are proven. An unsolicited concept that qualifies every host request, so the leads a vendor pays for are ones they can price."
   },
   "freelax": {
    "id": "freelax",
@@ -174,11 +174,11 @@
    "domain": "Payments",
    "relevant": true,
    "status": "Fintech · Live beta",
-   "title": "Tax that stops being a surprise",
+   "title": "860,000 people, one tax deadline",
    "meta": "Freelax · UK tax for freelancers",
    "href": "/work/freelax",
    "image": "/assets/work/freelax-thumb.webp",
-   "summary": "A legal deadline, more than 860,000 people in the first wave (HMRC), and accounting tools built for someone bigger. Co-founded, designed end to end, live in beta."
+   "summary": "From April 2026, UK sole traders must file quarterly, and the tools waiting for them are built for businesses with payroll. I co-founded Freelax and designed it for one person."
   },
   "sanad": {
    "id": "sanad",
@@ -187,11 +187,11 @@
    "domain": "Onboarding",
    "relevant": true,
    "status": "Fintech · Concept",
-   "title": "Onboarding that feels fast without cutting corners",
+   "title": "Halfway through, one document missing",
    "meta": "Sanad · KYB verification",
    "href": "/work/sanad",
    "image": "/assets/work/sanad-thumb.png",
-   "summary": "Every marketplace runs this check on its sellers before a first payout. A six-screen KYB flow for a concept UAE business bank, built as a working prototype."
+   "summary": "The verification every marketplace runs before a seller’s first payout, and the point where people quit. A six-screen KYB flow, built as a working prototype and audited against its own promises."
   },
   "wio": {
    "id": "wio",
@@ -200,11 +200,11 @@
    "domain": "Payments",
    "relevant": true,
    "status": "Fintech · Concept",
-   "title": "Telling a frozen business where it actually stands",
+   "title": "“Please wait another 24 hours”",
    "meta": "Business banking · account-hold communication",
    "href": "/work/wio",
    "image": "/assets/work/harbor-thumb.png",
-   "summary": "Business accounts frozen for weeks with no stage and no clock, the same silence sellers face when a payout is held. A communication layer designed against dated public complaints about UAE business banking."
+   "summary": "A business account frozen for a month, and the same answer on every call. I designed what the customer sees during the hold, the wait a seller also faces when a payout is held."
   },
   "almosafer": {
    "id": "almosafer",
@@ -213,11 +213,11 @@
    "domain": "Booking",
    "relevant": false,
    "status": "Marketplace · Concept",
-   "title": "Cutting decision fatigue in a travel marketplace's booking funnel",
+   "title": "Three ways to start the same search",
    "meta": "Almosafer · UX audit",
    "href": "/work/almosafer-audit",
    "image": "/assets/almosafer-preview.png",
-   "summary": "Two booking-funnel screens on a travel marketplace, reworked so one search and one Select button win attention, inside the existing design system."
+   "summary": "Almosafer’s homepage showed Flights, Stays and Activities three times above the fold. Two booking screens reworked with layout alone, inside the existing brand."
   },
   "mizan": {
    "id": "mizan",
@@ -226,11 +226,11 @@
    "domain": "Design system",
    "relevant": true,
    "status": "Design system · Live beta",
-   "title": "A design system for the seller side of a marketplace",
+   "title": "Every marketplace has two products",
    "meta": "Partner portals · English and Arabic",
    "href": "/work/mizan",
    "image": "/assets/work/mizan-cover.png",
-   "summary": "My own bilingual design system for the portals a marketplace gives its sellers, agents and suppliers: calm screens, Arabic from the first line, and automatic checks on every release. Version 0.1."
+   "summary": "The shopping app gets the polish, and the partner portal gets built last. My own bilingual design system for the seller side, with Arabic from the first line and every rule checked. Version 0.1."
   },
   "google-maps": {
    "id": "google-maps",
@@ -239,7 +239,7 @@
    "domain": "Other",
    "relevant": false,
    "status": "Mobility · Concept",
-   "title": "Handing off a full route between phones in one scan",
+   "title": "Stop handing the driver your phone",
    "meta": "Google Maps · Route Pass",
    "href": "/work/google-maps-route-pass",
    "image": "/assets/google-maps-preview.png"
