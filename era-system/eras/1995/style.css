@@ -407,3 +407,11 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 
 /* Newsletter link under the book */
 .book .also { margin: var(--s16) 0 0; }
+
+/* ── the Mizan film: home plate and case study, as live's components/MizanVideo.tsx ──
+   Muted loop in the sunk well. The play button only shows under reduced motion (filmJS). */
+.film { position: relative; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--surface-sunk); }
+.film-play { position: absolute; left: 12px; bottom: 12px; }
+.film-play[hidden] { display: none; }
+.well.film { aspect-ratio: auto; }

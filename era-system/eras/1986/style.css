@@ -527,3 +527,9 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 @media (max-width: 420px) {
   .book .cta-row .btn { width: 100%; justify-content: center; }
 }
+
+/* ── the Mizan film: a monitor in the bezel. Play shows only under reduced motion (filmJS) ── */
+.film { position: relative; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; image-rendering: auto; }
+.film-play { position: absolute; left: 12px; bottom: 12px; }
+.film-play[hidden] { display: none; }

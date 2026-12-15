@@ -292,8 +292,14 @@
   "title": "Mizan, a design system for B2B products",
   "text": "My own design system for professional B2B products: calm screens, English and Arabic from the first line, and automatic checks on every release. A playful theme for customer-facing products comes next.",
   "meta": "English and Arabic · light and dark · Version 0.1, in active development",
-  "image": "/assets/work/mizan-cover.png",
-  "imageAlt": "The Mizan demo, a partner portal, in English and Arabic",
+  "image": "/assets/work/mizan-video-poster.jpg",
+  "video": {
+   "_note": "The Mizan film, made with Remotion in video/mizan. Muted, looping; loads near the screen. Same words as MIZAN_VIDEO in lib/work.ts. image above is its poster.",
+   "mp4": "/assets/work/mizan-video.mp4",
+   "webm": "/assets/work/mizan-video.webm",
+   "label": "Mizan in 38 seconds, without sound: tokens build a button, the button's states, a full screen, measured guides, then the same screen in dark and in Arabic",
+   "play": "Play the video"
+  },
   "read": {
    "label": "Read the case study",
    "href": "/work/mizan"

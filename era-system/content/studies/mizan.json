@@ -25,6 +25,15 @@
  },
  "blocks": [
   {
+   "type": "video",
+   "mp4": "/assets/work/mizan-video.mp4",
+   "webm": "/assets/work/mizan-video.webm",
+   "poster": "/assets/work/mizan-video-poster.jpg",
+   "label": "Mizan in 38 seconds, without sound: tokens build a button, the button's states, a full screen, measured guides, then the same screen in dark and in Arabic",
+   "play": "Play the video",
+   "caption": "Every frame is Mizan itself: its own CSS and screens, and its own View menu turning the page dark, then Arabic."
+  },
+  {
    "type": "short",
    "tab": "At a glance",
    "note": "7 min read",

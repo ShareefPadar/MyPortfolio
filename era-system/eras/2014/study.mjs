@@ -6,6 +6,7 @@
  */
 import { shell, esc } from './layout.mjs';
 import { renderBlocks, imgSrc, studyJS } from '../_shared/study.mjs';
+import { filmJS } from '../_shared/client.mjs';
 export const meta = { id: '2014', title: '2014 — Case study' };
 
 export default function render(args) {
@@ -28,6 +29,8 @@ export default function render(args) {
     short: b => `<aside class="sshort"><div class="sshort-head"><span>${esc(b.tab)}</span><span class="snote">${esc(b.note)}</span></div>
       <dl>${b.rows.map(r => `<div><dt>${esc(r.k)}</dt><dd>${r.v}</dd></div>`).join('')}</dl></aside>`,
     figure: b => `<figure class="sfig">${b.images.map(i => `<div class="pcard">${b.zoom ? zoomable(i) : `<img src="${src(i.src)}" alt="${esc(i.alt)}" loading="lazy">`}</div>`).join('')}
+      ${b.caption ? `<figcaption>${b.caption}</figcaption>` : ''}</figure>`,
+    video: b => `<figure class="sfig sfilm" data-film><div class="pcard film"><video muted loop playsinline preload="none" width="1920" height="1080" poster="${src(b.poster)}" aria-label="${esc(b.label)}"><source data-src="${src(b.webm)}" type="video/webm"><source data-src="${src(b.mp4)}" type="video/mp4"></video><button type="button" class="btn btn-blue film-play" data-play hidden>${ic('play')} ${esc(b.play)}</button></div>
       ${b.caption ? `<figcaption>${b.caption}</figcaption>` : ''}</figure>`,
     gallery: b => `<figure class="sgal"><div class="sgal-grid" style="--cols:${b.cols}${b.maxWidth ? `;max-width:${b.maxWidth}px` : ''}">${b.items.map(i => `
         <div class="sgal-item pcard">${zoomable(i, i.label)}${i.badge ? `<span class="sbadge">${esc(i.badge)}</span>` : ''}<span class="sgal-label">${esc(i.label)}</span></div>`).join('')}
@@ -74,6 +77,7 @@ export default function render(args) {
 
   const pageScript = `
   ${studyJS}
+  ${filmJS}
   studyBehaviour(document.querySelector('main.study'), document.querySelector('.lprogress'));
 `;
   return shell({ ...args, current: '/work', main, pageScript, compactFooter: true });

@@ -7,7 +7,7 @@
 import { shell, esc } from './layout.mjs';
 import { portraitMarkup, portraitScript } from './portrait.mjs';
 import { gameMarkup, gameScript } from './game.mjs';
-import { gameJS } from '../_shared/client.mjs';
+import { gameJS, filmJS } from '../_shared/client.mjs';
 export const meta = { id: '2014', title: '2014 — Flat' };
 
 // a long shadow is just many 1px steps at 45°; the card header clips it
@@ -76,7 +76,7 @@ export default function render(args) {
   const system = `<section class="band" id="mizan" aria-labelledby="m-h"><div class="wrap">
     <div class="band-head reveal"><span class="num" aria-hidden="true">03</span><h2 id="m-h">${esc(M.label)}</h2></div>
     <article class="card book sys reveal">
-      <div class="cover"><img src="${assetBase}${esc(M.image)}" alt="${esc(M.imageAlt)}" loading="lazy"></div>
+      <div class="cover film" data-film><video muted loop playsinline preload="none" width="1920" height="1080" poster="${assetBase}${esc(M.image)}" aria-label="${esc(M.video.label)}"><source data-src="${assetBase}${esc(M.video.webm)}" type="video/webm"><source data-src="${assetBase}${esc(M.video.mp4)}" type="video/mp4"></video><button type="button" class="btn btn-blue film-play" data-play hidden>${ic('play')} ${esc(M.video.play)}</button></div>
       <div class="card-body">
         <p class="meta">${esc(M.meta)}</p>
         <h3>${esc(M.title)}</h3>
@@ -128,6 +128,7 @@ ${gameMarkup(c)}
   ${portraitScript}
   ${gameJS}
   ${gameScript}
+  ${filmJS}
 `;
   return shell({ ...args, title: `${p.name}, Senior Product Designer`, current: '/', main, pageScript, headCss, guideOpening: c.guide.sections.hero });
 }

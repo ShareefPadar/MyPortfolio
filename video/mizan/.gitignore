@@ -1,0 +1,5 @@
+node_modules/
+# Built copy of the Mizan site and the captures made from it: regenerate with `npm run sync` and `npm run capture`
+public/mizan/
+public/caps/
+out/

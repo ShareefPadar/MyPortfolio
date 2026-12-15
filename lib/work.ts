@@ -129,6 +129,20 @@ export interface CaseStudy {
 /** Mizan's live site. One place to change it (a subdomain may replace it). */
 export const MIZAN_URL = "https://mizan.shareefpadar.com";
 
+/**
+ * The Mizan film, on the home page's Mizan plate and at the top of its case study. Made with
+ * Remotion in video/mizan. The other eras read the same words from era-system/content/site.json
+ * (system.video): change both together.
+ */
+export const MIZAN_VIDEO = {
+  mp4: "/assets/work/mizan-video.mp4",
+  webm: "/assets/work/mizan-video.webm",
+  poster: "/assets/work/mizan-video-poster.jpg",
+  label:
+    "Mizan in 38 seconds, without sound: tokens build a button, the button's states, a full screen, measured guides, then the same screen in dark and in Arabic",
+  play: "Play the video",
+};
+
 export const CASE_STUDIES: CaseStudy[] = [
   {
     slug: "property-finder",
