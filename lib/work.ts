@@ -231,6 +231,38 @@ export const CASE_STUDIES: CaseStudy[] = [
     nextOrder: 11,
   },
   {
+    slug: "gymnago",
+    title: "Gymnago: gym management software",
+    headline: "Gymnago: gym management software and its member app",
+    description: "Gymnago runs gyms, most of them in Saudi Arabia. As its only designer, with no product manager, I took it from version 1 to version 2: the front desk, the owner's numbers and a member app each gym brands as its own.",
+    metaTitle: "Gymnago | Gym management software and member app, shipped",
+    metaDescription: "Sole designer on Gymnago, gym management software used mostly in Saudi Arabia. Version 2 grew from 7 to 24 gyms. The member app is live on the App Store and Google Play.",
+    role: "Product Designer, then Senior Product Designer (the only designer)",
+    type: "Shipped product, client work under NDA",
+    duration: "2023 to 2025",
+    outcome: "Shipped. 24 gyms on version 2 when I left, up from 7 on version 1. The member app is live in both app stores.",
+    quote: "Every request came from one gym. How do I design it so it works for every gym?",
+    stack: "Figma",
+    imageUrl: "/assets/work/gymnago-cover.webp",
+    bgColor: "#F4F1F8",
+    liveUrl: "https://apps.apple.com/us/app/gymnago/id6499132679",
+    liveLabel: "See the app on the App Store",
+    card: {
+      headline: "Gymnago: gym management software and its member app",
+      title: "Gymnago · gym management",
+      category: "B2B SaaS",
+      badge: "Live",
+      description: "A Saudi gym needs a Ramadan class that ends after midnight, and the software can't save it. We took Gymnago from 7 gyms to 24, with me as its only designer.",
+      thumbnail: "/assets/work/gymnago-cover.webp",
+    },
+    domain: "BOOKING",
+    industry: "OTHER",
+    tier: 1,
+    showOnHome: true,
+    order: -1,
+    nextOrder: 13,
+  },
+  {
     slug: "sanad",
     title: "Sanad: KYB Onboarding",
     headline: "Sanad: a six-screen business verification flow for a UAE bank",
@@ -402,7 +434,7 @@ export const slugs = byOrder.map((s) => s.slug);
 export const getStudy = (slug: string): CaseStudy | undefined =>
   CASE_STUDIES.find((s) => s.slug === slug);
 
-/** Homepage Selected Work, in `order`: Property Finder, PartyPlatform, Sanad, Freelax. */
+/** Homepage Selected Work, in `order`: Gymnago, Property Finder, PartyPlatform. Shipped work first. */
 export const featured = byOrder.filter((s) => s.showOnHome);
 
 /**
