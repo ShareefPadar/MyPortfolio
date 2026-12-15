@@ -158,8 +158,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     domain: "TRUST",
     industry: "MARKETPLACES",
     tier: 1,
-    order: 0,
-    nextOrder: 10,
+    order: 3,
+    nextOrder: 3,
     showOnHome: true,
   },
   {
@@ -193,9 +193,9 @@ export const CASE_STUDIES: CaseStudy[] = [
     domain: "PAYMENTS",
     industry: "FINTECH",
     tier: 1,
-    showOnHome: false,
-    order: 3,
-    nextOrder: 9,
+    showOnHome: true,
+    order: 2,
+    nextOrder: 2,
   },
   {
     slug: "partyplatform",
@@ -225,10 +225,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     domain: "BOOKING",
     industry: "MARKETPLACES",
-    tier: 1,
-    showOnHome: true,
-    order: 1,
-    nextOrder: 11,
+    tier: 2,
+    showOnHome: false,
+    order: 6,
+    nextOrder: 6,
   },
   {
     slug: "gymnago",
@@ -259,8 +259,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "OTHER",
     tier: 1,
     showOnHome: true,
-    order: -1,
-    nextOrder: 13,
+    order: 0,
+    nextOrder: 0,
   },
   {
     slug: "sanad",
@@ -296,10 +296,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     domain: "ONBOARDING",
     industry: "FINTECH",
-    tier: 1,
+    tier: 2,
     showOnHome: false,
-    order: 2,
-    nextOrder: 5,
+    order: 4,
+    nextOrder: 4,
   },
   {
     slug: "wio",
@@ -329,10 +329,10 @@ export const CASE_STUDIES: CaseStudy[] = [
     },
     domain: "PAYMENTS",
     industry: "FINTECH",
-    tier: 1,
+    tier: 2,
     showOnHome: false,
-    order: 4,
-    nextOrder: 6,
+    order: 5,
+    nextOrder: 5,
   },
   {
     slug: "mizan",
@@ -363,8 +363,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "DESIGN SYSTEM",
     tier: 1,
     showOnHome: false,
-    order: 6,
-    nextOrder: 12,
+    order: 1,
+    nextOrder: 1,
   },
   {
     slug: "almosafer-audit",
@@ -391,8 +391,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "MARKETPLACES",
     tier: 2,
     showOnHome: false,
-    order: 5,
-    nextOrder: 3,
+    order: 7,
+    nextOrder: 7,
   },
   {
     slug: "google-maps-route-pass",
@@ -419,8 +419,8 @@ export const CASE_STUDIES: CaseStudy[] = [
     industry: "OTHER",
     tier: 2,
     showOnHome: false,
-    order: 7,
-    nextOrder: 1,
+    order: 8,
+    nextOrder: 8,
   },
 ];
 
@@ -434,7 +434,7 @@ export const slugs = byOrder.map((s) => s.slug);
 export const getStudy = (slug: string): CaseStudy | undefined =>
   CASE_STUDIES.find((s) => s.slug === slug);
 
-/** Homepage Selected Work, in `order`: Gymnago, Property Finder, PartyPlatform. Shipped work first. */
+/** Homepage Selected Work, in `order`: Gymnago, Freelax, Property Finder. Mizan has its own block on the homepage. */
 export const featured = byOrder.filter((s) => s.showOnHome);
 
 /**
