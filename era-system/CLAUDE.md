@@ -53,7 +53,7 @@ eras/
   _shared/eras.mjs          eraItems(): the five years + ?era= links for a switcher. Behaviour: eraSwitchJS (year chip, under 1280px) / eraRailJS (year rail, 1280px up) / arriveHeadJS in client.mjs
                             client.mjs also has filterJS (work-index filter: single select, empty groups hide)
                             and gameJS (gameField: the home game's focus, keys, state, loop, tones — no look)
-                            and filmJS (films(): a muted looping [data-film] video loads near the screen, plays on it; under reduced motion, poster + the era's [data-play] button; the era's [data-sound] button turns sound on and off)
+                            and filmJS (films(): a muted looping [data-film] video loads near the screen, plays on it, for everyone, reduced motion included; the era's [data-play] button shows only if the browser refuses to autoplay; the era's [data-sound] button turns sound on and off)
   1995/                     the BASE — matches live
     layout.mjs              shared shell: nav (current pressed), footer, Clippy, pixel cursor
     page.mjs · work.mjs · about.mjs · study.mjs   home · work index · about · case study (one page per study)

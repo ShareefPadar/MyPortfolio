@@ -1,9 +1,20 @@
+import FilmVideo from "@/components/FilmVideo";
 import PropertyFinderEmbed from "@/components/property-finder/PropertyFinderEmbed";
 import Shot from "@/components/Shot";
 import Callout from "@/components/Callout";
 import Summary from "@/components/Summary";
 import Storyboard from "@/components/Storyboard";
+import { CASE_FILMS } from "@/lib/work";
 
+
+<figure className="not-prose wide my-32">
+  <div className="well overflow-hidden bg-panel">
+    <FilmVideo film={CASE_FILMS["property-finder"]} />
+  </div>
+  <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
+    Freshness in search, the confirmed date on the listing, the agent’s weekly tap, then the same search in Arabic.
+  </figcaption>
+</figure>
 
 <Summary
   title="At a glance"

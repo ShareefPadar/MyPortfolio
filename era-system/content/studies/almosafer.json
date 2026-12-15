@@ -29,6 +29,17 @@
  },
  "blocks": [
   {
+   "type": "video",
+   "mp4": "/assets/work/almosafer-audit-film.mp4",
+   "webm": "/assets/work/almosafer-audit-film.webm",
+   "poster": "/assets/work/almosafer-audit-film-poster.jpg",
+   "label": "The audit in 14 seconds, with music you can turn on: Almosafer's homepage with three ways into a flight search, then the reworked homepage with one; a room card with two red buttons, then one",
+   "play": "Play the video",
+   "soundOn": "Sound on",
+   "soundOff": "Sound off",
+   "caption": "The two screens, before and after. Only the layout moves: the brand, colours and type stay as they were."
+  },
+  {
    "type": "short",
    "tab": "At a glance",
    "note": "4 min read",
@@ -110,19 +121,16 @@
   {
    "type": "gallery",
    "cols": 2,
-   "maxWidth": null,
    "items": [
     {
      "src": "/assets/work/almosafer-homepage-before.png",
      "alt": "Before",
-     "label": "Before",
-     "badge": null
+     "label": "Before"
     },
     {
      "src": "/assets/work/almosafer-homepage-after.png",
      "alt": "After",
-     "label": "After",
-     "badge": null
+     "label": "After"
     }
    ],
    "caption": "Before: the same services in the nav, the hero tabs and the icon row. After: one search widget, with niche services grouped under Travel Essentials. Click either screen to view full size."
@@ -154,19 +162,16 @@
   {
    "type": "gallery",
    "cols": 2,
-   "maxWidth": null,
    "items": [
     {
      "src": "/assets/work/almosafer-room-before-detail.png",
      "alt": "Before",
-     "label": "Before",
-     "badge": null
+     "label": "Before"
     },
     {
      "src": "/assets/work/almosafer-room-after-detail.png",
      "alt": "After",
-     "label": "After",
-     "badge": null
+     "label": "After"
     }
    ],
    "caption": "Before: 'Show rooms' and 'Select' compete in the same solid red. After: 'Select' stays solid red, 'Show rooms' becomes a ghost button. Cropped to the button row; click either screen for the full booking flow."

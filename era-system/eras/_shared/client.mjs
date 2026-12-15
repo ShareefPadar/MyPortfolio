@@ -263,25 +263,26 @@ function gameField(root, make) {
  */
 export const filmJS = `
 function films() {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
+  // Every film autoplays muted while on screen, for everyone, reduced motion included (Shareef's call). The era's
+  // [data-play] button stays in the markup, hidden, for a browser that refuses to autoplay.
   document.querySelectorAll('[data-film]').forEach(root => {
     const v = root.querySelector('video'), btn = root.querySelector('[data-play]'), snd = root.querySelector('[data-sound]');
     if (!v) return;
-    let asked = false, loaded = false;
-    const still = () => reduce.matches && !asked;
+    let loaded = false;
     const load = () => { if (loaded) return; loaded = true; v.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src; }); v.load(); };
+    const play = () => v.play().then(() => { if (btn) btn.hidden = true; }).catch(() => { if (btn) btn.hidden = false; });
     // sound: browsers play only muted films on their own, so it starts muted and the era's [data-sound] button turns it on.
-    // Under reduced motion the film's own controls carry sound instead, once asked to play.
-    const sync = () => { if (btn) btn.hidden = !still(); if (snd) snd.hidden = reduce.matches; if (still()) v.pause(); };
-    if (snd) snd.addEventListener('click', () => {
-      v.muted = !v.muted; load();
-      snd.querySelector('[data-sound-on]').hidden = !v.muted; snd.querySelector('[data-sound-off]').hidden = v.muted;
-      if (!v.muted && v.paused) v.play().catch(() => {});
-    });
-    sync(); reduce.addEventListener('change', sync);
+    if (snd) {
+      snd.hidden = false;
+      snd.addEventListener('click', () => {
+        v.muted = !v.muted; load();
+        snd.querySelector('[data-sound-on]').hidden = !v.muted; snd.querySelector('[data-sound-off]').hidden = v.muted;
+        if (!v.muted && v.paused) play();
+      });
+    }
     new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: '100% 0px' }).observe(v);
-    new IntersectionObserver(([e]) => { if (still()) return; if (e.isIntersecting) { load(); v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.25 }).observe(v);
-    if (btn) btn.addEventListener('click', () => { asked = true; sync(); load(); v.controls = true; v.play().catch(() => {}); });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) { load(); play(); } else v.pause(); }, { threshold: 0.25 }).observe(v);
+    if (btn) btn.addEventListener('click', () => { load(); play(); });
   });
 }
 films();`;

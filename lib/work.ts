@@ -134,7 +134,10 @@ export const MIZAN_URL = "https://mizan.shareefpadar.com";
  * Remotion in video/mizan. The other eras read the same words from era-system/content/site.json
  * (system.video): change both together.
  */
-export const MIZAN_VIDEO = {
+/** A study's film: its files, what it shows (the video's label), and the player's words. */
+export type Film = { mp4: string; webm: string; poster: string; label: string; play: string; soundOn: string; soundOff: string };
+
+export const MIZAN_VIDEO: Film = {
   mp4: "/assets/work/mizan-video.mp4",
   webm: "/assets/work/mizan-video.webm",
   poster: "/assets/work/mizan-video-poster.jpg",
@@ -143,6 +146,26 @@ export const MIZAN_VIDEO = {
   play: "Play the video",
   soundOn: "Sound on",
   soundOff: "Sound off",
+};
+
+const FILM_WORDS = { play: "Play the video", soundOn: "Sound on", soundOff: "Sound off" };
+const film = (slug: string, label: string): Film => ({
+  mp4: `/assets/work/${slug}-film.mp4`,
+  webm: `/assets/work/${slug}-film.webm`,
+  poster: `/assets/work/${slug}-film-poster.jpg`,
+  label,
+  ...FILM_WORDS,
+});
+
+/** The short films at the top of the other studies, made in video/mizan (src/cases). */
+export const CASE_FILMS: Record<string, Film> = {
+  "almosafer-audit": film("almosafer-audit", "The audit in 14 seconds, with music you can turn on: Almosafer's homepage with three ways into a flight search, then the reworked homepage with one; a room card with two red buttons, then one"),
+  wio: film("wio", "The concept in 20 seconds, with music you can turn on: where the review is, a clock that can't quietly reset, a missed estimate said first, and what still works during the hold"),
+  sanad: film("sanad", "The concept in 20 seconds, with music you can turn on: the whole path and its times up front, the reason beside a sensitive field, a document added later, and a rejection that names one file"),
+  "property-finder": film("property-finder", "The concept in 20 seconds, with music you can turn on: freshness in search and a filter for it, the confirmed date on a listing, an agent's weekly tap, and the same search in Arabic"),
+  partyplatform: film("partyplatform", "The concept in 17 seconds, with music you can turn on: a host's request with four facts, every request's status side by side, and the brief a vendor sees with a one-tap quote"),
+  "google-maps-route-pass": film("google-maps-route-pass", "The concept in 16 seconds, with music you can turn on: the passenger shares the route as a QR, the pass hides the final stop, and the driver sees every stop in one scan"),
+  freelax: film("freelax", "Freelax in 17 seconds, with music you can turn on: the dashboard's three numbers, the tax page's four figures and one next step, and the tax copilot's review flag"),
 };
 
 export const CASE_STUDIES: CaseStudy[] = [

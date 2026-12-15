@@ -29,6 +29,17 @@
  },
  "blocks": [
   {
+   "type": "video",
+   "mp4": "/assets/work/freelax-film.mp4",
+   "webm": "/assets/work/freelax-film.webm",
+   "poster": "/assets/work/freelax-film-poster.jpg",
+   "label": "Freelax in 17 seconds, with music you can turn on: the dashboard's three numbers, the tax page's four figures and one next step, and the tax copilot's review flag",
+   "play": "Play the video",
+   "soundOn": "Sound on",
+   "soundOff": "Sound off",
+   "caption": "The dashboard’s three numbers, the tax page’s one next step, and the copilot’s review flag above everything it says."
+  },
+  {
    "type": "short",
    "tab": "At a glance",
    "note": "8 min read",

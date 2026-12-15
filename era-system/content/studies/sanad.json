@@ -29,6 +29,17 @@
  },
  "blocks": [
   {
+   "type": "video",
+   "mp4": "/assets/work/sanad-film.mp4",
+   "webm": "/assets/work/sanad-film.webm",
+   "poster": "/assets/work/sanad-film-poster.jpg",
+   "label": "The concept in 20 seconds, with music you can turn on: the whole path and its times up front, the reason beside a sensitive field, a document added later, and a rejection that names one file",
+   "play": "Play the video",
+   "soundOn": "Sound on",
+   "soundOff": "Sound off",
+   "caption": "Four of the six screens: the whole path first, the reason beside the field, a document added later, and a rejection that names one file."
+  },
+  {
    "type": "short",
    "tab": "At a glance",
    "note": "7 min read",
