@@ -1,5 +1,5 @@
 {
- "_source": "https://www.shareefpadar.com/work/almosafer-audit — extracted from the local build by scripts/sync-studies.py",
+ "_source": "https://www.shareefpadar.com/work/almosafer-audit — extracted from the live DOM by scripts/sync-studies.py",
  "id": "almosafer",
  "slug": "almosafer-audit",
  "url": "/work/almosafer-audit",
@@ -121,16 +121,19 @@
   {
    "type": "gallery",
    "cols": 2,
+   "maxWidth": null,
    "items": [
     {
      "src": "/assets/work/almosafer-homepage-before.png",
      "alt": "Before",
-     "label": "Before"
+     "label": "Before",
+     "badge": null
     },
     {
      "src": "/assets/work/almosafer-homepage-after.png",
      "alt": "After",
-     "label": "After"
+     "label": "After",
+     "badge": null
     }
    ],
    "caption": "Before: the same services in the nav, the hero tabs and the icon row. After: one search widget, with niche services grouped under Travel Essentials. Click either screen to view full size."
@@ -162,16 +165,19 @@
   {
    "type": "gallery",
    "cols": 2,
+   "maxWidth": null,
    "items": [
     {
      "src": "/assets/work/almosafer-room-before-detail.png",
      "alt": "Before",
-     "label": "Before"
+     "label": "Before",
+     "badge": null
     },
     {
      "src": "/assets/work/almosafer-room-after-detail.png",
      "alt": "After",
-     "label": "After"
+     "label": "After",
+     "badge": null
     }
    ],
    "caption": "Before: 'Show rooms' and 'Select' compete in the same solid red. After: 'Select' stays solid red, 'Show rooms' becomes a ghost button. Cropped to the button row; click either screen for the full booking flow."
@@ -234,8 +240,8 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Sanad: a six-screen business verification flow for a UAE bank",
-  "href": "/work/sanad"
+  "title": "Google Maps: handing a multi-stop route to the driver by QR",
+  "href": "/work/google-maps-route-pass"
  },
  "progressSegments": 10
 }

@@ -141,6 +141,19 @@
   }
  },
  "projects": {
+  "gymnago": {
+   "id": "gymnago",
+   "industry": "Other",
+   "showOnHome": true,
+   "domain": "Booking",
+   "relevant": true,
+   "status": "B2B SaaS · Live",
+   "title": "Gymnago: gym management software and its member app",
+   "meta": "Gymnago · gym management",
+   "href": "/work/gymnago",
+   "image": "/assets/work/thumb-gymnago.webp",
+   "summary": "A Saudi gym needs a Ramadan class that ends after midnight, and the software can't save it. We took Gymnago from 7 gyms to 24, with me as its only designer."
+  },
   "property-finder": {
    "id": "property-finder",
    "industry": "Marketplaces",
@@ -151,20 +164,20 @@
    "title": "Property Finder: showing which listings are still available",
    "meta": "Property Finder · trust before you enquire",
    "href": "/work/property-finder",
-   "image": "/assets/work/property-finder-cover.png",
+   "image": "/assets/work/thumb-property-finder.webp",
    "summary": "A seeker enquires about a Verified flat and hears it has already gone. An unsolicited concept that shows freshness in search and gives agents a reason to keep listings true."
   },
   "partyplatform": {
    "id": "partyplatform",
    "industry": "Marketplaces",
-   "showOnHome": true,
+   "showOnHome": false,
    "domain": "Booking",
    "relevant": true,
    "status": "Marketplace · Concept",
    "title": "The PartyPlatform: a booking flow that qualifies leads for vendors",
    "meta": "The PartyPlatform · lead quality concept",
    "href": "/work/partyplatform",
-   "image": "/assets/work/partyplatform-cover.png",
+   "image": "/assets/work/thumb-partyplatform.webp",
    "summary": "Vendors on a young UAE events marketplace pay before its leads are proven. An unsolicited concept that qualifies every host request, so the leads a vendor pays for are ones they can price."
   },
   "freelax": {
@@ -177,7 +190,7 @@
    "title": "Freelax: a UK tax app for freelancers, which I co-founded",
    "meta": "Freelax · UK tax for freelancers",
    "href": "/work/freelax",
-   "image": "/assets/work/freelax-thumb.webp",
+   "image": "/assets/work/thumb-freelax.webp",
    "summary": "From April 2026, UK sole traders must file quarterly, and the tools waiting for them are built for businesses with payroll. I co-founded Freelax and designed it for one person."
   },
   "sanad": {
@@ -190,7 +203,7 @@
    "title": "Sanad: a six-screen business verification flow for a UAE bank",
    "meta": "Sanad · KYB verification",
    "href": "/work/sanad",
-   "image": "/assets/work/sanad-thumb.png",
+   "image": "/assets/work/thumb-sanad.webp",
    "summary": "The verification every marketplace runs before a seller’s first payout, and the point where people quit. A six-screen KYB flow, built as a working prototype and audited against its own promises."
   },
   "wio": {
@@ -203,7 +216,7 @@
    "title": "Business banking: status updates for a frozen account",
    "meta": "Business banking · account-hold communication",
    "href": "/work/wio",
-   "image": "/assets/work/harbor-thumb.png",
+   "image": "/assets/work/thumb-wio.webp",
    "summary": "A business account frozen for a month, and the same answer on every call. I designed what the customer sees during the hold, the wait a seller also faces when a payout is held."
   },
   "almosafer": {
@@ -216,7 +229,7 @@
    "title": "Almosafer: a UX audit of the booking funnel",
    "meta": "Almosafer · UX audit",
    "href": "/work/almosafer-audit",
-   "image": "/assets/almosafer-preview.png",
+   "image": "/assets/work/thumb-almosafer.webp",
    "summary": "Almosafer’s homepage showed Flights, Stays and Activities three times above the fold. Two booking screens reworked with layout alone, inside the existing brand."
   },
   "mizan": {
@@ -229,7 +242,7 @@
    "title": "Mizan: a design system for professional B2B products",
    "meta": "Partner portals · English and Arabic",
    "href": "/work/mizan",
-   "image": "/assets/work/mizan-cover.png",
+   "image": "/assets/work/thumb-mizan.webp",
    "summary": "The tools people work in all day usually get built last. My own design system for professional B2B products, with English and Arabic from the first line and every rule checked. Version 0.1."
   },
   "google-maps": {
@@ -242,14 +255,15 @@
    "title": "Google Maps: handing a multi-stop route to the driver by QR",
    "meta": "Google Maps · Route Pass",
    "href": "/work/google-maps-route-pass",
-   "image": "/assets/google-maps-preview.png"
+   "image": "/assets/work/thumb-google-maps.webp"
   }
  },
  "selectedWork": {
   "heading": "Selected work",
   "ids": [
-   "property-finder",
-   "partyplatform"
+   "gymnago",
+   "freelax",
+   "property-finder"
   ]
  },
  "nda": {
@@ -448,18 +462,19 @@
    {
     "heading": "Start here",
     "ids": [
-     "property-finder",
-     "partyplatform",
-     "sanad",
+     "gymnago",
+     "mizan",
      "freelax",
-     "wio",
-     "mizan"
+     "property-finder"
     ]
    },
    {
     "heading": "Everything else",
     "compact": true,
     "ids": [
+     "sanad",
+     "wio",
+     "partyplatform",
      "almosafer",
      "google-maps"
     ]

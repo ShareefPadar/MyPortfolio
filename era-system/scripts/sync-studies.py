@@ -17,7 +17,7 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = open(os.path.join(ROOT, 'scripts', 'lib', 'extract-study.js')).read()
-SLUGS = {'property-finder': 'property-finder', 'partyplatform': 'partyplatform', 'sanad': 'sanad', 'freelax': 'freelax', 'wio': 'wio',
+SLUGS = {'gymnago': 'gymnago', 'property-finder': 'property-finder', 'partyplatform': 'partyplatform', 'sanad': 'sanad', 'freelax': 'freelax', 'wio': 'wio',
          'almosafer-audit': 'almosafer', 'mizan': 'mizan', 'google-maps-route-pass': 'google-maps'}
 BASE = (sys.argv[1] if len(sys.argv) > 1 else 'https://www.shareefpadar.com').rstrip('/')
 
