@@ -1,9 +1,20 @@
+import FilmVideo from "@/components/FilmVideo";
 import DeviceFrame from "@/components/DeviceFrame";
 import HarborPrototype from "@/components/HarborPrototype";
 import Shot from "@/components/Shot";
 import Callout from "@/components/Callout";
 import Summary from "@/components/Summary";
+import { CASE_FILMS } from "@/lib/work";
 
+
+<figure className="not-prose wide my-32">
+  <div className="well overflow-hidden bg-panel">
+    <FilmVideo film={CASE_FILMS["wio"]} />
+  </div>
+  <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
+    Every frame is the clickable concept: where the review is, a clock that keeps counting, a missed estimate said first, and what still works.
+  </figcaption>
+</figure>
 
 <Summary
   title="At a glance"

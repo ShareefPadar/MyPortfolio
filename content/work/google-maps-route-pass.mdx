@@ -1,6 +1,17 @@
+import FilmVideo from "@/components/FilmVideo";
 import Flow from "@/components/Flow";
 import Summary from "@/components/Summary";
+import { CASE_FILMS } from "@/lib/work";
 
+
+<figure className="not-prose wide my-32">
+  <div className="well overflow-hidden bg-panel">
+    <FilmVideo film={CASE_FILMS["google-maps-route-pass"]} />
+  </div>
+  <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
+    The passenger shares the route as a QR, the pass hides the final stop, and the driver gets every stop in one scan.
+  </figcaption>
+</figure>
 
 <Summary
   title="At a glance"

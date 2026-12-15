@@ -29,6 +29,17 @@
  },
  "blocks": [
   {
+   "type": "video",
+   "mp4": "/assets/work/wio-film.mp4",
+   "webm": "/assets/work/wio-film.webm",
+   "poster": "/assets/work/wio-film-poster.jpg",
+   "label": "The concept in 20 seconds, with music you can turn on: where the review is, a clock that can't quietly reset, a missed estimate said first, and what still works during the hold",
+   "play": "Play the video",
+   "soundOn": "Sound on",
+   "soundOff": "Sound off",
+   "caption": "Every frame is the clickable concept: where the review is, a clock that keeps counting, a missed estimate said first, and what still works."
+  },
+  {
    "type": "short",
    "tab": "At a glance",
    "note": "7 min read",
