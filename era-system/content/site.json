@@ -463,7 +463,7 @@
   "heading": "Usually the only designer",
   "lead": "I'm a Senior Product Designer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Seven years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
   "body": [
-   "At Cargoz I designed Cargoz Connect, a two-sided B2B warehouse marketplace that gets a business into warehouse space inside 24 hours, from the first wireframe to the live UI, and built the design system six developers now work from. Before that I ran UX for a gym and healthcare ERP, reporting straight to the CEO, which mostly taught me how to defend a design decision to someone who owns the P&L.",
+   "At Cargoz I designed Cargoz Connect, which gets a business into warehouse space inside 24 hours, and the cargoz.com and cargoz.sa marketplace websites, and built the design system six developers now work from. Before that, at Pixelmind, there was no product manager, so I did the product work as well as the design. Gymnago grew from 7 to 24 gym customers while I redesigned it, reporting straight to the CEO, which taught me how to defend a design decision to someone who owns the P&L.",
    "My degree is in computer science, and I treat that as a design advantage. I know what is expensive to build, so I stop proposing it. I can read the codebase to check whether a pattern already exists before inventing another one. And when an idea needs proving, I would rather build it than describe it, which is why the prototypes in the Sanad and business-banking case studies are real working software instead of screenshots."
   ],
   "principles": {
@@ -494,13 +494,13 @@
      "role": "Senior Product Designer",
      "dates": "2025 – Present",
      "company": "Cargoz · Dubai",
-     "text": "Shipped Cargoz Connect, a two-sided B2B warehouse marketplace for booking space within 24 hours, from wireframes to live UI. Building the design system for a 6-developer team, and building working prototypes with Claude Code and Cursor so the team can test real flows before build."
+     "text": "Sole designer. Designed Cargoz Connect, which gets a business into warehouse space within 24 hours, the customer onboarding journeys in email and WhatsApp, and the cargoz.com and cargoz.sa marketplace websites. Built Crate, the design system six developers work from, in design and code, and shipped the Google Ads landing pages myself."
     },
     {
      "role": "Product Designer, then Senior Product Designer",
      "dates": "2023 – 2025",
      "company": "Pixelmind IT Solutions · Bengaluru, then Dubai (Remote)",
-     "text": "Led UX and UI for a B2B Gym & Healthcare ERP/CRM across web and mobile, working directly with the CEO. Built the component library, design tokens, and developer docs, and delivered WCAG-aligned responsive interfaces."
+     "text": "Sole designer with no product manager, working directly with the CEO. Redesigned Gymnago, a gym management product, from version 1 to version 2 and did the product research behind it. Gym customers grew from 7 to 24 while I was there. Built the component library, design tokens and developer docs."
     },
     {
      "role": "UX Designer",
