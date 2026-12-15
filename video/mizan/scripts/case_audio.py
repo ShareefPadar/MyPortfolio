@@ -78,7 +78,7 @@ def make(name):
         return s * np.minimum(1, t / .004)
 
     # ---- music: a whole number of bars fills the film, so the loop lands on the downbeat ----
-    root = KEYS[name]; prog = PROGS[name]
+    root = KEYS.get(name, 62); prog = PROGS.get(name, [1, 5, 6, 4])
     bars = max(4, round(LEN / 2.6)); BAR = LEN / bars; BEAT = BAR / 4
     for b in range(bars):
         t0 = b * BAR; notes = chord(root - 12, prog[b % 4])
