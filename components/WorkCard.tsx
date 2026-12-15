@@ -43,7 +43,7 @@ const WorkCard = ({ study, featured = false, compact = false }: Props) => {
             alt=""
             fill
             sizes="(max-width: 900px) 100vw, 50vw"
-            className="object-cover object-top"
+            className="object-cover object-center"
           />
         ) : (
           <div className="grid h-full w-full place-items-center px-16">
