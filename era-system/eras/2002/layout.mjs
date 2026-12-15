@@ -86,7 +86,13 @@ ${css}
 ${side && !compactFooter ? `    <div class="lead">${side}
     </div>` : ''}
 ${main}
-${compactFooter ? '' : `    <div class="side">${contact}
+${compactFooter ? `    <section class="panel b-contact b-ask" aria-labelledby="c-h">
+      <h2 class="panel-head" id="c-h">${esc(c.footer.heading)}</h2>
+      <div class="panel-body">
+        <p class="intro">${esc(c.footer.studyPrompt)}</p>
+        <a class="mail" href="mailto:${esc(c.footer.email)}">${esc(c.footer.email)}</a>
+      </div>
+    </section>` : `    <div class="side">${contact}
     </div>`}
   </div>
 ${beforeFooter}

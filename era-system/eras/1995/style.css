@@ -278,6 +278,7 @@ span.go { min-height: 0; margin-top: var(--s4); }          /* inside a card link
 .foot-compact { margin-top: 0; padding: 64px 0; }
 .foot-compact .statusrow { border-bottom: 1px solid #26262A; padding-bottom: 16px; }
 .foot-compact .credit { margin-top: var(--s48); }
+.foot-compact .intro { margin: var(--s32) 0 var(--s16); font-size: 17px; }
 
 .scite { max-width: 430px; margin: 12px 0 0 !important; font: 400 11px/1.4 var(--font-label) !important; letter-spacing: .08em; color: var(--text-muted) !important; }
 .scite a { color: inherit; }

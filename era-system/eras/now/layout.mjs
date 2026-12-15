@@ -85,6 +85,8 @@ ${skyMarkup(quietSky)}
 ${main}
 
 ${compactFooter ? `  <footer class="footer compact">
+    <p class="intro">${esc(c.footer.studyPrompt)}</p>
+    <div class="mailrow"><a class="mail" href="mailto:${esc(c.footer.email)}">${esc(c.footer.email)}</a></div>
     <div class="credit"><span>${esc(c.footer.status)}</span><span>${esc(c.footer.credit)}</span><a href="#main">${esc(c.ui.backToTop)}</a></div>
   </footer>` : `  <footer class="footer" id="contact">
     <p class="where">${esc(c.footer.status)}</p>

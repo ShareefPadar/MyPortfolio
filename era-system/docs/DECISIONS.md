@@ -6,6 +6,7 @@
 
 | Decision | Why |
 |---|---|
+| **No email in the hero** (Shareef's call, Dec 2026) | Tried a third "Email me" action in the hero and took it out: the footer already has the email, and case studies now end with it too |
 | **1995 is the default era** (Shareef's call) and stays the live Next.js app; the other four ship as static pages served by `proxy.ts` from a cookie | Recruiters and search engines land on the site as it is today; the time machine is opt-in. Static pages keep each era exactly as designed, with no React port to drift |
 | **Each era has its own helper, in its own voice** (Shareef's call): 1986 a text-adventure Narrator that takes typed commands (LOOK, WORK, ABOUT, RESUME, INVENTORY, HELP) · 1995 Clippy, as live · 2002 Clippy as the Office assistant of 2002 (Shareef's call: he was still in Office XP), live's pixel Clippy in the pale yellow balloon · 2014 a chat head (Shareef picked it over a site chat widget and a team-chat bot): his round avatar on the screen edge · Now a collaborator's cursor, as in a shared Figma file, that glides to what it's talking about | Clippy is from 1997 to 2007, so he was wrong in 1986, 2014 and Now. The 2002 Clippy reuses live's own pixel sprite; Microsoft's character isn't redrawn. Each helper is what that time had. Lines live in `content.guides[era]`; 1995 keeps `content.guide`. Siri was ruled out for Now: it's Apple's own product, so a lookalike would be a copy |
 | **Now = Liquid Glass the way Apple ships it** (Shareef picked it from three directions, approved the home mock) | Replaces the glass bento over a mesh. Apple's rule: glass only for controls floating over content, never the content itself. So the page is solid (light by default, dark with the device, system font) and glass is only the year switcher, Résumé, the bottom tab bar, the notification and the lightbox close. The bento, mesh, clock, specular and word blur-in are gone |
@@ -55,7 +56,7 @@
 | **1995 mobile burger is a plain icon** | Matches live; it had a sprite frame |
 | **Case studies are content blocks synced from live** (`sync-studies.py`) | 445 blocks across 9 studies; hand-copying would drift. Types: p, h2, h3, hr, quote (+cite), callout (+label, paragraphs), short-version card, figure, gallery (cols, badges, labels, max-width), prototype, ul, ol, pre |
 | **Prototypes are referenced, not rebuilt** | The real site keeps mounting Shareef's React prototypes; era previews show a still captured from live |
-| **Case-study pages use the compact footer** | Matches live (status + credit only) |
+| **Case-study pages use the compact footer** (changed Dec 2026, Shareef's call) | Matches live: status, credit, and now one line plus the email (`footer.studyPrompt`). Before, a reader who finished a study had no way to reach out without going back home |
 | **Live quirks kept:** invisible section dividers, unpinned progress bar | 1995 matches live exactly |
 | **UI labels live in content too** (`content.ui`: Read case study, Case study, Launch app, Copy email, Back to top) | Typed into templates, they drift — one era says "Launch", another "Launch app" |
 | **Era flavour text only as `aria-hidden` ornament** | "LEVEL SELECT", "PRESS START" are fine; anything a reader learns from belongs in content. Removed taglines typed into Now and a "Side project" tab typed into 1995 |

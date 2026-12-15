@@ -71,6 +71,8 @@ ${main}
 ${beforeFooter}
 ${compactFooter ? `  <footer class="box continue compact">
     <div class="status">${esc(c.footer.status)}</div>
+    <p class="intro">${esc(c.footer.studyPrompt)}</p>
+    <a class="mail" href="mailto:${esc(c.footer.email)}">${esc(c.footer.email)}</a>
     <div class="credit"><span>${esc(c.footer.credit)}</span><a href="#main">${ic('arrowU')} ${esc(c.ui.backToTop)}</a></div>
   </footer>` : `  <footer class="box continue reveal" id="contact">
     <div class="status">${esc(c.footer.status)}</div>

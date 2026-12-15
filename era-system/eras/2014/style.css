@@ -218,6 +218,7 @@ a.card:hover .go { background: rgba(22,104,196,.1); border-radius: 4px; }
 .foot .status { display: inline-flex; align-items: center; gap: 10px; }
 .foot .status i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
 .foot.compact { padding: 40px 0 24px; } .foot.compact .credit { margin-top: 24px; }
+.foot.compact .intro { margin: 16px auto 0; } .foot.compact .mail { font-size: clamp(18px, 2.4vw, 24px); }
 .brandic svg { width: 16px; height: 16px; display: block; }
 
 /* ── motion: grow into place; the hero just fades ── */
