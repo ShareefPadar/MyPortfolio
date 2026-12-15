@@ -1,5 +1,5 @@
 {
- "_source": "https://www.shareefpadar.com/work/wio — extracted from the local build by scripts/sync-studies.py",
+ "_source": "https://www.shareefpadar.com/work/wio — extracted from the live DOM by scripts/sync-studies.py",
  "id": "wio",
  "slug": "wio",
  "url": "/work/wio",
@@ -366,8 +366,8 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Freelax: a UK tax app for freelancers, which I co-founded",
-  "href": "/work/freelax"
+  "title": "The PartyPlatform: a booking flow that qualifies leads for vendors",
+  "href": "/work/partyplatform"
  },
  "progressSegments": 10
 }

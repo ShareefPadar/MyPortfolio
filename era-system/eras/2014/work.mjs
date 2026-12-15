@@ -31,7 +31,7 @@ export default function render(args) {
           ${p.image
             ? `<span class="mavatar"><img src="${assetBase}${esc(p.image)}" alt="" loading="lazy"></span>`
             : `<span class="mavatar letter" style="background:${TILE[p.domain] ?? '#1668C4'}" aria-hidden="true">${esc(p.domain.slice(0, 1))}</span>`}
-          <span class="mtext"><span class="mtitle">${esc(p.title)}</span><span class="msub">${esc(p.meta)} · ${esc(p.status)}</span></span>
+          <span class="mtext"><span class="mtitle">${esc(p.title)}</span><span class="msub">${esc(p.domain)} · ${esc(p.meta)} · ${esc(p.status)}</span></span>
           <span class="mact">${esc(c.ui.readCaseStudy)}</span>
         </a></li>`;
 

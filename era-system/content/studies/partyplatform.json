@@ -1,5 +1,5 @@
 {
- "_source": "https://www.shareefpadar.com/work/partyplatform — extracted from the local build by scripts/sync-studies.py",
+ "_source": "https://www.shareefpadar.com/work/partyplatform — extracted from the live DOM by scripts/sync-studies.py",
  "id": "partyplatform",
  "slug": "partyplatform",
  "url": "/work/partyplatform",
@@ -407,8 +407,8 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Mizan: a design system for professional B2B products",
-  "href": "/work/mizan"
+  "title": "Almosafer: a UX audit of the booking funnel",
+  "href": "/work/almosafer-audit"
  },
  "progressSegments": 10
 }

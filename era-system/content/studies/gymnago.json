@@ -1,0 +1,402 @@
+{
+ "_source": "https://www.shareefpadar.com/work/gymnago — extracted from the live DOM by scripts/sync-studies.py",
+ "id": "gymnago",
+ "slug": "gymnago",
+ "url": "/work/gymnago",
+ "pageTitle": "Gymnago | Gym management software and member app, shipped | Shareef Padar",
+ "description": "Sole designer on Gymnago, gym management software used mostly in Saudi Arabia. Version 2 grew from 7 to 24 gyms. The member app is live on the App Store and Google Play.",
+ "ogImage": "https://www.shareefpadar.com/assets/work/gymnago-cover.webp",
+ "head": {
+  "number": "",
+  "label": "",
+  "title": "Gymnago: gym management software and its member app",
+  "meta": [],
+  "lead": "Shipped. 24 gyms on version 2 when I left, up from 7 on version 1. The member app is live in both app stores.",
+  "statement": "Every request came from one gym. How do I design it so it works for every gym?"
+ },
+ "blocks": [
+  {
+   "type": "short",
+   "tab": "At a glance",
+   "note": "9 min read",
+   "rows": [
+    {
+     "k": "The problem",
+     "v": "Gymnago is gym management software for gyms, most of them in Saudi Arabia. Version 1 served 7 gyms. To grow, it had to cover how a real gym runs: the front desk, the owner and the members."
+    },
+    {
+     "k": "What I did",
+     "v": "I was the only designer, with no product manager. I did the research, took the product from version 1 to version 2, and designed the admin software, the member app with its payments, and the theme each gym gets."
+    },
+    {
+     "k": "Where it stands",
+     "v": "Shipped. 24 gyms used version 2 when I left, up from 7. The member app is live on the App Store and Google Play. The admin screens shown are the ones Gymnago publishes on its own website."
+    }
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "A class that ends tomorrow"
+  },
+  {
+   "type": "p",
+   "html": "It's Ramadan in Saudi Arabia. Gyms open after iftar and run late into the night."
+  },
+  {
+   "type": "p",
+   "html": "A gym wants a class from 11:30 PM to 12:30 AM. The admin picks the start time, then looks for an end time. Nothing after midnight exists, because to the software, 12:30 AM comes before 11:30 PM."
+  },
+  {
+   "type": "p",
+   "html": "The gyms asked us for it. The class was real. The software couldn't hold it."
+  },
+  {
+   "type": "p",
+   "html": "That request is a fair picture of the whole job. Gymnago had to fit how gyms actually run, not how a calendar is drawn."
+  },
+  {
+   "type": "h2",
+   "text": "One designer, no product manager"
+  },
+  {
+   "type": "p",
+   "html": "Pixelmind had a team of about 10, with me as the only designer. There was no product team. I worked directly with the CEO."
+  },
+  {
+   "type": "p",
+   "html": "So I did the product work too. When I joined, 7 gyms used version 1. Gymnago's own website now marks 2023, the year I started, as \"The Rebirth (v2.0)\". Most of our customers were in Saudi Arabia."
+  },
+  {
+   "type": "p",
+   "html": "And the architecture had one rule: every feature went to every gym. Nothing was built for one customer. When one gym asked for something, it had to work for all of them."
+  },
+  {
+   "type": "h2",
+   "text": "Listening to gyms, sometimes through the CEO"
+  },
+  {
+   "type": "p",
+   "html": "I studied Glofox, Mindbody and several other gym and salon management products. For each feature, I asked whether our gyms really needed it."
+  },
+  {
+   "type": "p",
+   "html": "Then I talked to the people who'd use ours: gym owners, managers and operations staff."
+  },
+  {
+   "type": "p",
+   "html": "Many of them weren't comfortable in English. So I set up the calls with our CEO, who joined to bridge the language. I took what they told us back into the design."
+  },
+  {
+   "type": "quote",
+   "html": "Every request came from one gym. How do I design it so it works for every gym?",
+   "rule": "lime"
+  },
+  {
+   "type": "h2",
+   "text": "1. Let a session cross midnight"
+  },
+  {
+   "type": "p",
+   "html": "This was the Ramadan request. It was hard for the engineers, so the design had to be simple."
+  },
+  {
+   "type": "p",
+   "html": "Once the admin picks an 11:30 PM start, every end time before it is disabled. The latest end time that day is 11:45 PM."
+  },
+  {
+   "type": "p",
+   "html": "Below it sits one checkbox: this session ends the next day. Tick it, and the end-time list moves to the next day, so the admin can pick 12:30 AM or 1:00 AM."
+  },
+  {
+   "type": "p",
+   "html": "One checkbox fixed it. Gyms that never run past midnight never need to touch it. And because every feature went to every gym, it shipped to all of them."
+  },
+  {
+   "type": "p",
+   "html": "That fixed the schedule. The people working from it every day sat at the front desk."
+  },
+  {
+   "type": "h2",
+   "text": "2. Put the front desk on one screen"
+  },
+  {
+   "type": "p",
+   "html": "The receptionist spends most of the day on one page: the calendar."
+  },
+  {
+   "type": "p",
+   "html": "A member walks in and asks to book a class. Another asks if a trainer is free on Thursday. A third wants to cancel."
+  },
+  {
+   "type": "p",
+   "html": "I designed the calendar so all of that happens in one place. From the same screen, the receptionist can book a class, a service, a one-to-one session or a course. They can see when a trainer is available, and cancel a booking."
+  },
+  {
+   "type": "p",
+   "html": "They never have to switch pages while someone is standing at the desk."
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/gymnago-calendar.webp",
+     "alt": "Animated recording of the Gymnago admin calendar: a column per trainer, classes, courses and services in colour, and a booking panel opening over the day view"
+    }
+   ],
+   "caption": "The calendar: one column per trainer, so who's free is visible from the desk. This recording is already public on gymnago.com, Gymnago's live website. I can't share the internal tool itself.",
+   "zoom": true
+  },
+  {
+   "type": "p",
+   "html": "The owner had the opposite problem. Their information was spread across every page."
+  },
+  {
+   "type": "h2",
+   "text": "3. Pull the numbers onto one page"
+  },
+  {
+   "type": "p",
+   "html": "My first design got this wrong."
+  },
+  {
+   "type": "p",
+   "html": "I put the analytics on each page they belonged to. Class numbers sat on the classes page, course numbers on the courses page, membership numbers on the membership page."
+  },
+  {
+   "type": "p",
+   "html": "But an owner who wanted to know how the gym was doing had to visit every page and add it up in their head."
+  },
+  {
+   "type": "p",
+   "html": "So I made one analytics page. Revenue, how the gym is performing, best-selling products: all of it in one place. Owners can choose which widgets they see, so each one builds the view they check."
+  },
+  {
+   "type": "p",
+   "html": "The gym's side was now in one place. The members still had to call the gym."
+  },
+  {
+   "type": "h2",
+   "text": "4. Book without calling the gym"
+  },
+  {
+   "type": "p",
+   "html": "In the member app, a member can buy or renew a membership and book a class, a session or a course without calling anyone."
+  },
+  {
+   "type": "gallery",
+   "cols": 3,
+   "maxWidth": null,
+   "items": [
+    {
+     "src": "/assets/work/gymnago-book-class.webp",
+     "alt": "Book a class",
+     "label": "Book a class",
+     "badge": "01"
+    },
+    {
+     "src": "/assets/work/gymnago-bookings.webp",
+     "alt": "My bookings",
+     "label": "My bookings",
+     "badge": "02"
+    },
+    {
+     "src": "/assets/work/gymnago-checkin.webp",
+     "alt": "Check in",
+     "label": "Check in",
+     "badge": "03"
+    }
+   ],
+   "caption": "Booking a class, the member's bookings, and checking in at the gym. These screens are already public on Gymnago's App Store listing."
+  },
+  {
+   "type": "p",
+   "html": "The class list shows what the member has booked, what they're waiting for and how many free classes are left this month. Full classes have a waitlist."
+  },
+  {
+   "type": "p",
+   "html": "Bookings for classes, courses and one-to-one sessions sit in one list, each labelled with its type, and unpaid ones are marked."
+  },
+  {
+   "type": "p",
+   "html": "That gets members through the door. The next problem was getting them to come back."
+  },
+  {
+   "type": "h2",
+   "text": "5. Give members a reason to come back"
+  },
+  {
+   "type": "p",
+   "html": "I designed a progress tracker, so a member sees how their weight and fitness change over time."
+  },
+  {
+   "type": "p",
+   "html": "On top of it I designed game mechanics. Go seven days in a row and you earn a seven-day streak. A leaderboard ranks members of the same gym, and challenges let them compete with each other."
+  },
+  {
+   "type": "p",
+   "html": "I handed these designs to engineering before I left. I can't confirm they're live today, so I don't show them here."
+  },
+  {
+   "type": "p",
+   "html": "The app also has a shop. If a gym sells shakers, whey protein or its own T-shirts, members can buy them in the app. Each gym chooses delivery, pickup or both."
+  },
+  {
+   "type": "gallery",
+   "cols": 3,
+   "maxWidth": null,
+   "items": [
+    {
+     "src": "/assets/work/gymnago-home.webp",
+     "alt": "Home",
+     "label": "Home",
+     "badge": "01"
+    },
+    {
+     "src": "/assets/work/gymnago-store.webp",
+     "alt": "Shop",
+     "label": "Shop",
+     "badge": "02"
+    },
+    {
+     "src": "/assets/work/gymnago-workout.webp",
+     "alt": "Workout plan",
+     "label": "Workout plan",
+     "badge": "03"
+    }
+   ],
+   "caption": "The home screen with the membership reminder, the gym's shop, and a workout plan. Also from Gymnago's public App Store listing."
+  },
+  {
+   "type": "p",
+   "html": "All of this costs money, and the gym needed a way to collect it."
+  },
+  {
+   "type": "h2",
+   "text": "6. Let members pay in parts"
+  },
+  {
+   "type": "p",
+   "html": "At the desk, staff sell through a point of sale. In the app, members pay by card or Apple Pay, through gateways such as PayTabs."
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/gymnago-pos.webp",
+     "alt": "Animated recording of the Gymnago point of sale: a grid of the gym's products with prices in SAR, stock left, discounts and a cart"
+    }
+   ],
+   "caption": "The point of sale: each product shows its price, discount and how many are left. This recording is already public on gymnago.com. I can't share the internal tool itself.",
+   "zoom": true
+  },
+  {
+   "type": "p",
+   "html": "A membership can be paid at once or in instalments. A member can choose instalments in the app, or the admin can set them up for them. Each payment has a due date, and the member sees the price broken down."
+  },
+  {
+   "type": "p",
+   "html": "If a member misses an instalment, the membership is frozen and they can't get into the gym until they pay. In the bookings list, anything not paid yet is marked Unpaid."
+  },
+  {
+   "type": "p",
+   "html": "Refunds go out as a credit note, in one of two forms: cash, or Gymnago coins the member spends next time. Each gym chooses which it offers."
+  },
+  {
+   "type": "p",
+   "html": "Members can download their invoices and see their own payment history, and nobody else's. Admins see every transaction and invoice in the gym. For our Saudi gyms, invoices follow ZATCA e-invoicing rules."
+  },
+  {
+   "type": "p",
+   "html": "Every gym set these rules its own way. The app had to look like each gym's own, too."
+  },
+  {
+   "type": "h2",
+   "text": "7. One app, every gym's brand"
+  },
+  {
+   "type": "p",
+   "html": "I designed the member app to be themed. Each gym gets its own colours and logo on the same design. I did the theming for each customer."
+  },
+  {
+   "type": "p",
+   "html": "Members download their own gym's app. Each gym publishes it under its own name, and about a dozen are on the App Store today. Gymnago is the version with our own brand."
+  },
+  {
+   "type": "p",
+   "html": "One design to maintain, and every gym still opens an app with its own name on it."
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "What it cost"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>One product for every gym</strong> meant saying no to custom work. A gym that wanted something only for itself got it only if it made sense for everyone.",
+    "<strong>Payroll and staff performance stayed out.</strong> We left them out on purpose, to keep the product focused on running the gym.",
+    "<strong>The midnight session</strong> was hard for the engineers to build.",
+    "<strong>Themes per gym</strong> meant design time for each new customer, on top of the product work."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "The rest of version 2"
+  },
+  {
+   "type": "p",
+   "html": "The chapters above are the decisions with the clearest story. Version 2 had more. Some of it was new, and some I redesigned from version 1:"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>Several branches</strong> run from one account.",
+    "<strong>Membership freezing.</strong>",
+    "<strong>Entry by face recognition</strong>, so members get in at any branch.",
+    "<strong>Equipment and maintenance</strong> tracking.",
+    "<strong>Expenses, offers and profit and loss</strong> for the owner."
+   ]
+  },
+  {
+   "type": "h2",
+   "text": "What happened"
+  },
+  {
+   "type": "p",
+   "html": "When I joined, 7 gyms used version 1 of Gymnago. When I left, 24 gyms used version 2."
+  },
+  {
+   "type": "p",
+   "html": "I also designed the Gymnago website, <a href=\"https://gymnago.com\">gymnago.com</a>, and wrote its content. It went from no inbound leads to 8 a month. It may have changed since I left."
+  },
+  {
+   "type": "h2",
+   "text": "What this is, and what it isn't"
+  },
+  {
+   "type": "callout",
+   "rule": "blue",
+   "label": "Under NDA",
+   "paras": [
+    "The admin software is under NDA. I only show the admin screens Gymnago itself publishes on <a href=\"https://gymnago.com\">gymnago.com</a>, and the member app screens from its public App Store listing. All of them are my design. The product has had updates since I left, so the live version may differ."
+   ]
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>What I designed:</strong> the admin software, the member app and its themes, and the website. The engineers built the software.",
+    "<strong>How:</strong> in Figma, from 2023 to 2025. I didn't write production code on this project.",
+    "The member app is on the <a href=\"https://apps.apple.com/us/app/gymnago/id6499132679\">App Store</a> and <a href=\"https://play.google.com/store/apps/details?id=com.gymnago\">Google Play</a>. The App Store lists version 8.2."
+   ]
+  }
+ ],
+ "ending": null,
+ "next": {
+  "label": "Next story",
+  "title": "Mizan: a design system for professional B2B products",
+  "href": "/work/mizan"
+ },
+ "progressSegments": 10
+}
