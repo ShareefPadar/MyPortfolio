@@ -20,6 +20,7 @@ const mdxMap: Record<string, React.ComponentType> = {
   "property-finder": dynamic(() => import("@/content/work/property-finder.mdx")),
   partyplatform: dynamic(() => import("@/content/work/partyplatform.mdx")),
   mizan: dynamic(() => import("@/content/work/mizan.mdx")),
+  gymnago: dynamic(() => import("@/content/work/gymnago.mdx")),
 };
 
 export function generateStaticParams() {
