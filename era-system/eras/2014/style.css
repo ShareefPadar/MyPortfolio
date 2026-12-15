@@ -533,3 +533,12 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 /* Inline code quotes UI strings, some in Arabic (studies). The generic monospace has no Arabic and broke the
    letter joins, so Arabic glyphs fall to an Arabic face; Latin keeps the era's mono. */
 :not(pre) > code { font-family: 'Roboto Mono', Menlo, Consolas, "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", monospace; letter-spacing: 0; }
+
+/* ── the Mizan film, edge to edge in the card's media area. Play shows only under reduced motion (filmJS) ── */
+.film { position: relative; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #ECEBE7; }
+.card.book.sys .cover.film { padding: 0; }
+.film-play { position: absolute; left: 16px; bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,.24); }
+.film-play[hidden] { display: none; }
+.film-sound { position: absolute; right: 16px; bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,.24); }
+.film-sound[hidden] { display: none; }

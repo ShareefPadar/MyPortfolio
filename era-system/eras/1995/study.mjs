@@ -3,10 +3,11 @@
  * overview header (label, title, meta grid, lead, outcome), statement quote, then the body blocks
  * from content/studies/<id>.json, an optional "See it live" ending, and Next story.
  *
- * Block types: p · h2 · h3 · hr · quote · callout · short · figure · prototype · ul · ol · pre
+ * Block types: p · h2 · h3 · hr · quote · callout · short · figure · prototype · video · ul · ol · pre
  * Prototype: the real site mounts the live React prototype; previews show a capture.
  */
 import { shell, esc, STYLES } from './layout.mjs';
+import { filmJS } from '../_shared/client.mjs';
 export const meta = { id: '1995', title: '1995 — Case study', styles: STYLES };
 
 export default function render(args) {
@@ -36,6 +37,8 @@ export default function render(args) {
       case 'figure': return `<figure class="sfig">${b.images.map(i => b.zoom
           ? `<button type="button" class="sfig-zoom" data-full="${esc(src(i.src))}" aria-label="View ${esc(i.alt)} full size"><img src="${esc(src(i.src))}" alt="${esc(i.alt)}" loading="lazy"><span class="sfig-hint smono" aria-hidden="true">View full size</span></button>`
           : `<img src="${esc(src(i.src))}" alt="${esc(i.alt)}" loading="lazy">`).join('')}
+        ${b.caption ? `<figcaption>${b.caption}</figcaption>` : ''}</figure>`;
+      case 'video': return `<figure class="sfig sfilm" data-film><div class="well frame-sunk film"><video muted loop playsinline preload="none" width="1920" height="1080" poster="${esc(src(b.poster))}" aria-label="${esc(b.label)}"><source data-src="${esc(src(b.webm))}" type="video/webm"><source data-src="${esc(src(b.mp4))}" type="video/mp4"></video><span class="focusable film-play" data-play hidden><button type="button" class="btn frame-control">${ic('play')} ${esc(b.play)}</button></span><span class="focusable film-sound" data-sound hidden><button type="button" class="btn frame-control"><span data-sound-on>${esc(b.soundOn)}</span><span data-sound-off hidden>${esc(b.soundOff)}</span></button></span></div>
         ${b.caption ? `<figcaption>${b.caption}</figcaption>` : ''}</figure>`;
       case 'gallery': return `<figure class="sgal">
         <div class="sgal-grid" style="grid-template-columns:repeat(${b.cols}, minmax(0, 1fr))${b.maxWidth ? `;max-width:${b.maxWidth}px` : ''}">${b.items.map(i => `<div>
@@ -97,7 +100,8 @@ export default function render(args) {
   // lightbox
   const lb = document.getElementById('lightbox'), lbImg = lb.querySelector('img');
   document.querySelectorAll('.sfig-zoom').forEach(b => b.addEventListener('click', () => { lbImg.src = b.dataset.full; lbImg.alt = b.querySelector('img').alt; lb.showModal(); }));
-  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) lb.close(); });`;
+  lb.addEventListener('click', e => { if (e.target === lb || e.target.closest('.lb-close')) lb.close(); });
+  ${filmJS}`;
 
   return shell({ ...args, title: st.pageTitle, current: '/work', main, pageScript, compactFooter: true });
 }

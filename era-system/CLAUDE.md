@@ -49,10 +49,11 @@ content/
 eras/
   _shared/client.mjs        BEHAVIOUR only, no look: decodePortrait() + guideBrain() (section lines, idle chatter, dismiss → comeback)
   _shared/head.mjs          <title>, description, share tags, icon, JSON-LD — from content/site.json `meta` (studies: their own)
-  _shared/study.mjs         renderBlocks(): walks a study's blocks through the era's renderers — the build fails if an era misses one of the 13 types · studyJS (progress + lightbox)
+  _shared/study.mjs         renderBlocks(): walks a study's blocks through the era's renderers — the build fails if an era misses one of the 14 types (video = the Mizan film) · studyJS (progress + lightbox)
   _shared/eras.mjs          eraItems(): the five years + ?era= links for a switcher. Behaviour: eraSwitchJS (year chip, under 1280px) / eraRailJS (year rail, 1280px up) / arriveHeadJS in client.mjs
                             client.mjs also has filterJS (work-index filter: single select, empty groups hide)
                             and gameJS (gameField: the home game's focus, keys, state, loop, tones — no look)
+                            and filmJS (films(): a muted looping [data-film] video loads near the screen, plays on it; under reduced motion, poster + the era's [data-play] button; the era's [data-sound] button turns sound on and off)
   1995/                     the BASE — matches live
     layout.mjs              shared shell: nav (current pressed), footer, Clippy, pixel cursor
     page.mjs · work.mjs · about.mjs · study.mjs   home · work index · about · case study (one page per study)

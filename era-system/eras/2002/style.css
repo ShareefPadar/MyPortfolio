@@ -546,3 +546,14 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 
 /* In-page jumps (e.g. the hero's Playbook link) land with a little air above the panel. */
 section[id] { scroll-margin-top: 16px; }
+
+/* ── the Mizan film, in the panel's cover frame. Play shows only under reduced motion (filmJS) ── */
+.film { position: relative; }
+.film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #fff; }
+.film-play { position: absolute; left: 10px; bottom: 10px; }
+.film-play[hidden] { display: none; }
+.film-sound { position: absolute; right: 10px; bottom: 10px; }
+.film-sound[hidden] { display: none; }
+/* the film needs more than the 260px book column to be read: it sits across the panel, the text under it */
+.b-sys .item { grid-template-columns: minmax(0, 1fr); }
+.b-sys .cover.film { max-width: none; }

@@ -1,14 +1,15 @@
 /**
  * Case-study plumbing shared by every era. Structure only — every era supplies its own markup per block type.
  *
- *   BLOCK_TYPES                    the 13 block types content/studies/*.json can contain
- *   renderBlocks(era, blocks, R)   R = { p, h2, h3, hr, quote, callout, ul, ol, pre, short, figure, gallery, prototype } → HTML.
+ *   BLOCK_TYPES                    the 14 block types content/studies/*.json can contain
+ *   renderBlocks(era, blocks, R)   R = { p, h2, h3, hr, quote, callout, ul, ol, pre, short, figure, gallery, prototype, video } → HTML.
+ *                                  video = a looping film: { mp4, webm, poster, label, play, soundOn, soundOff, caption }; the era also adds filmJS (client.mjs).
  *                                  Throws at build time if R misses a type — no era can silently drop a block.
  *   imgSrc(assetBase, s)           live-site asset path → previewable URL
  *   studyJS                        studyBehaviour(article, bar): reading progress (sets aria-valuenow, --p 0…1 on the bar,
  *                                  and .on on any [data-seg] children) + the lightbox (#lightbox dialog; triggers: [data-full])
  */
-export const BLOCK_TYPES = ['p', 'h2', 'h3', 'hr', 'quote', 'callout', 'ul', 'ol', 'pre', 'short', 'figure', 'gallery', 'prototype'];
+export const BLOCK_TYPES = ['p', 'h2', 'h3', 'hr', 'quote', 'callout', 'ul', 'ol', 'pre', 'short', 'figure', 'gallery', 'prototype', 'video'];
 
 export function renderBlocks(era, blocks, R) {
   const missing = BLOCK_TYPES.filter(t => typeof R[t] !== 'function');

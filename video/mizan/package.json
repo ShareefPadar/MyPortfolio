@@ -1,0 +1,23 @@
+{
+  "name": "mizan-video",
+  "private": true,
+  "description": "The Mizan motion video, made with Remotion from Mizan's real CSS and exact captures of its screens. Not part of the Next.js site.",
+  "type": "module",
+  "scripts": {
+    "sync": "node scripts/sync-mizan.mjs",
+    "capture": "node scripts/capture.mjs",
+    "studio": "remotion studio src/index.ts",
+    "render": "node scripts/render.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.550",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "playwright-core": "^1.66.0",
+    "typescript": "^7.0.2"
+  }
+}

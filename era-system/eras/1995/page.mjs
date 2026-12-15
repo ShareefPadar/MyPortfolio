@@ -4,6 +4,7 @@
  */
 import { shell, esc, STYLES } from './layout.mjs';
 import { gameMarkup, gameScript } from './game.mjs';
+import { filmJS } from '../_shared/client.mjs';
 export const meta = { id: '1995', title: '1995 — Bevelled desktop (live)', styles: STYLES };
 
 export default function render(args) {
@@ -64,7 +65,7 @@ export default function render(args) {
   const M = c.system;
   const system = `<section class="wrap block" id="mizan" aria-labelledby="m-h">
     <div class="book sys frame-raised reveal">
-      <div class="well frame-sunk"><img src="${assetBase}${esc(M.image)}" alt="${esc(M.imageAlt)}" loading="lazy"></div>
+      <div class="well frame-sunk film" data-film><video muted loop playsinline preload="none" width="1920" height="1080" poster="${assetBase}${esc(M.image)}" aria-label="${esc(M.video.label)}"><source data-src="${assetBase}${esc(M.video.webm)}" type="video/webm"><source data-src="${assetBase}${esc(M.video.mp4)}" type="video/mp4"></video><span class="focusable film-play" data-play hidden><button type="button" class="btn frame-control">${ic('play')} ${esc(M.video.play)}</button></span><span class="focusable film-sound" data-sound hidden><button type="button" class="btn frame-control"><span data-sound-on>${esc(M.video.soundOn)}</span><span data-sound-off hidden>${esc(M.video.soundOff)}</span></button></span></div>
       <div class="body">
         <p class="mono">${esc(M.label)}</p>
         <h3 id="m-h">${esc(M.title)}</h3>
@@ -147,6 +148,7 @@ export default function render(args) {
   }
   typewrite(document.getElementById('hero-title'));
   ${gameScript}
+  ${filmJS}
 
 `;
   return shell({ ...args, title: `${p.name}, Senior Product Designer`, current: '/', main, beforeFooter: gameMarkup(c), pageScript, guideOpening: c.guide.sections.hero });

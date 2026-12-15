@@ -5,6 +5,7 @@
  * No easter-egg game here: Now is the one era without one (Shareef's call).
  */
 import { shell, esc } from './layout.mjs';
+import { filmJS } from '../_shared/client.mjs';
 export const meta = { id: 'now', title: 'Now · Liquid Glass' };
 
 export default function render(args) {
@@ -58,7 +59,7 @@ export default function render(args) {
   const system = `<section id="mizan" aria-labelledby="mizan-h">
     <h2 class="title2" id="mizan-h">${esc(M.label)}</h2>
     <div class="group book sys">
-      <div class="coverwell"><img src="${assetBase}${esc(M.image)}" alt="${esc(M.imageAlt)}" loading="lazy"></div>
+      <div class="coverwell film" data-film><video muted loop playsinline preload="none" width="1920" height="1080" poster="${assetBase}${esc(M.image)}" aria-label="${esc(M.video.label)}"><source data-src="${assetBase}${esc(M.video.webm)}" type="video/webm"><source data-src="${assetBase}${esc(M.video.mp4)}" type="video/mp4"></video><button type="button" class="btn prominent small film-play" data-play hidden>${esc(M.video.play)}</button><button type="button" class="btn bordered small film-sound" data-sound hidden><span data-sound-on>${esc(M.video.soundOn)}</span><span data-sound-off hidden>${esc(M.video.soundOff)}</span></button></div>
       <div>
         <h3>${esc(M.title)}</h3>
         <p class="meta">${esc(M.meta)}</p>
@@ -102,5 +103,5 @@ export default function render(args) {
 
   ${liveSection}`;
 
-  return shell({ ...args, title: `${p.name}, Senior Product Designer`, current: '/', main, guideOpening: c.guide.sections.hero });
+  return shell({ ...args, title: `${p.name}, Senior Product Designer`, current: '/', main, pageScript: filmJS, guideOpening: c.guide.sections.hero });
 }
