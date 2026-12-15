@@ -25,9 +25,11 @@ import { hintSwitcher, markIntroSeen, reducedMotion, useEraIntro, type EraIntroT
 export type EraItem = { id: string; year: string; name: string };
 
 /** Remember the pick and flag the arrival wipe. Shared with EraRail, so both
-    switchers leave the same trail for whichever era loads next. */
-export const rememberEra = (id: string) => {
-  try { localStorage.setItem("era", id); sessionStorage.setItem("era-arrive", id); } catch {}
+    switchers leave the same trail for whichever era loads next. `via` is how
+    the year was picked, for the era_switch event in public/analytics.js. */
+export type EraVia = "menu" | "rail" | "shake";
+export const rememberEra = (id: string, via: EraVia) => {
+  try { localStorage.setItem("era", id); sessionStorage.setItem("era-arrive", id); sessionStorage.setItem("era-via", via); } catch {}
 };
 
 /** Where a year link goes. Only the pages every era has (/, /work, /about,
@@ -62,7 +64,7 @@ function useShake(menu: React.RefObject<HTMLDivElement | null>) {
       const now = performance.now(), force = Math.hypot(g.x, g.y, g.z ?? 0) / 9.81;
       if (force < 2.3 || now - born < 1500 || (hits.length && now - hits[hits.length - 1] < 150)) return;
       hits = hits.filter((t) => now - t < 1000); hits.push(now);
-      if (hits.length >= 2) { gone = true; const a = others[Math.floor(Math.random() * others.length)]; rememberEra(a.dataset.era!); location.href = a.href; }
+      if (hits.length >= 2) { gone = true; const a = others[Math.floor(Math.random() * others.length)]; rememberEra(a.dataset.era!, "shake"); location.href = a.href; }
     };
     const listen = () => { window.addEventListener("devicemotion", onMotion); setMode("on"); };
     const DME = DeviceMotionEvent as unknown as { requestPermission?: () => Promise<string> };
@@ -141,7 +143,7 @@ export default function EraSwitch({ label, items, shake, intro }: { label: strin
     links[(to + links.length) % links.length].focus();
   };
 
-  const pick = rememberEra;
+  const pick = (id: string) => rememberEra(id, "menu");
 
   return (
     <div

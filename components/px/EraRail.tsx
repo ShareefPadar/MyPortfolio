@@ -88,7 +88,7 @@ export default function EraRail({ label, items, intro }: { label: string; items:
                   data-era={e.id}
                   href={eraHref(pathname, e.id)}
                   aria-current={here ? "true" : undefined}
-                  onClick={() => { if (wide) markIntroSeen(); rememberEra(e.id); }}
+                  onClick={() => { if (wide) markIntroSeen(); rememberEra(e.id, "rail"); }}
                   className={`sp sp-neutral-3 sp-s3 ${here ? "sp-sunk" : ""} flex min-h-[44px] items-center text-ink ${wide ? "w-full justify-between gap-12 px-12" : "w-[64px] justify-center"}`}
                 >
                   <b className="font-pix text-[12px] font-normal leading-none">{e.year}</b>
