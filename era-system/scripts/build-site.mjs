@@ -23,8 +23,9 @@ const LIVE = '1995';
 const I = loadInputs(root);
 
 const fileFor = url => url === '/' ? 'index.html' : url.replace(/^\//, '') + '.html';
-// Vercel Web Analytics for plain HTML pages, so era visits count like the live site's
-const analytics = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script>`;
+// Vercel Web Analytics for plain HTML pages, plus the GA4 and Clarity script the live site loads
+// (public/analytics.js), so era visits count like the live site's and carry their year
+const analytics = `<script>window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};</script><script defer src="/_vercel/insights/script.js"></script><script defer src="/analytics.js"></script>`;
 
 fs.rmSync(out, { recursive: true, force: true });
 fs.mkdirSync(path.join(out, 'captures'), { recursive: true });

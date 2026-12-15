@@ -160,33 +160,11 @@ export default function RootLayout({
         >
           {children}
         </ChromeGate>
-        {/* Google Analytics (Manually Deferred) */}
-        <Script 
-          src="https://www.googletagmanager.com/gtag/js?id=G-FH9B5ZDHV0" 
-          strategy="lazyOnload" 
-        />
-        <Script id="google-analytics" strategy="lazyOnload">
-          {`
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-FH9B5ZDHV0', {
-              page_path: window.location.pathname,
-            });
-          `}
-        </Script>
+        {/* GA4 and Clarity, shared with the static era pages: era tagging and
+            switch events live in public/analytics.js */}
+        <Script src="/analytics.js" strategy="afterInteractive" />
         <Analytics />
         <SpeedInsights />
-        {/* Microsoft Clarity */}
-        <Script id="microsoft-clarity" strategy="lazyOnload">
-          {`
-            (function(c,l,a,r,i,t,y){
-                c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-                t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-                y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
-            })(window, document, "clarity", "script", "vxyc83cupo");
-          `}
-        </Script>
       </body>
     </html>
   );

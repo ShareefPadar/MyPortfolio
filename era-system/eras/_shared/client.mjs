@@ -87,7 +87,7 @@ function eraSwitch(root) {
   });
   document.addEventListener('pointerdown', e => { if (!menu.hidden && !root.contains(e.target)) set(false); });
   root.addEventListener('focusout', e => { if (!menu.hidden && !root.contains(e.relatedTarget)) set(false); });
-  links.forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('era', a.dataset.era); sessionStorage.setItem('era-arrive', a.dataset.era); } catch (_) {} }));
+  links.forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('era', a.dataset.era); sessionStorage.setItem('era-arrive', a.dataset.era); sessionStorage.setItem('era-via', 'menu'); } catch (_) {} }));
   try { localStorage.setItem('era', document.documentElement.dataset.era); } catch (_) {}
 }`;
 
@@ -98,7 +98,7 @@ function eraSwitch(root) {
 export const eraRailJS = `
 function eraRail(root) {
   if (!root) return;
-  root.querySelectorAll('a[data-era]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('era', a.dataset.era); sessionStorage.setItem('era-arrive', a.dataset.era); } catch (_) {} }));
+  root.querySelectorAll('a[data-era]').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('era', a.dataset.era); sessionStorage.setItem('era-arrive', a.dataset.era); sessionStorage.setItem('era-via', 'rail'); } catch (_) {} }));
 }`;
 
 /**
@@ -121,7 +121,7 @@ function eraShake(menu) {
   // (pulling the phone from a pocket) never jumps.
   let hits = [], gone = false;
   const jump = () => { gone = true; const a = others[Math.floor(Math.random() * others.length)];
-    try { localStorage.setItem('era', a.dataset.era); sessionStorage.setItem('era-arrive', a.dataset.era); } catch (_) {}
+    try { localStorage.setItem('era', a.dataset.era); sessionStorage.setItem('era-arrive', a.dataset.era); sessionStorage.setItem('era-via', 'shake'); } catch (_) {}
     location.href = a.href; };
   const onMotion = e => {
     const g = e.accelerationIncludingGravity; if (!g || g.x == null || gone) return;
