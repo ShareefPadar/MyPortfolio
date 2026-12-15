@@ -1,8 +1,19 @@
+import FilmVideo from "@/components/FilmVideo";
 import DeviceFrame from "@/components/DeviceFrame";
 import SanadPrototype from "@/components/SanadPrototype";
 import Shot from "@/components/Shot";
 import Summary from "@/components/Summary";
+import { CASE_FILMS } from "@/lib/work";
 
+
+<figure className="not-prose wide my-32">
+  <div className="well overflow-hidden bg-panel">
+    <FilmVideo film={CASE_FILMS["sanad"]} />
+  </div>
+  <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
+    Four of the six screens: the whole path first, the reason beside the field, a document added later, and a rejection that names one file.
+  </figcaption>
+</figure>
 
 <Summary
   title="At a glance"

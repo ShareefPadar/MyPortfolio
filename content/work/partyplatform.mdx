@@ -1,8 +1,19 @@
+import FilmVideo from "@/components/FilmVideo";
 import PartyPlatformEmbed from "@/components/partyplatform/PartyPlatformEmbed";
 import Shot from "@/components/Shot";
 import Callout from "@/components/Callout";
 import Summary from "@/components/Summary";
+import { CASE_FILMS } from "@/lib/work";
 
+
+<figure className="not-prose wide my-32">
+  <div className="well overflow-hidden bg-panel">
+    <FilmVideo film={CASE_FILMS["partyplatform"]} />
+  </div>
+  <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
+    The host’s four facts, where every request stands, and the brief a vendor sees with its one-tap quote.
+  </figcaption>
+</figure>
 
 <Summary
   title="At a glance"

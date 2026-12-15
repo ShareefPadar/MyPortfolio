@@ -29,6 +29,17 @@
  },
  "blocks": [
   {
+   "type": "video",
+   "mp4": "/assets/work/partyplatform-film.mp4",
+   "webm": "/assets/work/partyplatform-film.webm",
+   "poster": "/assets/work/partyplatform-film-poster.jpg",
+   "label": "The concept in 17 seconds, with music you can turn on: a host's request with four facts, every request's status side by side, and the brief a vendor sees with a one-tap quote",
+   "play": "Play the video",
+   "soundOn": "Sound on",
+   "soundOff": "Sound off",
+   "caption": "The host’s four facts, where every request stands, and the brief a vendor sees with its one-tap quote."
+  },
+  {
    "type": "short",
    "tab": "At a glance",
    "note": "9 min read",

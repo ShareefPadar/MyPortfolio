@@ -1,7 +1,18 @@
+import FilmVideo from "@/components/FilmVideo";
 import BeforeAfter from "@/components/BeforeAfter";
 import Callout from "@/components/Callout";
 import Shot from "@/components/Shot";
 import Summary from "@/components/Summary";
+import { CASE_FILMS } from "@/lib/work";
+
+<figure className="not-prose wide my-32">
+  <div className="well overflow-hidden bg-panel">
+    <FilmVideo film={CASE_FILMS["almosafer-audit"]} />
+  </div>
+  <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
+    The two screens, before and after. Only the layout moves: the brand, colours and type stay as they were.
+  </figcaption>
+</figure>
 
 <Summary
   title="At a glance"

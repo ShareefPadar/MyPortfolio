@@ -8,7 +8,7 @@ const frames = process.argv.slice(2).map(Number);
 const dir = resolve(process.env.OUT_DIR || 'out/stills'); mkdirSync(dir, { recursive: true });
 const serveUrl = await bundle({ entryPoint: resolve('src/index.ts') });
 const browser = await openBrowser('chrome', { browserExecutable: CHROME });
-const composition = await selectComposition({ serveUrl, id: 'Mizan', puppeteerInstance: browser });
+const composition = await selectComposition({ serveUrl, id: process.env.COMP || 'Mizan', puppeteerInstance: browser });
 for (const f of frames) {
   await renderStill({ serveUrl, composition, frame: f, output: `${dir}/${String(f).padStart(4, '0')}.png`, puppeteerInstance: browser, scale: 0.5 });
   process.stdout.write(f + ' ');
