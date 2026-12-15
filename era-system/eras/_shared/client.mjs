@@ -265,12 +265,19 @@ export const filmJS = `
 function films() {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   document.querySelectorAll('[data-film]').forEach(root => {
-    const v = root.querySelector('video'), btn = root.querySelector('[data-play]');
+    const v = root.querySelector('video'), btn = root.querySelector('[data-play]'), snd = root.querySelector('[data-sound]');
     if (!v) return;
     let asked = false, loaded = false;
     const still = () => reduce.matches && !asked;
     const load = () => { if (loaded) return; loaded = true; v.querySelectorAll('source[data-src]').forEach(s => { s.src = s.dataset.src; }); v.load(); };
-    const sync = () => { if (btn) btn.hidden = !still(); if (still()) v.pause(); };
+    // sound: browsers play only muted films on their own, so it starts muted and the era's [data-sound] button turns it on.
+    // Under reduced motion the film's own controls carry sound instead, once asked to play.
+    const sync = () => { if (btn) btn.hidden = !still(); if (snd) snd.hidden = reduce.matches; if (still()) v.pause(); };
+    if (snd) snd.addEventListener('click', () => {
+      v.muted = !v.muted; load();
+      snd.querySelector('[data-sound-on]').hidden = !v.muted; snd.querySelector('[data-sound-off]').hidden = v.muted;
+      if (!v.muted && v.paused) v.play().catch(() => {});
+    });
     sync(); reduce.addEventListener('change', sync);
     new IntersectionObserver(([e]) => { if (e.isIntersecting) load(); }, { rootMargin: '100% 0px' }).observe(v);
     new IntersectionObserver(([e]) => { if (still()) return; if (e.isIntersecting) { load(); v.play().catch(() => {}); } else v.pause(); }, { threshold: 0.25 }).observe(v);

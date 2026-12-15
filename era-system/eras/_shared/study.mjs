@@ -3,7 +3,7 @@
  *
  *   BLOCK_TYPES                    the 14 block types content/studies/*.json can contain
  *   renderBlocks(era, blocks, R)   R = { p, h2, h3, hr, quote, callout, ul, ol, pre, short, figure, gallery, prototype, video } → HTML.
- *                                  video = a looping film: { mp4, webm, poster, label, play, caption }; the era also adds filmJS (client.mjs).
+ *                                  video = a looping film: { mp4, webm, poster, label, play, soundOn, soundOff, caption }; the era also adds filmJS (client.mjs).
  *                                  Throws at build time if R misses a type — no era can silently drop a block.
  *   imgSrc(assetBase, s)           live-site asset path → previewable URL
  *   studyJS                        studyBehaviour(article, bar): reading progress (sets aria-valuenow, --p 0…1 on the bar,

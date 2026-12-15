@@ -5,16 +5,18 @@ import PixelIcon from "@/components/px/PixelIcon";
 import { MIZAN_VIDEO } from "@/lib/work";
 
 /**
- * The Mizan film (made with Remotion from Mizan's real CSS and screens, in video/mizan).
- * Muted, looping, inline. Its files load only when it comes near the screen, and it plays
- * only while on screen. With reduced motion on, it shows the poster and a play button,
- * and starts only when asked.
+ * The Mizan film (made with Remotion from Mizan's real CSS and screens, in video/mizan), with its
+ * own music. Looping and inline; it starts muted, because browsers only play muted video on their
+ * own, and the sound button turns sound on. Its files load only when it comes near the screen, and
+ * it plays only while on screen. With reduced motion on, it shows the poster and a play button, and
+ * starts only when asked, with the video's own controls (sound included).
  */
 const MizanVideo = ({ className = "" }: { className?: string }) => {
   const ref = useRef<HTMLVideoElement>(null);
   const [near, setNear] = useState(false);
   const [reduced, setReduced] = useState(false);
   const [asked, setAsked] = useState(false);
+  const [sound, setSound] = useState(false);
 
   useEffect(() => {
     const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
@@ -69,6 +71,15 @@ const MizanVideo = ({ className = "" }: { className?: string }) => {
     return () => io.disconnect();
   }, [near, still]);
 
+  const toggleSound = () => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = sound;
+    setSound(!sound);
+    setNear(true);
+    if (!sound && v.paused && seen.current) v.play().catch(() => {});
+  };
+
   const start = () => {
     setAsked(true);
     setNear(true);
@@ -87,6 +98,8 @@ const MizanVideo = ({ className = "" }: { className?: string }) => {
         data-mp4={MIZAN_VIDEO.mp4}
         data-webm={MIZAN_VIDEO.webm}
         data-play={MIZAN_VIDEO.play}
+        data-sound-on={MIZAN_VIDEO.soundOn}
+        data-sound-off={MIZAN_VIDEO.soundOff}
         controls={reduced && asked}
         width={1920}
         height={1080}
@@ -95,6 +108,18 @@ const MizanVideo = ({ className = "" }: { className?: string }) => {
         {near && <source src={MIZAN_VIDEO.webm} type="video/webm" />}
         {near && <source src={MIZAN_VIDEO.mp4} type="video/mp4" />}
       </video>
+      {!reduced && (
+        // The same secondary button, bottom right: it says what a press will do
+        <span className="focusable absolute bottom-12 right-12">
+          <button
+            type="button"
+            onClick={toggleSound}
+            className="sp sp-neutral-4 sp-s4 inline-flex min-h-[44px] items-center gap-8 px-[13px] py-[8px] font-pix text-[11px] uppercase leading-none text-ink"
+          >
+            {sound ? MIZAN_VIDEO.soundOff : MIZAN_VIDEO.soundOn}
+          </button>
+        </span>
+      )}
       {reduced && !asked && (
         // The site's secondary button (px/Button's sprite plate), which has no onClick of its own
         <span className="focusable absolute bottom-12 left-12">

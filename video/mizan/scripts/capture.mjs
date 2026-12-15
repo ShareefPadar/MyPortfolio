@@ -21,7 +21,7 @@ const meta = { viewport: { width: 1440, height: 810 } };
 const b = await chromium.launch({ executablePath: process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome' });
 async function page(path) {
   const ctx = await b.newContext({ viewport: meta.viewport, deviceScaleFactor: 2, reducedMotion: 'reduce' });
-  await ctx.addInitScript(() => { if (!sessionStorage.getItem('init')) { localStorage.setItem('mizan-lang', 'en'); localStorage.setItem('mizan-mode', 'light'); localStorage.setItem('mizan-guides', 'off'); sessionStorage.setItem('init', '1'); } });
+  await ctx.addInitScript(() => { if (!sessionStorage.getItem('init')) { localStorage.setItem('mizan-lang', 'en'); localStorage.setItem('mizan-mode', 'light'); localStorage.setItem('mizan-guides', 'off'); localStorage.setItem('mizan-theme', 'coral'); sessionStorage.setItem('init', '1'); } });
   const pg = await ctx.newPage();
   await pg.goto(BASE + path); await pg.evaluate(() => document.fonts.ready); await pg.waitForTimeout(700);
   await pg.mouse.move(1430, 800);
@@ -77,6 +77,22 @@ await pg.hover(craft); await shot(pg, 'add-view-craft-hover');
 await pg.click(craft); await shot(pg, 'add-view-craft-on');
 await away(pg); await pg.mouse.move(1430, 800); await shot(pg, 'add-craft');
 await pg.close();
+
+// One screen, every setting: the same partner home with each of Mizan's switches flipped in turn,
+// one on top of the other (set from the URL, as Mizan's own View menu would store them)
+const FLEX = {
+  'flex-graphite': 'theme=graphite&mode=light&lang=en',
+  'flex-dark': 'theme=coral&mode=dark&lang=en',
+  'flex-dark-ar': 'theme=coral&mode=dark&lang=ar',
+  'flex-dark-ar-compact': 'theme=coral&mode=dark&lang=ar&density=compact',
+  'flex-dark-ar-compact-stress': 'theme=coral&mode=dark&lang=ar&density=compact&stress=on',
+};
+for (const [name, q] of Object.entries(FLEX)) {
+  pg = await page(`partner-home.html?${q}`);
+  if (q.includes('stress')) await pg.waitForTimeout(2500); // stress mode shows a slow load first
+  await shot(pg, name);
+  await pg.close();
+}
 
 await writeFile(join(OUT, 'meta.json'), JSON.stringify(meta, null, 1));
 await b.close(); server.close();

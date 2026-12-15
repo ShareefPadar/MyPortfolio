@@ -41,7 +41,7 @@ const studySpec = st => {
     if (b.type === 'figure') { texts.push(strip(b.caption)); images.push(...b.images.map(i => i.src)); }
     if (b.type === 'gallery') { texts.push(strip(b.caption), ...b.items.flatMap(i => [i.label, i.badge])); images.push(...b.items.map(i => i.src)); }
     if (b.type === 'prototype') texts.push(b.label, b.url, b.caption);
-    if (b.type === 'video') { texts.push(strip(b.caption), b.play); images.push(b.mp4, b.webm, b.poster); }
+    if (b.type === 'video') { texts.push(strip(b.caption), b.play, b.soundOn, b.soundOff); images.push(b.mp4, b.webm, b.poster); }
     for (const m of [b.html, b.cite, ...(b.paras ?? []), ...(b.items ?? []), ...(b.rows ?? []).map(r => r.v)].join(' ').matchAll(/href="([^"]+)"/g)) hrefs.push(m[1]);
   }
   if (st.ending) { texts.push(st.ending.heading, st.ending.text, ...st.ending.links.map(l => l.label)); hrefs.push(...st.ending.links.map(l => l.href)); }
@@ -61,7 +61,7 @@ const PAGES = {
       ...c.selectedWork.items.flatMap(w => [w.domain, w.status, w.title, w.meta, w.summary]),
       c.nda.label, c.nda.text, c.nda.link.label,
       c.playbook.label, c.playbook.title, c.playbook.text, c.playbook.meta, c.playbook.read.label, c.playbook.download.label, c.playbook.credit.label, c.writing.label,
-      c.system.label, c.system.title, c.system.text, c.system.meta, c.system.read.label, c.system.open.label, c.system.video.play,
+      c.system.label, c.system.title, c.system.text, c.system.meta, c.system.read.label, c.system.open.label, c.system.video.play, c.system.video.soundOn, c.system.video.soundOff,
       ...(c.live.items.length ? [c.live.heading, ...c.live.items.flatMap(l => [l.tag, l.status, l.title, l.meta, l.summary]), c.ui.caseStudy, c.ui.launchApp] : []),
       c.ui.readCaseStudy],
     hrefs: [c.ctas.primary.href, ...c.selectedWork.items.map(w => w.href), c.nda.link.href, c.playbook.read.href, c.playbook.download.href, c.playbook.credit.href, c.writing.href, c.system.read.href, c.system.open.href, ...c.live.items.flatMap(l => [l.caseStudy, l.launch])],

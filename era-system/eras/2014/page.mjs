@@ -76,7 +76,7 @@ export default function render(args) {
   const system = `<section class="band" id="mizan" aria-labelledby="m-h"><div class="wrap">
     <div class="band-head reveal"><span class="num" aria-hidden="true">03</span><h2 id="m-h">${esc(M.label)}</h2></div>
     <article class="card book sys reveal">
-      <div class="cover film" data-film><video muted loop playsinline preload="none" width="1920" height="1080" poster="${assetBase}${esc(M.image)}" aria-label="${esc(M.video.label)}"><source data-src="${assetBase}${esc(M.video.webm)}" type="video/webm"><source data-src="${assetBase}${esc(M.video.mp4)}" type="video/mp4"></video><button type="button" class="btn btn-blue film-play" data-play hidden>${ic('play')} ${esc(M.video.play)}</button></div>
+      <div class="cover film" data-film><video muted loop playsinline preload="none" width="1920" height="1080" poster="${assetBase}${esc(M.image)}" aria-label="${esc(M.video.label)}"><source data-src="${assetBase}${esc(M.video.webm)}" type="video/webm"><source data-src="${assetBase}${esc(M.video.mp4)}" type="video/mp4"></video><button type="button" class="btn btn-blue film-play" data-play hidden>${ic('play')} ${esc(M.video.play)}</button><button type="button" class="btn btn-white film-sound" data-sound hidden><span data-sound-on>${esc(M.video.soundOn)}</span><span data-sound-off hidden>${esc(M.video.soundOff)}</span></button></div>
       <div class="card-body">
         <p class="meta">${esc(M.meta)}</p>
         <h3>${esc(M.title)}</h3>

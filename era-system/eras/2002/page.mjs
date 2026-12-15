@@ -72,7 +72,7 @@ export default function render(args) {
   const system = `<section class="panel b-book b-sys reveal" id="mizan" aria-labelledby="m-h">
         <h2 class="panel-head" id="m-h">${esc(M.label)}</h2>
         <article class="item">
-          <div class="cover film" data-film><video muted loop playsinline preload="none" width="1920" height="1080" poster="${assetBase}${esc(M.image)}" aria-label="${esc(M.video.label)}"><source data-src="${assetBase}${esc(M.video.webm)}" type="video/webm"><source data-src="${assetBase}${esc(M.video.mp4)}" type="video/mp4"></video><button type="button" class="gel gel-blue film-play" data-play hidden>${ic('play')} ${esc(M.video.play)}</button></div>
+          <div class="cover film" data-film><video muted loop playsinline preload="none" width="1920" height="1080" poster="${assetBase}${esc(M.image)}" aria-label="${esc(M.video.label)}"><source data-src="${assetBase}${esc(M.video.webm)}" type="video/webm"><source data-src="${assetBase}${esc(M.video.mp4)}" type="video/mp4"></video><button type="button" class="gel gel-blue film-play" data-play hidden>${ic('play')} ${esc(M.video.play)}</button><button type="button" class="gel gel-silver film-sound" data-sound hidden><span data-sound-on>${esc(M.video.soundOn)}</span><span data-sound-off hidden>${esc(M.video.soundOff)}</span></button></div>
           <div>
             <h3><a href="${esc(M.read.href)}">${esc(M.title)}</a></h3>
             <p class="meta">${esc(M.meta)}</p>

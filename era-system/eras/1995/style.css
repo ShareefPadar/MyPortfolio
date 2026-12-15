@@ -414,4 +414,6 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--surface-sunk); }
 .film-play { position: absolute; left: 12px; bottom: 12px; }
 .film-play[hidden] { display: none; }
+.film-sound { position: absolute; right: 12px; bottom: 12px; }
+.film-sound[hidden] { display: none; }
 .well.film { aspect-ratio: auto; }

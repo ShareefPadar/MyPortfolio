@@ -1,31 +1,42 @@
-// Shared pieces for the Mizan video: Mizan's own CSS and timings, the window the screens sit in,
-// the pointer, the chapter list and the captured screens.
+// Shared pieces for the Mizan film: the timeline, Mizan's own CSS, colours and timings, the window the
+// captured screens sit in, the pointer, and the type that moves (words and letters revealed through a mask).
 import React, { useEffect, useState } from 'react';
 import { AbsoluteFill, Easing, Img, continueRender, delayRender, interpolate, interpolateColors, staticFile, useCurrentFrame } from 'remotion';
 import meta from '../public/caps/meta.json';
+import cues from './cues.json';
 
-export const FPS = 30;
+export { cues, meta };
+export const FPS = cues.fps;
 export const W = 1920;
 export const H = 1080;
+export const BEAT = 15; // 120 BPM at 30 fps
 
-// Mizan's motion tokens (tokens.css): 120, 180 and 240 ms, one standard curve
-export const FAST = 4; // 120 ms
-export const BASE = 5; // 180 ms
-export const SLOW = 7; // 240 ms
+// Mizan's motion tokens (tokens.css): 120, 180 and 240 ms, one standard curve. Used for everything inside the UI.
+export const FAST = 4;
+export const BASE = 5;
+export const SLOW = 7;
 export const ease = Easing.bezier(0.2, 0, 0, 1); // --ease-standard
-export const hand = Easing.bezier(0.45, 0, 0.25, 1); // a hand moving a mouse: eases in and out
+export const hand = Easing.bezier(0.45, 0, 0.25, 1); // a hand moving a mouse
+// Between scenes only: a quicker, springier curve (the Material 3 Expressive and Wise films do the same)
+export const spring = Easing.bezier(0.34, 1.45, 0.64, 1);
+export const swift = Easing.bezier(0.7, 0, 0.2, 1);
 
-// Mizan's colours (tokens.css), for the ground around the screens
+// Mizan's colours (tokens.css): the Coral theme, and the grounds
 export const C = {
+  coral: '#CA3A47', // coral-600, primary
+  coralHover: '#9C2730', // coral-700
+  coralActive: '#751E25', // coral-800
+  coral50: '#FEF4F4',
+  coral100: '#FFF0E9',
+  coral200: '#FFE1D3',
+  coral300: '#FFB4B3',
   ground: '#ECEBE9', // gray-150
   groundDark: '#111010', // night-0
   ink: '#171615', // gray-950
-  mute: '#B2B1AF', // gray-400
   secondary: '#5F5D5C', // gray-700
+  mute: '#8D8C8B',
   inkDark: '#E6E3DF', // night-900
-  muteDark: '#5A5753', // night-500
   border: '#D3D1D0', // gray-300
-  borderDark: '#33312F', // night-300
   guide: '#E8288A', // --color-guide, Show the craft
 };
 
@@ -41,17 +52,66 @@ export const MizanCSS: React.FC = () => {
         document.fonts.load('400 40px "Instrument Sans"'),
         document.fonts.load('600 40px "Instrument Sans"'),
         document.fonts.load('600 40px "IBM Plex Sans Arabic"', 'ميزان'),
+        document.fonts.load('400 40px "IBM Plex Sans Arabic"', 'العربية'),
       ]);
       continueRender(handle);
     };
     document.head.appendChild(link);
     return () => link.remove();
   }, [handle]);
-  return null;
+  // Mizan's own transitions would blur the frame-by-frame states: the film drives every change itself
+  return <style>{'.m-btn, .m-segmented-option, .m-switch, .m-switch *, .m-check *, .m-input { transition: none !important; animation: none !important; }'}</style>;
 };
 
 export const ramp = (f: number, from: number, len: number, a = 0, b = 1, easing = ease) =>
   interpolate(f, [from, from + len], [a, b], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp', easing });
+
+// ---------- Type that moves ----------
+const SANS = '"Instrument Sans"';
+export const ARABIC = '"IBM Plex Sans Arabic"';
+
+/**
+ * Words revealed through a mask, one after another: each rises into its line, and leaves upwards at `out`.
+ * The text is all there from its first frame of the scene; only its position moves.
+ */
+export const Words: React.FC<{
+  text: string; at: number; out?: number; stagger?: number; size?: number; weight?: number; color?: string;
+  font?: string; style?: React.CSSProperties; dir?: 'ltr' | 'rtl'; tracking?: string;
+}> = ({ text, at, out, stagger = 3, size = 64, weight = 600, color = C.ink, font = SANS, style, dir = 'ltr', tracking = '-0.02em' }) => {
+  const f = useCurrentFrame();
+  const words = text.split(' ');
+  return (
+    <div dir={dir} style={{ position: 'absolute', display: 'flex', flexWrap: 'nowrap', gap: `0 ${size * 0.26}px`, font: `${weight} ${size}px/1.12 ${font}`, letterSpacing: tracking, color, whiteSpace: 'nowrap', ...style }}>
+      {words.map((w, i) => {
+        const inY = ramp(f, at + i * stagger, SLOW + 2, 105, 0, ease);
+        const outY = out === undefined ? 0 : ramp(f, out + i * 2, SLOW, 0, -105, swift);
+        return (
+          <span key={i} style={{ display: 'inline-block', overflow: 'hidden', paddingBottom: size * 0.12, marginBottom: -size * 0.12 }}>
+            <span style={{ display: 'inline-block', transform: `translateY(${inY + outY}%)` }}>{w}</span>
+          </span>
+        );
+      })}
+    </div>
+  );
+};
+
+/** One word whose letters rise in at the given frames. */
+export const Letters: React.FC<{ text: string; frames: number[]; out?: number; size: number; color: string; style?: React.CSSProperties }> = ({ text, frames, out, size, color, style }) => {
+  const f = useCurrentFrame();
+  return (
+    <div style={{ position: 'absolute', display: 'flex', font: `600 ${size}px/1 ${SANS}`, letterSpacing: '-0.035em', color, ...style }}>
+      {[...text].map((ch, i) => {
+        const inY = ramp(f, frames[i], SLOW + 1, 110, 0, spring);
+        const outY = out === undefined ? 0 : ramp(f, out + i * 1.5, SLOW, 0, -110, swift);
+        return (
+          <span key={i} style={{ display: 'inline-block', overflow: 'hidden', paddingBottom: size * 0.14, marginBottom: -size * 0.14 }}>
+            <span style={{ display: 'inline-block', transform: `translateY(${inY + outY}%)` }}>{ch}</span>
+          </span>
+        );
+      })}
+    </div>
+  );
+};
 
 // ---------- The window: a captured 1440×810 screen shown at 1600×900 ----------
 export const WIN = { x: 160, y: 40, w: 1600, h: 900 };
@@ -59,12 +119,14 @@ export const K = WIN.w / meta.viewport.width; // CSS px to video px
 export const toVideo = (x: number, y: number) => ({ x: WIN.x + x * K, y: WIN.y + y * K });
 export type Rect = { x: number; y: number; w: number; h: number };
 export const centre = (r: Rect, dx = 0.5, dy = 0.55) => toVideo(r.x + r.w * dx, r.y + r.h * dy);
+export const CAPTION_Y = WIN.y + WIN.h + 34; // the line of type under the window
 
-export const Window: React.FC<{ dark?: number; children: React.ReactNode }> = ({ dark = 0, children }) => (
+export const Window: React.FC<{ dark?: number; style?: React.CSSProperties; children: React.ReactNode }> = ({ dark = 0, style, children }) => (
   <div
     style={{
       position: 'absolute', left: WIN.x, top: WIN.y, width: WIN.w, height: WIN.h, overflow: 'hidden', borderRadius: 14,
-      boxShadow: `0 0 0 1px ${interpolateColors(dark, [0, 1], ['rgba(44,43,42,0.10)', 'rgba(246,244,241,0.10)'])}, 0 2px 6px rgba(0,0,0,${0.06 + dark * 0.2})`,
+      boxShadow: `0 0 0 1px ${interpolateColors(dark, [0, 1], ['rgba(44,43,42,0.10)', 'rgba(246,244,241,0.10)'])}, 0 18px 50px rgba(0,0,0,${0.08 + dark * 0.25})`,
+      ...style,
     }}
   >
     {children}
@@ -76,20 +138,8 @@ export const Cap: React.FC<{ name: string; opacity?: number; style?: React.CSSPr
   <Img src={staticFile(`caps/${name}.png`)} style={{ position: 'absolute', left: 0, top: 0, width: WIN.w, height: WIN.h, maxWidth: 'none', opacity, ...style }} />
 );
 
-/** Captured screens that replace each other: each one fades in over its own length, on top of the last. */
-export const Shots: React.FC<{ list: [number, string, number?][]; style?: React.CSSProperties }> = ({ list, style }) => {
-  const f = useCurrentFrame();
-  return (
-    <>
-      {list.map(([from, name, fade = FAST], i) =>
-        f >= from || i === 0 ? <Cap key={name + i} name={name} opacity={i === 0 ? 1 : ramp(f, from, fade)} style={style} /> : null,
-      )}
-    </>
-  );
-};
-
 // ---------- The pointer ----------
-export type Stop = { f: number; x: number; y: number; down?: boolean };
+export type Stop = { f: number; x: number; y: number };
 /** A macOS-style arrow that moves between stops at hand speed and dips when it clicks. */
 export const Pointer: React.FC<{ stops: Stop[]; size?: number; clicks?: number[] }> = ({ stops, size = 34, clicks = [] }) => {
   const f = useCurrentFrame();
@@ -109,25 +159,21 @@ export const Pointer: React.FC<{ stops: Stop[]; size?: number; clicks?: number[]
   );
 };
 
-// ---------- The chapter list ----------
-export const CHAPTERS = ['Tokens', 'States', 'Screens', 'Measured', 'Dark', 'Arabic'];
-/** A quiet list at the bottom left: the current chapter dark, the rest grey (like WWDC's chapter lists). */
-export const Chapters: React.FC<{ at: number; since: number; dark?: number }> = ({ at, since, dark = 0 }) => {
-  const f = useCurrentFrame();
-  const on = ramp(f, since, SLOW);
-  const ink = interpolateColors(dark, [0, 1], [C.ink, C.inkDark]);
-  const mute = interpolateColors(dark, [0, 1], [C.mute, C.muteDark]);
-  return (
-    <div style={{ position: 'absolute', left: WIN.x, top: WIN.y + WIN.h + 50, display: 'flex', gap: 40, font: '600 34px/1 "Instrument Sans"', letterSpacing: '-0.01em' }}>
-      {CHAPTERS.map((c, i) => (
-        <span key={c} style={{ color: i === at ? interpolateColors(on, [0, 1], [mute, ink]) : i === at - 1 ? interpolateColors(on, [0, 1], [ink, mute]) : mute }}>{c}</span>
-      ))}
-    </div>
-  );
-};
-
-export const Ground: React.FC<{ dark?: number; children?: React.ReactNode }> = ({ dark = 0, children }) => (
-  <AbsoluteFill style={{ background: interpolateColors(dark, [0, 1], [C.ground, C.groundDark]) }}>{children}</AbsoluteFill>
+export const Fill: React.FC<{ color: string; children?: React.ReactNode; style?: React.CSSProperties }> = ({ color, children, style }) => (
+  <AbsoluteFill style={{ background: color, ...style }}>{children}</AbsoluteFill>
 );
 
-export { meta };
+/** A key, drawn like a keycap. */
+export const Keycap: React.FC<{ k: string; o: number }> = ({ k, o }) => (
+  <span style={{ opacity: o, display: 'inline-block', minWidth: 72, padding: '8px 18px', border: `2px solid ${C.border}`, borderBottomWidth: 4, borderRadius: 10, background: '#fff', font: `600 28px/1.2 ${SANS}`, color: C.ink, textAlign: 'center' }}>{k}</span>
+);
+
+/** A token name in mono, as a small chip that pops in. */
+export const Token: React.FC<{ at: number; children: React.ReactNode; style?: React.CSSProperties; done?: number }> = ({ at, children, style, done }) => {
+  const f = useCurrentFrame();
+  const s = ramp(f, at, BASE + 2, 0.6, 1, spring), o = ramp(f, at, FAST);
+  const fade = done === undefined ? 1 : interpolate(f, [done, done + BASE], [1, 0.45], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' });
+  return (
+    <span style={{ position: 'absolute', opacity: o * fade, transform: `scale(${s})`, font: '28px/1 var(--font-mono)', color: C.ink, background: '#fff', border: `1.5px solid ${C.border}`, borderRadius: 8, padding: '10px 14px', whiteSpace: 'nowrap', ...style }}>{children}</span>
+  );
+};

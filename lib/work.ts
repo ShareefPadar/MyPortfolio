@@ -139,8 +139,10 @@ export const MIZAN_VIDEO = {
   webm: "/assets/work/mizan-video.webm",
   poster: "/assets/work/mizan-video-poster.jpg",
   label:
-    "Mizan in 38 seconds, without sound: tokens build a button, the button's states, a full screen, measured guides, then the same screen in dark and in Arabic",
+    "Mizan in 40 seconds, with music you can turn on: a dot becomes a button one token at a time, the button's states, Mizan's components, a full screen, then the same screen in Graphite, dark, Arabic, compact and stress mode, and its guides measuring a form",
   play: "Play the video",
+  soundOn: "Sound on",
+  soundOff: "Sound off",
 };
 
 export const CASE_STUDIES: CaseStudy[] = [

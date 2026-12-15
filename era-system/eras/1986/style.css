@@ -533,3 +533,5 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 .film video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; image-rendering: auto; }
 .film-play { position: absolute; left: 12px; bottom: 12px; }
 .film-play[hidden] { display: none; }
+.film-sound { position: absolute; right: 12px; bottom: 12px; }
+.film-sound[hidden] { display: none; }

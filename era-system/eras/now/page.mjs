@@ -59,7 +59,7 @@ export default function render(args) {
   const system = `<section id="mizan" aria-labelledby="mizan-h">
     <h2 class="title2" id="mizan-h">${esc(M.label)}</h2>
     <div class="group book sys">
-      <div class="coverwell film" data-film><video muted loop playsinline preload="none" width="1920" height="1080" poster="${assetBase}${esc(M.image)}" aria-label="${esc(M.video.label)}"><source data-src="${assetBase}${esc(M.video.webm)}" type="video/webm"><source data-src="${assetBase}${esc(M.video.mp4)}" type="video/mp4"></video><button type="button" class="btn prominent small film-play" data-play hidden>${esc(M.video.play)}</button></div>
+      <div class="coverwell film" data-film><video muted loop playsinline preload="none" width="1920" height="1080" poster="${assetBase}${esc(M.image)}" aria-label="${esc(M.video.label)}"><source data-src="${assetBase}${esc(M.video.webm)}" type="video/webm"><source data-src="${assetBase}${esc(M.video.mp4)}" type="video/mp4"></video><button type="button" class="btn prominent small film-play" data-play hidden>${esc(M.video.play)}</button><button type="button" class="btn bordered small film-sound" data-sound hidden><span data-sound-on>${esc(M.video.soundOn)}</span><span data-sound-off hidden>${esc(M.video.soundOff)}</span></button></div>
       <div>
         <h3>${esc(M.title)}</h3>
         <p class="meta">${esc(M.meta)}</p>

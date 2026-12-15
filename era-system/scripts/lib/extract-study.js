@@ -81,7 +81,7 @@
         caption: inline(el.querySelector('figcaption') || document.createElement('i')).trim(), zoom: !!el.querySelector('button') });
       const vid = el.querySelector('video');
       if (vid) return blocks.push({ type: 'video', mp4: vid.dataset.mp4, webm: vid.dataset.webm, poster: vid.getAttribute('poster'),
-        label: vid.getAttribute('aria-label') || '', play: vid.dataset.play || '', caption: inline(el.querySelector('figcaption') || document.createElement('i')).trim() });
+        label: vid.getAttribute('aria-label') || '', play: vid.dataset.play || '', soundOn: vid.dataset.soundOn || '', soundOff: vid.dataset.soundOff || '', caption: inline(el.querySelector('figcaption') || document.createElement('i')).trim() });
     }
     if (t === 'PRE') return blocks.push({ type: 'pre', text: el.textContent.replace(/\n$/, '') });
     if (t === 'ASIDE' && cs.borderLeftWidth === '6px') { const kids = [...el.children];
