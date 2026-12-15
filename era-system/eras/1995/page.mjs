@@ -88,7 +88,6 @@ export default function render(args) {
       <div class="row">
         <span class="focusable"><a class="btn frame-control" data-fill="action" data-size="lg" href="${esc(c.ctas.primary.href)}">${esc(c.ctas.primary.label)} ${ic('arrowD')}</a></span>
         <span class="focusable"><a class="btn frame-control" data-fill="surface" data-size="lg" href="${esc(c.ctas.resume.href)}">${esc(c.ctas.resume.label)} ${ic('download')}</a></span>
-        <span class="focusable"><a class="go hero-mail" href="${esc(c.ctas.email.href)}">${esc(c.ctas.email.label)} ${ic('mail')}</a></span>
       </div>
     </div>
     <div class="portrait" tabindex="0" role="img" aria-label="${esc(portrait.alt)}">

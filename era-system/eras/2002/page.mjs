@@ -93,7 +93,6 @@ export default function render(args) {
         <div class="row">
           <a class="gel gel-blue" href="${esc(c.ctas.primary.href)}">${esc(c.ctas.primary.label)} ${ic('arrowD')}</a>
           <a class="gel gel-silver" href="${esc(c.ctas.resume.href)}">${esc(c.ctas.resume.label)} ${ic('download')}</a>
-          <a class="gel gel-silver" href="${esc(c.ctas.email.href)}">${esc(c.ctas.email.label)} ${ic('mail')}</a>
         </div>
         <p class="byline">${esc(p.eyebrow)}</p>
       </section>

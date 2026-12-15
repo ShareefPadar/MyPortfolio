@@ -57,7 +57,7 @@ const PAGES = {
     images: [],
   },
   home: {
-    texts: [c.person.eyebrow, `${c.person.statement.before} ${c.person.statement.accent}`, c.person.lead, c.ctas.primary.label, c.ctas.email.label,
+    texts: [c.person.eyebrow, `${c.person.statement.before} ${c.person.statement.accent}`, c.person.lead, c.ctas.primary.label,
       c.guide.sections.hero, c.selectedWork.heading,
       ...c.selectedWork.items.flatMap(w => [w.domain, w.status, w.title, w.meta, w.summary]),
       c.nda.label, c.nda.text, c.nda.link.label,
@@ -65,7 +65,7 @@ const PAGES = {
       c.system.label, c.system.title, c.system.text, c.system.meta, c.system.read.label, c.system.open.label,
       ...(c.live.items.length ? [c.live.heading, ...c.live.items.flatMap(l => [l.tag, l.status, l.title, l.meta, l.summary]), c.ui.caseStudy, c.ui.launchApp] : []),
       c.ui.readCaseStudy],
-    hrefs: [c.ctas.primary.href, c.ctas.email.href, ...c.selectedWork.items.map(w => w.href), c.nda.link.href, c.playbook.read.href, c.playbook.download.href, c.playbook.credit.href, c.writing.href, c.system.read.href, c.system.open.href, ...c.live.items.flatMap(l => [l.caseStudy, l.launch])],
+    hrefs: [c.ctas.primary.href, ...c.selectedWork.items.map(w => w.href), c.nda.link.href, c.playbook.read.href, c.playbook.download.href, c.playbook.credit.href, c.writing.href, c.system.read.href, c.system.open.href, ...c.live.items.flatMap(l => [l.caseStudy, l.launch])],
     images: [...c.selectedWork.items.map(w => w.image), c.playbook.cover, c.system.image],
   },
   work: {
