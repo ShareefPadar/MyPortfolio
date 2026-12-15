@@ -1,11 +1,11 @@
-import MizanVideo from "@/components/MizanVideo";
+import FilmVideo from "@/components/FilmVideo";
 import Shot from "@/components/Shot";
 import Summary from "@/components/Summary";
-import { MIZAN_URL } from "@/lib/work";
+import { MIZAN_URL, MIZAN_VIDEO } from "@/lib/work";
 
 <figure className="not-prose wide my-32">
   <div className="well overflow-hidden bg-panel">
-    <MizanVideo />
+    <FilmVideo film={MIZAN_VIDEO} />
   </div>
   <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
     Every frame is Mizan itself: its own CSS, components and screens. Each setting is one Mizan offers in its View menu: theme, light or dark, English or Arabic, density and stress mode.

@@ -29,6 +29,17 @@
  },
  "blocks": [
   {
+   "type": "video",
+   "mp4": "/assets/work/google-maps-route-pass-film.mp4",
+   "webm": "/assets/work/google-maps-route-pass-film.webm",
+   "poster": "/assets/work/google-maps-route-pass-film-poster.jpg",
+   "label": "The concept in 16 seconds, with music you can turn on: the passenger shares the route as a QR, the pass hides the final stop, and the driver sees every stop in one scan",
+   "play": "Play the video",
+   "soundOn": "Sound on",
+   "soundOff": "Sound off",
+   "caption": "The passenger shares the route as a QR, the pass hides the final stop, and the driver gets every stop in one scan."
+  },
+  {
    "type": "short",
    "tab": "At a glance",
    "note": "6 min read",
