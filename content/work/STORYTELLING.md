@@ -70,7 +70,7 @@ The studies must not all look the same. An earlier clean-up broke a shared shell
 ## Sentences
 
 - **One idea per paragraph.** One to three sentences. A wall of five sentences is a spec, so split it.
-- **Concrete over general.** "91,969 results", "14 days", "eight sample listings". Never "many", "significant" or "various".
+- **Concrete over general.** "122,082 results", "14 days", "eight sample listings". Never "many", "significant" or "various".
 - **Vary the rhythm.** A short line after a long one lands. Three equal sentences in a row read as generated.
 - **First person, active voice.** "I designed a weekly queue", not "A weekly queue was designed".
 - **Read it aloud.** If you wouldn't say it to a designer across a table, rewrite it.

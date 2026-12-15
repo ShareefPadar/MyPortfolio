@@ -58,7 +58,7 @@
    "rows": [
     {
      "k": "01",
-     "v": "A seeker searches Dubai rentals. 91,969 results, with paid Spotlight and Premium ads on top."
+     "v": "A seeker searches Dubai rentals. 122,082 results, with paid Spotlight and Premium ads on top."
     },
     {
      "k": "02",
@@ -123,14 +123,35 @@
    "html": "Beyond the enquiry above, on the public, logged-out product, in English and Arabic. It may have changed since."
   },
   {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/pf-live-search.jpg",
+     "alt": "Property Finder's live search for Dubai rentals, logged out: 122,082 properties, and a first card marked Verified, Spotlight and Premium that says Listed 22 days ago"
+    }
+   ],
+   "caption": "The live site. A paid Spotlight ad on top, a Verified badge, and only a listed date. Nothing says the home is still free. The agent's name is blurred.",
+   "zoom": true
+  },
+  {
    "type": "ul",
    "items": [
-    "<strong>Search.</strong> No filter for Verified, SuperAgent or freshness. The filter panel ends at Live Viewings. Cards show a first-listed date and no last-confirmed date.",
+    "<strong>Search.</strong> No filter for Verified, SuperAgent or freshness. The filter panel ends at Live Viewings.",
     "<strong>Licences.</strong> The broker and agent licence details sit near the bottom of the listing page.",
     "<strong>After the tap.</strong> Once Call or WhatsApp opens, nothing on Property Finder shows whether the agent replied.",
-    "<strong>Reporting.</strong> Login takes a WhatsApp number, email, Google or Facebook account.",
     "<strong>Arabic.</strong> Several trust labels say less than their English versions."
    ]
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/pf-live-report.jpg",
+     "alt": "Property Finder's Login to Report Property window, asking for a WhatsApp number, email, Google or Facebook before a listing can be reported"
+    }
+   ],
+   "caption": "The live site. Reporting a dead listing starts with a login.",
+   "zoom": true
   },
   {
    "type": "p",
@@ -283,7 +304,7 @@
     "<strong>Licence block</strong>: what the Arabic page showed, <code>رخصة الوسيط</code> for both the broker licence and the agent licence; what the concept uses, <code>رخصة شركة الوساطة</code> and <code>رخصة الوسيط العقاري</code>",
     "<strong>Agent badge</strong>: what the Arabic page showed, SUPERAGENT, left in English; what the concept uses, <code>وسيط مميز</code>",
     "<strong>Listing media</strong>: what the Arabic page showed, Floor plan, left in English; what the concept uses, <code>مخطط الطابق</code>",
-    "<strong>Result count</strong>: what the Arabic page showed, \"91,969 عقارات أخرى\", which reads as \"91,969 other properties\"; what the concept uses, A plain count that agrees with its number, Western digits in both languages"
+    "<strong>Result count</strong>: what the Arabic page showed, \"122,082 عقارات أخرى\", which reads as \"122,082 other properties\"; what the concept uses, A plain count that agrees with its number, Western digits in both languages"
    ]
   },
   {

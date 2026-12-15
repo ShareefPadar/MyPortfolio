@@ -143,7 +143,18 @@
   },
   {
    "type": "p",
-   "html": "The Venues page says “128 Verified Options.” It filters only by occasion, and has no sort."
+   "html": "The Venues page says “129 Verified Options.” It filters only by occasion, and has no sort."
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/pp-live-venues.jpg",
+     "alt": "The PartyPlatform's live Venues page: 129 Verified Options, a line saying every vendor is verified, and filters for occasion only"
+    }
+   ],
+   "caption": "The live site. Every vendor is called verified here, while the plans page sold Verified as a Premium feature. The only filter is the occasion.",
+   "zoom": true
   },
   {
    "type": "p",
