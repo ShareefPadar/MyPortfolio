@@ -39,12 +39,24 @@ const fileFor = (pathname: string) => {
   return p.slice(1) + ".html"; // work, about, work/<slug>
 };
 
+// Study pages that aren't published yet but already have links out in the
+// world. A temporary redirect, so nothing caches it once the page exists.
+const UNPUBLISHED_WORK = new Set(["/work/cargoz"]);
+
 export function proxy(request: NextRequest) {
   const { nextUrl, cookies } = request;
   const path = nextUrl.pathname.replace(/\/+$/, "") || "/";
-  if (RETIRED_WORK.has(path)) {
+  if (RETIRED_WORK.has(path) || UNPUBLISHED_WORK.has(path)) {
     const url = nextUrl.clone();
     url.pathname = "/work";
+    return NextResponse.redirect(url, RETIRED_WORK.has(path) ? 308 : 307);
+  }
+  // A link pasted at the end of a sentence picks up the full stop ("/work/mizan."):
+  // drop trailing punctuation and send it on to the real page.
+  const trimmed = path.replace(/[.,;:!?)'"]+$/, "");
+  if (trimmed !== path && trimmed.startsWith("/work/")) {
+    const url = nextUrl.clone();
+    url.pathname = trimmed;
     return NextResponse.redirect(url, 308);
   }
 

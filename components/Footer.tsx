@@ -74,6 +74,26 @@ export default function Footer({ variant = "full" }: { variant?: "full" | "minim
           </>
         )}
 
+        {/* Case studies: no heading, no socials, just one line and the email,
+            so a reader who finishes a story can reach out without going home.
+            Shareef's call (Dec 2026); before, the minimal footer had no contact. */}
+        {variant === "minimal" && (
+          <div className="mb-48">
+            <p className="mb-16 max-w-lead font-sans text-[17px] leading-[1.65] text-white">
+              Questions about this work, or a role you&apos;re hiring for? Email me.
+            </p>
+            <div className="flex flex-wrap items-center gap-12">
+              <a
+                href={`mailto:${EMAIL}`}
+                className="font-mono text-[16px] text-white underline decoration-lime decoration-2 underline-offset-4"
+              >
+                {EMAIL}
+              </a>
+              <CopyEmail email={EMAIL} />
+            </div>
+          </div>
+        )}
+
         <div className="flex flex-wrap items-center justify-between gap-16 border-t border-nline pt-24">
           <p className="font-mono text-[9px] tracking-[0.02em] text-ntext">
             Designed &amp; built by Shareef Padar

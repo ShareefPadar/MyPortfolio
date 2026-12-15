@@ -98,6 +98,7 @@ export default function render(args) {
       <div class="row">
         <a class="btn btn-lime" href="${esc(c.ctas.primary.href)}">${esc(c.ctas.primary.label)} ${ic('arrowD')}</a>
         <a class="btn btn-ghost-w" href="${esc(c.ctas.resume.href)}">${esc(c.ctas.resume.label)} ${ic('download')}</a>
+        <a class="btn btn-ghost-w" href="${esc(c.ctas.email.href)}">${esc(c.ctas.email.label)} ${ic('mail')}</a>
       </div>
       <p class="byline">${esc(p.eyebrow)}</p>
     </div>

@@ -58,6 +58,11 @@ const Hero = () => (
             >
               RÉSUMÉ
             </Button>
+            {/* Third and quietest: a text button, so View work keeps the only
+                plate that pulls. Until Dec 2026 the email was footer-only. */}
+            <Button level="tertiary" large href="mailto:shareefpadar@gmail.com" icon="mail">
+              EMAIL ME
+            </Button>
           </div>
 
           {/* The book is the main marketplace credential, so it gets one quiet

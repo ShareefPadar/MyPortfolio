@@ -22,6 +22,8 @@ const dir = process.argv[2] ?? path.join(root, 'design-reference', 'eras');
 const chromeBase = { texts: [...c.nav.map(n => n.label), c.ctas.resume.label, c.footer.status, c.footer.credit, c.ui.backToTop,
                        c.eras.label, c.eras.shake.hint, ...c.eras.items.flatMap(e => [e.year, e.name])],   // the era switcher is on every page
                      hrefs: [...c.nav.map(n => n.href), c.ctas.resume.href] };
+// case studies: the compact footer still carries one line and the email (Shareef's call, Dec 2026)
+const chromeStudy = { texts: [c.footer.studyPrompt, c.footer.email], hrefs: [`mailto:${c.footer.email}`] };
 const chromeFull = { texts: [c.footer.heading, c.footer.intro, c.footer.email, ...c.footer.socials.map(s => s.label), c.ui.copyEmail],
                      hrefs: [`mailto:${c.footer.email}`, ...c.footer.socials.map(s => s.href)] };
 const A = c.about;
@@ -55,7 +57,7 @@ const PAGES = {
     images: [],
   },
   home: {
-    texts: [c.person.eyebrow, `${c.person.statement.before} ${c.person.statement.accent}`, c.person.lead, c.ctas.primary.label,
+    texts: [c.person.eyebrow, `${c.person.statement.before} ${c.person.statement.accent}`, c.person.lead, c.ctas.primary.label, c.ctas.email.label,
       c.guide.sections.hero, c.selectedWork.heading,
       ...c.selectedWork.items.flatMap(w => [w.domain, w.status, w.title, w.meta, w.summary]),
       c.nda.label, c.nda.text, c.nda.link.label,
@@ -63,7 +65,7 @@ const PAGES = {
       c.system.label, c.system.title, c.system.text, c.system.meta, c.system.read.label, c.system.open.label,
       ...(c.live.items.length ? [c.live.heading, ...c.live.items.flatMap(l => [l.tag, l.status, l.title, l.meta, l.summary]), c.ui.caseStudy, c.ui.launchApp] : []),
       c.ui.readCaseStudy],
-    hrefs: [c.ctas.primary.href, ...c.selectedWork.items.map(w => w.href), c.nda.link.href, c.playbook.read.href, c.playbook.download.href, c.playbook.credit.href, c.writing.href, c.system.read.href, c.system.open.href, ...c.live.items.flatMap(l => [l.caseStudy, l.launch])],
+    hrefs: [c.ctas.primary.href, c.ctas.email.href, ...c.selectedWork.items.map(w => w.href), c.nda.link.href, c.playbook.read.href, c.playbook.download.href, c.playbook.credit.href, c.writing.href, c.system.read.href, c.system.open.href, ...c.live.items.flatMap(l => [l.caseStudy, l.launch])],
     images: [...c.selectedWork.items.map(w => w.image), c.playbook.cover, c.system.image],
   },
   work: {
@@ -100,7 +102,7 @@ for (const f of files) {
   const kind = sm ? 'study' : f.endsWith('-work.html') ? 'work' : f.endsWith('-about.html') ? 'about' : f.includes('-') ? null : 'home';
   if (!kind) continue;
   const spec = sm ? studySpec(c.studies[sm[1]]) : PAGES[kind];
-  const chrome = sm ? chromeBase : { texts: [...chromeBase.texts, ...chromeFull.texts], hrefs: [...chromeBase.hrefs, ...chromeFull.hrefs] };
+  const chrome = sm ? { texts: [...chromeBase.texts, ...chromeStudy.texts], hrefs: [...chromeBase.hrefs, ...chromeStudy.hrefs] } : { texts: [...chromeBase.texts, ...chromeFull.texts], hrefs: [...chromeBase.hrefs, ...chromeFull.hrefs] };
   const era = f.replace(/-.*$/, '').replace('.html', ''), G = c.guides?.[era] ?? c.guide;
   const guideTexts = kind === 'home' ? [G.sections.hero] : [];   // the era's own helper opens the home page
   const texts = [...chrome.texts, ...spec.texts.filter(t => t !== c.guide.sections.hero), ...guideTexts, ...(kind === 'home' ? gameSpec(f.replace('.html', '')) : [])], hrefs = [...chrome.hrefs, ...spec.hrefs], images = spec.images;

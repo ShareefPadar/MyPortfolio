@@ -72,6 +72,8 @@ ${main}
 
 ${compactFooter ? `<footer class="foot dark compact"><div class="wrap">
   <span class="status">${esc(c.footer.status)}</span>
+  <p class="intro">${esc(c.footer.studyPrompt)}</p>
+  <a class="mail" href="mailto:${esc(c.footer.email)}">${esc(c.footer.email)}</a>
   <div class="credit"><span>${esc(c.footer.credit)}</span><a href="#main">${esc(c.ui.backToTop)} ${ic('arrowU')}</a></div>
 </div></footer>` : `<footer class="foot dark" id="contact"><div class="wrap">
   <span class="status">${esc(c.footer.status)}</span>

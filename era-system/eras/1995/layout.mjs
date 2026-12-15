@@ -62,6 +62,8 @@ ${main}
 ${beforeFooter}
 ${compactFooter ? `<footer class="foot foot-compact bookend"><div class="wrap">
   <div class="statusrow mono"><b aria-hidden="true"></b>${esc(c.footer.status)}</div>
+  <p class="intro">${esc(c.footer.studyPrompt)}</p>
+  <div class="mailrow"><a class="mail" href="mailto:${esc(c.footer.email)}">${esc(c.footer.email)}</a></div>
   <div class="credit mono"><span>${esc(c.footer.credit)}</span><a href="#main">${ic('arrowU')} ${esc(c.ui.backToTop)}</a></div>
 </div></footer>` : `<footer class="foot bookend" id="contact"><div class="wrap">
   <div class="statusrow mono"><b aria-hidden="true"></b>${esc(c.footer.status)}</div>
