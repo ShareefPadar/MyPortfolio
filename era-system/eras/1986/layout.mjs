@@ -8,7 +8,7 @@
  *   home's easter egg       → SHIP THE BACKLOG, a brick breaker whose paddle rides the CONTINUE? box (game.mjs, passed as beforeFooter)
  * Pages supply <main>, optional beforeFooter (the game) and any page-only script.
  */
-import { guideJS, eraSwitchJS, shakeJS, eraRailJS, arriveHeadJS } from '../_shared/client.mjs';
+import { guideJS, eraSwitchJS, shakeJS, eraRailJS, arriveHeadJS, heroResumeJS } from '../_shared/client.mjs';
 import { eraItems } from '../_shared/eras.mjs';
 import { headMeta } from '../_shared/head.mjs';
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -24,7 +24,7 @@ export function shell({ content: c, pageUrl = '/', study = null, assetBase = '',
   const p = c.person;
   const opening = guideOpening ?? '';
   return `<!DOCTYPE html>
-<html lang="en" data-era="1986">
+<html lang="en" data-era="1986"${current === '/' ? ' data-hero-res="in"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -190,6 +190,7 @@ ${compactFooter ? `  <footer class="box continue compact">
   }
 })();
 </script>
+${current === '/' ? heroResumeJS(c.ctas.resume.href) : ''}
 </body>
 </html>
 `;

@@ -184,6 +184,7 @@
 | Tab carries domain only; lime tab = role-relevant | Recruiters scan for domain; lime becomes a relevance signal |
 | Sticky plate nav that flattens instantly past 24px | Avoids content scrolling under a raised slab |
 | Résumé is a button, never a nav link | A download can't be "current"; doubles as the only persistent CTA |
+| On the home page the top-bar Résumé waits until the hero's Résumé scrolls away (Shareef's call, Dec 2026) | The first screen showed two Résumé buttons a few centimetres apart. The shell sets `<html data-hero-res="in">` on home so it starts hidden with no flash; `heroResumeJS` (1995: `Navbar.tsx`) flips it as the hero button leaves and returns. Every other page, and the phone menus in 1986 and 1995, keep it always |
 | Notched focus ring following `--corner` | A square outline around a notched sprite read as a bug |
 | Inputs use the sunk bevel | A field is a recess — reuses existing meaning |
 | `--error: #C4482E` added | Errors can't borrow lime or blue, which already mean something positive |

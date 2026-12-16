@@ -10,7 +10,7 @@
  * Pages supply <main>, optional `side` content (sits top-right on desktop, first on phones — e.g. the portrait), and any page-only script.
  * The IM window opens when Clippy talks and settles back into its buddy pill when he's quiet (unless you minimised it yourself).
  */
-import { guideJS, eraSwitchJS, shakeJS, eraRailJS, arriveHeadJS } from '../_shared/client.mjs';
+import { guideJS, eraSwitchJS, shakeJS, eraRailJS, arriveHeadJS, heroResumeJS } from '../_shared/client.mjs';
 import { eraItems } from '../_shared/eras.mjs';
 import { headMeta } from '../_shared/head.mjs';
 export const esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -36,7 +36,7 @@ export function shell({ content: c, pageUrl = '/', study = null, assetBase = '',
         </div>
       </section>`;
   return `<!DOCTYPE html>
-<html lang="en" data-era="2002">
+<html lang="en" data-era="2002"${current === '/' ? ' data-hero-res="in"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -171,6 +171,7 @@ ${beforeFooter}
   else if (ast.dataset.state === 'talk') settle = setTimeout(() => { ast.dataset.state = 'idle'; talking = false; }, 8000);
 })();
 </script>
+${current === '/' ? heroResumeJS(c.ctas.resume.href) : ''}
 </body>
 </html>
 `;

@@ -15,7 +15,7 @@
  * Light by day, dark by night: the colours follow the sky. System font (SF Pro on Apple devices).
  * Pages supply <main> content (inside .page) and any page-only script.
  */
-import { guideJS, eraSwitchJS, shakeJS, eraRailJS, arriveHeadJS } from '../_shared/client.mjs';
+import { guideJS, eraSwitchJS, shakeJS, eraRailJS, arriveHeadJS, heroResumeJS } from '../_shared/client.mjs';
 import { eraItems } from '../_shared/eras.mjs';
 import { headMeta } from '../_shared/head.mjs';
 import { skyHeadJS, skyMarkup, skyScript } from './sky.mjs';
@@ -35,7 +35,7 @@ export function shell({ content: c, pageUrl = '/', study = null, assetBase = '',
   const opening = guideOpening ?? '';
   const now = eraItems(c, pageUrl, 'now').find(e => e.current);
   return `<!DOCTYPE html>
-<html lang="en" data-era="now">
+<html lang="en" data-era="now"${current === '/' ? ' data-hero-res="in"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -176,7 +176,7 @@ ${compactFooter ? `  <footer class="footer compact">
   };
   const wander = () => [scrollX + innerWidth * (.56 + Math.random() * .18), scrollY + innerHeight * (.3 + Math.random() * .24)];
   const seen = r => r.bottom > 56 && r.top < innerHeight - 90;
-  const EXTRA = { resume: () => document.querySelector('.topbar > a.cap'), contact: () => document.querySelector('.footer .mail') };
+  const EXTRA = { resume: () => document.documentElement.getAttribute('data-hero-res') === 'in' ? document.querySelector('main a[href$=".pdf"]') : document.querySelector('.topbar > a.cap'), contact: () => document.querySelector('.footer .mail') };
   function spot(at) {   // a point on the page (document coords) next to what the line is about, or null when it's off screen
     const sec = document.querySelector('[data-guide-id="' + at + '"]'), el = EXTRA[at]?.() ?? (sec && (sec.querySelector('h1, h2') || sec));
     if (!el) return null;
@@ -220,6 +220,7 @@ ${compactFooter ? `  <footer class="footer compact">
   box.querySelector('.cclose').addEventListener('click', () => brain.dismiss());
 })();
 </script>
+${current === '/' ? heroResumeJS(c.ctas.resume.href) : ''}
 </body>
 </html>
 `;
