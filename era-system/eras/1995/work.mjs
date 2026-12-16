@@ -49,5 +49,5 @@ export default function render(args) {
     document.querySelectorAll('.workpage .group').forEach(g => { g.hidden = ![...g.querySelectorAll('.card')].some(x => !x.hidden); });
   }));`;
 
-  return shell({ ...args, title: `${w.title} | ${c.person.name} — Senior Product Designer`, current: '/work', main, pageScript });
+  return shell({ ...args, title: `${w.title} | ${c.person.name} — Senior Product Designer & Design Engineer`, current: '/work', main, pageScript });
 }

@@ -15,7 +15,7 @@ export const prototypeCss = `
   --super: #5b4ae6;
   --card: #ffffff;
   --shell: 1120px;
-  font-family: var(--font-pf-latin), var(--font-pf-arabic), "Segoe UI", Tahoma, sans-serif;
+  font-family: var(--font-pf-latin), "Segoe UI", Tahoma, sans-serif;
   font-size: 14px;
   line-height: 1.4;
   color: var(--ink);
@@ -23,7 +23,6 @@ export const prototypeCss = `
   min-height: 100dvh;
   color-scheme: light;
 }
-.pf[dir="rtl"] { font-family: var(--font-pf-arabic), var(--font-pf-latin), "Segoe UI", Tahoma, sans-serif; }
 .pf button, .pf input, .pf textarea { font: inherit; color: inherit; }
 .pf button { cursor: pointer; }
 .pf button:disabled { opacity: .45; cursor: not-allowed; }

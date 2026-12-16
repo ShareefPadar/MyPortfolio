@@ -557,3 +557,6 @@ section[id] { scroll-margin-top: 16px; }
 /* the film needs more than the 260px book column to be read: it sits across the panel, the text under it */
 .b-sys .item { grid-template-columns: minmax(0, 1fr); }
 .b-sys .cover.film { max-width: none; }
+
+/* Phones and touch screens: no helper, as in 1995 (Shareef's call, Dec 2026). The year switcher stays. */
+@media (max-width: 767px), (hover: none) { .ast { display: none !important; } }

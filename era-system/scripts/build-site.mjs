@@ -7,7 +7,7 @@
  *   /about       → _eras/<era>/about.html
  *   /work/<slug> → _eras/<era>/work/<slug>.html
  * 1995 is not built here: 1995 IS the live Next.js site. proxy.ts (repo root) picks the era from the
- * `era` cookie (set by any ?era= link) and rewrites a page request to the file above; no cookie → 1995.
+ * `era` cookie (set by any ?era= link) and rewrites a page request to the file above; no cookie → Now (proxy.ts DEFAULT).
  *
  * Runs before `next dev` and `next build` (package.json predev / prebuild). Output is generated, not committed.
  * Usage:  node era-system/scripts/build-site.mjs

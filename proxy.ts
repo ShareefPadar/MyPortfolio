@@ -9,8 +9,9 @@ import type { NextRequest } from "next/server";
  * - A link with ?era=<id> picks an era: it's remembered in the `era` cookie and
  *   that request is served in the era straight away (no redirect, so it works
  *   even with cookies off).
- * - Otherwise the cookie decides. No cookie → 1995, so first visits, search
- *   engines and link previews always get the live site.
+ * - Otherwise the cookie decides. No cookie → Now (DEFAULT), so first visits,
+ *   search engines and link previews get Now. Picking Now clears the cookie;
+ *   picking any other year, 1995 included, sets it.
  * - A page in another era is a rewrite, so the URL never changes: /work stays
  *   /work in every year.
  *
@@ -23,7 +24,10 @@ import type { NextRequest } from "next/server";
 
 const ERAS = ["1986", "1995", "2002", "2014", "now"] as const;
 type Era = (typeof ERAS)[number];
-const LIVE: Era = "1995";
+const LIVE: Era = "1995"; // the Next.js app: served as is, never rewritten
+// Where a first visit lands (Shareef's call, Dec 2026: Now reads as current).
+// Keep in step with `eras.default` in era-system/content/site.json.
+const DEFAULT: Era = "now";
 const COOKIE = "era";
 
 const isEra = (v: string | null | undefined): v is Era => !!v && (ERAS as readonly string[]).includes(v);
@@ -62,20 +66,20 @@ export function proxy(request: NextRequest) {
 
   const asked = nextUrl.searchParams.get("era");
   const picked = isEra(asked) ? asked : null;
-  const era: Era = picked ?? (isEra(cookies.get(COOKIE)?.value) ? (cookies.get(COOKIE)!.value as Era) : LIVE);
+  const era: Era = picked ?? (isEra(cookies.get(COOKIE)?.value) ? (cookies.get(COOKIE)!.value as Era) : DEFAULT);
 
   let res: NextResponse;
   if (era === LIVE) {
     res = NextResponse.next();
   } else {
     res = NextResponse.rewrite(new URL(`/_eras/${era}/${fileFor(nextUrl.pathname)}`, request.url));
-    // the live 1995 pages are the ones search engines should index
-    res.headers.set("X-Robots-Tag", "noindex");
+    // search engines index the default era, the one they're served
+    if (era !== DEFAULT) res.headers.set("X-Robots-Tag", "noindex");
     res.headers.set("Cache-Control", "private, no-cache");
   }
 
   if (picked) {
-    if (picked === LIVE) res.cookies.delete(COOKIE);
+    if (picked === DEFAULT) res.cookies.delete(COOKIE);
     else res.cookies.set(COOKIE, picked, { path: "/", maxAge: 60 * 60 * 24 * 365, sameSite: "lax" });
   }
   return res;

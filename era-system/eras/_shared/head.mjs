@@ -35,7 +35,7 @@ export function headMeta({ content: c, pageUrl = '/', study = null, assetBase = 
     `<meta name="twitter:image:alt" content="${esc(share.imageAlt)}">`,
   ];
   // the Person profile for search engines (live has one too)
-  const ld = { '@context': 'https://schema.org', '@type': 'Person', name: c.person.name, jobTitle: 'Senior Product Designer',
+  const ld = { '@context': 'https://schema.org', '@type': 'Person', name: c.person.name, jobTitle: 'Senior Product Designer & Design Engineer',
     email: 'mailto:' + c.footer.email, address: { '@type': 'PostalAddress', addressLocality: 'Dubai', addressCountry: 'AE' },
     sameAs: c.footer.socials.map(s => s.href) };
   tags.push(`<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>`);

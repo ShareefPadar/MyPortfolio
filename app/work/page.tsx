@@ -9,9 +9,9 @@ import Reveal from "@/components/px/Reveal";
 import { allStudies, INDUSTRY_ORDER, industrySlug } from "@/lib/work";
 
 export const metadata: Metadata = {
-  title: "Work | Shareef Padar, Senior Product Designer",
+  title: "Work | Shareef Padar, Senior Product Designer & Design Engineer",
   description:
-    "Marketplace and fintech case studies, a design system and shipped side projects by Shareef Padar, Senior Product Designer based in Dubai.",
+    "Marketplace and fintech case studies, a design system and shipped side projects by Shareef Padar, Senior Product Designer & Design Engineer based in Dubai.",
 };
 
 /* Only industries that have a project, in a fixed order (the same tabs as the other eras). */

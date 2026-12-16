@@ -12,25 +12,25 @@ import { CASE_FILMS } from "@/lib/work";
     <FilmVideo film={CASE_FILMS["property-finder"]} />
   </div>
   <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
-    Freshness in search, the confirmed date on the listing, the agent’s weekly tap, then the same search in Arabic.
+    Freshness in search, the confirmed date on the listing, then the agent’s weekly tap.
   </figcaption>
 </figure>
 
 <Summary
   title="At a glance"
-  readTime="7 min"
+  readTime="6 min"
   rows={[
     {
       label: "The problem",
-      text: "Property Finder already has trust signals: Verified, SuperAgent, a listed date. A seeker still can't tell whether a home is free today, at this price, in either language.",
+      text: "Property Finder already has trust signals: Verified, SuperAgent, a listed date. A seeker still can't tell whether a home is free today, at this price.",
     },
     {
       label: "What I did",
-      text: "I looked at Property Finder in English and Arabic, logged out. Then I built a clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, from both sides.",
+      text: "I went through Property Finder's public product, logged out. Then I built a clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, from both sides.",
     },
     {
       label: "Where it stands",
-      text: "An unsolicited concept, in English and Arabic. Not shipped, no interviews, and not tested with renters or agents.",
+      text: "An unsolicited concept. Not shipped, no interviews, and not tested with renters or agents.",
     },
   ]}
 />
@@ -67,14 +67,13 @@ So freshness is a liquidity problem. A mature marketplace is only as liquid as t
 
 ## What I saw
 
-Beyond the enquiry above, on the public, logged-out product, in English and Arabic. It may have changed since.
+Beyond the enquiry above, on the public, logged-out product. It may have changed since.
 
 <Shot src="/assets/work/pf-live-search.jpg" alt="Property Finder's live search for Dubai rentals, logged out: 122,082 properties, and a first card marked Verified, Spotlight and Premium that says Listed 22 days ago" caption="The live site. A paid Spotlight ad on top, a Verified badge, and only a listed date. Nothing says the home is still free. The agent's name is blurred." />
 
 - **Search.** No filter for Verified, SuperAgent or freshness. The filter panel ends at Live Viewings.
 - **Licences.** The broker and agent licence details sit near the bottom of the listing page.
 - **After the tap.** Once Call or WhatsApp opens, nothing on Property Finder shows whether the agent replied.
-- **Arabic.** Several trust labels say less than their English versions.
 
 <Shot src="/assets/work/pf-live-report.jpg" alt="Property Finder's Login to Report Property window, asking for a WhatsApp number, email, Google or Facebook before a listing can be reported" caption="The live site. Reporting a dead listing starts with a login." />
 
@@ -130,28 +129,9 @@ The next day, the seeker gets one question: did the agent confirm that unit, at 
 
 Those answers make the dead-lead rate measurable, and let the marketplace follow an enquiry toward a viewing.
 
-Three decisions, all checked in English. On the same home, an Arabic reader was still getting a weaker signal.
-
-## 4. One product in two languages
-
-These are the four labels that said less in Arabic.
-
-| Where | What the Arabic page showed | What the concept uses |
-|---|---|---|
-| Licence block | `رخصة الوسيط` for both the broker licence and the agent licence | `رخصة شركة الوساطة` and `رخصة الوسيط العقاري` |
-| Agent badge | SUPERAGENT, left in English | `وسيط مميز` |
-| Listing media | Floor plan, left in English | `مخطط الطابق` |
-| Result count | "122,082 عقارات أخرى", which reads as "122,082 other properties" | A plain count that agrees with its number, Western digits in both languages |
-
-Every screen in the concept exists in Arabic, fully mirrored, with the labels above and Western digits for prices in both languages.
-
-<Shot src="/assets/work/pf-arabic.png" alt="The concept's Dubai rentals search in Arabic, right to left, with translated badges and distinct licence labels" caption="The same search in Arabic, with translated badges and two distinct licence labels." />
-
-A gap in enquiry-to-viewing between the two languages is what weaker trust costs.
-
 One gap was left. A seeker who finds a dead listing still has to log in to say so.
 
-## 5. Report without an account
+## 4. Report without an account
 
 Report opens straight away, with four reasons and an optional line of text.
 
@@ -163,7 +143,7 @@ Reports feed the weekly queue from decision 2, so a stale home leaves search soo
 
 <Callout label="About the prototype" tone="flag">
 
-My drawing of the flows, under a neutral name and palette. It holds eight sample listings, so the counts are tiny on purpose. Greyed-out header sections are outside the concept. Language and role switches share the same listings.
+My drawing of the flows, under a neutral name and palette. It holds eight sample listings, so the counts are tiny on purpose. Greyed-out header sections are outside the concept. The renter and agent views share the same listings.
 
 </Callout>
 
@@ -180,7 +160,6 @@ Every one of these moves a cost onto someone.
 - **Freshness in search.** Some paid clicks could move to confirmed listings. The commercial team carries that risk and would have to agree to the test.
 - **The weekly tap.** Agents take on a weekly task. Agencies that let listings go stale lose impressions they paid for.
 - **The pinned unit.** One extra step before the chat, so raw enquiry volume may dip. Agents also lose some room to redirect a lead to another unit.
-- **Arabic parity.** Every new trust label needs a reviewed Arabic version before it ships. The localisation team carries that.
 - **Anonymous reports.** They invite bad faith. Honest agents pay for it unless reports are capped and a listing moves only when several seekers agree.
 
 <Callout label="The tension to watch" tone="note">
@@ -192,7 +171,7 @@ Freshness and paid placement pull against each other, and short-term clicks may 
 ## How I'd judge it
 
 - **Dead-lead rate first.** The share of next-day answers that come back as already rented or at a different price, watched beside the answer rate, since a skipped question is missing data.
-- **Enquiry-to-viewing.** Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing, split by language.
+- **Enquiry-to-viewing.** Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing.
 - **Confirmed share of supply.** Active listings confirmed within 7 days, and how long a rented home takes to leave search.
 - **Agent renewal and Spotlight value.** Whether agencies renew and keep buying Spotlight once stale ads can pause.
 

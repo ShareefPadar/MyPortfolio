@@ -323,14 +323,6 @@ export default function PropertyFinderPrototype({ fontClassName }: { fontClassNa
                   {lang === "ar" ? "وسيط" : "Agent"}
                 </button>
               </div>
-              <div className="pf-seg" role="group" aria-label={t.languageLabel}>
-                <button type="button" aria-pressed={lang === "en"} onClick={() => setLangState("en")}>
-                  EN
-                </button>
-                <button type="button" aria-pressed={lang === "ar"} onClick={() => setLangState("ar")}>
-                  العربية
-                </button>
-              </div>
             </div>
             </div>
           </header>

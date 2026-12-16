@@ -29,20 +29,21 @@ const Hero = () => (
       <div className="grid items-center gap-32 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="mb-16 font-mono text-[11px] tracking-[0.02em] text-mute">
-            Shareef Padar · Senior Product Designer · Dubai
+            Shareef Padar · Senior Product Designer & Design Engineer · Dubai
           </p>
 
           <h1 className="mb-24">
             <Typewriter
-              text="MARKETPLACE DESIGNER WHO SHIPS."
+              text="I DESIGN AND BUILD MARKETPLACES AND B2B SAAS."
               as="span"
               className="block font-pix text-[24px] font-bold leading-[1.75] tracking-[0.01em] text-ink md:text-[38px]"
             />
           </h1>
 
           <p className="mb-32 max-w-lead font-sans text-[17px] leading-[1.65] text-ink md:text-[19px]">
-            I design two-sided products: how buyers and sellers find each other, trust each
-            other, book and pay. I ship working prototypes, not screenshots.
+            Marketplaces like Cargoz, where businesses book warehouse space, and B2B SaaS like
+            Gymnago, which grew from 7 to 24 gyms while I redesigned it. I write the code
+            too: Cargoz&apos;s design system, Mizan and this site.
           </p>
 
           <div className="flex flex-wrap items-center gap-16">

@@ -103,5 +103,5 @@ export default function render(args) {
 
   ${liveSection}`;
 
-  return shell({ ...args, title: `${p.name}, Senior Product Designer`, current: '/', main, pageScript: filmJS, guideOpening: c.guide.sections.hero });
+  return shell({ ...args, title: `${p.name}, Senior Product Designer & Design Engineer`, current: '/', main, pageScript: filmJS, guideOpening: c.guide.sections.hero });
 }

@@ -4,12 +4,12 @@
   "name": "Shareef Padar",
   "brand": "Shareef Padar",
   "shortName": "Shareef",
-  "eyebrow": "Shareef Padar · Senior Product Designer · Dubai",
+  "eyebrow": "Shareef Padar · Senior Product Designer & Design Engineer · Dubai",
   "statement": {
-   "before": "Marketplace designer who",
-   "accent": "ships."
+   "before": "I design and build marketplaces and",
+   "accent": "B2B SaaS."
   },
-  "lead": "I design two-sided products: how buyers and sellers find each other, trust each other, book and pay. I ship working prototypes, not screenshots."
+  "lead": "Marketplaces like Cargoz, where businesses book warehouse space, and B2B SaaS like Gymnago, which grew from 7 to 24 gyms while I redesigned it. I write the code too: Cargoz's design system, Mizan and this site."
  },
  "nav": [
   {
@@ -482,9 +482,9 @@
   ]
  },
  "about": {
-  "title": "About Shareef Padar | Marketplace Product Designer",
+  "title": "About Shareef Padar | Product Designer & Design Engineer",
   "heading": "Usually the only designer",
-  "lead": "I'm a Senior Product Designer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Seven years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
+  "lead": "I'm a Senior Product Designer and Design Engineer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Seven years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
   "body": [
    "At Cargoz I designed Cargoz Connect, which gets a business into warehouse space inside 24 hours, and the cargoz.com and cargoz.sa marketplace websites, and built the design system six developers now work from. Before that, at Pixelmind, there was no product manager, so I did the product work as well as the design. Gymnago grew from 7 to 24 gym customers while I redesigned it, reporting straight to the CEO, which taught me how to defend a design decision to someone who owns the P&L.",
    "My degree is in computer science, and I treat that as a design advantage. I know what is expensive to build, so I stop proposing it. I can read the codebase to check whether a pattern already exists before inventing another one. And when an idea needs proving, I would rather build it than describe it, which is why the prototypes in the Sanad and business-banking case studies are real working software instead of screenshots."
@@ -556,29 +556,29 @@
   "locale": "en_US",
   "icon": "/assets/logo.svg",
   "share": {
-   "title": "Shareef Padar | Marketplace Product Designer",
+   "title": "Shareef Padar | Product Designer & Design Engineer",
    "description": "Seven years designing marketplaces and B2B products, from research to shipped interfaces.",
    "image": "/og/time-machine.jpg",
-   "imageAlt": "Time Machine: Shareef Padar's portfolio. A figure walks into a glowing time portal. Product designer, marketplaces."
+   "imageAlt": "Time Machine: Shareef Padar's portfolio. A figure walks into a glowing time portal. Product designer, marketplaces and B2B SaaS."
   },
   "pages": {
    "/": {
-    "title": "Shareef Padar | Marketplace Product Designer, Dubai",
-    "description": "Senior Product Designer specialising in marketplaces and transactional B2B: trust, onboarding, booking and payments. Based in Dubai."
+    "title": "Shareef Padar | Product Designer & Design Engineer, Dubai",
+    "description": "Senior Product Designer & Design Engineer for marketplaces and B2B SaaS: trust, onboarding, booking and payments. Based in Dubai."
    },
    "/work": {
-    "title": "Work | Shareef Padar, Senior Product Designer",
-    "description": "Marketplace and B2B case studies: trust, onboarding, booking and payments, plus shipped side projects by Shareef Padar, Senior Product Designer based in Dubai."
+    "title": "Work | Shareef Padar, Senior Product Designer & Design Engineer",
+    "description": "Marketplace and B2B case studies: trust, onboarding, booking and payments, plus shipped side projects by Shareef Padar, Senior Product Designer & Design Engineer based in Dubai."
    },
    "/about": {
-    "title": "About Shareef Padar | Marketplace Product Designer",
-    "description": "Senior Product Designer specialising in marketplaces, seven years in B2B, usually the only designer in the room. Based in Dubai."
+    "title": "About Shareef Padar | Product Designer & Design Engineer",
+    "description": "Senior Product Designer & Design Engineer for marketplaces and B2B SaaS, seven years in B2B, usually the only designer in the room. Based in Dubai."
    }
   }
  },
  "eras": {
   "_note": "The time machine. Every era shows these five; `default` is where a first visit lands. Each era draws the switcher its own way.",
-  "default": "1995",
+  "default": "now",
   "label": "Pick a year",
   "shake": {
    "_note": "Phones only, an add-on: shake the phone to land on a random other year. Shown inside the year pill's menu. It turns itself on; iPhone Safari asks once, on the first tap.",

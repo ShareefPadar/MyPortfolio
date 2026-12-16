@@ -79,12 +79,7 @@ export const PROPERTY_FINDER: FilmSpec = {
       lines: ['One weekly tap.'], sub: ['Confirm it, or a stale', 'paid ad pauses itself.'],
       marks: [{ b: { x: 223, y: 351, w: 263, h: 38 }, at: 20, n: '1' }, { b: { x: 223, y: 686, w: 225, h: 77 }, at: 36, n: '2', pulse: true }, { b: { x: 223, y: 1213, w: 911, h: 80 }, at: 54, n: '3' }],
     },
-    {
-      type: 'shot', len: 96, img: { src: 'work/pf-search.png', w: 2560, h: 1600 }, tag: 'Two languages',
-      lines: ['One product,', 'in Arabic too.'], sub: ['Right to left, with', 'translated badges.'],
-      wipe: { src: 'work/pf-arabic.png', w: 2560, h: 1600, at: 22 },
-    },
-    { type: 'end', len: 96, lines: ['What if staying true', 'were the cheap way?'], sub: 'For seekers and agents, in English and Arabic.', tag: 'Property Finder · an unsolicited concept. Not shipped, not tested with renters or agents.' },
+    { type: 'end', len: 96, lines: ['What if staying true', 'were the cheap way?'], sub: 'For seekers and agents, as a clickable concept.', tag: 'Property Finder · an unsolicited concept. Not shipped, not tested with renters or agents.' },
   ],
 };
 
