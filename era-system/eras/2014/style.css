@@ -542,3 +542,6 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .film-play[hidden] { display: none; }
 .film-sound { position: absolute; right: 16px; bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,.24); }
 .film-sound[hidden] { display: none; }
+
+/* Phones and touch screens: no helper, as in 1995 (Shareef's call, Dec 2026). The year switcher stays. */
+@media (max-width: 767px), (hover: none) { .chead { display: none !important; } }

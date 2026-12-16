@@ -481,3 +481,6 @@ section[id] { scroll-margin-top: 96px; }
 .film-play[hidden] { display: none; }
 .film-sound { position: absolute; right: 12px; bottom: 12px; }
 .film-sound[hidden] { display: none; }
+
+/* Phones and touch screens: no helper, as in 1995 (Shareef's call, Dec 2026). The year switcher stays. */
+@media (max-width: 767px), (hover: none) { .collab { display: none !important; } }
