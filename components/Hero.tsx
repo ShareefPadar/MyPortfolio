@@ -34,7 +34,7 @@ const Hero = () => (
 
           <h1 className="mb-24">
             <Typewriter
-              text="I DESIGN MARKETPLACES AND B2B SAAS."
+              text="I DESIGN AND BUILD MARKETPLACES AND B2B SAAS."
               as="span"
               className="block font-pix text-[24px] font-bold leading-[1.75] tracking-[0.01em] text-ink md:text-[38px]"
             />
@@ -42,8 +42,8 @@ const Hero = () => (
 
           <p className="mb-32 max-w-lead font-sans text-[17px] leading-[1.65] text-ink md:text-[19px]">
             Marketplaces like Cargoz, where businesses book warehouse space, and B2B SaaS like
-            Gymnago, which grew from 7 to 24 gyms while I redesigned it. I build working
-            prototypes too.
+            Gymnago, which grew from 7 to 24 gyms while I redesigned it. I write the code
+            too: Cargoz&apos;s design system, Mizan and this site.
           </p>
 
           <div className="flex flex-wrap items-center gap-16">
