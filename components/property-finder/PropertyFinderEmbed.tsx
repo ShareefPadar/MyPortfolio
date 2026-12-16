@@ -21,7 +21,7 @@ export default function PropertyFinderEmbed() {
   return (
     <DeviceFrame
       url="prototypes/property-finder"
-      label="Live prototype · seeker and agent, English and Arabic"
+      label="Live prototype · seeker and agent"
       caption="Search, the listing, the enquiry handshake, reporting and the agent check-in, with a sample of eight listings. The language switch flips the whole interface."
     >
       <PropertyFinderPrototype fontClassName={`${latin.variable} ${arabic.variable}`} />

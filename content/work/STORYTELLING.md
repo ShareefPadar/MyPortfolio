@@ -140,7 +140,7 @@ The card on the home page and the work index tells a skimmer what the project is
 | `> one paragraph` | Pull quote (lime rule). Add a second paragraph and it becomes a said quote with an attribution line. |
 | `<Callout label tone>` | `note` for a tension or aside, `flag` for a disclosure. Two per study at most. |
 | `<BeforeAfter>`, `<Flow>` | Before and after comparisons; a row of phone screens. |
-| Markdown table | Evidence with several columns, like the Arabic labels audit. |
+| Markdown table | Evidence with several columns, like an audit of what each screen showed. |
 | Prototype embeds | The live prototype, under a "Try it" heading. |
 
 ---

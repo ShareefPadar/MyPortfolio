@@ -1,10 +1,10 @@
 {
- "_source": "https://www.shareefpadar.com/work/property-finder — extracted from the live DOM by scripts/sync-studies.py",
+ "_source": "https://www.shareefpadar.com/work/property-finder — extracted from the local build by scripts/sync-studies.py",
  "id": "property-finder",
  "slug": "property-finder",
  "url": "/work/property-finder",
  "pageTitle": "Trust the listing before you enquire | Property Finder concept | Shareef Padar",
- "description": "An unsolicited concept for Property Finder on supply quality at scale: freshness as liquidity, Arabic and English parity, and the agent loop. Not client work.",
+ "description": "An unsolicited concept for Property Finder on supply quality at scale: freshness as liquidity, and the agent loop that keeps listings true. Not client work.",
  "ogImage": "https://www.shareefpadar.com/assets/work/property-finder-cover.png",
  "head": {
   "number": "",
@@ -33,28 +33,28 @@
    "mp4": "/assets/work/property-finder-film.mp4",
    "webm": "/assets/work/property-finder-film.webm",
    "poster": "/assets/work/property-finder-film-poster.jpg",
-   "label": "The concept in 20 seconds, with music you can turn on: freshness in search and a filter for it, the confirmed date on a listing, an agent's weekly tap, and the same search in Arabic",
+   "label": "The concept in 20 seconds, with music you can turn on: freshness in search and a filter for it, the confirmed date on a listing, and an agent's weekly tap",
    "play": "Play the video",
    "soundOn": "Sound on",
    "soundOff": "Sound off",
-   "caption": "Freshness in search, the confirmed date on the listing, the agent’s weekly tap, then the same search in Arabic."
+   "caption": "Freshness in search, the confirmed date on the listing, then the agent’s weekly tap."
   },
   {
    "type": "short",
    "tab": "At a glance",
-   "note": "7 min read",
+   "note": "6 min read",
    "rows": [
     {
      "k": "The problem",
-     "v": "Property Finder already has trust signals: Verified, SuperAgent, a listed date. A seeker still can't tell whether a home is free today, at this price, in either language."
+     "v": "Property Finder already has trust signals: Verified, SuperAgent, a listed date. A seeker still can't tell whether a home is free today, at this price."
     },
     {
      "k": "What I did",
-     "v": "I looked at Property Finder in English and Arabic, logged out. Then I built a clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, from both sides."
+     "v": "I went through Property Finder's public product, logged out. Then I built a clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, from both sides."
     },
     {
      "k": "Where it stands",
-     "v": "An unsolicited concept, in English and Arabic. Not shipped, no interviews, and not tested with renters or agents."
+     "v": "An unsolicited concept. Not shipped, no interviews, and not tested with renters or agents."
     }
    ]
   },
@@ -131,7 +131,7 @@
   },
   {
    "type": "p",
-   "html": "Beyond the enquiry above, on the public, logged-out product, in English and Arabic. It may have changed since."
+   "html": "Beyond the enquiry above, on the public, logged-out product. It may have changed since."
   },
   {
    "type": "figure",
@@ -149,8 +149,7 @@
    "items": [
     "<strong>Search.</strong> No filter for Verified, SuperAgent or freshness. The filter panel ends at Live Viewings.",
     "<strong>Licences.</strong> The broker and agent licence details sit near the bottom of the listing page.",
-    "<strong>After the tap.</strong> Once Call or WhatsApp opens, nothing on Property Finder shows whether the agent replied.",
-    "<strong>Arabic.</strong> Several trust labels say less than their English versions."
+    "<strong>After the tap.</strong> Once Call or WhatsApp opens, nothing on Property Finder shows whether the agent replied."
    ]
   },
   {
@@ -299,51 +298,11 @@
   },
   {
    "type": "p",
-   "html": "Three decisions, all checked in English. On the same home, an Arabic reader was still getting a weaker signal."
-  },
-  {
-   "type": "h2",
-   "text": "4. One product in two languages"
-  },
-  {
-   "type": "p",
-   "html": "These are the four labels that said less in Arabic."
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>Licence block</strong>: what the Arabic page showed, <code>رخصة الوسيط</code> for both the broker licence and the agent licence; what the concept uses, <code>رخصة شركة الوساطة</code> and <code>رخصة الوسيط العقاري</code>",
-    "<strong>Agent badge</strong>: what the Arabic page showed, SUPERAGENT, left in English; what the concept uses, <code>وسيط مميز</code>",
-    "<strong>Listing media</strong>: what the Arabic page showed, Floor plan, left in English; what the concept uses, <code>مخطط الطابق</code>",
-    "<strong>Result count</strong>: what the Arabic page showed, \"122,082 عقارات أخرى\", which reads as \"122,082 other properties\"; what the concept uses, A plain count that agrees with its number, Western digits in both languages"
-   ]
-  },
-  {
-   "type": "p",
-   "html": "Every screen in the concept exists in Arabic, fully mirrored, with the labels above and Western digits for prices in both languages."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/pf-arabic.png",
-     "alt": "The concept's Dubai rentals search in Arabic, right to left, with translated badges and distinct licence labels"
-    }
-   ],
-   "caption": "The same search in Arabic, with translated badges and two distinct licence labels.",
-   "zoom": true
-  },
-  {
-   "type": "p",
-   "html": "A gap in enquiry-to-viewing between the two languages is what weaker trust costs."
-  },
-  {
-   "type": "p",
    "html": "One gap was left. A seeker who finds a dead listing still has to log in to say so."
   },
   {
    "type": "h2",
-   "text": "5. Report without an account"
+   "text": "4. Report without an account"
   },
   {
    "type": "p",
@@ -366,7 +325,7 @@
    "rule": "blue",
    "label": "About the prototype",
    "paras": [
-    "My drawing of the flows, under a neutral name and palette. It holds eight sample listings, so the counts are tiny on purpose. Greyed-out header sections are outside the concept. Language and role switches share the same listings."
+    "My drawing of the flows, under a neutral name and palette. It holds eight sample listings, so the counts are tiny on purpose. Greyed-out header sections are outside the concept. The renter and agent views share the same listings."
    ]
   },
   {
@@ -375,7 +334,7 @@
   },
   {
    "type": "prototype",
-   "label": "Live prototype · seeker and agent, English and Arabic",
+   "label": "Live prototype · seeker and agent",
    "url": "",
    "caption": "Search, the listing, the enquiry handshake, reporting and the agent check-in, with a sample of eight listings. The language switch flips the whole interface."
   },
@@ -396,7 +355,6 @@
     "<strong>Freshness in search.</strong> Some paid clicks could move to confirmed listings. The commercial team carries that risk and would have to agree to the test.",
     "<strong>The weekly tap.</strong> Agents take on a weekly task. Agencies that let listings go stale lose impressions they paid for.",
     "<strong>The pinned unit.</strong> One extra step before the chat, so raw enquiry volume may dip. Agents also lose some room to redirect a lead to another unit.",
-    "<strong>Arabic parity.</strong> Every new trust label needs a reviewed Arabic version before it ships. The localisation team carries that.",
     "<strong>Anonymous reports.</strong> They invite bad faith. Honest agents pay for it unless reports are capped and a listing moves only when several seekers agree."
    ]
   },
@@ -416,7 +374,7 @@
    "type": "ul",
    "items": [
     "<strong>Dead-lead rate first.</strong> The share of next-day answers that come back as already rented or at a different price, watched beside the answer rate, since a skipped question is missing data.",
-    "<strong>Enquiry-to-viewing.</strong> Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing, split by language.",
+    "<strong>Enquiry-to-viewing.</strong> Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing.",
     "<strong>Confirmed share of supply.</strong> Active listings confirmed within 7 days, and how long a rented home takes to leave search.",
     "<strong>Agent renewal and Spotlight value.</strong> Whether agencies renew and keep buying Spotlight once stale ads can pause."
    ]
