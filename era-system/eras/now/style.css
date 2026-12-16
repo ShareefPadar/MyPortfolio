@@ -484,3 +484,7 @@ section[id] { scroll-margin-top: 96px; }
 
 /* Phones and touch screens: no helper, as in 1995 (Shareef's call, Dec 2026). The year switcher stays. */
 @media (max-width: 767px), (hover: none) { .collab { display: none !important; } }
+
+/* Home: the top-bar Résumé appears once the hero's Résumé scrolls away (heroResumeJS, Shareef's call, Dec 2026). */
+.topbar > a.cap { transition: opacity .2s ease, visibility .2s ease; }
+[data-hero-res="in"] .topbar > a.cap { opacity: 0; visibility: hidden; }

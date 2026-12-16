@@ -538,3 +538,7 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 
 /* Phones and touch screens: no helper, as in 1995 (Shareef's call, Dec 2026). The year switcher stays. */
 @media (max-width: 767px), (hover: none) { .npc { display: none !important; } }
+
+/* Home: the top-bar Résumé appears once the hero's Résumé scrolls away (heroResumeJS, Shareef's call, Dec 2026). */
+.menu .resume { transition: opacity .2s ease, visibility .2s ease; }
+@media (min-width: 700px) { [data-hero-res="in"] .menu .resume { opacity: 0; visibility: hidden; } }

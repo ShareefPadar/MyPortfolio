@@ -10,7 +10,7 @@
  * Pages supply <main> and any page-only script.
  */
 import fs from 'node:fs';
-import { guideJS, eraSwitchJS, shakeJS, eraRailJS, arriveHeadJS } from '../_shared/client.mjs';
+import { guideJS, eraSwitchJS, shakeJS, eraRailJS, arriveHeadJS, heroResumeJS } from '../_shared/client.mjs';
 import { eraItems } from '../_shared/eras.mjs';
 import { headMeta } from '../_shared/head.mjs';
 // the chat head's face: the photo, small (assets/portraits/2014-head.webp, from scripts/build-portraits.py). On every page, so it's 3 KB
@@ -22,7 +22,7 @@ export function shell({ content: c, pageUrl = '/', study = null, assetBase = '',
   const p = c.person;
   const opening = guideOpening ?? '';
   return `<!DOCTYPE html>
-<html lang="en" data-era="2014">
+<html lang="en" data-era="2014"${current === '/' ? ' data-hero-res="in"' : ''}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -204,6 +204,7 @@ ${compactFooter ? `<footer class="foot dark compact"><div class="wrap">
   }));
 })();
 </script>
+${current === '/' ? heroResumeJS(c.ctas.resume.href) : ''}
 </body>
 </html>
 `;

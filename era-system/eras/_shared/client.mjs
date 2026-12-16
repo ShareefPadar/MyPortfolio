@@ -286,3 +286,12 @@ function films() {
   });
 }
 films();`;
+
+/**
+ * Home only: the top-bar Résumé waits until the hero's own Résumé has scrolled away, so the
+ * first screen never shows two (Shareef's call, Dec 2026). <html data-hero-res="in"> is set by
+ * the shell on the home page, so the top-bar button starts hidden with no flash; this keeps the
+ * attribute in step with the hero button ("in" / "out"). Each era's CSS hides its own top-bar
+ * button while it says "in". No hero button, or no IntersectionObserver: show it.
+ */
+export const heroResumeJS = (href) => `<script>(function(){var h=document.documentElement;if(!h.hasAttribute('data-hero-res'))return;var b=document.querySelector('main a[href=' + JSON.stringify(${JSON.stringify(href)}) + ']');if(!b||!('IntersectionObserver' in window)){h.setAttribute('data-hero-res','out');return}new IntersectionObserver(function(es){h.setAttribute('data-hero-res',es[0].isIntersecting?'in':'out')}).observe(b)})()</script>`;

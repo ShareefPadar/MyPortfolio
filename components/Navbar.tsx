@@ -42,6 +42,19 @@ const Navbar = () => {
   // Close the mobile menu on navigation.
   useEffect(() => setOpen(false), [pathname]);
 
+  /* Home only: the nav's RÉSUMÉ waits until the hero's own RÉSUMÉ has scrolled
+     away, so the first screen never shows two (Shareef's call, Dec 2026). It
+     starts hidden on the home page, so there's no flash on load. */
+  const [heroResume, setHeroResume] = useState(pathname === "/");
+  useEffect(() => {
+    if (pathname !== "/") return setHeroResume(false);
+    const hero = document.querySelector(`main a[href="${RESUME}"]`);
+    if (!hero || !("IntersectionObserver" in window)) return setHeroResume(false);
+    const io = new IntersectionObserver(([e]) => setHeroResume(e.isIntersecting));
+    io.observe(hero);
+    return () => io.disconnect();
+  }, [pathname]);
+
   /* A case study keeps WORK sunk: the study's own back link handles going up,
      so the nav should still read as "you are in the work section". */
   const isCurrent = (href: string) =>
@@ -86,7 +99,11 @@ const Navbar = () => {
                 );
               })}
 
-              <span className="focusable ml-8">
+              <span
+                className={`focusable ml-8 transition-[opacity,visibility] duration-200 ${
+                  heroResume ? "invisible opacity-0" : ""
+                }`}
+              >
                 <a
                   href={RESUME}
                   target="_blank"
