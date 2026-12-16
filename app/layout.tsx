@@ -48,13 +48,13 @@ const SHARE_ALT = "Time Machine: Shareef Padar's portfolio. A figure walks into 
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.shareefpadar.com'),
-  title: 'Shareef Padar | Product Designer for Marketplaces and B2B SaaS, Dubai',
-  description: 'Senior Product Designer for marketplaces and B2B SaaS: trust, onboarding, booking and payments. Based in Dubai.',
+  title: 'Shareef Padar | Product Designer & Design Engineer, Dubai',
+  description: 'Senior Product Designer & Design Engineer for marketplaces and B2B SaaS: trust, onboarding, booking and payments. Based in Dubai.',
   icons: {
     icon: "/assets/logo.svg",
   },
   openGraph: {
-    title: 'Shareef Padar | Product Designer for Marketplaces and B2B SaaS',
+    title: 'Shareef Padar | Product Designer & Design Engineer',
     description: 'Seven years designing marketplaces and B2B products, from research to shipped interfaces.',
     url: 'https://www.shareefpadar.com', 
     siteName: 'Shareef Padar Portfolio',
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shareef Padar | Product Designer for Marketplaces and B2B SaaS',
+    title: 'Shareef Padar | Product Designer & Design Engineer',
     description: 'Seven years designing marketplaces and B2B products, from research to shipped interfaces.',
     images: [{ url: '/og/time-machine.jpg', alt: SHARE_ALT }],
   },
@@ -76,7 +76,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Shareef Padar",
-  jobTitle: "Senior Product Designer",
+  jobTitle: "Senior Product Designer & Design Engineer",
   url: "https://www.shareefpadar.com",
   email: "mailto:shareefpadar@gmail.com",
   address: {

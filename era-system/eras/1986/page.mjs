@@ -128,5 +128,5 @@ export default function render(args) {
     const id = setInterval(() => { chars[i++].classList.add('on'); if (i >= chars.length) { clearInterval(id); el.classList.remove('typing'); } }, speed);
   })(document.getElementById('hero-title'), 40);
 `;
-  return shell({ ...args, title: `${p.name}, Senior Product Designer`, current: '/', main, beforeFooter: gameMarkup(c), pageScript, guideOpening: c.guide.sections.hero });
+  return shell({ ...args, title: `${p.name}, Senior Product Designer & Design Engineer`, current: '/', main, beforeFooter: gameMarkup(c), pageScript, guideOpening: c.guide.sections.hero });
 }

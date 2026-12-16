@@ -151,5 +151,5 @@ export default function render(args) {
   ${filmJS}
 
 `;
-  return shell({ ...args, title: `${p.name}, Senior Product Designer`, current: '/', main, beforeFooter: gameMarkup(c), pageScript, guideOpening: c.guide.sections.hero });
+  return shell({ ...args, title: `${p.name}, Senior Product Designer & Design Engineer`, current: '/', main, beforeFooter: gameMarkup(c), pageScript, guideOpening: c.guide.sections.hero });
 }

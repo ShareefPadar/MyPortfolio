@@ -130,5 +130,5 @@ ${gameMarkup(c)}
   ${gameScript}
   ${filmJS}
 `;
-  return shell({ ...args, title: `${p.name}, Senior Product Designer`, current: '/', main, pageScript, headCss, guideOpening: c.guide.sections.hero });
+  return shell({ ...args, title: `${p.name}, Senior Product Designer & Design Engineer`, current: '/', main, pageScript, headCss, guideOpening: c.guide.sections.hero });
 }

@@ -29,7 +29,7 @@ const Hero = () => (
       <div className="grid items-center gap-32 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="mb-16 font-mono text-[11px] tracking-[0.02em] text-mute">
-            Shareef Padar · Senior Product Designer · Dubai
+            Shareef Padar · Senior Product Designer & Design Engineer · Dubai
           </p>
 
           <h1 className="mb-24">

@@ -126,5 +126,5 @@ export default function render(args) {
   ${gameScript}
   ${filmJS}
 `;
-  return shell({ ...args, title: `${p.name}, Senior Product Designer`, current: '/', main, side, beforeFooter: gameMarkup(c), pageScript, guideOpening: c.guide.sections.hero });
+  return shell({ ...args, title: `${p.name}, Senior Product Designer & Design Engineer`, current: '/', main, side, beforeFooter: gameMarkup(c), pageScript, guideOpening: c.guide.sections.hero });
 }
