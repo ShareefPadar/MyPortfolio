@@ -34,15 +34,16 @@ const Hero = () => (
 
           <h1 className="mb-24">
             <Typewriter
-              text="MARKETPLACE DESIGNER WHO SHIPS."
+              text="I DESIGN MARKETPLACES AND B2B SAAS."
               as="span"
               className="block font-pix text-[24px] font-bold leading-[1.75] tracking-[0.01em] text-ink md:text-[38px]"
             />
           </h1>
 
           <p className="mb-32 max-w-lead font-sans text-[17px] leading-[1.65] text-ink md:text-[19px]">
-            I design two-sided products: how buyers and sellers find each other, trust each
-            other, book and pay. I ship working prototypes, not screenshots.
+            Marketplaces like Cargoz, where businesses book warehouse space, and B2B SaaS like
+            Gymnago, which grew from 7 to 24 gyms while I redesigned it. I build working
+            prototypes too.
           </p>
 
           <div className="flex flex-wrap items-center gap-16">

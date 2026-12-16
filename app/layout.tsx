@@ -44,17 +44,17 @@ const silkscreen = Silkscreen({
   variable: "--font-silkscreen",
 });
 
-const SHARE_ALT = "Time Machine: Shareef Padar's portfolio. A figure walks into a glowing time portal. Product designer, marketplaces.";
+const SHARE_ALT = "Time Machine: Shareef Padar's portfolio. A figure walks into a glowing time portal. Product designer, marketplaces and B2B SaaS.";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.shareefpadar.com'),
-  title: 'Shareef Padar | Marketplace Product Designer, Dubai',
-  description: 'Senior Product Designer specialising in marketplaces and transactional B2B: trust, onboarding, booking and payments. Based in Dubai.',
+  title: 'Shareef Padar | Product Designer for Marketplaces and B2B SaaS, Dubai',
+  description: 'Senior Product Designer for marketplaces and B2B SaaS: trust, onboarding, booking and payments. Based in Dubai.',
   icons: {
     icon: "/assets/logo.svg",
   },
   openGraph: {
-    title: 'Shareef Padar | Marketplace Product Designer',
+    title: 'Shareef Padar | Product Designer for Marketplaces and B2B SaaS',
     description: 'Seven years designing marketplaces and B2B products, from research to shipped interfaces.',
     url: 'https://www.shareefpadar.com', 
     siteName: 'Shareef Padar Portfolio',
@@ -65,7 +65,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Shareef Padar | Marketplace Product Designer',
+    title: 'Shareef Padar | Product Designer for Marketplaces and B2B SaaS',
     description: 'Seven years designing marketplaces and B2B products, from research to shipped interfaces.',
     images: [{ url: '/og/time-machine.jpg', alt: SHARE_ALT }],
   },

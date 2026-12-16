@@ -6,10 +6,10 @@
   "shortName": "Shareef",
   "eyebrow": "Shareef Padar · Senior Product Designer · Dubai",
   "statement": {
-   "before": "Marketplace designer who",
-   "accent": "ships."
+   "before": "I design marketplaces and",
+   "accent": "B2B SaaS."
   },
-  "lead": "I design two-sided products: how buyers and sellers find each other, trust each other, book and pay. I ship working prototypes, not screenshots."
+  "lead": "Marketplaces like Cargoz, where businesses book warehouse space, and B2B SaaS like Gymnago, which grew from 7 to 24 gyms while I redesigned it. I build working prototypes too."
  },
  "nav": [
   {
@@ -482,7 +482,7 @@
   ]
  },
  "about": {
-  "title": "About Shareef Padar | Marketplace Product Designer",
+  "title": "About Shareef Padar | Product Designer for Marketplaces and B2B SaaS",
   "heading": "Usually the only designer",
   "lead": "I'm a Senior Product Designer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Seven years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
   "body": [
@@ -556,23 +556,23 @@
   "locale": "en_US",
   "icon": "/assets/logo.svg",
   "share": {
-   "title": "Shareef Padar | Marketplace Product Designer",
+   "title": "Shareef Padar | Product Designer for Marketplaces and B2B SaaS",
    "description": "Seven years designing marketplaces and B2B products, from research to shipped interfaces.",
    "image": "/og/time-machine.jpg",
-   "imageAlt": "Time Machine: Shareef Padar's portfolio. A figure walks into a glowing time portal. Product designer, marketplaces."
+   "imageAlt": "Time Machine: Shareef Padar's portfolio. A figure walks into a glowing time portal. Product designer, marketplaces and B2B SaaS."
   },
   "pages": {
    "/": {
-    "title": "Shareef Padar | Marketplace Product Designer, Dubai",
-    "description": "Senior Product Designer specialising in marketplaces and transactional B2B: trust, onboarding, booking and payments. Based in Dubai."
+    "title": "Shareef Padar | Product Designer for Marketplaces and B2B SaaS, Dubai",
+    "description": "Senior Product Designer for marketplaces and B2B SaaS: trust, onboarding, booking and payments. Based in Dubai."
    },
    "/work": {
     "title": "Work | Shareef Padar, Senior Product Designer",
     "description": "Marketplace and B2B case studies: trust, onboarding, booking and payments, plus shipped side projects by Shareef Padar, Senior Product Designer based in Dubai."
    },
    "/about": {
-    "title": "About Shareef Padar | Marketplace Product Designer",
-    "description": "Senior Product Designer specialising in marketplaces, seven years in B2B, usually the only designer in the room. Based in Dubai."
+    "title": "About Shareef Padar | Product Designer for Marketplaces and B2B SaaS",
+    "description": "Senior Product Designer for marketplaces and B2B SaaS, seven years in B2B, usually the only designer in the room. Based in Dubai."
    }
   }
  },
