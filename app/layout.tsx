@@ -51,7 +51,9 @@ export const metadata: Metadata = {
   title: 'Shareef Padar | Product Designer & Design Engineer, Dubai',
   description: 'Senior Product Designer & Design Engineer for marketplaces and B2B SaaS: trust, onboarding, booking and payments. Based in Dubai.',
   icons: {
-    icon: "/assets/logo.svg",
+    /* SP mark on lime, from the brand system (github.com/ShareefPadar/brand-system). */
+    icon: [{ url: "/assets/icon.svg", type: "image/svg+xml" }],
+    apple: [{ url: "/assets/apple-touch-icon.png", sizes: "180x180" }],
   },
   openGraph: {
     title: 'Shareef Padar | Product Designer & Design Engineer',
