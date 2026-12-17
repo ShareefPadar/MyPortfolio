@@ -44,7 +44,7 @@ const silkscreen = Silkscreen({
   variable: "--font-silkscreen",
 });
 
-const SHARE_ALT = "Time Machine: Shareef Padar's portfolio. A figure walks into a glowing time portal. Product designer, marketplaces and B2B SaaS.";
+const SHARE_ALT = "My portfolio is a time machine: Shareef Padar's marketplace and B2B SaaS case studies, shown in the 1986, 1995, 2014 and Now eras of web design.";
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.shareefpadar.com'),
@@ -60,14 +60,14 @@ export const metadata: Metadata = {
     siteName: 'Shareef Padar Portfolio',
     locale: 'en_US',
     type: 'website',
-    /* The Time Machine card (Shareef's design). Case studies keep their own cards. */
-    images: [{ url: '/og/time-machine.jpg', width: 1200, height: 630, alt: SHARE_ALT }],
+    /* The Time Machine card in the Teardown brand (github.com/ShareefPadar/brand-system). Case studies keep their own cards. */
+    images: [{ url: '/og/portfolio.jpg', width: 1200, height: 630, alt: SHARE_ALT }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Shareef Padar | Product Designer & Design Engineer',
     description: 'Seven years designing marketplaces and B2B products, from research to shipped interfaces.',
-    images: [{ url: '/og/time-machine.jpg', alt: SHARE_ALT }],
+    images: [{ url: '/og/portfolio.jpg', alt: SHARE_ALT }],
   },
 };
 
