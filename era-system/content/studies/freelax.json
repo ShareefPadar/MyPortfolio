@@ -1,10 +1,10 @@
 {
- "_source": "https://www.shareefpadar.com/work/freelax — extracted from the live DOM by scripts/sync-studies.py",
+ "_source": "https://www.shareefpadar.com/work/freelax — extracted from the local build by scripts/sync-studies.py",
  "id": "freelax",
  "slug": "freelax",
  "url": "/work/freelax",
  "pageTitle": "Building tax software for one person, not a small business | Shareef Padar",
- "description": "Co-founded a live UK tax product for freelancers against an April 2026 legal deadline. On saying no to payroll, and clearing 182 contrast failures in one line.",
+ "description": "Co-founded a UK tax product for freelancers against an April 2026 legal deadline. On saying no to payroll, clearing 182 contrast failures in one line, and why nobody signed up.",
  "ogImage": "https://www.shareefpadar.com/assets/work/freelax-thumb.webp",
  "head": {
   "number": "",
@@ -53,8 +53,8 @@
      "v": "I co-founded Freelax and designed the whole product: positioning, the design system, content design for AI uncertainty, and the interface itself."
     },
     {
-     "k": "What shipped",
-     "v": "Live in beta and taking sign-ups. Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all work. MTD submission is built and tested against HMRC's sandbox, and pending HMRC recognition."
+     "k": "Where it stands",
+     "v": "Built and launched in beta, then stopped. Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all worked. We got no sign-ups, and nobody uses it today."
     }
    ]
   },
@@ -335,7 +335,7 @@
   },
   {
    "type": "h2",
-   "text": "What's live"
+   "text": "What we built"
   },
   {
    "type": "figure",
@@ -350,27 +350,35 @@
   },
   {
    "type": "p",
-   "html": "Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all work, at <a href=\"https://app.freelax.co.uk\">app.freelax.co.uk</a>. The copilot calls the Claude API. The rest is Next.js, Supabase, Tailwind and Stripe."
+   "html": "Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all worked. MTD submission was built and tested against HMRC's sandbox. The copilot called the Claude API. The rest is Next.js, Supabase, Tailwind and Stripe."
   },
   {
    "type": "hr"
   },
   {
    "type": "h2",
-   "text": "How I'd know if this worked"
+   "text": "Why nobody signed up"
   },
   {
    "type": "p",
-   "html": "Freelax is live, but early. I have no results yet. What would tell me I was right:"
+   "html": "The product worked. We couldn't sell it."
   },
   {
-   "type": "ol",
-   "items": [
-    "<strong>Time to first invoice.</strong> Five minutes is the target. It tests whether \"built for one\" removed friction or just removed features.",
-    "<strong>Whether anyone touches the tax pot.</strong> Getting someone to put money aside in October is the product actually working.",
-    "<strong>How often the copilot gets dismissed.</strong> If people close it unread, the soft voice has tipped into noise.",
-    "<strong>Whether the build ever fails on contrast.</strong> A system that never catches anything is either perfect or not running."
-   ]
+   "type": "p",
+   "html": "We had a good idea and a real deadline, and we spent our time building. We didn't find a way to reach freelancers and get them to try it."
+  },
+  {
+   "type": "p",
+   "html": "Freelax got zero sign-ups."
+  },
+  {
+   "type": "quote",
+   "html": "I'd find ten freelancers who'd pay before building the tax engine.",
+   "rule": "lime"
+  },
+  {
+   "type": "p",
+   "html": "That's what I'd do differently. Talk to the people who'd pay first, then build only what they ask for."
   },
   {
    "type": "h2",
@@ -381,16 +389,12 @@
    "rule": "blue",
    "label": "What this page does not claim",
    "paras": [
-    "Nothing here says Freelax is HMRC recognised, because it isn't, yet. In a product about tax, that's the first thing to say plainly."
+    "Freelax was never HMRC recognised, and nobody uses it. In a story about a product that didn't find customers, those are the first things to say plainly."
    ]
   },
   {
    "type": "p",
-   "html": "HMRC recognition is the step that lets software send real quarterly updates, and it's the longest thread we're pulling. MTD submission is built and tested against HMRC's sandbox."
-  },
-  {
-   "type": "p",
-   "html": "Freelax is in beta. Everything above is shipped and clickable, and none of it has results to report yet."
+   "html": "This is a side project I co-founded. Everything above was designed, built and working. Nobody used it, and we've stopped working on it."
   }
  ],
  "ending": null,
