@@ -36,7 +36,7 @@ A story starts with a person who has a problem, shows what it costs, and lets th
 
 This is the default shape. Keep the order of the ideas, but name and size each part for the problem in front of you. Leave out a part rather than fake it.
 
-1. **At a glance** (`<Summary>`). Three rows: the problem, what I did, where it stands. "Where it stands" is honest: shipped, beta, concept, tested or not. This is the only part written for the skimmer alone.
+1. **At a glance** (`<Summary>`). Three rows: the problem, what I did, the result. "Result" says the status first (shipped, beta, concept, stopped, tested or not), then the real impact if there is one (a number, or what changed). Never a made-up number: a concept says it has no data. This is the only part written for the skimmer alone.
 2. **The cold open.** Its heading is the story's hook. One person, one moment, the thing going wrong. Concrete: the screen, the number, the step where it breaks. Say which parts you observed and which you imagined.
 3. **The stakes.** Why it matters to both sides of the marketplace and to the business. Short lines, one cost each.
 4. **The evidence.** What you saw, heard or measured. Real quotes, real numbers, the audit table. Don't repeat what the cold open already showed.

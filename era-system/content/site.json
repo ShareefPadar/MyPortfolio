@@ -169,6 +169,7 @@
   },
   "partyplatform": {
    "id": "partyplatform",
+   "hidden": true,
    "industry": "Marketplaces",
    "showOnHome": false,
    "domain": "Booking",
@@ -195,6 +196,7 @@
   },
   "sanad": {
    "id": "sanad",
+   "hidden": true,
    "industry": "Fintech",
    "showOnHome": true,
    "domain": "Onboarding",
@@ -208,6 +210,7 @@
   },
   "wio": {
    "id": "wio",
+   "hidden": true,
    "industry": "Fintech",
    "showOnHome": false,
    "domain": "Payments",
@@ -221,6 +224,7 @@
   },
   "almosafer": {
    "id": "almosafer",
+   "hidden": true,
    "industry": "Marketplaces",
    "showOnHome": false,
    "domain": "Booking",
@@ -247,6 +251,7 @@
   },
   "google-maps": {
    "id": "google-maps",
+   "hidden": true,
    "industry": "Other",
    "showOnHome": false,
    "domain": "Other",

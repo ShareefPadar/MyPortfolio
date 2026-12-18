@@ -53,8 +53,8 @@
      "v": "I co-founded Freelax and designed the whole product: positioning, the design system, content design for AI uncertainty, and the interface itself."
     },
     {
-     "k": "Where it stands",
-     "v": "Built and launched in beta, then stopped. Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all worked. We got no sign-ups, and nobody uses it today."
+     "k": "Result",
+     "v": "Built and launched in beta, then stopped. Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all worked, and one token change fixed 182 contrast failures. We got no sign-ups, and nobody uses it today."
     }
    ]
   },

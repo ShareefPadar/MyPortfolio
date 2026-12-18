@@ -53,8 +53,8 @@
      "v": "I went through Property Finder's public product, logged out. Then I built a clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, from both sides."
     },
     {
-     "k": "Where it stands",
-     "v": "An unsolicited concept. Not shipped, no interviews, and not tested with renters or agents."
+     "k": "Result",
+     "v": "An unsolicited concept, so there's no data yet. Not shipped, no interviews, and not tested with renters or agents."
     }
    ]
   },
@@ -403,8 +403,8 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Sanad: a six-screen business verification flow for a UAE bank",
-  "href": "/work/sanad"
+  "title": "Gymnago: gym management software and its member app",
+  "href": "/work/gymnago"
  },
  "progressSegments": 10
 }

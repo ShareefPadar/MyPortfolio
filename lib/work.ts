@@ -113,6 +113,8 @@ export interface CaseStudy {
   domain: Domain;
   industry: Industry;
   tier: Tier;
+  /** Hidden from the public site: no card, no page, no sitemap entry. The MDX stays in the repo. */
+  hidden?: boolean;
   /** Homepage Selected Work. False keeps the study on /work. */
   showOnHome: boolean;
   /** Display order in the grids. */
@@ -237,6 +239,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "partyplatform",
+    hidden: true,
     title: "Make the vendor fee earn itself",
     headline: "The PartyPlatform: a booking flow that qualifies leads for vendors",
     description: "An early-stage UAE events marketplace asks vendors to pay before its leads are proven. I audited The PartyPlatform and redesigned both sides of the lead funnel so those leads fit.",
@@ -302,6 +305,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "sanad",
+    hidden: true,
     title: "Sanad: KYB Onboarding",
     headline: "Sanad: a six-screen business verification flow for a UAE bank",
     // Reordered so the real experience leads and the invented wrapper follows
@@ -341,6 +345,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "wio",
+    hidden: true,
     // The SEO-facing title lives in metaTitle. The concept bank's prototype files
     // are named "harbor-*" (Harbor Business); "Mizan" is Shareef's design system.
     title: "When the Bank Knows and the Customer Doesn't",
@@ -406,6 +411,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "almosafer-audit",
+    hidden: true,
     title: "Almosafer UX Audit",
     headline: "Almosafer: a UX audit of the booking funnel",
     description: "A self-initiated UX audit of two screens in Almosafer's booking funnel: one search on the homepage and one primary button per room card, using layout alone inside the existing design system.",
@@ -434,6 +440,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "google-maps-route-pass",
+    hidden: true,
     title: "Google Maps Route Pass",
     headline: "Google Maps: handing a multi-stop route to the driver by QR",
     description:
@@ -464,13 +471,15 @@ export const CASE_STUDIES: CaseStudy[] = [
 
 /* ── selectors ────────────────────────────────────────────────── */
 
-const byOrder = [...CASE_STUDIES].sort((a, b) => a.order - b.order);
+/** Only the public studies. Hidden ones (Shareef, 18 Dec 2026: keep the work page short) stay in CASE_STUDIES. */
+const visible = CASE_STUDIES.filter((s) => !s.hidden);
+const byOrder = [...visible].sort((a, b) => a.order - b.order);
 
 export const allStudies = byOrder;
 export const slugs = byOrder.map((s) => s.slug);
 
 export const getStudy = (slug: string): CaseStudy | undefined =>
-  CASE_STUDIES.find((s) => s.slug === slug);
+  visible.find((s) => s.slug === slug);
 
 /** Homepage Selected Work, in `order`: Gymnago, Freelax, Property Finder. Mizan has its own block on the homepage. */
 export const featured = byOrder.filter((s) => s.showOnHome);
@@ -481,7 +490,7 @@ export const featured = byOrder.filter((s) => s.showOnHome);
  */
 export function nextStory(slug: string): CaseStudy {
   const current = getStudy(slug);
-  const ring = [...CASE_STUDIES].sort((a, b) => a.nextOrder - b.nextOrder);
+  const ring = [...visible].sort((a, b) => a.nextOrder - b.nextOrder);
   const i = current ? ring.findIndex((s) => s.slug === current.slug) : -1;
   return ring[(i + 1) % ring.length];
 }
