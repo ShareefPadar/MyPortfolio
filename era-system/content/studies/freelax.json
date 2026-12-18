@@ -4,7 +4,7 @@
  "slug": "freelax",
  "url": "/work/freelax",
  "pageTitle": "Building tax software for one person, not a small business | Shareef Padar",
- "description": "Co-founded a UK tax product for freelancers against an April 2026 legal deadline. On saying no to payroll, clearing 182 contrast failures in one line, and why nobody signed up.",
+ "description": "Co-founded a UK tax app for freelancers: turning a prototype into a calm product, leaving payroll out, an AI copilot that never gives a verdict, and why it stopped.",
  "ogImage": "https://www.shareefpadar.com/assets/work/freelax-thumb.webp",
  "head": {
   "number": "",
@@ -17,14 +17,14 @@
    },
    {
     "k": "My role",
-    "v": "Co-founder, Product & Design"
+    "v": "Co-founder, Design & Front end"
    },
    {
     "k": "Type",
-    "v": "Live product (beta)"
+    "v": "Launched product, stopped"
    }
   ],
-  "lead": "From April 2026, UK sole traders and landlords with qualifying income over £50,000 must file quarterly to HMRC, with tools built for businesses with payroll. I co-founded Freelax and designed it for one person.",
+  "lead": "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax, a tax app that shows the number all year, and designed and built everything the user sees.",
   "statement": "Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build."
  },
  "blocks": [
@@ -42,66 +42,86 @@
   {
    "type": "short",
    "tab": "At a glance",
-   "note": "8 min read",
+   "note": "7 min read",
    "rows": [
     {
      "k": "The problem",
-     "v": "From April 2026, UK sole traders and landlords with qualifying income over £50,000 must keep digital records and send HMRC quarterly updates through compatible software. The tools waiting for them are built for businesses with payroll and an accountant."
+     "v": "UK freelancers find out what they owe in January, often more than they saved. From April 2026, Making Tax Digital also made them pick software, and the options were built for businesses with payroll and an accountant."
     },
     {
      "k": "What I did",
-     "v": "I co-founded Freelax and designed the whole product: positioning, the design system, content design for AI uncertainty, and the interface itself."
+     "v": "I co-founded Freelax with a friend in the UK. I took his working prototype and turned it into a calm product built for one person: the design, the design system, the AI copy and the front-end code. He built the tax engine and the backend."
     },
     {
      "k": "Result",
-     "v": "Built and launched in beta, then stopped. Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all worked. We got no sign-ups, and nobody uses it today."
+     "v": "Built and launched: invoicing, quotes, expenses, mileage, a live tax figure, IR35 checks, an AI tax copilot and the Self Assessment pack, with HMRC submission tested in its sandbox. We launched weeks after the deadline we aimed for, couldn't sell it, and stopped."
     }
    ]
   },
   {
    "type": "h2",
-   "text": "860,000 people, one date"
+   "text": "The bill nobody saved for"
   },
   {
    "type": "p",
-   "html": "Most products get built because someone had an idea. This one has a date."
+   "html": "Picture a freelance designer in the UK. She invoices all year. The money comes in, and it gets spent."
   },
   {
    "type": "p",
-   "html": "From April 2026, Making Tax Digital for Income Tax applies to UK sole traders and landlords with qualifying income over £50,000. They have to keep digital records, send HMRC quarterly updates through compatible software, and make a final declaration once the year ends."
+   "html": "Then January arrives. Her Self Assessment is due on the 31st, and so is the tax."
   },
   {
    "type": "p",
-   "html": "HMRC put that first group at more than 860,000 people (HMRC, February 2026)."
+   "html": "In her first year, it's worse than the bill. HMRC also asks for half of next year's tax in advance. In HMRC's own example, a £3,000 tax bill becomes £4,500 to pay on 31 January."
   },
   {
    "type": "p",
-   "html": "Spreadsheets are still allowed, but only when linked to bridging software that sends the updates. So anyone getting by on a folder of receipts has to pick a tool."
+   "html": "She didn't put it aside, because nothing told her the number."
+  },
+  {
+   "type": "p",
+   "html": "My co-founder lives in the UK, and he kept seeing this among freelancers he knew. Many paid an accountant just to find out what they owed."
   },
   {
    "type": "h2",
-   "text": "What's waiting for them is built for someone bigger"
+   "text": "Then the rules changed"
   },
   {
    "type": "p",
-   "html": "What they find is Xero and QuickBooks. Good products, built for a business with employees, a payroll run and an accountant on retainer."
+   "html": "From 6 April 2026, Making Tax Digital for Income Tax applies to sole traders and landlords with qualifying income over £50,000. They have to keep digital records and send HMRC quarterly updates through compatible software."
   },
   {
    "type": "p",
-   "html": "A freelance designer opens one and is asked to set up a chart of accounts."
+   "html": "HMRC put that first group at more than 860,000 people (HMRC, February 2026). The threshold drops to £30,000 in 2027 and £20,000 in 2028."
   },
   {
    "type": "p",
-   "html": "She wants to know if the £400 laptop counts, and what she owes in January. Usually at eleven at night."
+   "html": "So every one of them has to pick a tool. What they find is Xero and QuickBooks: good products, built for a business with employees, a payroll run and an accountant on retainer."
   },
   {
    "type": "p",
-   "html": "A smaller Xero doesn't fill that gap. Something a different shape does."
+   "html": "A freelancer opens one and is asked to set up a chart of accounts."
   },
   {
    "type": "quote",
-   "html": "What does tax software look like when it's built for one person doing the work and the books?",
+   "html": "What would tax software look like if it told one person, any day of the year, what they owe?",
    "rule": "lime"
+  },
+  {
+   "type": "h2",
+   "text": "1. Make the prototype feel like a product"
+  },
+  {
+   "type": "p",
+   "html": "My co-founder had already built a working prototype. The flows were there, but it looked like a hundred other AI-made apps."
+  },
+  {
+   "type": "p",
+   "html": "For a product that handles someone's tax, that's a problem. People don't trust a screen with their money if it looks like a template."
+  },
+  {
+   "type": "p",
+   "html": "So I redesigned it the way serious B2B tools are built. A small, calm palette, Deep Forest and Cream. One type scale. One set of components. Then I rebuilt the front end in production code, screen by screen, on top of his backend."
   },
   {
    "type": "figure",
@@ -111,16 +131,24 @@
      "alt": "Freelax dashboard showing three figures (earned this year, tax set aside, safe to spend) above a list of overdue invoices needing attention"
     }
    ],
-   "caption": "Three numbers, in the order a freelancer asks them. Seven sidebar items, and no Employees tab.",
+   "caption": "Three numbers, in the order a freelancer asks them: what I earned, what to set aside, what's safe to spend.",
    "zoom": true
   },
   {
-   "type": "h2",
-   "text": "1. Leave payroll out"
+   "type": "p",
+   "html": "The dashboard answers the January problem in its first row. Earned this year. Tax to set aside. Safe to spend. Every invoice and receipt updates them."
   },
   {
    "type": "p",
-   "html": "Every accounting product answers \"what happens when our user grows?\" the same way. Follow them, and add payroll."
+   "html": "A calm product also meant deciding what to leave out."
+  },
+  {
+   "type": "h2",
+   "text": "2. Leave payroll out"
+  },
+  {
+   "type": "p",
+   "html": "Every accounting product grows the same way. Add employees, add payroll, add journals."
   },
   {
    "type": "p",
@@ -128,15 +156,7 @@
   },
   {
    "type": "p",
-   "html": "A feature a small fraction of people use is one more sidebar item, and one more idea for everyone else to step around. So there's no chart of accounts, no journals, no nominal codes and no empty Employees tab. If we ever build payroll, it's a separate product."
-  },
-  {
-   "type": "p",
-   "html": "It's uncomfortable. Adding things feels like progress, and removing them feels like losing. But we design for who someone is on a Tuesday, not who they might be in three years. The moment someone has employees, they're no longer the person this interface was drawn for."
-  },
-  {
-   "type": "p",
-   "html": "Nothing in the app tells a freelancer it was meant for somebody bigger."
+   "html": "There's no chart of accounts, no journals, no nominal codes and no empty Employees tab. A feature most people never use is still one more thing for everyone to step around. The moment someone hires staff, they're no longer the person this product is for."
   },
   {
    "type": "p",
@@ -144,7 +164,7 @@
   },
   {
    "type": "h2",
-   "text": "2. My first tax page held everything"
+   "text": "3. My first tax page held everything"
   },
   {
    "type": "p",
@@ -152,15 +172,11 @@
   },
   {
    "type": "p",
-   "html": "I was proud of it."
+   "html": "I was proud of it. Then I opened it the way a user would, and it was a wall. What you owe carried as much weight as a VAT box nobody looks at."
   },
   {
    "type": "p",
-   "html": "Then I opened it the way a user would, and it was a wall. What you owe carried as much weight as a VAT box nobody looks at. I'd built the opposite of calm and called it thorough."
-  },
-  {
-   "type": "p",
-   "html": "So I split it. Four figures and one next step. VAT returns, MTD submissions and period detail moved to their own pages."
+   "html": "So I split it. Four figures and one next step. VAT returns, MTD submissions and the detail for each quarter moved to their own pages."
   },
   {
    "type": "figure",
@@ -175,23 +191,23 @@
   },
   {
    "type": "p",
-   "html": "A calm page still had to say what comes next. That job went to the copilot, and the name took a while."
+   "html": "A calm page still had to say what to do next. That job went to the AI copilot."
   },
   {
    "type": "h2",
-   "text": "3. We nearly called it an audit"
+   "text": "4. The AI suggests. It never gives a verdict."
   },
   {
    "type": "p",
-   "html": "An audit is done to you, afterwards, by someone looking for what you got wrong. That's exactly the feeling this product exists to take away."
+   "html": "The copilot answers tax questions from the user's own books. \"Can I claim my home office?\" \"What's my profit this quarter?\""
   },
   {
    "type": "p",
-   "html": "A copilot sits beside you for the whole flight. It's there in April, not only in January, telling you what's coming."
+   "html": "But when tax software is wrong, the letter from HMRC goes to the user, not to us. That sat with me the whole build."
   },
   {
    "type": "p",
-   "html": "And it carries the promise underneath: you don't have to pay someone £600 a year to keep you out of trouble."
+   "html": "So anything the AI writes carries a visible flag asking the user to review it. Disclaimers became a component, placed inside the card they qualify, so the caveat arrives as the claim is read. And the copy speaks softly: <em>worth checking</em>, <em>you may have missed</em>."
   },
   {
    "type": "figure",
@@ -201,51 +217,12 @@
      "alt": "The tax copilot slide-over, headed by an AI-generated please review flag, structured into snapshot, based on, what's going well, where to improve, and tax reduction opportunities"
     }
    ],
-   "caption": "Snapshot, what's working, where to improve and, above all of it, what it's basing any of this on.",
+   "caption": "Snapshot, what's working, where to improve and, above all of it, what it's basing this on.",
    "zoom": true
   },
   {
    "type": "p",
-   "html": "But a copilot that's wrong about tax costs someone real money."
-  },
-  {
-   "type": "h2",
-   "text": "4. The AI suggests. It never gives a verdict."
-  },
-  {
-   "type": "p",
-   "html": "When Freelax is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build."
-  },
-  {
-   "type": "p",
-   "html": "So disclaimers became a component with variants, and each one sits inside the card it qualifies."
-  },
-  {
-   "type": "p",
-   "html": "Anything the AI writes carries a visible AI-generated flag asking the user to review it."
-  },
-  {
-   "type": "p",
-   "html": "And it writes forward, softly: <em>worth checking</em>, <em>you may have missed</em>, <em>tends to</em>."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/freelax-ai-insight.webp",
-     "alt": "An AI insight card explaining a quiet month, with the tax-advice disclaimer nested in a box inside the card"
-    }
-   ],
-   "caption": "The disclaimer sits inside the card, attached to the claim as it's read.",
-   "zoom": true
-  },
-  {
-   "type": "p",
-   "html": "The caveat arrives as the user reads the claim, and the product still sounds like it believes itself."
-  },
-  {
-   "type": "p",
-   "html": "The same caution shaped the one question contractors fear most."
+   "html": "The same care went into the question contractors fear most."
   },
   {
    "type": "h2",
@@ -253,15 +230,11 @@
   },
   {
    "type": "p",
-   "html": "IR35 decides whether a contractor is self-employed, and it's decided per engagement."
+   "html": "IR35 decides whether a contractor counts as self-employed, and it's decided per client, not per person."
   },
   {
    "type": "p",
-   "html": "So the questionnaire lives on the project, and the answer is stamped there. A contractor with six clients gets six assessments. One overall verdict would be a comforting lie."
-  },
-  {
-   "type": "p",
-   "html": "Each question also shows its weight, HIGH or MED, so you can see which answers decide the outcome."
+   "html": "So the questionnaire lives on each project, and the answer is stamped there. A contractor with six clients gets six assessments. One overall verdict would be a comforting lie."
   },
   {
    "type": "figure",
@@ -271,71 +244,24 @@
      "alt": "IR35 assessment questions each tagged HIGH or MED (personal service, substitution, mutuality and control weighted HIGH; equipment, exclusivity, financial risk and part-and-parcel weighted MED), sitting on a project page above that project's invoices"
     }
    ],
-   "caption": "Weighted questions, with the weighting visible, on the project above its own invoices.",
+   "caption": "Each question shows its weight, so you can see which answers decide the outcome.",
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "All of it had to be readable, and my own palette was in the way."
-  },
-  {
    "type": "h2",
-   "text": "6. One token cleared 182 contrast failures"
+   "text": "6. Lock the system so it stays calm"
   },
   {
    "type": "p",
-   "html": "My accessibility audit found 182 contrast failures."
+   "html": "A soft palette is easy to break. Every time someone darkened one component to fix it, Freelax stopped looking like Freelax."
   },
   {
    "type": "p",
-   "html": "The palette, Deep Forest and Cream, is soft on purpose. Every time I darkened a component, Freelax stopped looking like Freelax."
+   "html": "So I fixed readability in the system, not screen by screen. One text token moved to a darker grey, and every caption and label across the app passed contrast at once."
   },
   {
    "type": "p",
-   "html": "So I fixed the system instead. One token, <code>--text-muted</code>, moved from <code>#888780</code> to <code>#696863</code>: 3.59:1 up to 5.57:1. Every caption, label and piece of helper text reads that variable, so all 182 cleared in one line."
-  },
-  {
-   "type": "p",
-   "html": "Put the old and new grey side by side and most people can't tell which is which."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/freelax-signup.webp",
-     "alt": "Freelax sign-up: a cream form panel beside a dark green product panel showing a dashboard preview and three feature chips"
-    }
-   ],
-   "caption": "Form on cream, proof on Deep Forest. The trust stack sits directly under the button.",
-   "zoom": true
-  },
-  {
-   "type": "p",
-   "html": "Then I made it hard to undo. Twelve scripts run on every build and break it if anyone hand-rolls a button, a stat card, an alert or a font size instead of using the system. Including me, at midnight, in a hurry."
-  },
-  {
-   "type": "p",
-   "html": "Accessibility that depends on someone remembering doesn't survive a deadline."
-  },
-  {
-   "type": "h2",
-   "text": "Two founders, one codebase"
-  },
-  {
-   "type": "p",
-   "html": "Neither of us is an engineer by training, so we drew a line through the repository instead of a backlog."
-  },
-  {
-   "type": "p",
-   "html": "<code>components/</code>, <code>app/</code>, <code>styles/</code> and <code>public/</code> are mine. Tax logic, API routes and the database schema are his."
-  },
-  {
-   "type": "p",
-   "html": "I design against numbers I didn't calculate, and our disagreements arrive as pull requests. That's half the reason the twelve build scripts exist: they hold the system in place so neither of us has to police the other."
-  },
-  {
-   "type": "h2",
-   "text": "What we built"
+   "html": "Then I made the system hard to undo. Twelve checks run on every build and fail it if anyone hand-rolls a button, a card, an alert or a font size. Including me, at midnight, in a hurry."
   },
   {
    "type": "figure",
@@ -349,36 +275,44 @@
    "zoom": true
   },
   {
+   "type": "h2",
+   "text": "Two founders, one codebase"
+  },
+  {
    "type": "p",
-   "html": "Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all worked. MTD submission was built and tested against HMRC's sandbox. The copilot called the Claude API. The rest is Next.js, Supabase, Tailwind and Stripe."
+   "html": "We split the work by layer. He built the backend: the data model, the tax calculations and the API. I own everything the user sees, from the design system to the front-end code. He tested the product."
+  },
+  {
+   "type": "p",
+   "html": "By launch, Freelax did invoices, quotes, expenses, mileage, the live tax figure, IR35, the AI copilot and the Self Assessment pack. MTD submission was built and tested in HMRC's sandbox. It runs on Next.js, Supabase, Tailwind and Stripe, with the copilot on the Claude API."
   },
   {
    "type": "hr"
   },
   {
    "type": "h2",
-   "text": "Why nobody signed up"
+   "text": "Why it stopped"
   },
   {
    "type": "p",
-   "html": "The product worked. We couldn't sell it."
+   "html": "We aimed to launch before Making Tax Digital started on 6 April 2026. We launched a few weeks after it."
   },
   {
    "type": "p",
-   "html": "We had a good idea and a real deadline, and we spent our time building. We didn't find a way to reach freelancers and get them to try it."
+   "html": "We were late. Other products were already on the market, and there wasn't enough demand for a new one. Then my co-founder's job and family needed his time, and nobody was left to sell it."
   },
   {
    "type": "p",
-   "html": "Freelax got zero sign-ups."
+   "html": "The product worked. We didn't get a single sign-up, so we stopped."
   },
   {
    "type": "quote",
-   "html": "I'd find ten freelancers who'd pay before building the tax engine.",
+   "html": "Next time, I'd find ten freelancers who'd pay before we built the tax engine.",
    "rule": "lime"
   },
   {
    "type": "p",
-   "html": "That's what I'd do differently. Talk to the people who'd pay first, then build only what they ask for."
+   "html": "A product built for a deadline needs its first customers lined up before that deadline."
   },
   {
    "type": "h2",
@@ -389,12 +323,12 @@
    "rule": "blue",
    "label": "What this page does not claim",
    "paras": [
-    "Freelax was never HMRC recognised, and nobody uses it. In a story about a product that didn't find customers, those are the first things to say plainly."
+    "Freelax was never HMRC recognised, and it has no users. Everything shown was designed, built and working in beta."
    ]
   },
   {
    "type": "p",
-   "html": "This is a side project I co-founded. Everything above was designed, built and working. Nobody used it, and we've stopped working on it."
+   "html": "A side project I co-founded in 2026, with a friend in the UK. My part was the design, the design system and the front-end code."
   }
  ],
  "ending": null,

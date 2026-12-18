@@ -208,14 +208,14 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Freelax: Tax That Stops Being a Surprise",
     headline: "Freelax: a UK tax app for freelancers, which I co-founded",
     description:
-      "From April 2026, UK sole traders and landlords with qualifying income over £50,000 must file quarterly to HMRC, with tools built for businesses with payroll. I co-founded Freelax and designed it for one person.",
+      "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax, a tax app that shows the number all year, and designed and built everything the user sees.",
     metaTitle: "Building tax software for one person, not a small business",
     metaDescription:
-      "Co-founded a UK tax product for freelancers against an April 2026 legal deadline. On saying no to payroll, clearing 182 contrast failures in one line, and why nobody signed up.",
-    role: "Co-founder, Product & Design",
-    type: "Live product (beta)",
+      "Co-founded a UK tax app for freelancers: turning a prototype into a calm product, leaving payroll out, an AI copilot that never gives a verdict, and why it stopped.",
+    role: "Co-founder, Design & Front end",
+    type: "Launched product, stopped",
     duration: "2026",
-    outcome: "Live in beta and taking sign-ups. MTD submission is tested against HMRC's sandbox and pending HMRC recognition.",
+    outcome: "Built and launched in beta, with MTD submission tested in HMRC's sandbox. Launched weeks late, no sign-ups, stopped.",
     quote:
       "Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build.",
     stack: "Next.js · Supabase · Tailwind · Stripe",
@@ -227,7 +227,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       title: "Freelax · UK tax for freelancers",
       category: "Fintech",
       badge: "Stopped",
-      description: "From April 2026, UK sole traders must file quarterly, and the tools waiting for them are built for businesses with payroll. I co-founded Freelax and designed it for one person.",
+      description: "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax and designed and built the app that shows it all year.",
       thumbnail: "/assets/work/thumb-freelax.webp",
     },
     domain: "PAYMENTS",
