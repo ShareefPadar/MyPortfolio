@@ -17,7 +17,7 @@
    },
    {
     "k": "My role",
-    "v": "Co-founder, Design & Front end"
+    "v": "Co-founder, Design & Engineering"
    },
    {
     "k": "Type",
@@ -50,7 +50,7 @@
     },
     {
      "k": "What I did",
-     "v": "I co-founded Freelax with a friend in the UK. I took his working prototype and turned it into a calm product built for one person: the design, the design system, the AI copy and the front-end code. He built the tax engine and the backend."
+     "v": "I co-founded Freelax with a friend in the UK. He built a small first prototype. I turned it into the real product: the design, the design system, the AI copy and all the production code."
     },
     {
      "k": "Result",
@@ -113,7 +113,7 @@
   },
   {
    "type": "p",
-   "html": "My co-founder had already built a working prototype. The flows were there, but it looked like a hundred other AI-made apps."
+   "html": "My co-founder had built a small prototype to test the idea. It showed the flows, but it looked like a hundred other AI-made apps."
   },
   {
    "type": "p",
@@ -121,7 +121,7 @@
   },
   {
    "type": "p",
-   "html": "So I redesigned it the way serious B2B tools are built. A small, calm palette, Deep Forest and Cream. One type scale. One set of components. Then I rebuilt the front end in production code, screen by screen, on top of his backend."
+   "html": "So I redesigned it the way serious B2B tools are built. A small, calm palette, Deep Forest and Cream. One type scale. One set of components. Then I built the product itself in production code, from the database to the screens."
   },
   {
    "type": "figure",
@@ -280,7 +280,7 @@
   },
   {
    "type": "p",
-   "html": "We split the work by layer. He built the backend: the data model, the tax calculations and the API. I own everything the user sees, from the design system to the front-end code. He tested the product."
+   "html": "He brought the idea, the UK view and the first prototype, and he tested every part. I designed and built the product: the design system, every screen and the code underneath, from the database up."
   },
   {
    "type": "p",
@@ -328,7 +328,7 @@
   },
   {
    "type": "p",
-   "html": "A side project I co-founded in 2026, with a friend in the UK. My part was the design, the design system and the front-end code."
+   "html": "A side project I co-founded in 2026, with a friend in the UK. He built the first prototype. I designed and built the product."
   }
  ],
  "ending": null,

@@ -212,7 +212,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaTitle: "Building tax software for one person, not a small business",
     metaDescription:
       "Co-founded a UK tax app for freelancers: turning a prototype into a calm product, leaving payroll out, an AI copilot that never gives a verdict, and why it stopped.",
-    role: "Co-founder, Design & Front end",
+    role: "Co-founder, Design & Engineering",
     type: "Launched product, stopped",
     duration: "2026",
     outcome: "Built and launched in beta, with MTD submission tested in HMRC's sandbox. Launched weeks late, no sign-ups, stopped.",
