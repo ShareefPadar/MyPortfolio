@@ -30,7 +30,7 @@ export default function Footer({ variant = "full" }: { variant?: "full" | "minim
         {/* status strip */}
         <div className="mb-48 flex flex-wrap items-center gap-x-12 gap-y-8 border-b border-nline pb-16">
           <span className="font-mono text-[11px] tracking-[0.02em] text-ntext">
-            Dubai · GMT+4
+            Dubai
           </span>
         </div>
 

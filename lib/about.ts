@@ -56,7 +56,7 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     title: "I show the constraint instead of hiding it",
-    body: "In the Sanad flow the honest move was telling people the form takes ten minutes and the review takes two days, rather than pretending it was shorter. Hidden scope does not reduce drop-off, it just delays it to the moment someone feels misled.",
+    body: "On cargoz.com, when a search finds only one warehouse, the page says so plainly and offers a person to find more, rather than padding the results. Hidden scope does not reduce drop-off, it just delays it to the moment someone feels misled.",
   },
   {
     title: "Research until the decision is obvious, then stop",
@@ -64,18 +64,18 @@ export const PRINCIPLES: Principle[] = [
   },
   {
     title: "I audit my own work like someone else made it",
-    body: "After building the Sanad prototype I held it to the same standard as the writing and found four things wrong, including a consent checkbox that was a dark pattern. That audit is still published on the case study.",
+    body: "On Freelax I was proud of my first tax page. Then I opened it the way a freelancer would, and it was a wall, so I cut it to four figures and one next step.",
   },
 ];
 
 export const BIO = [
   "I'm a Senior Product Designer and Design Engineer who specialises in marketplaces: products where two sides have to find, trust and pay each other. Seven years, usually the only designer in the room, across logistics, travel, fintech and healthcare. The same problems keep showing up: onboarding the hard side, earning trust before the first deal, and keeping the deal on the platform. Most of that work sits under NDA.",
   "At Cargoz I designed Cargoz Connect, which gets a business into warehouse space inside 24 hours, and the cargoz.com and cargoz.sa marketplace websites, and built the design system six developers now work from. Before that, at Pixelmind, there was no product manager, so I did the product work as well as the design. Gymnago grew from 7 to 24 gym customers while I redesigned it, reporting straight to the CEO, which taught me how to defend a design decision to someone who owns the P&L.",
-  "My degree is in computer science, and I treat that as a design advantage. I know what is expensive to build, so I stop proposing it. I can read the codebase to check whether a pattern already exists before inventing another one. And when an idea needs proving, I would rather build it than describe it, which is why the prototypes in the Sanad and business-banking case studies are real working software instead of screenshots.",
+  "My degree is in computer science, and I treat that as a design advantage. I know what is expensive to build, so I stop proposing it. I can read the codebase to check whether a pattern already exists before inventing another one. And when an idea needs proving, I would rather build it than describe it, which is why Mizan is a live system you can use and Freelax was built and launched, not just drawn.",
 ];
 
 export const PHILOSOPHY =
-  "The problems worth taking are the ones where the constraint does not move. You cannot delete the compliance step or shorten the ten-day wait, so the only thing left to design is how it feels to live through. The Sanad and business-banking prototypes are that, running. Bring me one of yours on a call.";
+  "The problems worth taking are the ones where the constraint does not move. You cannot delete the compliance step or shorten the wait, so the only thing left to design is how it feels to live through. Bring me one of yours on a call.";
 
 export const EDUCATION =
   "B.E. Computer Science & Engineering, Sahyadri College of Engineering & Management (2019) · UX Design, Interaction Design Foundation.";
