@@ -62,7 +62,17 @@
         rows: [...body.querySelectorAll('dl > div')].map(d => ({ k: T(d.querySelector('dt')), v: inline(d.querySelector('dd')).trim() })) });
     }
     // <Details> folds: the other eras show the folded text open
-    if (t === 'DETAILS') { for (const k of el.children) if (k.tagName !== 'SUMMARY') take(k); return; }
+    if (t === 'DETAILS') {   // <Details> fold: its own block, holding the folded blocks
+      const start = blocks.length; for (const k of el.children) if (k.tagName !== 'SUMMARY') take(k);
+      const sum = el.querySelector('summary span'); const inner = blocks.splice(start);
+      return blocks.push({ type: 'details', summary: T(sum).replace(/^[+−-]\s*/, '') || 'Read the details', blocks: inner });
+    }
+    if (t === 'FIGURE' && !el.querySelector('img, video') && el.querySelector('.card [aria-label]') && !el.querySelector('.card-tab')) {
+      // ResultCards: direction, label and note per card, then the caption
+      const items = [...el.querySelectorAll('.card')].map(c => { const ps = [...c.querySelectorAll('p')];
+        return { dir: /up/i.test(c.querySelector('[aria-label]').getAttribute('aria-label')) ? 'up' : 'down', label: T(ps[0]), note: T(ps[1]) }; });
+      return blocks.push({ type: 'cards', items, caption: inline(el.querySelector('figcaption') || document.createElement('i')).trim() });
+    }
     if (t === 'FIGURE' && !el.querySelector('img, video') && el.querySelector('.card')) {
       // ResultCards / PageOneGrid: cards drawn in code reach the eras as a list, then the caption
       const items = [...el.querySelectorAll('.card')].map(c => { const tab = c.querySelector('.card-tab'), dir = c.querySelector('[aria-label]');

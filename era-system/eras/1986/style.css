@@ -542,3 +542,16 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 /* Home: the top-bar Résumé appears once the hero's Résumé scrolls away (heroResumeJS, Shareef's call, Dec 2026). */
 .menu .resume { transition: opacity .2s ease, visibility .2s ease; }
 @media (min-width: 700px) { [data-hero-res="in"] .menu .resume { opacity: 0; visibility: hidden; } }
+
+/* fold + result cards (case studies) */
+.sfold { margin: 4px auto 28px; }
+.sfold > summary { display: inline-block; padding: 8px 12px; border: 4px solid var(--outline); background: var(--surface); color: var(--action); font: 12px var(--era-px); text-transform: uppercase; cursor: pointer; list-style: none; }
+.sfold > summary::-webkit-details-marker { display: none; }
+.sfold > summary::before { content: "> "; } .sfold[open] > summary::before { content: "v "; }
+.sfold-body { margin-top: 16px; }
+.scards { margin: 28px auto; }
+.scards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
+.scard { display: flex; flex-direction: column; gap: 6px; padding: 14px; }
+.scard .sdir { font: 12px var(--era-px); color: var(--text-muted); } .scard.up .sdir { color: var(--action); }
+.scard strong { font-size: 15px; line-height: 1.35; } .scard .snote { font-size: 13px; color: var(--text-muted); }
+.scards figcaption { margin-top: 10px; font-size: 13px; color: var(--text-muted); }

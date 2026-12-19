@@ -35,15 +35,20 @@
    ]
   },
   {
-   "type": "ul",
+   "type": "cards",
    "items": [
-    "Went up: 7 → 24 gyms On version 2 when I left, up from 7 on version 1.",
-    "Went up: 0 → 8 inbound leads a month From the Gymnago website I designed and wrote."
-   ]
-  },
-  {
-   "type": "p",
-   "html": "Gymnago's customer count and website leads, from my time at Pixelmind."
+    {
+     "dir": "up",
+     "label": "7 → 24 gyms",
+     "note": "On version 2 when I left, up from 7 on version 1."
+    },
+    {
+     "dir": "up",
+     "label": "0 → 8 inbound leads a month",
+     "note": "From the Gymnago website I designed and wrote."
+    }
+   ],
+   "caption": "Gymnago's customer count and website leads, from my time at Pixelmind."
   },
   {
    "type": "h2",
@@ -54,20 +59,26 @@
    "html": "<strong>It's Ramadan in Saudi Arabia, and a gym wants a class from 11:30 PM to 12:30 AM. The software can't hold it. Gymnago had to fit how gyms really run, not how a calendar is drawn.</strong>"
   },
   {
-   "type": "p",
-   "html": "It's Ramadan in Saudi Arabia. Gyms open after iftar and run late into the night."
-  },
-  {
-   "type": "p",
-   "html": "A gym wants a class from 11:30 PM to 12:30 AM. The admin picks the start time, then looks for an end time. Nothing after midnight exists, because to the software, 12:30 AM comes before 11:30 PM."
-  },
-  {
-   "type": "p",
-   "html": "The gyms asked us for it. The class was real. The software couldn't hold it."
-  },
-  {
-   "type": "p",
-   "html": "That request is a fair picture of the whole job. Gymnago had to fit how gyms actually run, not how a calendar is drawn."
+   "type": "details",
+   "summary": "Read the story",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "It's Ramadan in Saudi Arabia. Gyms open after iftar and run late into the night."
+    },
+    {
+     "type": "p",
+     "html": "A gym wants a class from 11:30 PM to 12:30 AM. The admin picks the start time, then looks for an end time. Nothing after midnight exists, because to the software, 12:30 AM comes before 11:30 PM."
+    },
+    {
+     "type": "p",
+     "html": "The gyms asked us for it. The class was real. The software couldn't hold it."
+    },
+    {
+     "type": "p",
+     "html": "That request is a fair picture of the whole job. Gymnago had to fit how gyms actually run, not how a calendar is drawn."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -83,24 +94,30 @@
    "rule": "lime"
   },
   {
-   "type": "p",
-   "html": "Pixelmind had a team of about 10, with me as the only designer. There was no product team. I worked directly with the CEO."
-  },
-  {
-   "type": "p",
-   "html": "So I did the product work too. When I joined, 7 gyms used version 1. Gymnago's own website now marks 2023, the year I started, as \"The Rebirth (v2.0)\". Most of our customers were in Saudi Arabia."
-  },
-  {
-   "type": "p",
-   "html": "And the architecture had one rule: every feature went to every gym. Nothing was built for one customer. When one gym asked for something, it had to work for all of them."
-  },
-  {
-   "type": "p",
-   "html": "I studied Glofox, Mindbody and several other gym and salon management products. For each feature, I asked whether our gyms really needed it."
-  },
-  {
-   "type": "p",
-   "html": "Then I talked to the people who'd use ours: gym owners, managers and operations staff. Many of them weren't comfortable in English. So I set up the calls with our CEO, who joined to bridge the language. I took what they told us back into the design."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Pixelmind had a team of about 10, with me as the only designer. There was no product team. I worked directly with the CEO."
+    },
+    {
+     "type": "p",
+     "html": "So I did the product work too. When I joined, 7 gyms used version 1. Gymnago's own website now marks 2023, the year I started, as \"The Rebirth (v2.0)\". Most of our customers were in Saudi Arabia."
+    },
+    {
+     "type": "p",
+     "html": "And the architecture had one rule: every feature went to every gym. Nothing was built for one customer. When one gym asked for something, it had to work for all of them."
+    },
+    {
+     "type": "p",
+     "html": "I studied Glofox, Mindbody and several other gym and salon management products. For each feature, I asked whether our gyms really needed it."
+    },
+    {
+     "type": "p",
+     "html": "Then I talked to the people who'd use ours: gym owners, managers and operations staff. Many of them weren't comfortable in English. So I set up the calls with our CEO, who joined to bridge the language. I took what they told us back into the design."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -111,24 +128,30 @@
    "html": "<strong>The admin picks an 11:30 PM start and finds no end time after midnight. One checkbox, \"this session ends the next day\", fixed it for every gym.</strong>"
   },
   {
-   "type": "p",
-   "html": "This was the Ramadan request. It was hard for the engineers, so the design had to be simple."
-  },
-  {
-   "type": "p",
-   "html": "Once the admin picks an 11:30 PM start, every end time before it is disabled. The latest end time that day is 11:45 PM."
-  },
-  {
-   "type": "p",
-   "html": "Below it sits one checkbox: this session ends the next day. Tick it, and the end-time list moves to the next day, so the admin can pick 12:30 AM or 1:00 AM."
-  },
-  {
-   "type": "p",
-   "html": "One checkbox fixed it. Gyms that never run past midnight never need to touch it. And because every feature went to every gym, it shipped to all of them."
-  },
-  {
-   "type": "p",
-   "html": "That fixed the schedule. The people working from it every day sat at the front desk."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "This was the Ramadan request. It was hard for the engineers, so the design had to be simple."
+    },
+    {
+     "type": "p",
+     "html": "Once the admin picks an 11:30 PM start, every end time before it is disabled. The latest end time that day is 11:45 PM."
+    },
+    {
+     "type": "p",
+     "html": "Below it sits one checkbox: this session ends the next day. Tick it, and the end-time list moves to the next day, so the admin can pick 12:30 AM or 1:00 AM."
+    },
+    {
+     "type": "p",
+     "html": "One checkbox fixed it. Gyms that never run past midnight never need to touch it. And because every feature went to every gym, it shipped to all of them."
+    },
+    {
+     "type": "p",
+     "html": "That fixed the schedule. The people working from it every day sat at the front desk."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -150,24 +173,30 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "The receptionist spends most of the day on one page: the calendar."
-  },
-  {
-   "type": "p",
-   "html": "A member walks in and asks to book a class. Another asks if a trainer is free on Thursday. A third wants to cancel."
-  },
-  {
-   "type": "p",
-   "html": "I designed the calendar so all of that happens in one place. From the same screen, the receptionist can book a class, a service, a one-to-one session or a course. They can see when a trainer is available, and cancel a booking."
-  },
-  {
-   "type": "p",
-   "html": "They never have to switch pages while someone is standing at the desk."
-  },
-  {
-   "type": "p",
-   "html": "The owner had the opposite problem. Their information was spread across every page."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "The receptionist spends most of the day on one page: the calendar."
+    },
+    {
+     "type": "p",
+     "html": "A member walks in and asks to book a class. Another asks if a trainer is free on Thursday. A third wants to cancel."
+    },
+    {
+     "type": "p",
+     "html": "I designed the calendar so all of that happens in one place. From the same screen, the receptionist can book a class, a service, a one-to-one session or a course. They can see when a trainer is available, and cancel a booking."
+    },
+    {
+     "type": "p",
+     "html": "They never have to switch pages while someone is standing at the desk."
+    },
+    {
+     "type": "p",
+     "html": "The owner had the opposite problem. Their information was spread across every page."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -178,24 +207,30 @@
    "html": "<strong>An owner who wanted to know how the gym was doing had to visit every page and add it up. My first design caused that, so I pulled it all onto one analytics page.</strong>"
   },
   {
-   "type": "p",
-   "html": "My first design got this wrong."
-  },
-  {
-   "type": "p",
-   "html": "I put the analytics on each page they belonged to. Class numbers sat on the classes page, course numbers on the courses page, membership numbers on the membership page."
-  },
-  {
-   "type": "p",
-   "html": "But an owner who wanted to know how the gym was doing had to visit every page and add it up in their head."
-  },
-  {
-   "type": "p",
-   "html": "So I made one analytics page. Revenue, how the gym is performing, best-selling products: all of it in one place. Owners can choose which widgets they see, so each one builds the view they check."
-  },
-  {
-   "type": "p",
-   "html": "The gym's side was now in one place. The members still had to call the gym."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "My first design got this wrong."
+    },
+    {
+     "type": "p",
+     "html": "I put the analytics on each page they belonged to. Class numbers sat on the classes page, course numbers on the courses page, membership numbers on the membership page."
+    },
+    {
+     "type": "p",
+     "html": "But an owner who wanted to know how the gym was doing had to visit every page and add it up in their head."
+    },
+    {
+     "type": "p",
+     "html": "So I made one analytics page. Revenue, how the gym is performing, best-selling products: all of it in one place. Owners can choose which widgets they see, so each one builds the view they check."
+    },
+    {
+     "type": "p",
+     "html": "The gym's side was now in one place. The members still had to call the gym."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -232,20 +267,26 @@
    "caption": "Booking a class, the member's bookings, and checking in at the gym. These screens are already public on Gymnago's App Store listing."
   },
   {
-   "type": "p",
-   "html": "In the member app, a member can buy or renew a membership and book a class, a session or a course without calling anyone."
-  },
-  {
-   "type": "p",
-   "html": "The class list shows what the member has booked, what they're waiting for and how many free classes are left this month. Full classes have a waitlist."
-  },
-  {
-   "type": "p",
-   "html": "Bookings for classes, courses and one-to-one sessions sit in one list, each labelled with its type, and unpaid ones are marked."
-  },
-  {
-   "type": "p",
-   "html": "That gets members through the door. The next problem was getting them to come back."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "In the member app, a member can buy or renew a membership and book a class, a session or a course without calling anyone."
+    },
+    {
+     "type": "p",
+     "html": "The class list shows what the member has booked, what they're waiting for and how many free classes are left this month. Full classes have a waitlist."
+    },
+    {
+     "type": "p",
+     "html": "Bookings for classes, courses and one-to-one sessions sit in one list, each labelled with its type, and unpaid ones are marked."
+    },
+    {
+     "type": "p",
+     "html": "That gets members through the door. The next problem was getting them to come back."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -282,24 +323,30 @@
    "caption": "The home screen with the membership reminder, the gym's shop, and a workout plan. Also from Gymnago's public App Store listing."
   },
   {
-   "type": "p",
-   "html": "I designed a progress tracker, so a member sees how their weight and fitness change over time."
-  },
-  {
-   "type": "p",
-   "html": "On top of it I designed game mechanics. Go seven days in a row and you earn a seven-day streak. A leaderboard ranks members of the same gym, and challenges let them compete with each other."
-  },
-  {
-   "type": "p",
-   "html": "I handed these designs to engineering before I left. I can't confirm they're live today, so I don't show them here."
-  },
-  {
-   "type": "p",
-   "html": "The app also has a shop. If a gym sells shakers, whey protein or its own T-shirts, members can buy them in the app. Each gym chooses delivery, pickup or both."
-  },
-  {
-   "type": "p",
-   "html": "All of this costs money, and the gym needed a way to collect it."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "I designed a progress tracker, so a member sees how their weight and fitness change over time."
+    },
+    {
+     "type": "p",
+     "html": "On top of it I designed game mechanics. Go seven days in a row and you earn a seven-day streak. A leaderboard ranks members of the same gym, and challenges let them compete with each other."
+    },
+    {
+     "type": "p",
+     "html": "I handed these designs to engineering before I left. I can't confirm they're live today, so I don't show them here."
+    },
+    {
+     "type": "p",
+     "html": "The app also has a shop. If a gym sells shakers, whey protein or its own T-shirts, members can buy them in the app. Each gym chooses delivery, pickup or both."
+    },
+    {
+     "type": "p",
+     "html": "All of this costs money, and the gym needed a way to collect it."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -321,28 +368,34 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "At the desk, staff sell through a point of sale. In the app, members pay by card or Apple Pay, through gateways such as PayTabs."
-  },
-  {
-   "type": "p",
-   "html": "A membership can be paid at once or in instalments. A member can choose instalments in the app, or the admin can set them up for them. Each payment has a due date, and the member sees the price broken down."
-  },
-  {
-   "type": "p",
-   "html": "If a member misses an instalment, the membership is frozen and they can't get into the gym until they pay. In the bookings list, anything not paid yet is marked Unpaid."
-  },
-  {
-   "type": "p",
-   "html": "Refunds go out as a credit note, in one of two forms: cash, or Gymnago coins the member spends next time. Each gym chooses which it offers."
-  },
-  {
-   "type": "p",
-   "html": "Members can download their invoices and see their own payment history, and nobody else's. Admins see every transaction and invoice in the gym. For our Saudi gyms, invoices follow ZATCA e-invoicing rules."
-  },
-  {
-   "type": "p",
-   "html": "Every gym set these rules its own way. The app had to look like each gym's own, too."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "At the desk, staff sell through a point of sale. In the app, members pay by card or Apple Pay, through gateways such as PayTabs."
+    },
+    {
+     "type": "p",
+     "html": "A membership can be paid at once or in instalments. A member can choose instalments in the app, or the admin can set them up for them. Each payment has a due date, and the member sees the price broken down."
+    },
+    {
+     "type": "p",
+     "html": "If a member misses an instalment, the membership is frozen and they can't get into the gym until they pay. In the bookings list, anything not paid yet is marked Unpaid."
+    },
+    {
+     "type": "p",
+     "html": "Refunds go out as a credit note, in one of two forms: cash, or Gymnago coins the member spends next time. Each gym chooses which it offers."
+    },
+    {
+     "type": "p",
+     "html": "Members can download their invoices and see their own payment history, and nobody else's. Admins see every transaction and invoice in the gym. For our Saudi gyms, invoices follow ZATCA e-invoicing rules."
+    },
+    {
+     "type": "p",
+     "html": "Every gym set these rules its own way. The app had to look like each gym's own, too."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -353,41 +406,59 @@
    "html": "<strong>Each gym wanted its members to open an app with its own name on it. One themed design gave every gym its own colours and logo, and about a dozen are on the App Store today.</strong>"
   },
   {
-   "type": "p",
-   "html": "I designed the member app to be themed. Each gym gets its own colours and logo on the same design. I did the theming for each customer."
-  },
-  {
-   "type": "p",
-   "html": "Members download their own gym's app. Each gym publishes it under its own name, and about a dozen are on the App Store today. Gymnago is the version with our own brand."
-  },
-  {
-   "type": "p",
-   "html": "One design to maintain, and every gym still opens an app with its own name on it."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "I designed the member app to be themed. Each gym gets its own colours and logo on the same design. I did the theming for each customer."
+    },
+    {
+     "type": "p",
+     "html": "Members download their own gym's app. Each gym publishes it under its own name, and about a dozen are on the App Store today. Gymnago is the version with our own brand."
+    },
+    {
+     "type": "p",
+     "html": "One design to maintain, and every gym still opens an app with its own name on it."
+    }
+   ]
   },
   {
    "type": "hr"
   },
   {
-   "type": "ul",
-   "items": [
-    "<strong>One product for every gym</strong> meant saying no to custom work. A gym that wanted something only for itself got it only if it made sense for everyone.",
-    "<strong>Payroll and staff performance stayed out.</strong> We left them out on purpose, to keep the product focused on running the gym.",
-    "<strong>The midnight session</strong> was hard for the engineers to build.",
-    "<strong>Themes per gym</strong> meant design time for each new customer, on top of the product work."
+   "type": "details",
+   "summary": "What it cost",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      "<strong>One product for every gym</strong> meant saying no to custom work. A gym that wanted something only for itself got it only if it made sense for everyone.",
+      "<strong>Payroll and staff performance stayed out.</strong> We left them out on purpose, to keep the product focused on running the gym.",
+      "<strong>The midnight session</strong> was hard for the engineers to build.",
+      "<strong>Themes per gym</strong> meant design time for each new customer, on top of the product work."
+     ]
+    }
    ]
   },
   {
-   "type": "p",
-   "html": "The chapters above are the decisions with the clearest story. Version 2 had more. Some of it was new, and some I redesigned from version 1:"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>Several branches</strong> run from one account.",
-    "<strong>Membership freezing.</strong>",
-    "<strong>Entry by face recognition</strong>, so members get in at any branch.",
-    "<strong>Equipment and maintenance</strong> tracking.",
-    "<strong>Expenses, offers and profit and loss</strong> for the owner."
+   "type": "details",
+   "summary": "The rest of version 2",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "The chapters above are the decisions with the clearest story. Version 2 had more. Some of it was new, and some I redesigned from version 1:"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "<strong>Several branches</strong> run from one account.",
+      "<strong>Membership freezing.</strong>",
+      "<strong>Entry by face recognition</strong>, so members get in at any branch.",
+      "<strong>Equipment and maintenance</strong> tracking.",
+      "<strong>Expenses, offers and profit and loss</strong> for the owner."
+     ]
+    }
    ]
   },
   {

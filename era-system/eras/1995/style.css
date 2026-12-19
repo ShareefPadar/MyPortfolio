@@ -418,3 +418,16 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .film-sound { position: absolute; right: 12px; bottom: 12px; }
 .film-sound[hidden] { display: none; }
 .well.film { aspect-ratio: auto; }
+
+/* fold + result cards (case studies) */
+.sfold { max-width: 690px; margin: 4px 0 28px; padding-left: 16px; border-left: 2px solid var(--line); }
+.sfold > summary { color: var(--action); font: 12px var(--font-mono); cursor: pointer; list-style: none; }
+.sfold > summary::-webkit-details-marker { display: none; }
+.sfold > summary::before { content: "+ "; } .sfold[open] > summary::before { content: "− "; }
+.sfold-body { margin-top: 12px; }
+.scards { margin: 32px 0; }
+.scards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.scard { display: flex; flex-direction: column; gap: 6px; padding: 16px; background: var(--surface-sunk); border: 3px solid var(--outline); }
+.scard .sdir { font-size: 26px; line-height: 1; color: var(--text-muted); } .scard.up .sdir { color: var(--action); }
+.scard strong { font-size: 16px; line-height: 1.3; } .scard .snote { font-size: 13px; color: var(--text-muted); }
+.scards figcaption { margin-top: 10px; font-size: 14px; color: var(--text-muted); }

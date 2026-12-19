@@ -71,24 +71,30 @@
    "rule": "lime"
   },
   {
-   "type": "p",
-   "html": "Picture a freelance designer in the UK. She invoices all year. The money comes in, and it gets spent."
-  },
-  {
-   "type": "p",
-   "html": "Then January arrives. Her Self Assessment is due on the 31st, and so is the tax. In her first year, it's worse than the bill. HMRC also asks for half of next year's tax in advance. In HMRC's own example, a £3,000 tax bill becomes £4,500 to pay on 31 January."
-  },
-  {
-   "type": "p",
-   "html": "My co-founder lives in the UK, and he kept seeing this among freelancers he knew. Many paid an accountant just to find out what they owed."
-  },
-  {
-   "type": "p",
-   "html": "Then the rules changed. From 6 April 2026, Making Tax Digital for Income Tax applies to sole traders and landlords with qualifying income over £50,000. They have to keep digital records and send HMRC quarterly updates through compatible software. HMRC put that first group at more than 860,000 people (HMRC, February 2026). The threshold drops to £30,000 in 2027 and £20,000 in 2028."
-  },
-  {
-   "type": "p",
-   "html": "So every one of them has to pick a tool. What they find is Xero and QuickBooks: good products, built for a business with employees, a payroll run and an accountant on retainer. A freelancer opens one and is asked to set up a chart of accounts."
+   "type": "details",
+   "summary": "Read the story",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Picture a freelance designer in the UK. She invoices all year. The money comes in, and it gets spent."
+    },
+    {
+     "type": "p",
+     "html": "Then January arrives. Her Self Assessment is due on the 31st, and so is the tax. In her first year, it's worse than the bill. HMRC also asks for half of next year's tax in advance. In HMRC's own example, a £3,000 tax bill becomes £4,500 to pay on 31 January."
+    },
+    {
+     "type": "p",
+     "html": "My co-founder lives in the UK, and he kept seeing this among freelancers he knew. Many paid an accountant just to find out what they owed."
+    },
+    {
+     "type": "p",
+     "html": "Then the rules changed. From 6 April 2026, Making Tax Digital for Income Tax applies to sole traders and landlords with qualifying income over £50,000. They have to keep digital records and send HMRC quarterly updates through compatible software. HMRC put that first group at more than 860,000 people (HMRC, February 2026). The threshold drops to £30,000 in 2027 and £20,000 in 2028."
+    },
+    {
+     "type": "p",
+     "html": "So every one of them has to pick a tool. What they find is Xero and QuickBooks: good products, built for a business with employees, a payroll run and an accountant on retainer. A freelancer opens one and is asked to set up a chart of accounts."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -110,16 +116,22 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "He built a small prototype to test the idea. It showed the flows. I redesigned it with a small, calm palette, Deep Forest and Cream, one type scale and one set of components. Then I built the product itself in production code, from the database to the screens."
-  },
-  {
-   "type": "p",
-   "html": "The dashboard answers the January problem in its first row. Earned this year. Tax to set aside. Safe to spend. Every invoice and receipt updates them."
-  },
-  {
-   "type": "p",
-   "html": "He brought the idea, the UK view and the first prototype, and he tested every part. I designed and built the product: the design system, every screen and the code underneath, from the database up. By launch, Freelax did invoices, quotes, expenses, mileage, the live tax figure, IR35, the AI copilot and the Self Assessment pack. MTD submission was built and tested in HMRC's sandbox. It runs on Next.js, Supabase, Tailwind and Stripe, with the copilot on the Claude API."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "He built a small prototype to test the idea. It showed the flows. I redesigned it with a small, calm palette, Deep Forest and Cream, one type scale and one set of components. Then I built the product itself in production code, from the database to the screens."
+    },
+    {
+     "type": "p",
+     "html": "The dashboard answers the January problem in its first row. Earned this year. Tax to set aside. Safe to spend. Every invoice and receipt updates them."
+    },
+    {
+     "type": "p",
+     "html": "He brought the idea, the UK view and the first prototype, and he tested every part. I designed and built the product: the design system, every screen and the code underneath, from the database up. By launch, Freelax did invoices, quotes, expenses, mileage, the live tax figure, IR35, the AI copilot and the Self Assessment pack. MTD submission was built and tested in HMRC's sandbox. It runs on Next.js, Supabase, Tailwind and Stripe, with the copilot on the Claude API."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -130,8 +142,14 @@
    "html": "<strong>Every accounting product grows by adding employees and payroll. We said no: the moment someone hires staff, they're no longer the person this product is for.</strong>"
   },
   {
-   "type": "p",
-   "html": "There's no chart of accounts, no journals, no nominal codes and no empty Employees tab. A feature most people never use is still one more thing for everyone to step around."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "There's no chart of accounts, no journals, no nominal codes and no empty Employees tab. A feature most people never use is still one more thing for everyone to step around."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -153,12 +171,18 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "It showed tax owed, set aside, take-home, the deadline, the VAT position, profit and loss, all four MTD quarters, the tax pot and payments on account. What you owe carried as much weight as a VAT box nobody looks at."
-  },
-  {
-   "type": "p",
-   "html": "So I split it. VAT returns, MTD submissions and the detail for each quarter moved to their own pages."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "It showed tax owed, set aside, take-home, the deadline, the VAT position, profit and loss, all four MTD quarters, the tax pot and payments on account. What you owe carried as much weight as a VAT box nobody looks at."
+    },
+    {
+     "type": "p",
+     "html": "So I split it. VAT returns, MTD submissions and the detail for each quarter moved to their own pages."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -180,12 +204,18 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "The copilot answers tax questions from the user's own books. \"Can I claim my home office?\" \"What's my profit this quarter?\""
-  },
-  {
-   "type": "p",
-   "html": "Disclaimers became a component, placed inside the card they qualify, so the caveat arrives as the claim is read. And the copy speaks softly: <em>worth checking</em>, <em>you may have missed</em>."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "The copilot answers tax questions from the user's own books. \"Can I claim my home office?\" \"What's my profit this quarter?\""
+    },
+    {
+     "type": "p",
+     "html": "Disclaimers became a component, placed inside the card they qualify, so the caveat arrives as the claim is read. And the copy speaks softly: <em>worth checking</em>, <em>you may have missed</em>."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -207,8 +237,14 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "IR35 decides whether a contractor counts as self-employed, and it's decided per client. So the questionnaire lives on each project, and the answer is stamped there. One overall verdict would be a comforting lie."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "IR35 decides whether a contractor counts as self-employed, and it's decided per client. So the questionnaire lives on each project, and the answer is stamped there. One overall verdict would be a comforting lie."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -230,8 +266,14 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "One text token moved to a darker grey, and every caption and label across the app passed contrast at once. Then twelve checks run on every build and fail it if anyone hand-rolls a button, a card, an alert or a font size. Including me, at midnight, in a hurry."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "One text token moved to a darker grey, and every caption and label across the app passed contrast at once. Then twelve checks run on every build and fail it if anyone hand-rolls a button, a card, an alert or a font size. Including me, at midnight, in a hurry."
+    }
+   ]
   },
   {
    "type": "hr"

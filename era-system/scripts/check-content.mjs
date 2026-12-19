@@ -32,7 +32,10 @@ const studySpec = st => {
   const H = st.head, texts = [H.number, H.label, H.title, ...H.meta.flatMap(m => [m.k, m.v]), strip(H.lead), H.statement && strip(H.statement)];
   if (H.outcome) texts.push(H.outcome.label, strip(H.outcome.text));
   const hrefs = [], images = [];
-  for (const b of st.blocks) {
+  const flat = bs => bs.flatMap(b => b.type === 'details' ? [b, ...flat(b.blocks)] : [b]);
+  for (const b of flat(st.blocks)) {
+    if (b.type === 'details') texts.push(b.summary);
+    if (b.type === 'cards') texts.push(strip(b.caption), ...b.items.flatMap(i => [i.label, i.note]));
     if (['p', 'quote'].includes(b.type)) texts.push(strip(b.html));
     if (b.cite) texts.push(strip(b.cite));
     if (['h2', 'h3'].includes(b.type)) texts.push(b.text);

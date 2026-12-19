@@ -17,6 +17,8 @@ export default function render(args) {
   const zoomable = (i, label) => `<button type="button" class="zoom" data-full="${src(i.src)}" aria-label="${esc(U.viewFullSize)}: ${esc(label ?? i.alt)}"><img src="${src(i.src)}" alt="${esc(i.alt)}" loading="lazy"></button>`;
 
   const R = {
+    details: b => `<details class="sfold"><summary>${esc(b.summary)}</summary><div class="sfold-body">${renderBlocks('now', b.blocks, R)}</div></details>`,
+    cards: b => `<figure class="scards"><ul>${b.items.map(i => `<li class="scard ${i.dir}"><span class="sdir" aria-label="${i.dir === 'up' ? 'Went up' : 'Went down'}">${i.dir === 'up' ? '↑' : '↓'}</span><strong>${esc(i.label)}</strong><span class="snote">${esc(i.note)}</span></li>`).join('')}</ul>${b.caption ? `<figcaption>${b.caption}</figcaption>` : ''}</figure>`,
     p: b => `<p class="sp">${b.html}</p>`,
     h2: b => `<h2 class="sh2">${esc(b.text)}</h2>`,
     h3: b => `<h3 class="sh3">${esc(b.text)}</h3>`,

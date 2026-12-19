@@ -564,3 +564,16 @@ section[id] { scroll-margin-top: 16px; }
 /* Home: the top-bar Résumé appears once the hero's Résumé scrolls away (heroResumeJS, Shareef's call, Dec 2026). */
 .mast-row > .gel { transition: opacity .2s ease, visibility .2s ease; }
 [data-hero-res="in"] .mast-row > .gel { opacity: 0; visibility: hidden; }
+
+/* fold + result cards (case studies) */
+.sfold { margin: 4px 0 24px; }
+.sfold > summary { display: inline-block; padding: 5px 14px; border-radius: 12px; border: 1px solid #7A9BC9; background: linear-gradient(180deg, #FFFFFF, #DCE8F8); color: #0B3D91; font: 700 13px var(--era-text); cursor: pointer; list-style: none; }
+.sfold > summary::-webkit-details-marker { display: none; }
+.sfold > summary::before { content: "▸ "; } .sfold[open] > summary::before { content: "▾ "; }
+.sfold-body { margin-top: 14px; }
+.scards { margin: 26px 0; }
+.scards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
+.scard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(180deg, #FFFFFF, #EEF2F8); }
+.scard .sdir { font-size: 16px; color: var(--text-muted); } .scard.up .sdir { color: #1E8E3E; }
+.scard strong { font-size: 14.5px; line-height: 1.3; } .scard .snote { font-size: 13px; color: var(--text-muted); }
+.scards figcaption { margin-top: 8px; font-size: 13px; color: var(--text-muted); }
