@@ -24,10 +24,28 @@
     "v": "Product Designer"
    }
   ],
-  "lead": "A seeker on Property Finder can't tell if a home is still free, so I designed an unsolicited concept: freshness in search, an enquiry the marketplace can follow up, and a weekly agent check-in.",
   "statement": "An unsolicited concept. Not affiliated with Property Finder, and not client work."
  },
  "blocks": [
+  {
+   "type": "short",
+   "tab": "At a glance",
+   "note": "90 sec scan · 7 min full read",
+   "rows": [
+    {
+     "k": "The problem",
+     "v": "Property Finder already has trust signals: Verified, SuperAgent, a listed date. A seeker still can't tell whether a home is free today, at this price."
+    },
+    {
+     "k": "What I did",
+     "v": "I went through Property Finder's public product, logged out. Then I built a clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, from both sides."
+    },
+    {
+     "k": "Result",
+     "v": "An unsolicited concept, so there's no data yet. Not shipped, no interviews, and not tested with renters or agents."
+    }
+   ]
+  },
   {
    "type": "video",
    "mp4": "/assets/work/property-finder-film.mp4",
@@ -40,27 +58,12 @@
    "caption": "Freshness in search, the confirmed date on the listing, then the agent’s weekly tap."
   },
   {
-   "type": "short",
-   "tab": "At a glance",
-   "note": "6 min read",
-   "rows": [
-    {
-     "k": "The problem",
-     "v": "Property Finder already has trust signals: Verified, SuperAgent, a listed date. A seeker still can't tell whether a home is free today, at this price."
-    },
-    {
-     "k": "What I did",
-     "v": "I went through Property Finder's public product, logged out. Then I built a clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, from both sides."
-    },
-    {
-     "k": "Where it stands",
-     "v": "An unsolicited concept. Not shipped, no interviews, and not tested with renters or agents."
-    }
-   ]
-  },
-  {
    "type": "h2",
    "text": "The home was already gone"
+  },
+  {
+   "type": "p",
+   "html": "<strong>A seeker finds a Verified flat, messages the agent on WhatsApp, and hears it's gone. She tries to report it and is asked to log in, so she gives up, and the next seeker enquires about the same dead listing.</strong>"
   },
   {
    "type": "short",
@@ -111,6 +114,10 @@
   },
   {
    "type": "p",
+   "html": "<strong>One home let last week, still looking available, takes the enquiry meant for a real one. A few of those, and the seeker starts doubting every listing.</strong>"
+  },
+  {
+   "type": "p",
    "html": "A home let last week that still looks available takes an enquiry meant for a real one."
   },
   {
@@ -131,7 +138,7 @@
   },
   {
    "type": "p",
-   "html": "Beyond the enquiry above, on the public, logged-out product. It may have changed since."
+   "html": "<strong>Logged out on the live site, the first card is a paid ad with a Verified badge and only a listed date. Nothing says the home is still free.</strong>"
   },
   {
    "type": "figure",
@@ -143,6 +150,15 @@
    ],
    "caption": "The live site. A paid Spotlight ad on top, a Verified badge, and only a listed date. Nothing says the home is still free. The agent's name is blurred.",
    "zoom": true
+  },
+  {
+   "type": "quote",
+   "html": "What if keeping a listing true were the cheapest way for an agent to keep paying for it?",
+   "rule": "lime"
+  },
+  {
+   "type": "p",
+   "html": "Beyond the enquiry above, on the public, logged-out product. It may have changed since."
   },
   {
    "type": "ul",
@@ -168,13 +184,23 @@
    "html": "Agents had no reason to keep listings true, and seekers had no way to tell when they weren't. That turned the brief into one question."
   },
   {
-   "type": "quote",
-   "html": "What if keeping a listing true were the cheapest way for an agent to keep paying for it?",
-   "rule": "lime"
-  },
-  {
    "type": "h2",
    "text": "1. Let seekers see freshness, and filter for it"
+  },
+  {
+   "type": "p",
+   "html": "<strong>A seeker can see a Verified badge but can't filter for it or learn what it checked. So every card now shows when the home was last confirmed, and search can ask for it.</strong>"
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/pf-listing.png",
+     "alt": "Concept listing with the price, a confirmed-available date beside the listed date, and the licence summary next to the trust badges"
+    }
+   ],
+   "caption": "Listed and last confirmed side by side, with the licence summary beside the badges.",
+   "zoom": true
   },
   {
    "type": "p",
@@ -187,17 +213,6 @@
   {
    "type": "p",
    "html": "Every card shows the listed date beside the last-confirmed date. Tapping a badge opens what was checked, when, and what it doesn't promise."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/pf-listing.png",
-     "alt": "Concept listing with the price, a confirmed-available date beside the listed date, and the licence summary next to the trust badges"
-    }
-   ],
-   "caption": "Listed and last confirmed side by side, with the licence summary beside the badges.",
-   "zoom": true
   },
   {
    "type": "p",
@@ -228,6 +243,21 @@
   },
   {
    "type": "p",
+   "html": "<strong>An agent who keeps a listing accurate gets no credit for it. So I gave them one weekly tap to confirm or mark rented, and a stale paid ad pauses after 14 days.</strong>"
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/pf-agent.png",
+     "alt": "Agent queue with one listing due, one flagged by a seeker, and a warning that a stale Spotlight ad will pause"
+    }
+   ],
+   "caption": "One queue for the week: what is due, what a seeker flagged, and which paid ad is about to pause.",
+   "zoom": true
+  },
+  {
+   "type": "p",
    "html": "Keeping a listing accurate earned an agent no visible credit, because seekers couldn't see when it was last re-confirmed."
   },
   {
@@ -247,17 +277,6 @@
    "html": "A listing nobody confirms for 14 days gets a warning: it will pause, and lose its Spotlight boost."
   },
   {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/pf-agent.png",
-     "alt": "Agent queue with one listing due, one flagged by a seeker, and a warning that a stale Spotlight ad will pause"
-    }
-   ],
-   "caption": "One queue for the week: what is due, what a seeker flagged, and which paid ad is about to pause.",
-   "zoom": true
-  },
-  {
    "type": "p",
    "html": "That is the incentive. The cheapest way to keep a paid slot is to keep the listing true."
   },
@@ -271,11 +290,7 @@
   },
   {
    "type": "p",
-   "html": "Call and WhatsApp take the conversation off the marketplace. I kept both."
-  },
-  {
-   "type": "p",
-   "html": "Before either opens, one sheet names the unit reference, the building and the advertised price. Optional pills add a move-in date and a budget. All of it goes into the message."
+   "html": "<strong>The moment a seeker taps WhatsApp, the marketplace loses sight of her. So one sheet first names the unit, the building and the price, and it all goes into the message.</strong>"
   },
   {
    "type": "figure",
@@ -287,6 +302,14 @@
    ],
    "caption": "One step before WhatsApp pins down the unit, the reference and the price.",
    "zoom": true
+  },
+  {
+   "type": "p",
+   "html": "Call and WhatsApp take the conversation off the marketplace. I kept both."
+  },
+  {
+   "type": "p",
+   "html": "Before either opens, one sheet names the unit reference, the building and the advertised price. Optional pills add a move-in date and a budget. All of it goes into the message."
   },
   {
    "type": "p",
@@ -303,6 +326,10 @@
   {
    "type": "h2",
    "text": "4. Report without an account"
+  },
+  {
+   "type": "p",
+   "html": "<strong>A seeker who finds a dead listing shouldn't need an account to say so. Report now opens straight away, and the listing pauses if the agent doesn't confirm within 24 hours.</strong>"
   },
   {
    "type": "p",
@@ -342,10 +369,6 @@
    "type": "hr"
   },
   {
-   "type": "h2",
-   "text": "Who pays for each decision"
-  },
-  {
    "type": "p",
    "html": "Every one of these moves a cost onto someone."
   },
@@ -365,10 +388,6 @@
    "paras": [
     "Freshness and paid placement pull against each other, and short-term clicks may fall first. I would agree that in advance and judge the test on viewings, renewals and first-week seeker return."
    ]
-  },
-  {
-   "type": "h2",
-   "text": "How I'd judge it"
   },
   {
    "type": "ul",
@@ -403,8 +422,8 @@
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Sanad: a six-screen business verification flow for a UAE bank",
-  "href": "/work/sanad"
+  "title": "Cargoz: designing a warehouse marketplace for the UAE and Saudi Arabia",
+  "href": "/work/cargoz"
  },
  "progressSegments": 10
 }

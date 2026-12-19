@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cargoz service blueprint</title>
+<style>
+:root{--ink:#171615;--muted:#6D6B6A;--line:#E6E5E3;--bg:#FAFAF9;--card:#fff;--accent:#CA3A47;--ok:#2F7D5B;--ok-bg:#EAF4EF;--warn:#9A6A12;--warn-bg:#FBF3E3;--lock:#4B4A8C;--lock-bg:#EEEEF8}
+*{box-sizing:border-box}
+body{margin:0;font:400 14px/1.5 "Instrument Sans",system-ui,-apple-system,sans-serif;color:var(--ink);background:var(--bg)}
+header{padding:28px 32px 12px;max-width:1500px}
+h1{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 14px;max-width:860px}
+.bar{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.toggle{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:var(--card)}
+.toggle button{font:inherit;border:0;background:none;padding:7px 14px;cursor:pointer;color:var(--muted)}
+.toggle button[aria-pressed=true]{background:var(--ink);color:#fff}
+.toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.legend{display:flex;gap:10px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+.tag{display:inline-block;font-size:11px;font-weight:600;padding:1px 7px;border-radius:10px;white-space:nowrap}
+.t-me{background:var(--ok-bg);color:var(--ok)}
+.t-lock{background:var(--lock-bg);color:var(--lock)}
+.t-check{background:var(--warn-bg);color:var(--warn)}
+.wrap{overflow-x:auto;padding:8px 32px 24px}
+table{border-collapse:separate;border-spacing:0;min-width:1500px;background:var(--card);border:1px solid var(--line);border-radius:8px}
+th,td{vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line);border-right:1px solid var(--line);font-size:13px}
+th{background:#F3F2F0;text-align:left;font-size:12px}
+thead th{position:sticky;top:0;z-index:1}
+th.lane{position:sticky;left:0;background:#F3F2F0;width:150px;z-index:2}
+thead th.lane{z-index:3}
+tr.vis td,tr.vis th{border-bottom:2px dashed var(--accent)}
+tr.vis th.lane::after{content:"line of visibility";display:block;font-weight:400;color:var(--accent);font-size:11px;margin-top:4px}
+tr.pain td{background:#FFF9F9}
+tr.promise td{background:#F6FAF8}
+.src{display:block;margin-top:6px;font-size:11px;color:var(--muted)}
+.src a{color:var(--ok)}
+th .n{display:block;color:var(--muted);font-weight:400;font-size:11px}
+td ul{margin:0;padding-left:16px}td li{margin:0 0 4px}
+body.public .lock{display:none}
+body:not(.public) .pubonly{display:none}
+section{max-width:1200px;padding:0 32px 24px}
+h2{font-size:18px;margin:18px 0 8px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.card h3{margin:0 0 6px;font-size:14px}
+.card p,.card li{font-size:13px;margin:0 0 6px}
+footer{padding:0 32px 32px;color:var(--muted);font-size:12px;max-width:1100px}
+</style>
+</head>
+<body>
+<header>
+  
+  <h1>Cargoz: service blueprint of a storage booking</h1>
+  <p class="sub">A business needs warehouse space. This maps what the customer sees, what Cargoz people and the warehouse partner do behind it, and the systems underneath, from the first search to moving out. Two products run through it: <b>Instant storage</b> (fixed area or lockable unit, in within 24 hours of documents) and <b>Customised storage</b> (handled by the warehouse team, usually 3–5 working days). Every deal has two sides: the customer pays Cargoz, and Cargoz pays the warehouse partner.</p>
+  <div class="bar">
+    
+    <div class="legend">
+      <span><span class="tag t-me">My work</span> what I designed or built</span>
+      
+      
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+<table>
+<thead>
+<tr>
+  <th class="lane">Stage</th>
+  <th>1. Discover</th>
+  <th>2. Search and compare</th>
+  <th>3. Ask and get an estimate</th>
+  <th>4. Quote and decide</th>
+  <th>5. Book and move in</th>
+  <th>6. Store and manage</th>
+  <th>7. Renew or leave</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <th class="lane">Customer actions</th>
+  <td>Searches Google, clicks an ad, or is referred.</td>
+  <td>Filters by goods, location, type, handling, size (sq ft, CBM or pallets) and duration; saves favourites; compares up to 3; or asks to be matched.</td>
+  <td>Picks a warehouse and space, verifies their phone with a one-time code, and gets an estimate they can download or forward to a manager.</td>
+  <td>Gets a quote with warehouse options; may visit a warehouse; on the online quote page picks an option, accepts or asks a question, and pays.</td>
+  <td><b>Instant:</b> opens the private link from sales, enters requirements, sizes the space, picks a warehouse, reviews the estimate, uploads documents.<br><b>Customised:</b> signs the contract on the portal (or on paper), pays the first month and the deposit.</td>
+  <td>Books goods in, goods out and visits (a date and hourly slot, packing list from Excel); pays monthly invoices, by card or auto-debit if they choose; talks to one account manager on WhatsApp.</td>
+  <td>Renews, scales up or down, or gives 30 days' written notice and leaves.</td>
+</tr>
+<tr class="promise">
+  <th class="lane">Public promise<span class="n">stated on cargoz.com</span></th>
+  <td>"Find a warehouse without finding a broker." No broker, setup or exit fee; the warehouse pays Cargoz's commission. <span class="src"><a href="https://cargoz.com/" target="_blank" rel="noopener">Home</a></span></td>
+  <td>Live rate cards without registering; compare up to 3; or 2–3 verified options on WhatsApp within 2 business hours. <span class="src"><a href="https://cargoz.com/how-it-works" target="_blank" rel="noopener">How it works</a> · <a href="https://cargoz.com/get-matched" target="_blank" rel="noopener">Get matched</a></span></td>
+  <td>Free estimate with a line-by-line cost, no payment or signature needed; customised availability confirmed within four business hours. <span class="src"><a href="https://cargoz.com/how-it-works" target="_blank" rel="noopener">How it works</a></span></td>
+  <td>No commitment; a site visit within 24 hours of the estimate; a follow-up once or twice, then it stops. <span class="src"><a href="https://cargoz.com/faqs" target="_blank" rel="noopener">FAQs</a> · <a href="https://cargoz.com/cargoz-care" target="_blank" rel="noopener">Cargoz Care</a></span></td>
+  <td>Trade licence and the signatory's Emirates ID; verified in about one working day; one contract with Cargoz; first month and a deposit of about one month up front; instant move-in within 24 hours of verification; cancel before move-in at no fee. <span class="src"><a href="https://cargoz.com/faqs" target="_blank" rel="noopener">FAQs</a> · <a href="https://cargoz.com/instant-storage" target="_blank" rel="noopener">Instant storage</a></span></td>
+  <td>A named account manager and a backup; WhatsApp replies within about 30 minutes; check-ins at week 2 and months 3, 6 and 9; one monthly invoice; most billing disputes settled within 48 hours. <span class="src"><a href="https://cargoz.com/cargoz-care" target="_blank" rel="noopener">Cargoz Care</a> · <a href="https://cargoz.com/faqs" target="_blank" rel="noopener">FAQs</a></span></td>
+  <td>30 days' notice, no exit fee; the deposit comes back, less any damage or unpaid charges, usually within 14 days. <span class="src"><a href="https://cargoz.com/cargoz-care" target="_blank" rel="noopener">Cargoz Care</a></span></td>
+</tr>
+<tr>
+  <th class="lane">Frontstage touchpoints</th>
+  <td><ul><li>Google Ads landing pages <span class="tag t-me">My work</span></li><li>cargoz.com and cargoz.sa, trust-first homepage <span class="tag t-me">My work</span></li></ul></td>
+  <td><ul><li>Warehouse listing and filters <span class="tag t-me">My work</span></li><li>Warehouse page, shortlist and compare <span class="tag t-me">My work</span></li><li>Guides: price benchmarks, site-visit checklist</li></ul></td>
+  <td><ul><li>Request form and shareable estimate <span class="tag t-me">My work</span></li><li>Estimate PDF sent on WhatsApp</li><li>Thank-you email</li></ul></td>
+  <td><ul><li>Quotation PDF and online quote page</li><li>Storage Advisor on call or WhatsApp</li></ul></td>
+  <td><ul><li>Instant Storage booking from a sales link, English and Arabic <span class="tag t-me">My work</span></li><li>Contract signing link (email and WhatsApp)</li><li>Onboarding emails and WhatsApp journey <span class="tag t-me">My work</span></li></ul></td>
+  <td><ul><li>Customer Dashboard: orders, transfers, stock, invoices, cards (built by the director; I applied the design system)</li><li>Named account manager on WhatsApp (Cargoz Care)</li></ul></td>
+  <td><ul><li>Renewal and exit notice emails</li><li>Account manager</li></ul></td>
+</tr>
+<tr class="vis">
+  <th class="lane">Cargoz people</th>
+  <td>Marketing runs ads, landing pages and content.</td>
+  <td>—</td>
+  <td>The lead is assigned to a Storage Advisor (sales), who stays with the customer until the order is converted.</td>
+  <td>The Storage Advisor qualifies the deal and builds the quote.</td>
+  <td>The Storage Advisor sends the booking link or contract. Once the order is signed and converted, an Account Manager is assigned and takes over.</td>
+  <td>Account Manager (Cargoz Care: check-ins at week 2, months 3, 6, 9 and 12); Operations coordinates goods in and out; Finance sends invoices.</td>
+  <td>Account Manager handles renewal or exit; Finance closes the billing.</td>
+</tr>
+<tr>
+  <th class="lane">Backstage: Cargoz</th>
+  <td>Google Ads conversion tracking and analytics; every lead records which source and campaign brought it.</td>
+  <td>Listing data per warehouse: storage types, prices per unit, verification status.</td>
+  <td>A lead is created with goods, locations and handling needs.</td>
+  <td><span class="">Quotes expire, because price and space change.</span></td>
+  <td>Two orders per deal: a sales order to the customer and a purchase order to the partner. Storage can't start until the partner accepts the purchase order. Documents verified in about a working day.</td>
+  <td>"You pay Cargoz; we pay the warehouse": one monthly invoice per order; partners are paid their share on the 8th. <span class="src"><a href="https://cargoz.com/partners" target="_blank" rel="noopener">Partners</a></span></td>
+  <td>Stop: the purchase order closes first, then the sales order; the deposit is refunded about 14 days after move-out, by credit note or payment, or subtracted from the final bill.</td>
+</tr>
+<tr>
+  <th class="lane">Warehouse partner</th>
+  <td>Finds Cargoz on the partners page; listing is free, and Cargoz builds the listing after a site visit. <span class="src"><a href="https://cargoz.com/partners" target="_blank" rel="noopener">Partners</a></span></td>
+  <td>Verified before listing: documents, then 60+ on-site checks; re-checked over time. <span class="src"><a href="https://cargoz.com/how-we-verify" target="_blank" rel="noopener">How we verify</a></span></td>
+  <td>—</td>
+  <td><span class="">Confirms space and goods.</span></td>
+  <td>Accepts or rejects the purchase order (with a reason and a proposed price) and signs the partner contract; receives the goods.</td>
+  <td>Accepts or rejects each transfer, records what actually arrived or left, uploads photos; warehouse staff tick a checklist.</td>
+  <td>Frees the space; final bill to Cargoz.</td>
+</tr>
+<tr>
+  <th class="lane">Support systems</th>
+  <td>Website, landing pages, analytics</td>
+  <td>Listing and search</td>
+  <td>CRM, WhatsApp</td>
+  <td>Quotations and orders</td>
+  <td>Instant Storage booking flow; Cargoz Connect, the partner app for accepting orders and checking goods in <span class="tag t-me">My work</span>; Crate design system across tools <span class="tag t-me">My work</span></td>
+  <td>Customer Dashboard, billing job, card payments</td>
+  <td>Billing</td>
+</tr>
+<tr class="pain">
+  <th class="lane">Pain points</th>
+  <td>Small brand, low trust; a broker on WhatsApp is the habit.</td>
+  <td>Each kind of storage is priced in a different unit: cold storage by CBM or pallet, open yard by square metre.</td>
+  <td>Buyers need to share the estimate inside their company before deciding.</td>
+  <td><span class="">Waiting while space and price are checked.</span></td>
+  <td><span class="">Space can change between quote and booking.</span></td>
+  <td><span class="">Goods move between two companies, so every step needs a clear owner.</span></td>
+  <td><span class="">—</span></td>
+</tr>
+<tr>
+  <th class="lane">Moment of truth</th>
+  <td>"Can I trust this company?"</td>
+  <td>"Is this result list honest?"</td>
+  <td>"Can I show this to my manager?"</td>
+  <td>"Is this price real?"</td>
+  <td>"Is my space actually ready?"</td>
+  <td>"Is someone looking after my goods?"</td>
+  <td>"Was it easy to leave or stay?"</td>
+</tr>
+<tr>
+  <th class="lane">What I did about it</th>
+  <td>Trust-first homepage (I proposed listings; leadership chose trust first, and I committed).</td>
+  <td>Search speaks every buyer's unit; proposed listing warehouses, not storage options (accepted, not shipped yet).</td>
+  <td>Shareable estimate; learned the units and the order flow from sales before designing.</td>
+  <td><span class="">Worked with sales on how prices are shown.</span></td>
+  <td>Instant storage from a sales link, both sides, two languages.</td>
+  <td>Onboarding moved to email and WhatsApp; one design system across the customer and partner tools.</td>
+  <td>Mapped the exit path, not only the happy path.</td>
+</tr>
+</tbody>
+</table>
+</div>
+
+<section>
+  <h2>What this blueprint shows</h2>
+  <div class="cols">
+    <div class="card"><h3>The real bottleneck was backstage</h3><p class="">The slowest part of the journey wasn't a screen. It was checking space and price with partners, below the line of visibility.</p></div>
+    <div class="card"><h3>Two sides, one promise</h3><p>Every customer step depends on a partner step: storage can't start until the partner accepts. Instant storage only works if the partner side is fast too, so the booking was designed for both sides.</p></div>
+    <div class="card"><h3>How I'd measure it</h3><ul><li>Time from request to quote</li><li>Quotes accepted before they expire</li><li>Accepted quotes that become move-ins</li><li>Share of bookings through instant storage</li></ul></div>
+  </div>
+  
+  
+</section>
+
+<footer><span class="">Shareef Padar, Senior Product Designer at Cargoz. Customer promises are as stated on cargoz.com (checked 16 Dec 2026).</span></footer>
+
+
+
+
+</body></html>

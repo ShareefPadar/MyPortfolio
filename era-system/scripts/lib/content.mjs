@@ -9,10 +9,13 @@ import path from 'node:path';
 export function loadContent(root) {
   const c = JSON.parse(fs.readFileSync(path.join(root, 'content', 'site.json'), 'utf8'));
   const get = id => { const p = c.projects[id]; if (!p) throw new Error(`content: unknown project id "${id}"`); return p; };
+  // Hidden projects (hidden: true) stay in site.json but get no card and no page in any era.
+  const shown = id => !get(id).hidden;
   // Home cards are the selected ids that are also showOnHome, so a project can
   // leave the homepage without leaving the work index.
-  c.selectedWork.items = c.selectedWork.ids.map(get).filter(p => p.showOnHome);
-  c.workIndex.groups.forEach(g => { g.items = g.ids.map(get); });
+  c.selectedWork.items = c.selectedWork.ids.filter(shown).map(get).filter(p => p.showOnHome);
+  c.workIndex.groups.forEach(g => { g.items = g.ids.filter(shown).map(get); });
+  c.workIndex.groups = c.workIndex.groups.filter(g => g.items.length);
   // filter chips: "All" + every industry used across the index (Marketplaces, Fintech…)
   {
     for (const g of c.workIndex.groups) for (const p of g.items) if (!p.industry) throw new Error(`content: project "${p.id}" has no industry`);
@@ -26,5 +29,6 @@ export function loadContent(root) {
   c.studies = Object.fromEntries(fs.readdirSync(dir).filter(f => f.endsWith('.json'))
     .map(f => JSON.parse(fs.readFileSync(path.join(dir, f), 'utf8'))).map(st => [st.id, st]));
   for (const id of Object.keys(c.studies)) if (!c.projects[id]) throw new Error(`content: study "${id}" has no project`);
+  for (const id of Object.keys(c.studies)) if (c.projects[id].hidden) delete c.studies[id];
   return c;
 }

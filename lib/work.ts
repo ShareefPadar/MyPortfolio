@@ -113,6 +113,8 @@ export interface CaseStudy {
   domain: Domain;
   industry: Industry;
   tier: Tier;
+  /** Hidden from the public site: no card, no page, no sitemap entry. The MDX stays in the repo. */
+  hidden?: boolean;
   /** Homepage Selected Work. False keeps the study on /work. */
   showOnHome: boolean;
   /** Display order in the grids. */
@@ -159,6 +161,7 @@ const film = (slug: string, label: string): Film => ({
 
 /** The short films at the top of the other studies, made in video/mizan (src/cases). */
 export const CASE_FILMS: Record<string, Film> = {
+  cargoz: film("cargoz", "Cargoz in 31 seconds, with music you can turn on: the old homepage wiping to the new one, monthly prices with the total in sight, a card that answers your size, searches with no dead ends, the Verified checks, and cargoz.sa in Arabic, right to left"),
   "almosafer-audit": film("almosafer-audit", "The audit in 14 seconds, with music you can turn on: Almosafer's homepage with three ways into a flight search, then the reworked homepage with one; a room card with two red buttons, then one"),
   wio: film("wio", "The concept in 20 seconds, with music you can turn on: where the review is, a clock that can't quietly reset, a missed estimate said first, and what still works during the hold"),
   sanad: film("sanad", "The concept in 20 seconds, with music you can turn on: the whole path and its times up front, the reason beside a sensitive field, a document added later, and a rejection that names one file"),
@@ -170,6 +173,37 @@ export const CASE_FILMS: Record<string, Film> = {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: "cargoz",
+    title: "Find a warehouse without finding a broker",
+    headline: "Cargoz: designing a warehouse marketplace for the UAE and Saudi Arabia",
+    description:
+      "UAE businesses still find warehouses through a broker on WhatsApp. I designed Cargoz, the two-sided marketplace built to replace that deal, live in the UAE and Saudi Arabia.",
+    metaTitle: "Find a warehouse without finding a broker | Cargoz",
+    metaDescription:
+      "Shipped work on Cargoz, a two-sided warehouse marketplace in the UAE and KSA: prices in the buyer's size and units, search with no dead ends, trust pages that answer a broker's questions, an estimate built for the approver, and Arabic right to left.",
+    role: "Senior Product Designer",
+    type: "Shipped product",
+    duration: "2025 to 2026",
+    outcome: "Live on cargoz.com and cargoz.sa. The team reported more and better leads, more sales, and fewer support questions.",
+    stack: "Figma",
+    imageUrl: "/assets/work/cargoz-cover.webp",
+    bgColor: "#F5F3FF",
+    card: {
+      headline: "Cargoz: designing a warehouse marketplace for the UAE and Saudi Arabia",
+      title: "Cargoz · warehouse marketplace, UAE and KSA",
+      category: "Marketplace",
+      badge: "Live",
+      description:
+        "UAE businesses find warehouses through brokers who take 5 to 10% at signing and are gone by month six. I designed Cargoz, the marketplace that has to win that deal on a website.",
+      thumbnail: "/assets/work/thumb-cargoz.webp",
+    },
+    domain: "TRUST",
+    industry: "MARKETPLACES",
+    tier: 1,
+    showOnHome: true,
+    order: -1,
+    nextOrder: 9.5,
+  },  {
     slug: "property-finder",
     title: "Trust the listing before you enquire",
     headline: "Property Finder: showing which listings are still available",
@@ -206,17 +240,17 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Freelax: Tax That Stops Being a Surprise",
     headline: "Freelax: a UK tax app for freelancers, which I co-founded",
     description:
-      "From April 2026, UK sole traders and landlords with qualifying income over £50,000 must file quarterly to HMRC, with tools built for businesses with payroll. I co-founded Freelax and designed it for one person.",
+      "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax, a tax app that shows the number all year, and designed and built everything the user sees.",
     metaTitle: "Building tax software for one person, not a small business",
     metaDescription:
-      "Co-founded a UK tax product for freelancers against an April 2026 legal deadline. On saying no to payroll, clearing 182 contrast failures in one line, and why nobody signed up.",
-    role: "Co-founder, Product & Design",
-    type: "Live product (beta)",
+      "Co-founded a UK tax app for freelancers: turning a prototype into a calm product, leaving payroll out, an AI copilot that never gives a verdict, and why it stopped.",
+    role: "Co-founder, Design & Engineering",
+    type: "Launched product, stopped",
     duration: "2026",
-    outcome: "Live in beta and taking sign-ups. MTD submission is tested against HMRC's sandbox and pending HMRC recognition.",
+    outcome: "Built and launched in beta, with MTD submission tested in HMRC's sandbox. Launched weeks late, no sign-ups, stopped.",
     quote:
       "Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build.",
-    stack: "Next.js · Supabase · Tailwind · Stripe",
+    stack: "Next.js · TypeScript · Supabase · Tailwind · Stripe · Claude API · HMRC MTD API",
     imageUrl: "/assets/work/freelax-thumb.webp",
     bgColor: "#EDF2EE",
     repoUrl: "https://github.com/Freelax1/Freelax",
@@ -225,7 +259,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       title: "Freelax · UK tax for freelancers",
       category: "Fintech",
       badge: "Stopped",
-      description: "From April 2026, UK sole traders must file quarterly, and the tools waiting for them are built for businesses with payroll. I co-founded Freelax and designed it for one person.",
+      description: "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax and designed and built the app that shows it all year.",
       thumbnail: "/assets/work/thumb-freelax.webp",
     },
     domain: "PAYMENTS",
@@ -237,6 +271,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "partyplatform",
+    hidden: true,
     title: "Make the vendor fee earn itself",
     headline: "The PartyPlatform: a booking flow that qualifies leads for vendors",
     description: "An early-stage UAE events marketplace asks vendors to pay before its leads are proven. I audited The PartyPlatform and redesigned both sides of the lead funnel so those leads fit.",
@@ -302,6 +337,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "sanad",
+    hidden: true,
     title: "Sanad: KYB Onboarding",
     headline: "Sanad: a six-screen business verification flow for a UAE bank",
     // Reordered so the real experience leads and the invented wrapper follows
@@ -341,6 +377,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "wio",
+    hidden: true,
     // The SEO-facing title lives in metaTitle. The concept bank's prototype files
     // are named "harbor-*" (Harbor Business); "Mizan" is Shareef's design system.
     title: "When the Bank Knows and the Customer Doesn't",
@@ -406,6 +443,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "almosafer-audit",
+    hidden: true,
     title: "Almosafer UX Audit",
     headline: "Almosafer: a UX audit of the booking funnel",
     description: "A self-initiated UX audit of two screens in Almosafer's booking funnel: one search on the homepage and one primary button per room card, using layout alone inside the existing design system.",
@@ -434,6 +472,7 @@ export const CASE_STUDIES: CaseStudy[] = [
   },
   {
     slug: "google-maps-route-pass",
+    hidden: true,
     title: "Google Maps Route Pass",
     headline: "Google Maps: handing a multi-stop route to the driver by QR",
     description:
@@ -464,13 +503,15 @@ export const CASE_STUDIES: CaseStudy[] = [
 
 /* ── selectors ────────────────────────────────────────────────── */
 
-const byOrder = [...CASE_STUDIES].sort((a, b) => a.order - b.order);
+/** Only the public studies. Hidden ones (Shareef, 18 Dec 2026: keep the work page short) stay in CASE_STUDIES. */
+const visible = CASE_STUDIES.filter((s) => !s.hidden);
+const byOrder = [...visible].sort((a, b) => a.order - b.order);
 
 export const allStudies = byOrder;
 export const slugs = byOrder.map((s) => s.slug);
 
 export const getStudy = (slug: string): CaseStudy | undefined =>
-  CASE_STUDIES.find((s) => s.slug === slug);
+  visible.find((s) => s.slug === slug);
 
 /** Homepage Selected Work, in `order`: Gymnago, Freelax, Property Finder. Mizan has its own block on the homepage. */
 export const featured = byOrder.filter((s) => s.showOnHome);
@@ -481,7 +522,7 @@ export const featured = byOrder.filter((s) => s.showOnHome);
  */
 export function nextStory(slug: string): CaseStudy {
   const current = getStudy(slug);
-  const ring = [...CASE_STUDIES].sort((a, b) => a.nextOrder - b.nextOrder);
+  const ring = [...visible].sort((a, b) => a.nextOrder - b.nextOrder);
   const i = current ? ring.findIndex((s) => s.slug === current.slug) : -1;
   return ring[(i + 1) % ring.length];
 }

@@ -61,6 +61,24 @@
       return blocks.push({ type: 'short', tab: T(el.querySelector('.card-tab')), note: T(body.querySelector(':scope > p')),
         rows: [...body.querySelectorAll('dl > div')].map(d => ({ k: T(d.querySelector('dt')), v: inline(d.querySelector('dd')).trim() })) });
     }
+    // <Details> folds: the other eras show the folded text open
+    if (t === 'DETAILS') { for (const k of el.children) if (k.tagName !== 'SUMMARY') take(k); return; }
+    if (t === 'FIGURE' && !el.querySelector('img, video') && el.querySelector('.card')) {
+      // ResultCards / PageOneGrid: cards drawn in code reach the eras as a list, then the caption
+      const items = [...el.querySelectorAll('.card')].map(c => { const tab = c.querySelector('.card-tab'), dir = c.querySelector('[aria-label]');
+        const ps = [...c.querySelectorAll('p')].map(T).filter(Boolean);
+        return (tab ? `<strong>${T(tab)}</strong>: ` : '') + (dir ? `${dir.getAttribute('aria-label')}: ` : '') + ps.join(' '); });
+      blocks.push({ type: 'ul', items });
+      const cap = el.querySelector('figcaption'); if (cap) blocks.push({ type: 'p', html: inline(cap).trim() });
+      return;
+    }
+    if (t === 'FIGURE' && el.querySelector(':scope > ol') && el.querySelector('img')) {
+      // AnnotatedShot: the screenshot, then its numbered key
+      const im = el.querySelector('img');
+      blocks.push({ type: 'figure', images: [{ src: im.getAttribute('src'), alt: im.getAttribute('alt') || '' }], caption: inline(el.querySelector('figcaption') || document.createElement('i')).trim(), zoom: false });
+      blocks.push({ type: 'ol', items: [...el.querySelectorAll(':scope > ol > li')].map(li => inline(li.lastElementChild).trim()) });
+      return;
+    }
     if (t === 'FIGURE') {
       const iso = el.querySelector('.iso');
       if (iso) return blocks.push({ type: 'prototype', label: T(el.querySelector(':scope > div span:last-child')),

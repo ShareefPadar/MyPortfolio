@@ -18,7 +18,7 @@
   {
    "type": "short",
    "tab": "At a glance",
-   "note": "9 min read",
+   "note": "90 sec scan · 9 min full read",
    "rows": [
     {
      "k": "The problem",
@@ -29,14 +29,29 @@
      "v": "I was the only designer, with no product manager. I did the research, took the product from version 1 to version 2, and designed the admin software, the member app with its payments, and the theme each gym gets."
     },
     {
-     "k": "Where it stands",
-     "v": "Shipped. 24 gyms used version 2 when I left, up from 7. The member app is live on the App Store and Google Play. The admin screens shown are the ones Gymnago publishes on its own website."
+     "k": "Result",
+     "v": "Shipped. 24 gyms used version 2 when I left, up from 7, and the website I designed went from 0 to 8 inbound leads a month. The member app is live on the App Store and Google Play. The admin screens shown are the ones Gymnago publishes on its own website."
     }
    ]
   },
   {
+   "type": "ul",
+   "items": [
+    "Went up: 7 → 24 gyms On version 2 when I left, up from 7 on version 1.",
+    "Went up: 0 → 8 inbound leads a month From the Gymnago website I designed and wrote."
+   ]
+  },
+  {
+   "type": "p",
+   "html": "Gymnago's customer count and website leads, from my time at Pixelmind."
+  },
+  {
    "type": "h2",
    "text": "A class that ends tomorrow"
+  },
+  {
+   "type": "p",
+   "html": "<strong>It's Ramadan in Saudi Arabia, and a gym wants a class from 11:30 PM to 12:30 AM. The software can't hold it. Gymnago had to fit how gyms really run, not how a calendar is drawn.</strong>"
   },
   {
    "type": "p",
@@ -60,6 +75,10 @@
   },
   {
    "type": "p",
+   "html": "<strong>Pixelmind had about 10 people, no product team and one designer: me. So I did the product work too, working directly with the CEO.</strong>"
+  },
+  {
+   "type": "p",
    "html": "Pixelmind had a team of about 10, with me as the only designer. There was no product team. I worked directly with the CEO."
   },
   {
@@ -76,6 +95,15 @@
   },
   {
    "type": "p",
+   "html": "<strong>Many gym owners weren't comfortable in English, so our CEO joined my calls to bridge the language. Whatever one gym asked for had to work for all of them.</strong>"
+  },
+  {
+   "type": "quote",
+   "html": "Every request came from one gym. How do I design it so it works for every gym?",
+   "rule": "lime"
+  },
+  {
+   "type": "p",
    "html": "I studied Glofox, Mindbody and several other gym and salon management products. For each feature, I asked whether our gyms really needed it."
   },
   {
@@ -87,13 +115,12 @@
    "html": "Many of them weren't comfortable in English. So I set up the calls with our CEO, who joined to bridge the language. I took what they told us back into the design."
   },
   {
-   "type": "quote",
-   "html": "Every request came from one gym. How do I design it so it works for every gym?",
-   "rule": "lime"
-  },
-  {
    "type": "h2",
    "text": "1. Let a session cross midnight"
+  },
+  {
+   "type": "p",
+   "html": "<strong>The admin picks an 11:30 PM start and finds no end time after midnight. One checkbox, \"this session ends the next day\", fixed it for every gym.</strong>"
   },
   {
    "type": "p",
@@ -121,6 +148,21 @@
   },
   {
    "type": "p",
+   "html": "<strong>A member at the desk wants to book a class, another asks if a trainer is free on Thursday, a third wants to cancel. The receptionist now handles all three from one calendar.</strong>"
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/gymnago-calendar.webp",
+     "alt": "Animated recording of the Gymnago admin calendar: a column per trainer, classes, courses and services in colour, and a booking panel opening over the day view"
+    }
+   ],
+   "caption": "The calendar: one column per trainer, so who's free is visible from the desk. This recording is already public on gymnago.com, Gymnago's live website. I can't share the internal tool itself.",
+   "zoom": true
+  },
+  {
+   "type": "p",
    "html": "The receptionist spends most of the day on one page: the calendar."
   },
   {
@@ -136,23 +178,16 @@
    "html": "They never have to switch pages while someone is standing at the desk."
   },
   {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/gymnago-calendar.webp",
-     "alt": "Animated recording of the Gymnago admin calendar: a column per trainer, classes, courses and services in colour, and a booking panel opening over the day view"
-    }
-   ],
-   "caption": "The calendar: one column per trainer, so who's free is visible from the desk. This recording is already public on gymnago.com, Gymnago's live website. I can't share the internal tool itself.",
-   "zoom": true
-  },
-  {
    "type": "p",
    "html": "The owner had the opposite problem. Their information was spread across every page."
   },
   {
    "type": "h2",
    "text": "3. Pull the numbers onto one page"
+  },
+  {
+   "type": "p",
+   "html": "<strong>An owner who wanted to know how the gym was doing had to visit every page and add it up. My first design caused that, so I pulled it all onto one analytics page.</strong>"
   },
   {
    "type": "p",
@@ -180,7 +215,7 @@
   },
   {
    "type": "p",
-   "html": "In the member app, a member can buy or renew a membership and book a class, a session or a course without calling anyone."
+   "html": "<strong>A member who wanted a class had to call the gym. Now they buy or renew a membership and book a class, a session or a course in the app.</strong>"
   },
   {
    "type": "gallery",
@@ -210,6 +245,10 @@
   },
   {
    "type": "p",
+   "html": "In the member app, a member can buy or renew a membership and book a class, a session or a course without calling anyone."
+  },
+  {
+   "type": "p",
    "html": "The class list shows what the member has booked, what they're waiting for and how many free classes are left this month. Full classes have a waitlist."
   },
   {
@@ -226,19 +265,7 @@
   },
   {
    "type": "p",
-   "html": "I designed a progress tracker, so a member sees how their weight and fitness change over time."
-  },
-  {
-   "type": "p",
-   "html": "On top of it I designed game mechanics. Go seven days in a row and you earn a seven-day streak. A leaderboard ranks members of the same gym, and challenges let them compete with each other."
-  },
-  {
-   "type": "p",
-   "html": "I handed these designs to engineering before I left. I can't confirm they're live today, so I don't show them here."
-  },
-  {
-   "type": "p",
-   "html": "The app also has a shop. If a gym sells shakers, whey protein or its own T-shirts, members can buy them in the app. Each gym chooses delivery, pickup or both."
+   "html": "<strong>Getting a member through the door is half the job. I designed a progress tracker, streaks, a leaderboard and the gym's own shop to give them a reason to come back.</strong>"
   },
   {
    "type": "gallery",
@@ -268,6 +295,22 @@
   },
   {
    "type": "p",
+   "html": "I designed a progress tracker, so a member sees how their weight and fitness change over time."
+  },
+  {
+   "type": "p",
+   "html": "On top of it I designed game mechanics. Go seven days in a row and you earn a seven-day streak. A leaderboard ranks members of the same gym, and challenges let them compete with each other."
+  },
+  {
+   "type": "p",
+   "html": "I handed these designs to engineering before I left. I can't confirm they're live today, so I don't show them here."
+  },
+  {
+   "type": "p",
+   "html": "The app also has a shop. If a gym sells shakers, whey protein or its own T-shirts, members can buy them in the app. Each gym chooses delivery, pickup or both."
+  },
+  {
+   "type": "p",
    "html": "All of this costs money, and the gym needed a way to collect it."
   },
   {
@@ -276,7 +319,7 @@
   },
   {
    "type": "p",
-   "html": "At the desk, staff sell through a point of sale. In the app, members pay by card or Apple Pay, through gateways such as PayTabs."
+   "html": "<strong>Not every member can pay for a membership at once. So it can be paid in instalments, set up in the app or at the desk, and a missed payment freezes entry until it's paid.</strong>"
   },
   {
    "type": "figure",
@@ -288,6 +331,10 @@
    ],
    "caption": "The point of sale: each product shows its price, discount and how many are left. This recording is already public on gymnago.com. I can't share the internal tool itself.",
    "zoom": true
+  },
+  {
+   "type": "p",
+   "html": "At the desk, staff sell through a point of sale. In the app, members pay by card or Apple Pay, through gateways such as PayTabs."
   },
   {
    "type": "p",
@@ -315,6 +362,10 @@
   },
   {
    "type": "p",
+   "html": "<strong>Each gym wanted its members to open an app with its own name on it. One themed design gave every gym its own colours and logo, and about a dozen are on the App Store today.</strong>"
+  },
+  {
+   "type": "p",
    "html": "I designed the member app to be themed. Each gym gets its own colours and logo on the same design. I did the theming for each customer."
   },
   {
@@ -329,10 +380,6 @@
    "type": "hr"
   },
   {
-   "type": "h2",
-   "text": "What it cost"
-  },
-  {
    "type": "ul",
    "items": [
     "<strong>One product for every gym</strong> meant saying no to custom work. A gym that wanted something only for itself got it only if it made sense for everyone.",
@@ -340,10 +387,6 @@
     "<strong>The midnight session</strong> was hard for the engineers to build.",
     "<strong>Themes per gym</strong> meant design time for each new customer, on top of the product work."
    ]
-  },
-  {
-   "type": "h2",
-   "text": "The rest of version 2"
   },
   {
    "type": "p",

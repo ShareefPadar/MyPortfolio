@@ -20,10 +20,29 @@
     "v": "Own design system"
    }
   ],
-  "lead": "B2B tools usually get built last, so I designed and built Mizan, my own design system for them: calm screens, English and Arabic from the first line, and automatic checks on every release.",
+  "lead": "Designer and builder · Own design system",
   "statement": "People run their work from these screens all day. They deserve the same care as the customer app."
  },
  "blocks": [
+  {
+   "type": "short",
+   "tab": "At a glance",
+   "note": "90 sec scan · 6 min full read",
+   "rows": [
+    {
+     "k": "The problem",
+     "v": "B2B tools, the portals and dashboards people run their work from all day, often get built last: crowded tables, colour on every status, and Arabic added at the end by flipping the English."
+    },
+    {
+     "k": "What I did",
+     "v": "I designed and built Mizan, my own design system for professional B2B products. English and Arabic, light and dark, with automatic checks. I built it with AI coding tools; the rules, decisions and review are mine."
+    },
+    {
+     "k": "Result",
+     "v": "Live, so you can use every component and screen yourself. Version 0.1, with one professional theme, in active development and not yet used by a team."
+    }
+   ]
+  },
   {
    "type": "video",
    "mp4": "/assets/work/mizan-video.mp4",
@@ -36,27 +55,23 @@
    "caption": "Every frame is Mizan itself: its own CSS, components and screens. Each setting is one Mizan offers in its View menu: theme, light or dark, English or Arabic, density and stress mode."
   },
   {
-   "type": "short",
-   "tab": "At a glance",
-   "note": "7 min read",
-   "rows": [
-    {
-     "k": "The problem",
-     "v": "B2B tools, the portals and dashboards people run their work from all day, often get built last: crowded tables, colour on every status, and Arabic added at the end by flipping the English."
-    },
-    {
-     "k": "What I did",
-     "v": "I designed and built Mizan, my own design system for professional B2B products. English and Arabic, light and dark, with automatic checks. I built it with AI coding tools; the rules, decisions and review are mine."
-    },
-    {
-     "k": "Where it stands",
-     "v": "Live, so you can use every component and screen yourself. Version 0.1, with one professional theme, in active development, not yet used by a team, and it changes every week."
-    }
-   ]
-  },
-  {
    "type": "h2",
    "text": "Built last, used all day"
+  },
+  {
+   "type": "p",
+   "html": "<strong>Someone opens their work portal to find the next order and meets a crowded table with colour on every status. The tools people work in all day usually get built last, so I built a system that gives them the care a customer app gets.</strong>"
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/mizan-home.png",
+     "alt": "The Mizan partner home in English: a greeting with today's orders, key numbers and a list of what needs the partner's action"
+    }
+   ],
+   "caption": "The demo is a partner portal. Its home puts what needs your action first, then the numbers.",
+   "zoom": true
   },
   {
    "type": "p",
@@ -80,23 +95,12 @@
    "rule": "lime"
   },
   {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/mizan-home.png",
-     "alt": "The Mizan partner home in English: a greeting with today's orders, key numbers and a list of what needs the partner's action"
-    }
-   ],
-   "caption": "The demo is a partner portal. Its home puts what needs your action first, then the numbers.",
-   "zoom": true
-  },
-  {
    "type": "h2",
    "text": "Ten rules, and the three that settle arguments"
   },
   {
    "type": "p",
-   "html": "Mizan (ميزان) means balance. It has ten principles. Three decide most arguments."
+   "html": "<strong>When two good options argue on a screen, someone has to decide. Mizan (ميزان) means balance, and three of its ten rules settle most of those arguments.</strong>"
   },
   {
    "type": "ul",
@@ -116,11 +120,7 @@
   },
   {
    "type": "p",
-   "html": "Most of the screen is grey. Colour appears only for the one main action, a status, a link or a focused field."
-  },
-  {
-   "type": "p",
-   "html": "Red only ever means a problem. So when the deal badge on a discounted product kept reading as an error, it got its own colour."
+   "html": "<strong>A discounted product's deal badge kept reading as an error, because red was everywhere. So most of the screen went grey, red now only means a problem, and the badge got its own colour.</strong>"
   },
   {
    "type": "figure",
@@ -132,6 +132,14 @@
    ],
    "caption": "Orders: grey first, colour only where a status needs attention.",
    "zoom": true
+  },
+  {
+   "type": "p",
+   "html": "Most of the screen is grey. Colour appears only for the one main action, a status, a link or a focused field."
+  },
+  {
+   "type": "p",
+   "html": "Red only ever means a problem. So when the deal badge on a discounted product kept reading as an error, it got its own colour."
   },
   {
    "type": "p",
@@ -151,11 +159,7 @@
   },
   {
    "type": "p",
-   "html": "People in the Gulf move between Arabic and English in the same day, often on the same screen. So every component was built for both from the start."
-  },
-  {
-   "type": "p",
-   "html": "Layout uses start and end instead of left and right, so right to left needs no second stylesheet."
+   "html": "<strong>People in the Gulf switch between Arabic and English on the same screen, and flipped English breaks. So every component was built for both from the start, with real Arabic words.</strong>"
   },
   {
    "type": "figure",
@@ -167,6 +171,14 @@
    ],
    "caption": "The same screen in Arabic. Same components, same tokens, real Arabic words.",
    "zoom": true
+  },
+  {
+   "type": "p",
+   "html": "People in the Gulf move between Arabic and English in the same day, often on the same screen. So every component was built for both from the start."
+  },
+  {
+   "type": "p",
+   "html": "Layout uses start and end instead of left and right, so right to left needs no second stylesheet."
   },
   {
    "type": "p",
@@ -194,6 +206,10 @@
   {
    "type": "h2",
    "text": "3. Test it on real work"
+  },
+  {
+   "type": "p",
+   "html": "<strong>A component kit looks fine until someone tries to create an offer or read an order timeline. So I tested Mizan on a full partner portal: orders, listings, offers and reviews.</strong>"
   },
   {
    "type": "p",
@@ -229,6 +245,10 @@
   },
   {
    "type": "p",
+   "html": "<strong>Rules drift when the same value is typed in ten places. So every value lives once, in one token file, and a theme swaps colour roles without touching a line of component code.</strong>"
+  },
+  {
+   "type": "p",
    "html": "Every value is written once, in one token file in the W3C format, and the CSS is generated from it."
   },
   {
@@ -257,7 +277,18 @@
   },
   {
    "type": "p",
-   "html": "Four checks run before every release, and any failure stops it."
+   "html": "<strong>A missing Arabic word or a raw colour slips in at midnight before a release. So four checks run before every release, and any failure stops it.</strong>"
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/mizan-craft.png",
+     "alt": "A Mizan screen with the spacing grid and measurements drawn over it"
+    }
+   ],
+   "caption": "Show the craft: the grid and spacing drawn over the live screen.",
+   "zoom": true
   },
   {
    "type": "ul",
@@ -273,17 +304,6 @@
    "html": "For the details a script can't judge, a \"Show the craft\" switch draws the grid and spacing over any screen, so you can check them by eye."
   },
   {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/mizan-craft.png",
-     "alt": "A Mizan screen with the spacing grid and measurements drawn over it"
-    }
-   ],
-   "caption": "Show the craft: the grid and spacing drawn over the live screen.",
-   "zoom": true
-  },
-  {
    "type": "p",
    "html": "The system stays consistent as it grows, and a theme can change without anyone touching component code."
   },
@@ -297,10 +317,6 @@
   },
   {
    "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "How I built it"
   },
   {
    "type": "p",

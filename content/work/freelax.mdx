@@ -2,8 +2,28 @@ import FilmVideo from "@/components/FilmVideo";
 import Callout from "@/components/Callout";
 import Summary from "@/components/Summary";
 import Shot from "@/components/Shot";
+import Details from "@/components/Details";
 import { CASE_FILMS } from "@/lib/work";
 
+
+<Summary
+  title="At a glance"
+  readTime="90 sec scan · 6 min full"
+  rows={[
+    {
+      label: "The problem",
+      text: "UK freelancers find out what they owe in January, often more than they saved. From April 2026, Making Tax Digital also made them pick software, and the options were built for businesses with payroll and an accountant.",
+    },
+    {
+      label: "What I did",
+      text: "I co-founded Freelax with a friend in the UK. He built a small first prototype. I turned it into the real product: the design, the design system, the AI copy and all the production code.",
+    },
+    {
+      label: "Result",
+      text: "Built and launched: invoicing, quotes, expenses, mileage, a live tax figure, IR35 checks, an AI tax copilot and the Self Assessment pack, with HMRC submission tested in its sandbox. We launched weeks after the deadline we aimed for, couldn't sell it, and stopped.",
+    },
+  ]}
+/>
 
 <figure className="not-prose wide my-32">
   <div className="well overflow-hidden bg-panel">
@@ -14,167 +34,118 @@ import { CASE_FILMS } from "@/lib/work";
   </figcaption>
 </figure>
 
-<Summary
-  title="At a glance"
-  readTime="8 min"
-  rows={[
-    {
-      label: "The problem",
-      text: "From April 2026, UK sole traders and landlords with qualifying income over £50,000 must keep digital records and send HMRC quarterly updates through compatible software. The tools waiting for them are built for businesses with payroll and an accountant.",
-    },
-    {
-      label: "What I did",
-      text: "I co-founded Freelax and designed the whole product: positioning, the design system, content design for AI uncertainty, and the interface itself.",
-    },
-    {
-      label: "Where it stands",
-      text: "Built and launched in beta, then stopped. Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all worked. We got no sign-ups, and nobody uses it today.",
-    },
-  ]}
-/>
+## The bill nobody saved for
 
-## 860,000 people, one date
+**A freelancer invoices all year and spends what comes in. Then January asks for the tax, plus half of next year's in advance, and nothing had told her the number.**
 
-Most products get built because someone had an idea. This one has a date.
+> What would tax software look like if it told one person, any day of the year, what they owe?
 
-From April 2026, Making Tax Digital for Income Tax applies to UK sole traders and landlords with qualifying income over £50,000. They have to keep digital records, send HMRC quarterly updates through compatible software, and make a final declaration once the year ends.
+<Details summary="Read the story">
 
-HMRC put that first group at more than 860,000 people (HMRC, February 2026).
+Picture a freelance designer in the UK. She invoices all year. The money comes in, and it gets spent.
 
-Spreadsheets are still allowed, but only when linked to bridging software that sends the updates. So anyone getting by on a folder of receipts has to pick a tool.
+Then January arrives. Her Self Assessment is due on the 31st, and so is the tax. In her first year, it's worse than the bill. HMRC also asks for half of next year's tax in advance. In HMRC's own example, a £3,000 tax bill becomes £4,500 to pay on 31 January.
 
-## What's waiting for them is built for someone bigger
+My co-founder lives in the UK, and he kept seeing this among freelancers he knew. Many paid an accountant just to find out what they owed.
 
-What they find is Xero and QuickBooks. Good products, built for a business with employees, a payroll run and an accountant on retainer.
+Then the rules changed. From 6 April 2026, Making Tax Digital for Income Tax applies to sole traders and landlords with qualifying income over £50,000. They have to keep digital records and send HMRC quarterly updates through compatible software. HMRC put that first group at more than 860,000 people (HMRC, February 2026). The threshold drops to £30,000 in 2027 and £20,000 in 2028.
 
-A freelance designer opens one and is asked to set up a chart of accounts.
+So every one of them has to pick a tool. What they find is Xero and QuickBooks: good products, built for a business with employees, a payroll run and an accountant on retainer. A freelancer opens one and is asked to set up a chart of accounts.
 
-She wants to know if the £400 laptop counts, and what she owes in January. Usually at eleven at night.
+</Details>
 
-A smaller Xero doesn't fill that gap. Something a different shape does.
+## 1. Make the prototype feel like a product
 
-> What does tax software look like when it's built for one person doing the work and the books?
+**My co-founder's prototype worked, but it looked like a hundred other AI-made apps, and nobody trusts a template with their tax. So I redesigned it like a serious B2B tool and built it in production code.**
 
-<Shot src="/assets/work/freelax-dashboard.webp" alt="Freelax dashboard showing three figures (earned this year, tax set aside, safe to spend) above a list of overdue invoices needing attention" caption="Three numbers, in the order a freelancer asks them. Seven sidebar items, and no Employees tab." />
+<Shot src="/assets/work/freelax-dashboard.webp" alt="Freelax dashboard showing three figures (earned this year, tax set aside, safe to spend) above a list of overdue invoices needing attention" caption="Three numbers, in the order a freelancer asks them: what I earned, what to set aside, what's safe to spend." />
 
-## 1. Leave payroll out
+<Details>
 
-Every accounting product answers "what happens when our user grows?" the same way. Follow them, and add payroll.
+He built a small prototype to test the idea. It showed the flows. I redesigned it with a small, calm palette, Deep Forest and Cream, one type scale and one set of components. Then I built the product itself in production code, from the database to the screens.
 
-We said no.
+The dashboard answers the January problem in its first row. Earned this year. Tax to set aside. Safe to spend. Every invoice and receipt updates them.
 
-A feature a small fraction of people use is one more sidebar item, and one more idea for everyone else to step around. So there's no chart of accounts, no journals, no nominal codes and no empty Employees tab. If we ever build payroll, it's a separate product.
+</Details>
 
-It's uncomfortable. Adding things feels like progress, and removing them feels like losing. But we design for who someone is on a Tuesday, not who they might be in three years. The moment someone has employees, they're no longer the person this interface was drawn for.
+## 2. Leave payroll out
 
-Nothing in the app tells a freelancer it was meant for somebody bigger.
+**Every accounting product grows by adding employees and payroll. We said no: the moment someone hires staff, they're no longer the person this product is for.**
 
-Cutting features was the easy part. My own first tax page was the harder lesson.
+<Details>
 
-## 2. My first tax page held everything
+There's no chart of accounts, no journals, no nominal codes and no empty Employees tab. A feature most people never use is still one more thing for everyone to step around.
 
-It showed tax owed, set aside, take-home, the deadline, the VAT position, profit and loss, all four MTD quarters, the tax pot and payments on account.
+</Details>
 
-I was proud of it.
+## 3. My first tax page held everything
 
-Then I opened it the way a user would, and it was a wall. What you owe carried as much weight as a VAT box nobody looks at. I'd built the opposite of calm and called it thorough.
-
-So I split it. Four figures and one next step. VAT returns, MTD submissions and period detail moved to their own pages.
+**I was proud of my first tax page. Then I opened it the way a freelancer would, and it was a wall. So I cut it to four figures and one next step.**
 
 <Shot src="/assets/work/freelax-tax.webp" alt="The Freelax tax page: four headline figures (tax owed, set aside, take-home, deadline), one suggested next step, and MTD quarters and VAT returns as their own destinations" caption="After the split: four figures, one suggested action, and the detail one click away." />
 
-A calm page still had to say what comes next. That job went to the copilot, and the name took a while.
+<Details>
 
-## 3. We nearly called it an audit
+It showed tax owed, set aside, take-home, the deadline, the VAT position, profit and loss, all four MTD quarters, the tax pot and payments on account. What you owe carried as much weight as a VAT box nobody looks at.
 
-An audit is done to you, afterwards, by someone looking for what you got wrong. That's exactly the feeling this product exists to take away.
+So I split it. VAT returns, MTD submissions and the detail for each quarter moved to their own pages.
 
-A copilot sits beside you for the whole flight. It's there in April, not only in January, telling you what's coming.
-
-And it carries the promise underneath: you don't have to pay someone £600 a year to keep you out of trouble.
-
-<Shot src="/assets/work/freelax-copilot.webp" alt="The tax copilot slide-over, headed by an AI-generated please review flag, structured into snapshot, based on, what's going well, where to improve, and tax reduction opportunities" caption="Snapshot, what's working, where to improve and, above all of it, what it's basing any of this on." />
-
-But a copilot that's wrong about tax costs someone real money.
+</Details>
 
 ## 4. The AI suggests. It never gives a verdict.
 
-When Freelax is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build.
+**When tax software is wrong, the letter from HMRC goes to the user, not to us. So everything the AI copilot says carries a flag asking the user to check it.**
 
-So disclaimers became a component with variants, and each one sits inside the card it qualifies.
+<Shot src="/assets/work/freelax-copilot.webp" alt="The tax copilot slide-over, headed by an AI-generated please review flag, structured into snapshot, based on, what's going well, where to improve, and tax reduction opportunities" caption="Snapshot, what's working, where to improve and, above all of it, what it's basing this on." />
 
-Anything the AI writes carries a visible AI-generated flag asking the user to review it.
+<Details>
 
-And it writes forward, softly: *worth checking*, *you may have missed*, *tends to*.
+The copilot answers tax questions from the user's own books. "Can I claim my home office?" "What's my profit this quarter?"
 
-<Shot src="/assets/work/freelax-ai-insight.webp" alt="An AI insight card explaining a quiet month, with the tax-advice disclaimer nested in a box inside the card" caption="The disclaimer sits inside the card, attached to the claim as it's read." />
+Disclaimers became a component, placed inside the card they qualify, so the caveat arrives as the claim is read. And the copy speaks softly: *worth checking*, *you may have missed*.
 
-The caveat arrives as the user reads the claim, and the product still sounds like it believes itself.
-
-The same caution shaped the one question contractors fear most.
+</Details>
 
 ## 5. Put IR35 on the engagement
 
-IR35 decides whether a contractor is self-employed, and it's decided per engagement.
+**A contractor with six clients can be inside IR35 for one and outside for another. So the check lives on each project, not on the person.**
 
-So the questionnaire lives on the project, and the answer is stamped there. A contractor with six clients gets six assessments. One overall verdict would be a comforting lie.
+<Shot src="/assets/work/freelax-ir35.webp" alt="IR35 assessment questions each tagged HIGH or MED (personal service, substitution, mutuality and control weighted HIGH; equipment, exclusivity, financial risk and part-and-parcel weighted MED), sitting on a project page above that project's invoices" caption="Each question shows its weight, so you can see which answers decide the outcome." />
 
-Each question also shows its weight, HIGH or MED, so you can see which answers decide the outcome.
+<Details>
 
-<Shot src="/assets/work/freelax-ir35.webp" alt="IR35 assessment questions each tagged HIGH or MED (personal service, substitution, mutuality and control weighted HIGH; equipment, exclusivity, financial risk and part-and-parcel weighted MED), sitting on a project page above that project's invoices" caption="Weighted questions, with the weighting visible, on the project above its own invoices." />
+IR35 decides whether a contractor counts as self-employed, and it's decided per client. So the questionnaire lives on each project, and the answer is stamped there. One overall verdict would be a comforting lie.
 
-All of it had to be readable, and my own palette was in the way.
+</Details>
 
-## 6. One token cleared 182 contrast failures
+## 6. Lock the system so it stays calm
 
-My accessibility audit found 182 contrast failures.
-
-The palette, Deep Forest and Cream, is soft on purpose. Every time I darkened a component, Freelax stopped looking like Freelax.
-
-So I fixed the system instead. One token, `--text-muted`, moved from `#888780` to `#696863`: 3.59:1 up to 5.57:1. Every caption, label and piece of helper text reads that variable, so all 182 cleared in one line.
-
-Put the old and new grey side by side and most people can't tell which is which.
-
-<Shot src="/assets/work/freelax-signup.webp" alt="Freelax sign-up: a cream form panel beside a dark green product panel showing a dashboard preview and three feature chips" caption="Form on cream, proof on Deep Forest. The trust stack sits directly under the button." />
-
-Then I made it hard to undo. Twelve scripts run on every build and break it if anyone hand-rolls a button, a stat card, an alert or a font size instead of using the system. Including me, at midnight, in a hurry.
-
-Accessibility that depends on someone remembering doesn't survive a deadline.
-
-## Two founders, one codebase
-
-Neither of us is an engineer by training, so we drew a line through the repository instead of a backlog.
-
-`components/`, `app/`, `styles/` and `public/` are mine. Tax logic, API routes and the database schema are his.
-
-I design against numbers I didn't calculate, and our disagreements arrive as pull requests. That's half the reason the twelve build scripts exist: they hold the system in place so neither of us has to police the other.
-
-## What we built
+**A soft palette breaks every time someone darkens one button to fix it. So I fixed readability in the system once, and made the build fail if anyone goes around it.**
 
 <Shot src="/assets/work/freelax-invoices.webp" alt="The invoices list: nine invoices with draft, overdue and paid status pills, filter tabs across the top, and unpaid and paid totals" caption="Invoicing, with the state of every invoice readable at a glance." />
 
-Invoicing, quotes, expenses, mileage, the tax engine, IR35 and the Self Assessment pack all worked. MTD submission was built and tested against HMRC's sandbox. The copilot called the Claude API. The rest is Next.js, Supabase, Tailwind and Stripe.
+<Details>
+
+One text token moved to a darker grey, and every caption and label across the app passed contrast at once. Then twelve checks run on every build and fail it if anyone hand-rolls a button, a card, an alert or a font size. Including me, at midnight, in a hurry.
+
+He brought the idea, the UK view and the first prototype, and he tested every part. I designed and built the product: the design system, every screen and the code underneath, from the database up. By launch, Freelax did invoices, quotes, expenses, mileage, the live tax figure, IR35, the AI copilot and the Self Assessment pack. MTD submission was built and tested in HMRC's sandbox. It runs on Next.js, Supabase, Tailwind and Stripe, with the copilot on the Claude API.
+
+</Details>
 
 ---
 
-## Why nobody signed up
+## Why it stopped
 
-The product worked. We couldn't sell it.
+**We aimed to launch before Making Tax Digital started on 6 April 2026, and launched a few weeks late. Other tools were already there, demand was low, and my co-founder's time ran out. No sign-ups, so we stopped.**
 
-We had a good idea and a real deadline, and we spent our time building. We didn't find a way to reach freelancers and get them to try it.
-
-Freelax got zero sign-ups.
-
-> I'd find ten freelancers who'd pay before building the tax engine.
-
-That's what I'd do differently. Talk to the people who'd pay first, then build only what they ask for.
+> Next time, I'd find ten freelancers who'd pay before we built the tax engine.
 
 ## What this is, and what it isn't
 
 <Callout label="What this page does not claim" tone="flag">
 
-Freelax was never HMRC recognised, and nobody uses it. In a story about a product that didn't find customers, those are the first things to say plainly.
+Freelax was never HMRC recognised, and it has no users. Everything shown was designed, built and working in beta.
 
 </Callout>
 
-This is a side project I co-founded. Everything above was designed, built and working. Nobody used it, and we've stopped working on it.
+A side project I co-founded in 2026, with a friend in the UK. He built the first prototype. I designed and built the product.

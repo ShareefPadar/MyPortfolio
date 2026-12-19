@@ -1,20 +1,12 @@
 import FilmVideo from "@/components/FilmVideo";
 import Shot from "@/components/Shot";
 import Summary from "@/components/Summary";
+import Details from "@/components/Details";
 import { MIZAN_URL, MIZAN_VIDEO } from "@/lib/work";
-
-<figure className="not-prose wide my-32">
-  <div className="well overflow-hidden bg-panel">
-    <FilmVideo film={MIZAN_VIDEO} />
-  </div>
-  <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
-    Every frame is Mizan itself: its own CSS, components and screens. Each setting is one Mizan offers in its View menu: theme, light or dark, English or Arabic, density and stress mode.
-  </figcaption>
-</figure>
 
 <Summary
   title="At a glance"
-  readTime="7 min"
+  readTime="90 sec scan · 6 min full"
   rows={[
     {
       label: "The problem",
@@ -25,13 +17,28 @@ import { MIZAN_URL, MIZAN_VIDEO } from "@/lib/work";
       text: "I designed and built Mizan, my own design system for professional B2B products. English and Arabic, light and dark, with automatic checks. I built it with AI coding tools; the rules, decisions and review are mine.",
     },
     {
-      label: "Where it stands",
-      text: "Live, so you can use every component and screen yourself. Version 0.1, with one professional theme, in active development, not yet used by a team, and it changes every week.",
+      label: "Result",
+      text: "Live, so you can use every component and screen yourself. Version 0.1, with one professional theme, in active development and not yet used by a team.",
     },
   ]}
 />
 
+<figure className="not-prose wide my-32">
+  <div className="well overflow-hidden bg-panel">
+    <FilmVideo film={MIZAN_VIDEO} />
+  </div>
+  <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
+    Every frame is Mizan itself: its own CSS, components and screens. Each setting is one Mizan offers in its View menu: theme, light or dark, English or Arabic, density and stress mode.
+  </figcaption>
+</figure>
+
 ## Built last, used all day
+
+**Someone opens their work portal to find the next order and meets a crowded table with colour on every status. The tools people work in all day usually get built last, so I built a system that gives them the care a customer app gets.**
+
+<Shot src="/assets/work/mizan-home.png" alt="The Mizan partner home in English: a greeting with today's orders, key numbers and a list of what needs the partner's action" caption="The demo is a partner portal. Its home puts what needs your action first, then the numbers." />
+
+<Details summary="Read the story">
 
 Most companies put their design effort into what customers see first.
 
@@ -43,11 +50,11 @@ But people run their business from those screens. A seller who can't find the ne
 
 > What would a work tool look like if it got the same care as the customer app?
 
-<Shot src="/assets/work/mizan-home.png" alt="The Mizan partner home in English: a greeting with today's orders, key numbers and a list of what needs the partner's action" caption="The demo is a partner portal. Its home puts what needs your action first, then the numbers." />
+</Details>
 
 ## Ten rules, and the three that settle arguments
 
-Mizan (ميزان) means balance. It has ten principles. Three decide most arguments.
+**When two good options argue on a screen, someone has to decide. Mizan (ميزان) means balance, and three of its ten rules settle most of those arguments.**
 
 - **Neutral first.** Colour needs a reason.
 - **Numbers read the same everywhere.**
@@ -57,11 +64,15 @@ The first rule gets tested on every screen.
 
 ## 1. Colour only when it means something
 
+**A discounted product's deal badge kept reading as an error, because red was everywhere. So most of the screen went grey, red now only means a problem, and the badge got its own colour.**
+
+<Shot src="/assets/work/mizan-orders.png" alt="The Mizan orders list on a computer, with status badges and a filter bar" caption="Orders: grey first, colour only where a status needs attention." />
+
+<Details>
+
 Most of the screen is grey. Colour appears only for the one main action, a status, a link or a focused field.
 
 Red only ever means a problem. So when the deal badge on a discounted product kept reading as an error, it got its own colour.
-
-<Shot src="/assets/work/mizan-orders.png" alt="The Mizan orders list on a computer, with status badges and a filter bar" caption="Orders: grey first, colour only where a status needs attention." />
 
 Numbers got the same discipline. Every number goes through one formatter, with tabular figures, two decimals for money and one for percentages. Two payout figures are never formatted two ways.
 
@@ -69,13 +80,19 @@ Whoever works in it sees what needs attention at a glance, and trusts the number
 
 In the Gulf, that person is often reading them in two languages.
 
+</Details>
+
 ## 2. Arabic from the first line
+
+**People in the Gulf switch between Arabic and English on the same screen, and flipped English breaks. So every component was built for both from the start, with real Arabic words.**
+
+<Shot src="/assets/work/mizan-home-ar.png" alt="The same partner home in Arabic, laid out right to left" caption="The same screen in Arabic. Same components, same tokens, real Arabic words." />
+
+<Details>
 
 People in the Gulf move between Arabic and English in the same day, often on the same screen. So every component was built for both from the start.
 
 Layout uses start and end instead of left and right, so right to left needs no second stylesheet.
-
-<Shot src="/assets/work/mizan-home-ar.png" alt="The same partner home in Arabic, laid out right to left" caption="The same screen in Arabic. Same components, same tokens, real Arabic words." />
 
 The text is real Arabic. Instrument Sans and IBM Plex Sans Arabic sit side by side, with no letter-spacing in Arabic, because it's a joined script. Money stays in Western digits, with the dirham written as "د.إ" in the right place.
 
@@ -85,7 +102,13 @@ The Arabic lab page tests the details that usually break: mixed-direction lines,
 
 A kit in two languages is still only a kit, though. It has to hold up on real work.
 
+</Details>
+
 ## 3. Test it on real work
+
+**A component kit looks fine until someone tries to create an offer or read an order timeline. So I tested Mizan on a full partner portal: orders, listings, offers and reviews.**
+
+<Details>
 
 The components are general. To test them, the demo screens are one kind of B2B product, a partner portal: a home, orders, listings, adding a product, creating an offer and reading reviews.
 
@@ -101,7 +124,13 @@ Behaviour has its own standard too. Menus open on press. Escape closes one layer
 
 All of that only stays true if the values underneath can't drift.
 
+</Details>
+
 ## 4. Write every value once
+
+**Rules drift when the same value is typed in ten places. So every value lives once, in one token file, and a theme swaps colour roles without touching a line of component code.**
+
+<Details>
 
 Every value is written once, in one token file in the W3C format, and the CSS is generated from it.
 
@@ -115,9 +144,15 @@ There's one focus ring, defined once: 2px, in the text colour. I tried coral fir
 
 Rules on paper drift as a system grows, so every one of them is checked.
 
+</Details>
+
 ## 5. Check every rule, automatically
 
-Four checks run before every release, and any failure stops it.
+**A missing Arabic word or a raw colour slips in at midnight before a release. So four checks run before every release, and any failure stops it.**
+
+<Shot src="/assets/work/mizan-craft.png" alt="A Mizan screen with the spacing grid and measurements drawn over it" caption="Show the craft: the grid and spacing drawn over the live screen." />
+
+<Details>
 
 - **Tokens:** no raw colour or pixel value inside a component.
 - **Translation:** no visible text without Arabic. The build fails if a word is missing.
@@ -126,9 +161,9 @@ Four checks run before every release, and any failure stops it.
 
 For the details a script can't judge, a "Show the craft" switch draws the grid and spacing over any screen, so you can check them by eye.
 
-<Shot src="/assets/work/mizan-craft.png" alt="A Mizan screen with the spacing grid and measurements drawn over it" caption="Show the craft: the grid and spacing drawn over the live screen." />
-
 The system stays consistent as it grows, and a theme can change without anyone touching component code.
+
+</Details>
 
 ## Try it
 
@@ -136,11 +171,13 @@ Mizan is plain HTML and CSS, with a little JavaScript and no framework. <a href=
 
 ---
 
-## How I built it
+<Details summary="How I built it">
 
 I built Mizan with AI coding tools. The rules, the decisions and the review are mine.
 
 The thirteen icons Mizan draws itself were drawn as code to my grid, then checked by eye and redrawn where they read wrong.
+
+</Details>
 
 ## What this is, and what it isn't
 

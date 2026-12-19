@@ -45,7 +45,7 @@ const fileFor = (pathname: string) => {
 
 // Study pages that aren't published yet but already have links out in the
 // world. A temporary redirect, so nothing caches it once the page exists.
-const UNPUBLISHED_WORK = new Set(["/work/cargoz"]);
+const UNPUBLISHED_WORK = new Set<string>([]);
 
 export function proxy(request: NextRequest) {
   const { nextUrl, cookies } = request;
