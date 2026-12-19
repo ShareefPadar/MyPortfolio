@@ -153,7 +153,11 @@
     },
     {
      "type": "p",
-     "html": "A first-time buyer has questions a broker answers in a call: what will this cost in total, is there anything in my area, who checked this warehouse, who helps when something goes wrong, and how do I get my manager to sign off. The first chapters give those answers a public page."
+     "html": "I learned how buyers and owners think by interviewing business owners and warehouse partners, and I tested designs with them before build."
+    },
+    {
+     "type": "p",
+     "html": "A first-time buyer has questions a broker answers in a call: what will this cost in total, is there anything in my area, who checked this warehouse, who helps when something goes wrong, and how do I get my manager to sign off. Each answer below has its own public page."
     }
    ]
   },
@@ -442,7 +446,7 @@
   },
   {
    "type": "h2",
-   "text": "What happens after the click"
+   "text": "The slowest step was checking space with the warehouse"
   },
   {
    "type": "p",
