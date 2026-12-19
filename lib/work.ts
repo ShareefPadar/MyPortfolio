@@ -195,7 +195,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       badge: "Live",
       description:
         "UAE businesses find warehouses through brokers who take 5 to 10% at signing and are gone by month six. I designed Cargoz, the marketplace that has to win that deal on a website.",
-      thumbnail: "/assets/work/cargoz-cover.webp",
+      thumbnail: "/assets/work/thumb-cargoz.webp",
     },
     domain: "TRUST",
     industry: "MARKETPLACES",

@@ -17,21 +17,19 @@
    },
    {
     "k": "Period",
-    "v": "Sep 2025 to now"
+    "v": "2025 to 2026"
    },
    {
     "k": "My role",
-    "v": "Product Designer"
+    "v": "Senior Product Designer"
    }
-  ],
-  "lead": "UAE businesses still find warehouses through a broker on WhatsApp. I design Cargoz, the two-sided marketplace built to replace that deal, live in the UAE and Saudi Arabia.",
-  "statement": "Cargoz is my employer. This study covers only what anyone can see on cargoz.com and cargoz.sa. The figures are Cargoz's own public figures, not results I'm claiming for my design."
+  ]
  },
  "blocks": [
   {
    "type": "short",
    "tab": "At a glance",
-   "note": "7 min read",
+   "note": "90 sec scan · 7 min full read",
    "rows": [
     {
      "k": "The problem",
@@ -39,17 +37,70 @@
     },
     {
      "k": "What I did",
-     "v": "Product designer since September 2025. I designed the search and listing experience, the price display, the no-dead-end search, the trust pages, the estimate, and cargoz.sa in Arabic, right to left. I also mapped the whole booking as a service blueprint."
+     "v": "As Senior Product Designer, I designed the new cargoz.com: search and listings, the price display, the no-dead-end search, the trust pages, the estimate, and cargoz.sa in Arabic, right to left. I also designed and coded the Google Ads landing pages."
     },
     {
-     "k": "Where it stands",
-     "v": "Shipped and live on cargoz.com and cargoz.sa. Cargoz is my employer, and every screen below is from the public sites."
+     "k": "Result",
+     "v": "Live on cargoz.com and cargoz.sa. The team reported more leads, better leads and more sales than the old site, and far fewer people asking if Cargoz owns the warehouses. The landing pages brought fewer leads, but far more that sales could close."
     }
    ]
   },
   {
+   "type": "video",
+   "mp4": "/assets/work/cargoz-film.mp4",
+   "webm": "/assets/work/cargoz-film.webm",
+   "poster": "/assets/work/cargoz-film-poster.jpg",
+   "label": "Cargoz in 31 seconds, with music you can turn on: the old homepage wiping to the new one, monthly prices with the total in sight, a card that answers your size, searches with no dead ends, the Verified checks, and cargoz.sa in Arabic, right to left",
+   "play": "Play the video",
+   "soundOn": "Sound on",
+   "soundOff": "Sound off",
+   "caption": "The old homepage becomes the new one, then price, no dead ends, trust and cargoz.sa, in 31 seconds."
+  },
+  {
+   "type": "ul",
+   "items": [
+    "Went up: Qualified leads and sales From the new cargoz.com, against the old site.",
+    "Went down: Junk leads From the new landing pages, even as total leads fell.",
+    "Went down: \"Do you own the warehouses?\" Fewer of these questions for the customer team.",
+    "Went up: AI search visibility Cargoz appears more often in AI search answers."
+   ]
+  },
+  {
+   "type": "p",
+   "html": "Reported by the Cargoz marketing and customer teams. Direction only: I don't have exact figures to publish."
+  },
+  {
    "type": "h2",
    "text": "Nobody to call in month six"
+  },
+  {
+   "type": "p",
+   "html": "<strong>A business finds a warehouse through a broker on WhatsApp. He takes 5 to 10% at signing, and by month six he's gone. Cargoz had to beat that deal on a website, and visitors to the old one thought Cargoz owned the warehouses.</strong>"
+  },
+  {
+   "type": "quote",
+   "html": "The broker sets the bar. If a buyer would still need to call someone, the page isn't finished.",
+   "rule": "lime"
+  },
+  {
+   "type": "gallery",
+   "cols": 2,
+   "maxWidth": null,
+   "items": [
+    {
+     "src": "/assets/work/cz-old-home.webp",
+     "alt": "cargoz.com, August 2025",
+     "label": "cargoz.com, August 2025",
+     "badge": null
+    },
+    {
+     "src": "/assets/work/cz-home.webp",
+     "alt": "cargoz.com today",
+     "label": "cargoz.com today",
+     "badge": null
+    }
+   ],
+   "caption": "The old homepage sold storage in general. The new one names the broker it replaces and puts search and Get matched side by side."
   },
   {
    "type": "p",
@@ -65,54 +116,19 @@
   },
   {
    "type": "p",
-   "html": "That's how the deal works in the UAE, and it was the bar Cargoz's website had to clear."
-  },
-  {
-   "type": "h2",
-   "text": "Who's on each side"
+   "html": "Cargoz is a two-sided marketplace that sits in the middle on purpose. <strong>Businesses</strong>, mostly SMEs, find, compare and book space, from small lockable units to whole floors. <strong>Warehouse owners</strong> list spare space for free and are paid on the 8th of every month."
   },
   {
    "type": "p",
-   "html": "Cargoz is a two-sided marketplace that sits in the middle on purpose."
+   "html": "Cargoz holds one standard contract, sends one invoice and handles disputes. In the words of its Why Cargoz page, it's paid by the warehouse over the life of the contract, not once at signing. So Cargoz stays for the whole stay. The website had to make that visible before anyone signed."
   },
   {
    "type": "p",
-   "html": "<strong>Businesses</strong>, mostly SMEs, find, compare and book space, from small lockable units to whole floors. <strong>Warehouse owners</strong> list spare space for free and are paid on the 8th of every month."
+   "html": "The old site didn't. Many visitors thought Cargoz owned the warehouses, and the support team kept explaining the model before it could help anyone book."
   },
   {
    "type": "p",
-   "html": "Cargoz holds one standard contract, sends one invoice and handles disputes. In the words of its Why Cargoz page, it's paid by the warehouse over the life of the contract, not once at signing."
-  },
-  {
-   "type": "p",
-   "html": "So Cargoz stays for the whole stay. The website had to make that visible before anyone signed."
-  },
-  {
-   "type": "quote",
-   "html": "The broker sets the bar. If a buyer would still need to call someone, the page isn't finished.",
-   "rule": "lime"
-  },
-  {
-   "type": "h2",
-   "text": "What a broker answers on the phone"
-  },
-  {
-   "type": "p",
-   "html": "A first-time buyer has questions a broker answers in a call:"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "What will this cost me, in total?",
-    "Is there anything at all in my area?",
-    "Who checked this warehouse?",
-    "Who do I pay, and who helps when something goes wrong?",
-    "How do I get my manager to sign off?"
-   ]
-  },
-  {
-   "type": "p",
-   "html": "The first four chapters give those answers a public page."
+   "html": "A first-time buyer has questions a broker answers in a call: what will this cost in total, is there anything in my area, who checked this warehouse, who helps when something goes wrong, and how do I get my manager to sign off. The first chapters give those answers a public page."
   },
   {
    "type": "h2",
@@ -120,11 +136,7 @@
   },
   {
    "type": "p",
-   "html": "Warehouse rates are quoted per square foot. That's how owners think. Buyers budget by the month."
-  },
-  {
-   "type": "p",
-   "html": "Every card now prices the size you searched for. The monthly price leads, because a big total on the first screen scares people off. The total for your term sits right beneath it, so there's no surprise later."
+   "html": "<strong>A buyer budgets by the month, but every listing quoted per square foot. So each card now prices the size they asked for, monthly first, with the full total right under it.</strong>"
   },
   {
    "type": "figure",
@@ -134,16 +146,25 @@
      "alt": "A cargoz.com listing card: AED 5,010 per month for 334 CBM as the headline, AED 60,120 for 12 months beneath it, and AED 15.00 per CBM per month at the bottom"
     }
    ],
-   "caption": "Monthly first, the 12-month total right under it, the per-unit rate last.",
-   "zoom": true
+   "caption": "",
+   "zoom": false
+  },
+  {
+   "type": "ol",
+   "items": [
+    "The monthly price for the size you searched, first, because buyers budget by the month.",
+    "The total for your term right under it, so there's no surprise later.",
+    "The per-unit rate last. That's how owners think, not buyers.",
+    "Verified, backed by a public page on what it took."
+   ]
   },
   {
    "type": "p",
-   "html": "Square feet isn't everyone's unit either. A food distributor thinks in pallets, and a business shipping containers thinks in cubic metres."
+   "html": "Warehouse rates are quoted per square foot. That's how owners think. Buyers budget by the month. A big total on the first screen scares people off, so the monthly price leads and the term total sits beneath it."
   },
   {
    "type": "p",
-   "html": "Search works in square feet, CBM or pallets, with a one-line conversion under the fields. Units that don't apply are switched off: choose an open yard and the CBM and pallet fields are disabled. On a phone, every card repeats your size."
+   "html": "Square feet isn't everyone's unit either. A food distributor thinks in pallets, and a business shipping containers thinks in cubic metres. Search works in square feet, CBM or pallets, with a one-line conversion under the fields. Units that don't apply are switched off: choose an open yard and the CBM and pallet fields are disabled."
   },
   {
    "type": "figure",
@@ -153,12 +174,8 @@
      "alt": "cargoz.com search results on a phone: each card shows the requested size, 334 CBM or 167 pallets, the total for 12 months, and the monthly price"
     }
    ],
-   "caption": "Each card repeats the size you asked for, in that warehouse's unit.",
+   "caption": "On a phone, each card repeats the size you asked for, in that warehouse's unit.",
    "zoom": true
-  },
-  {
-   "type": "p",
-   "html": "A clear price only helps if the search finds something to price."
   },
   {
    "type": "h2",
@@ -166,11 +183,7 @@
   },
   {
    "type": "p",
-   "html": "On a marketplace, a \"no results\" page is where the buyer goes back to the broker. So the search never stops at zero."
-  },
-  {
-   "type": "p",
-   "html": "It switches off units that don't apply, then suggests another unit, then nearby emirates. In Ajman, that reads \"37 similar options 20–30 min away\"."
+   "html": "<strong>Freezer space in Ajman: zero results, and the buyer is back on WhatsApp with a broker. So the search never stops at zero.</strong>"
   },
   {
    "type": "figure",
@@ -185,7 +198,7 @@
   },
   {
    "type": "p",
-   "html": "The last step is <strong>Get matched</strong>: a person sends two or three options in about two hours. When there's only one match, the site says so plainly and offers that person."
+   "html": "It switches off units that don't apply, then suggests another unit, then nearby emirates. The last step is <strong>Get matched</strong>: a person sends two or three options in about two hours. When there's only one match, the site says so plainly and offers that person."
   },
   {
    "type": "figure",
@@ -200,11 +213,7 @@
   },
   {
    "type": "p",
-   "html": "The other side of the marketplace sees the same demand. The warehouse owners' page shows incoming inquiries against listed warehouses, area by area."
-  },
-  {
-   "type": "p",
-   "html": "On the day I checked, one industrial area in Dubai had 56 inquiries in three months and no warehouses listed."
+   "html": "The other side of the marketplace sees the same demand. The warehouse owners' page shows incoming enquiries against listed warehouses, area by area. On the day I checked, one industrial area in Dubai had 56 enquiries in three months and no warehouses listed."
   },
   {
    "type": "figure",
@@ -218,16 +227,23 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "Now the buyer has a warehouse in front of them. The next question is who checked it."
-  },
-  {
    "type": "h2",
    "text": "3. Answer every question in public"
   },
   {
    "type": "p",
-   "html": "I gave each of the broker's phone answers a page anyone can read without a login."
+   "html": "<strong>\"Who checked this warehouse? Who do I call in month six?\" A buyer used to ask a broker. Now every answer has a public page, and the \"do you own the warehouses?\" questions dropped.</strong>"
+  },
+  {
+   "type": "figure",
+   "images": [
+    {
+     "src": "/assets/work/cz-compare.webp",
+     "alt": "Comparison table on cargoz.com: traditional broker, direct with the warehouse, and Cargoz, across fees, contracts, disputes, scaling, exit and continuity"
+    }
+   ],
+   "caption": "Fees, contracts, disputes and exit, against the deal the buyer already knows.",
+   "zoom": true
   },
   {
    "type": "p",
@@ -261,18 +277,7 @@
   },
   {
    "type": "p",
-   "html": "<strong>Why not just use a broker?</strong> A comparison puts the broker, going direct and Cargoz side by side, row by row."
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/cz-compare.webp",
-     "alt": "Comparison table on cargoz.com: traditional broker, direct with the warehouse, and Cargoz, across fees, contracts, disputes, scaling, exit and continuity"
-    }
-   ],
-   "caption": "Fees, contracts, disputes and exit, against the deal the buyer already knows.",
-   "zoom": true
+   "html": "The person searching is rarely the person who signs, so the free estimate breaks the cost down, VAT included, needs no login, and is easy to forward to a manager."
   },
   {
    "type": "p",
@@ -280,39 +285,15 @@
   },
   {
    "type": "p",
-   "html": "All of this makes for a content-heavy site, which goes against the instinct to keep everything short. For a first-time buyer spending a real budget, the answers are the product."
-  },
-  {
-   "type": "p",
-   "html": "But the person reading those answers is rarely the person who signs."
+   "html": "All of this makes for a content-heavy site, which goes against the instinct to keep everything short. For a first-time buyer spending a real budget, the answers are the product. It paid off twice: questions about whether Cargoz owns the warehouses dropped sharply, and the team saw Cargoz appear more often in answers from AI search tools, which read exactly this kind of page."
   },
   {
    "type": "h2",
-   "text": "4. An estimate for whoever signs"
+   "text": "4. cargoz.sa, right to left"
   },
   {
    "type": "p",
-   "html": "In B2B, the person searching hands the decision to someone else."
-  },
-  {
-   "type": "p",
-   "html": "The free estimate breaks the cost down, VAT included, and needs no login. In the site's own words, it's easy to share with a colleague or manager."
-  },
-  {
-   "type": "p",
-   "html": "It's built to reach the person who approves the budget and never visits the site."
-  },
-  {
-   "type": "h2",
-   "text": "5. cargoz.sa, right to left"
-  },
-  {
-   "type": "p",
-   "html": "I led the Saudi site in English and Arabic. The right-to-left experience is mine. The Arabic copy came from a translator."
-  },
-  {
-   "type": "p",
-   "html": "Saudi Arabia gets its own defaults. Arabic is the default when the browser asks for it, sizes are in square metres, prices are in riyals, and the layout, filters and cards all run right to left."
+   "html": "<strong>A buyer in Riyadh thinks in square metres and riyals, and reads right to left. So cargoz.sa opens in Arabic, with every filter and card mirrored.</strong>"
   },
   {
    "type": "figure",
@@ -324,6 +305,10 @@
    ],
    "caption": "Filters move to the right, prices to the left, and the cards mirror.",
    "zoom": true
+  },
+  {
+   "type": "p",
+   "html": "The right-to-left experience is mine. The Arabic copy came from a translator."
   },
   {
    "type": "figure",
@@ -338,15 +323,67 @@
   },
   {
    "type": "h2",
+   "text": "5. A proposal: list warehouses, not storage options"
+  },
+  {
+   "type": "p",
+   "html": "<strong>Leadership wanted every storage option listed. I showed my manager page one sorted by rating: one warehouse, 14 times. \"Now this makes sense,\" he said.</strong>"
+  },
+  {
+   "type": "ul",
+   "items": [
+    "<strong>Live: one card per storage option</strong>: Page 1 · sorted by rating + 8 more cards, all Warehouse A The top-rated warehouse has 14 options, so it takes the whole first page.",
+    "<strong>Proposed: one card per warehouse</strong>: Page 1 · sorted by rating + 8 more warehouses Page one shows 14 different warehouses, each with how many options it has."
+   ]
+  },
+  {
+   "type": "p",
+   "html": "An illustration with example names. Same search, same sort: only what counts as a result changes."
+  },
+  {
+   "type": "p",
+   "html": "The listing page is the first place a buyer converts. The live site shows every storage option as its own result, and leadership wanted to keep it that way. I disagreed."
+  },
+  {
+   "type": "p",
+   "html": "With no filters, the count should be close to the number of warehouses. In my example, 400 warehouses showed as 700 to 800 results, and a buyer starts to doubt the number."
+  },
+  {
+   "type": "p",
+   "html": "Airbnb and Booking.com work the same way. They list the hotel, not every room in it."
+  },
+  {
+   "type": "p",
+   "html": "My manager said no at first. Then I showed him page one sorted by rating, with one warehouse filling it. \"Now this makes sense,\" he said."
+  },
+  {
+   "type": "p",
+   "html": "It's a proposal for the next version of the listing page. The live site still lists storage options."
+  },
+  {
+   "type": "h2",
+   "text": "6. Landing pages that turn away the wrong leads"
+  },
+  {
+   "type": "p",
+   "html": "<strong>Google Ads brought in plenty of leads who would never book, and sales had to call them all. I designed and coded new landing pages, and the junk dropped away.</strong>"
+  },
+  {
+   "type": "quote",
+   "html": "Fewer leads, better leads. Sales spent its time on people who were ready to book.",
+   "rule": "lime"
+  },
+  {
+   "type": "p",
+   "html": "Google Ads brought plenty of enquiries to the old landing pages. Too many were junk: people who'd never book, taking sales calls from people who would. After the new pages, total leads went down. That was the point. The marketing team reported far fewer junk leads, and far more of the leads that came in turned into qualified marketing and sales leads."
+  },
+  {
+   "type": "h2",
    "text": "What happens after the click"
   },
   {
    "type": "p",
-   "html": "A search page is only the front of the service. Behind it, two companies have to say yes before anyone moves in."
-  },
-  {
-   "type": "p",
-   "html": "So I mapped one booking on a single page, from the first search to moving out. Each stage shows what the business does, what it sees, and what the Cargoz team and the warehouse do below the line the customer never sees."
+   "html": "<strong>The buyer clicks Book, and then waits on a warehouse they never meet. I mapped that wait, step by step, to find where bookings stall.</strong>"
   },
   {
    "type": "figure",
@@ -361,34 +398,18 @@
   },
   {
    "type": "p",
-   "html": "Every customer step waits on a partner step. The business pays Cargoz and Cargoz pays the warehouse, so a booking can only start once the warehouse accepts it."
-  },
-  {
-   "type": "p",
-   "html": "The map made one thing plain. The slowest part of a booking wasn't a screen. It was checking space and price with the warehouse."
+   "html": "Every customer step waits on a partner step. The business pays Cargoz and Cargoz pays the warehouse, so a booking can only start once the warehouse accepts it. The map made one thing plain: the slowest part of a booking wasn't a screen. It was checking space and price with the warehouse."
   },
   {
    "type": "p",
    "html": "<a href=\"/assets/work/cargoz-blueprint.html\">Open the full blueprint</a>, with every stage, the public promise behind it and where it can break."
   },
   {
-   "type": "h2",
-   "text": "See it live"
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>For businesses looking for space:</strong> <a href=\"https://www.cargoz.com\">cargoz.com</a>",
-    "<strong>For warehouse owners:</strong> <a href=\"https://www.cargoz.com/partners\">cargoz.com/partners</a>",
-    "<strong>Saudi Arabia, in Arabic:</strong> <a href=\"https://www.cargoz.sa\">cargoz.sa</a>"
-   ]
+   "type": "p",
+   "html": "See it live: <a href=\"https://www.cargoz.com\">cargoz.com</a> · <a href=\"https://www.cargoz.com/partners\">for warehouse owners</a> · <a href=\"https://www.cargoz.sa\">cargoz.sa</a>"
   },
   {
    "type": "hr"
-  },
-  {
-   "type": "h2",
-   "text": "Who pays for each decision"
   },
   {
    "type": "ul",
@@ -396,25 +417,8 @@
     "<strong>Pricing pays in first impressions.</strong> Any total looks more expensive than a competitor who only shows a per-square-foot rate. Monthly first keeps the first look calm, and the total keeps it honest.",
     "<strong>The operations team pays for Get matched.</strong> It's people's time, so it stays the safety net. Self-serve search comes first.",
     "<strong>The site pays in length.</strong> Answering every broker question in public makes the pages long.",
-    "<strong>The estimate can be shopped around.</strong> Some will be used to negotiate elsewhere. The bet is that a transparent quote wins more often than it gets shopped.",
+    "<strong>The estimate can be shopped around.</strong> The bet is that a transparent quote wins more often than it gets shopped.",
     "<strong>Every feature ships twice.</strong> Each new feature has to be built and checked right to left for cargoz.sa."
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "How I'd judge it"
-  },
-  {
-   "type": "p",
-   "html": "These are the measures I'd watch for each decision. They aren't results I'm reporting."
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>Pricing:</strong> card-to-estimate rate, estimate-to-booking rate, and how many chats still open with \"what's the total?\"",
-    "<strong>No dead ends:</strong> how many empty or thin searches become Get matched requests, and how many of those book.",
-    "<strong>The estimate:</strong> estimate-to-booking rate, and the time between them, which is the approval loop.",
-    "<strong>The service:</strong> time from request to a confirmed booking, and how many accepted quotes become move-ins."
    ]
   },
   {
@@ -423,18 +427,14 @@
   },
   {
    "type": "p",
-   "html": "This is shipped work at my employer. It covers only what anyone can see on cargoz.com and cargoz.sa, and the sites may have changed since."
-  },
-  {
-   "type": "p",
-   "html": "Cargoz's own public figures describe the marketplace: 800+ warehouses, 2,000+ businesses served, AED 60M+ paid to warehouse owners, and 98% of owners renewing after a year. They aren't results I'm claiming for my design."
+   "html": "This is shipped work at Cargoz. It covers only what anyone can see on cargoz.com and cargoz.sa, and the sites may have changed since. Cargoz's own public figures (800+ warehouses, 2,000+ businesses served, AED 60M+ paid to warehouse owners) describe the marketplace. They aren't results I'm claiming for my design."
   }
  ],
  "ending": null,
  "next": {
   "label": "Next story",
-  "title": "Property Finder: showing which listings are still available",
-  "href": "/work/property-finder"
+  "title": "Gymnago: gym management software and its member app",
+  "href": "/work/gymnago"
  },
  "progressSegments": 10
 }

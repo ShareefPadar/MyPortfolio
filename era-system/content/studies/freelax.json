@@ -24,25 +24,13 @@
     "v": "Launched product, stopped"
    }
   ],
-  "lead": "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax, a tax app that shows the number all year, and designed and built everything the user sees.",
   "statement": "Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build."
  },
  "blocks": [
   {
-   "type": "video",
-   "mp4": "/assets/work/freelax-film.mp4",
-   "webm": "/assets/work/freelax-film.webm",
-   "poster": "/assets/work/freelax-film-poster.jpg",
-   "label": "Freelax in 17 seconds, with music you can turn on: the dashboard's three numbers, the tax page's four figures and one next step, and the tax copilot's review flag",
-   "play": "Play the video",
-   "soundOn": "Sound on",
-   "soundOff": "Sound off",
-   "caption": "The dashboard’s three numbers, the tax page’s one next step, and the copilot’s review flag above everything it says."
-  },
-  {
    "type": "short",
    "tab": "At a glance",
-   "note": "7 min read",
+   "note": "90 sec scan · 6 min full read",
    "rows": [
     {
      "k": "The problem",
@@ -59,48 +47,23 @@
    ]
   },
   {
+   "type": "video",
+   "mp4": "/assets/work/freelax-film.mp4",
+   "webm": "/assets/work/freelax-film.webm",
+   "poster": "/assets/work/freelax-film-poster.jpg",
+   "label": "Freelax in 17 seconds, with music you can turn on: the dashboard's three numbers, the tax page's four figures and one next step, and the tax copilot's review flag",
+   "play": "Play the video",
+   "soundOn": "Sound on",
+   "soundOff": "Sound off",
+   "caption": "The dashboard’s three numbers, the tax page’s one next step, and the copilot’s review flag above everything it says."
+  },
+  {
    "type": "h2",
    "text": "The bill nobody saved for"
   },
   {
    "type": "p",
-   "html": "Picture a freelance designer in the UK. She invoices all year. The money comes in, and it gets spent."
-  },
-  {
-   "type": "p",
-   "html": "Then January arrives. Her Self Assessment is due on the 31st, and so is the tax."
-  },
-  {
-   "type": "p",
-   "html": "In her first year, it's worse than the bill. HMRC also asks for half of next year's tax in advance. In HMRC's own example, a £3,000 tax bill becomes £4,500 to pay on 31 January."
-  },
-  {
-   "type": "p",
-   "html": "She didn't put it aside, because nothing told her the number."
-  },
-  {
-   "type": "p",
-   "html": "My co-founder lives in the UK, and he kept seeing this among freelancers he knew. Many paid an accountant just to find out what they owed."
-  },
-  {
-   "type": "h2",
-   "text": "Then the rules changed"
-  },
-  {
-   "type": "p",
-   "html": "From 6 April 2026, Making Tax Digital for Income Tax applies to sole traders and landlords with qualifying income over £50,000. They have to keep digital records and send HMRC quarterly updates through compatible software."
-  },
-  {
-   "type": "p",
-   "html": "HMRC put that first group at more than 860,000 people (HMRC, February 2026). The threshold drops to £30,000 in 2027 and £20,000 in 2028."
-  },
-  {
-   "type": "p",
-   "html": "So every one of them has to pick a tool. What they find is Xero and QuickBooks: good products, built for a business with employees, a payroll run and an accountant on retainer."
-  },
-  {
-   "type": "p",
-   "html": "A freelancer opens one and is asked to set up a chart of accounts."
+   "html": "<strong>A freelancer invoices all year and spends what comes in. Then January asks for the tax, plus half of next year's in advance, and nothing had told her the number.</strong>"
   },
   {
    "type": "quote",
@@ -108,20 +71,32 @@
    "rule": "lime"
   },
   {
+   "type": "p",
+   "html": "Picture a freelance designer in the UK. She invoices all year. The money comes in, and it gets spent."
+  },
+  {
+   "type": "p",
+   "html": "Then January arrives. Her Self Assessment is due on the 31st, and so is the tax. In her first year, it's worse than the bill. HMRC also asks for half of next year's tax in advance. In HMRC's own example, a £3,000 tax bill becomes £4,500 to pay on 31 January."
+  },
+  {
+   "type": "p",
+   "html": "My co-founder lives in the UK, and he kept seeing this among freelancers he knew. Many paid an accountant just to find out what they owed."
+  },
+  {
+   "type": "p",
+   "html": "Then the rules changed. From 6 April 2026, Making Tax Digital for Income Tax applies to sole traders and landlords with qualifying income over £50,000. They have to keep digital records and send HMRC quarterly updates through compatible software. HMRC put that first group at more than 860,000 people (HMRC, February 2026). The threshold drops to £30,000 in 2027 and £20,000 in 2028."
+  },
+  {
+   "type": "p",
+   "html": "So every one of them has to pick a tool. What they find is Xero and QuickBooks: good products, built for a business with employees, a payroll run and an accountant on retainer. A freelancer opens one and is asked to set up a chart of accounts."
+  },
+  {
    "type": "h2",
    "text": "1. Make the prototype feel like a product"
   },
   {
    "type": "p",
-   "html": "My co-founder had built a small prototype to test the idea. It showed the flows, but it looked like a hundred other AI-made apps."
-  },
-  {
-   "type": "p",
-   "html": "For a product that handles someone's tax, that's a problem. People don't trust a screen with their money if it looks like a template."
-  },
-  {
-   "type": "p",
-   "html": "So I redesigned it the way serious B2B tools are built. A small, calm palette, Deep Forest and Cream. One type scale. One set of components. Then I built the product itself in production code, from the database to the screens."
+   "html": "<strong>My co-founder's prototype worked, but it looked like a hundred other AI-made apps, and nobody trusts a template with their tax. So I redesigned it like a serious B2B tool and built it in production code.</strong>"
   },
   {
    "type": "figure",
@@ -136,11 +111,11 @@
   },
   {
    "type": "p",
-   "html": "The dashboard answers the January problem in its first row. Earned this year. Tax to set aside. Safe to spend. Every invoice and receipt updates them."
+   "html": "He built a small prototype to test the idea. It showed the flows. I redesigned it with a small, calm palette, Deep Forest and Cream, one type scale and one set of components. Then I built the product itself in production code, from the database to the screens."
   },
   {
    "type": "p",
-   "html": "A calm product also meant deciding what to leave out."
+   "html": "The dashboard answers the January problem in its first row. Earned this year. Tax to set aside. Safe to spend. Every invoice and receipt updates them."
   },
   {
    "type": "h2",
@@ -148,19 +123,11 @@
   },
   {
    "type": "p",
-   "html": "Every accounting product grows the same way. Add employees, add payroll, add journals."
+   "html": "<strong>Every accounting product grows by adding employees and payroll. We said no: the moment someone hires staff, they're no longer the person this product is for.</strong>"
   },
   {
    "type": "p",
-   "html": "We said no."
-  },
-  {
-   "type": "p",
-   "html": "There's no chart of accounts, no journals, no nominal codes and no empty Employees tab. A feature most people never use is still one more thing for everyone to step around. The moment someone hires staff, they're no longer the person this product is for."
-  },
-  {
-   "type": "p",
-   "html": "Cutting features was the easy part. My own first tax page was the harder lesson."
+   "html": "There's no chart of accounts, no journals, no nominal codes and no empty Employees tab. A feature most people never use is still one more thing for everyone to step around."
   },
   {
    "type": "h2",
@@ -168,15 +135,7 @@
   },
   {
    "type": "p",
-   "html": "It showed tax owed, set aside, take-home, the deadline, the VAT position, profit and loss, all four MTD quarters, the tax pot and payments on account."
-  },
-  {
-   "type": "p",
-   "html": "I was proud of it. Then I opened it the way a user would, and it was a wall. What you owe carried as much weight as a VAT box nobody looks at."
-  },
-  {
-   "type": "p",
-   "html": "So I split it. Four figures and one next step. VAT returns, MTD submissions and the detail for each quarter moved to their own pages."
+   "html": "<strong>I was proud of my first tax page. Then I opened it the way a freelancer would, and it was a wall. So I cut it to four figures and one next step.</strong>"
   },
   {
    "type": "figure",
@@ -191,7 +150,11 @@
   },
   {
    "type": "p",
-   "html": "A calm page still had to say what to do next. That job went to the AI copilot."
+   "html": "It showed tax owed, set aside, take-home, the deadline, the VAT position, profit and loss, all four MTD quarters, the tax pot and payments on account. What you owe carried as much weight as a VAT box nobody looks at."
+  },
+  {
+   "type": "p",
+   "html": "So I split it. VAT returns, MTD submissions and the detail for each quarter moved to their own pages."
   },
   {
    "type": "h2",
@@ -199,15 +162,7 @@
   },
   {
    "type": "p",
-   "html": "The copilot answers tax questions from the user's own books. \"Can I claim my home office?\" \"What's my profit this quarter?\""
-  },
-  {
-   "type": "p",
-   "html": "But when tax software is wrong, the letter from HMRC goes to the user, not to us. That sat with me the whole build."
-  },
-  {
-   "type": "p",
-   "html": "So anything the AI writes carries a visible flag asking the user to review it. Disclaimers became a component, placed inside the card they qualify, so the caveat arrives as the claim is read. And the copy speaks softly: <em>worth checking</em>, <em>you may have missed</em>."
+   "html": "<strong>When tax software is wrong, the letter from HMRC goes to the user, not to us. So everything the AI copilot says carries a flag asking the user to check it.</strong>"
   },
   {
    "type": "figure",
@@ -222,7 +177,11 @@
   },
   {
    "type": "p",
-   "html": "The same care went into the question contractors fear most."
+   "html": "The copilot answers tax questions from the user's own books. \"Can I claim my home office?\" \"What's my profit this quarter?\""
+  },
+  {
+   "type": "p",
+   "html": "Disclaimers became a component, placed inside the card they qualify, so the caveat arrives as the claim is read. And the copy speaks softly: <em>worth checking</em>, <em>you may have missed</em>."
   },
   {
    "type": "h2",
@@ -230,11 +189,7 @@
   },
   {
    "type": "p",
-   "html": "IR35 decides whether a contractor counts as self-employed, and it's decided per client, not per person."
-  },
-  {
-   "type": "p",
-   "html": "So the questionnaire lives on each project, and the answer is stamped there. A contractor with six clients gets six assessments. One overall verdict would be a comforting lie."
+   "html": "<strong>A contractor with six clients can be inside IR35 for one and outside for another. So the check lives on each project, not on the person.</strong>"
   },
   {
    "type": "figure",
@@ -248,20 +203,16 @@
    "zoom": true
   },
   {
+   "type": "p",
+   "html": "IR35 decides whether a contractor counts as self-employed, and it's decided per client. So the questionnaire lives on each project, and the answer is stamped there. One overall verdict would be a comforting lie."
+  },
+  {
    "type": "h2",
    "text": "6. Lock the system so it stays calm"
   },
   {
    "type": "p",
-   "html": "A soft palette is easy to break. Every time someone darkened one component to fix it, Freelax stopped looking like Freelax."
-  },
-  {
-   "type": "p",
-   "html": "So I fixed readability in the system, not screen by screen. One text token moved to a darker grey, and every caption and label across the app passed contrast at once."
-  },
-  {
-   "type": "p",
-   "html": "Then I made the system hard to undo. Twelve checks run on every build and fail it if anyone hand-rolls a button, a card, an alert or a font size. Including me, at midnight, in a hurry."
+   "html": "<strong>A soft palette breaks every time someone darkens one button to fix it. So I fixed readability in the system once, and made the build fail if anyone goes around it.</strong>"
   },
   {
    "type": "figure",
@@ -275,16 +226,12 @@
    "zoom": true
   },
   {
-   "type": "h2",
-   "text": "Two founders, one codebase"
+   "type": "p",
+   "html": "One text token moved to a darker grey, and every caption and label across the app passed contrast at once. Then twelve checks run on every build and fail it if anyone hand-rolls a button, a card, an alert or a font size. Including me, at midnight, in a hurry."
   },
   {
    "type": "p",
-   "html": "He brought the idea, the UK view and the first prototype, and he tested every part. I designed and built the product: the design system, every screen and the code underneath, from the database up."
-  },
-  {
-   "type": "p",
-   "html": "By launch, Freelax did invoices, quotes, expenses, mileage, the live tax figure, IR35, the AI copilot and the Self Assessment pack. MTD submission was built and tested in HMRC's sandbox. It runs on Next.js, Supabase, Tailwind and Stripe, with the copilot on the Claude API."
+   "html": "He brought the idea, the UK view and the first prototype, and he tested every part. I designed and built the product: the design system, every screen and the code underneath, from the database up. By launch, Freelax did invoices, quotes, expenses, mileage, the live tax figure, IR35, the AI copilot and the Self Assessment pack. MTD submission was built and tested in HMRC's sandbox. It runs on Next.js, Supabase, Tailwind and Stripe, with the copilot on the Claude API."
   },
   {
    "type": "hr"
@@ -295,24 +242,12 @@
   },
   {
    "type": "p",
-   "html": "We aimed to launch before Making Tax Digital started on 6 April 2026. We launched a few weeks after it."
-  },
-  {
-   "type": "p",
-   "html": "We were late. Other products were already on the market, and there wasn't enough demand for a new one. Then my co-founder's job and family needed his time, and nobody was left to sell it."
-  },
-  {
-   "type": "p",
-   "html": "The product worked. We didn't get a single sign-up, so we stopped."
+   "html": "<strong>We aimed to launch before Making Tax Digital started on 6 April 2026, and launched a few weeks late. Other tools were already there, demand was low, and my co-founder's time ran out. No sign-ups, so we stopped.</strong>"
   },
   {
    "type": "quote",
    "html": "Next time, I'd find ten freelancers who'd pay before we built the tax engine.",
    "rule": "lime"
-  },
-  {
-   "type": "p",
-   "html": "A product built for a deadline needs its first customers lined up before that deadline."
   },
   {
    "type": "h2",
