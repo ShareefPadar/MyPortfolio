@@ -65,7 +65,7 @@
    "name": "Narrator",
    "sections": {
     "hero": "You are standing in a portfolio. A designer is here. He ships the code too.",
-    "work": "Two case studies lie ahead. Each one opens onto the full story.",
+    "work": "Four case studies lie ahead. Each one opens onto the full story.",
     "nda": "A locked door. Seven years of client work sit behind it, under NDA."
    },
    "idle": [
@@ -115,7 +115,7 @@
    "name": "Shareef",
    "sections": {
     "hero": "Hey, I'm in here too. Have a look around.",
-    "work": "Start with these two. Each one has the full story.",
+    "work": "Start with these four. Each one has the full story.",
     "nda": "Most of my client work is under NDA. Happy to walk you through it on a call."
    },
    "idle": [
@@ -141,6 +141,19 @@
   }
  },
  "projects": {
+  "cargoz": {
+   "id": "cargoz",
+   "industry": "Marketplaces",
+   "showOnHome": true,
+   "domain": "Trust",
+   "relevant": true,
+   "status": "Marketplace · Live",
+   "title": "Cargoz: designing a warehouse marketplace for the UAE and Saudi Arabia",
+   "meta": "Cargoz · warehouse marketplace, UAE and KSA",
+   "href": "/work/cargoz",
+   "image": "/assets/work/cargoz-cover.webp",
+   "summary": "UAE businesses find warehouses through brokers who take 5 to 10% at signing and are gone by month six. I designed Cargoz, the marketplace that has to win that deal on a website."
+  },
   "gymnago": {
    "id": "gymnago",
    "industry": "Other",
@@ -266,6 +279,7 @@
  "selectedWork": {
   "heading": "Selected work",
   "ids": [
+   "cargoz",
    "gymnago",
    "freelax",
    "property-finder"
@@ -467,6 +481,7 @@
    {
     "heading": "Start here",
     "ids": [
+     "cargoz",
      "gymnago",
      "mizan",
      "freelax",

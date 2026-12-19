@@ -12,6 +12,7 @@ import { getStudy, nextStory, slugs, type CaseStudy } from "@/lib/work";
    which works in RSC where MDXProvider did not. */
 
 const mdxMap: Record<string, React.ComponentType> = {
+  cargoz: dynamic(() => import("@/content/work/cargoz.mdx")),
   "google-maps-route-pass": dynamic(() => import("@/content/work/google-maps-route-pass.mdx")),
   "almosafer-audit": dynamic(() => import("@/content/work/almosafer-audit.mdx")),
   "freelax": dynamic(() => import("@/content/work/freelax.mdx")),
@@ -88,6 +89,7 @@ const HEADER: Record<string, HeaderShape> = {
   "google-maps-route-pass": { layout: "line", fields: ["duration", "role", "type"], outcome: "omit" },
   "property-finder": { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
   partyplatform: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
+  cargoz: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
   mizan: { layout: "line", fields: ["role", "type"], outcome: "omit" },
 };
 
@@ -172,9 +174,8 @@ export default async function WorkItem({
             </p>
           )}
 
-          <p className="max-w-lead font-sans text-[17px] leading-[1.65] text-ink md:text-[19px]">
-            {project.description}
-          </p>
+          {/* The overview paragraph is gone from the page: it repeated At a glance word for word
+              (Shareef, 19 Dec 2026). project.description still feeds the meta and share text. */}
 
           {header.outcome === "plain" && project.outcome && (
             <p className="mt-16 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">

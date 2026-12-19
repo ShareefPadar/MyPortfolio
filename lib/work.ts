@@ -161,6 +161,7 @@ const film = (slug: string, label: string): Film => ({
 
 /** The short films at the top of the other studies, made in video/mizan (src/cases). */
 export const CASE_FILMS: Record<string, Film> = {
+  cargoz: film("cargoz", "Cargoz in 31 seconds, with music you can turn on: the old homepage wiping to the new one, monthly prices with the total in sight, a card that answers your size, searches with no dead ends, the Verified checks, and cargoz.sa in Arabic, right to left"),
   "almosafer-audit": film("almosafer-audit", "The audit in 14 seconds, with music you can turn on: Almosafer's homepage with three ways into a flight search, then the reworked homepage with one; a room card with two red buttons, then one"),
   wio: film("wio", "The concept in 20 seconds, with music you can turn on: where the review is, a clock that can't quietly reset, a missed estimate said first, and what still works during the hold"),
   sanad: film("sanad", "The concept in 20 seconds, with music you can turn on: the whole path and its times up front, the reason beside a sensitive field, a document added later, and a rejection that names one file"),
@@ -172,6 +173,37 @@ export const CASE_FILMS: Record<string, Film> = {
 
 export const CASE_STUDIES: CaseStudy[] = [
   {
+    slug: "cargoz",
+    title: "Find a warehouse without finding a broker",
+    headline: "Cargoz: designing a warehouse marketplace for the UAE and Saudi Arabia",
+    description:
+      "UAE businesses still find warehouses through a broker on WhatsApp. I designed Cargoz, the two-sided marketplace built to replace that deal, live in the UAE and Saudi Arabia.",
+    metaTitle: "Find a warehouse without finding a broker | Cargoz",
+    metaDescription:
+      "Shipped work on Cargoz, a two-sided warehouse marketplace in the UAE and KSA: prices in the buyer's size and units, search with no dead ends, trust pages that answer a broker's questions, an estimate built for the approver, and Arabic right to left.",
+    role: "Senior Product Designer",
+    type: "Shipped product",
+    duration: "2025 to 2026",
+    outcome: "Live on cargoz.com and cargoz.sa. The team reported more and better leads, more sales, and fewer support questions.",
+    stack: "Figma",
+    imageUrl: "/assets/work/cargoz-cover.webp",
+    bgColor: "#F5F3FF",
+    card: {
+      headline: "Cargoz: designing a warehouse marketplace for the UAE and Saudi Arabia",
+      title: "Cargoz · warehouse marketplace, UAE and KSA",
+      category: "Marketplace",
+      badge: "Live",
+      description:
+        "UAE businesses find warehouses through brokers who take 5 to 10% at signing and are gone by month six. I designed Cargoz, the marketplace that has to win that deal on a website.",
+      thumbnail: "/assets/work/cargoz-cover.webp",
+    },
+    domain: "TRUST",
+    industry: "MARKETPLACES",
+    tier: 1,
+    showOnHome: true,
+    order: -1,
+    nextOrder: 9.5,
+  },  {
     slug: "property-finder",
     title: "Trust the listing before you enquire",
     headline: "Property Finder: showing which listings are still available",
