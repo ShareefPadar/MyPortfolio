@@ -4,6 +4,7 @@ import Flow from "@/components/Flow";
 import Shot from "@/components/Shot";
 import ResultCards from "@/components/ResultCards";
 import Details from "@/components/Details";
+import BeforeAfter from "@/components/BeforeAfter";
 
 
 <Summary
@@ -12,11 +13,11 @@ import Details from "@/components/Details";
   rows={[
     {
       label: "The problem",
-      text: "Gymnago is gym management software for gyms, most of them in Saudi Arabia. Version 1 served 7 gyms. To grow, it had to cover how a real gym runs: the front desk, the owner and the members.",
+      text: "Gymnago is gym management software for gyms, most of them in Saudi Arabia. Version 1 served 7 gyms, and its front desk booked trainers in 15-minute boxes, one trainer per screen. To grow, it had to cover how a real gym runs: the front desk, the owner and the members.",
     },
     {
       label: "What I did",
-      text: "I was the only designer, with no product manager. I did the research, took the product from version 1 to version 2, and designed the admin software, the member app with its payments, and the theme each gym gets.",
+      text: "I was the only designer, with no product manager. I did the research, took the product from version 1 to version 2, redesigned the calendar the front desk runs on, and designed the rest of the admin software, the member app with its payments, and the theme each gym gets.",
     },
     {
       label: "Result",
@@ -33,19 +34,19 @@ import Details from "@/components/Details";
   ]}
 />
 
-## A class that ends tomorrow
+## Two boxes for half an hour
 
-**It's Ramadan in Saudi Arabia, and a gym wants a class from 11:30 PM to 12:30 AM. The software can't hold it. Gymnago had to fit how gyms really run, not how a calendar is drawn.**
+**To book 30 minutes with a trainer, the receptionist ticked two of 24 small boxes, on a screen that showed one trainer at a time. The front desk worked from that screen all day.**
 
 <Details summary="Read the story">
 
-It's Ramadan in Saudi Arabia. Gyms open after iftar and run late into the night.
+In version 1, a trainer's day was a grid of 15-minute boxes.
 
-A gym wants a class from 11:30 PM to 12:30 AM. The admin picks the start time, then looks for an end time. Nothing after midnight exists, because to the software, 12:30 AM comes before 11:30 PM.
+A trainer working from 10 AM to 4 PM had 24 of them. To book half an hour, the receptionist ticked two. An hour took four.
 
-The gyms asked us for it. The class was real. The software couldn't hold it.
+Each trainer had their own screen. To find out who was free at 11, the receptionist opened one trainer, then the next, then the next.
 
-That request is a fair picture of the whole job. Gymnago had to fit how gyms actually run, not how a calendar is drawn.
+The grid was cluttered and hard to scan. And the receptionist spent most of the day on it.
 
 </Details>
 
@@ -69,13 +70,49 @@ Then I talked to the people who'd use ours: gym owners, managers and operations 
 
 </Details>
 
-## 1. Let a session cross midnight
+## 1. Put every trainer on one calendar
 
-**The admin picks an 11:30 PM start and finds no end time after midnight. One checkbox, "this session ends the next day", fixed it for every gym.**
+**I replaced the boxes with a calendar that works like Google Calendar: every trainer side by side, each booking one block, and a drag to move it or make it longer.**
+
+<BeforeAfter
+  before="/assets/work/gymnago-calendar-before.webp"
+  after="/assets/work/gymnago-calendar-after.webp"
+  beforeLabel="Version 1: one trainer, 15-minute boxes"
+  afterLabel="Version 2: every trainer on one calendar"
+  caption="Half an hour was two ticked boxes. Now it's one block, next to every other trainer's day, with who's on leave visible at a glance. I redrew both as diagrams of how each version worked, so they aren't screenshots."
+/>
 
 <Details>
 
-This was the Ramadan request. Building it was hard for the engineers, so I kept the design to one checkbox.
+The receptionist spends most of the day on this page, so I made one calendar do four jobs.
+
+It shows every trainer's schedule at once, one column each.
+
+It's where bookings happen. From the same screen, the receptionist books a class, a course, a service or a one-to-one session like personal training.
+
+It shows each trainer's day: who's available, who's on leave and how busy they are.
+
+And it makes changes quick. To move a booking, drag it to a new time. To make a session longer, drag its bottom edge. In version 1, both were hard.
+
+<Shot src="/assets/work/gymnago-calendar.webp" alt="Animated recording of the Gymnago admin calendar: a column per trainer, classes, courses and services in colour, and a class dragged to a new time" caption="The real calendar: a column per trainer, each with their status, and a class dragged to a new time. This recording is already public on gymnago.com, Gymnago's live website. I can't share the internal tool itself." />
+
+When a member at the desk asks if a trainer is free on Thursday, the answer is on one screen.
+
+The calendar could now hold any session, except one that ended the next day.
+
+</Details>
+
+## 2. Let a session cross midnight
+
+**It's Ramadan, and a gym wants a class from 11:30 PM to 12:30 AM. The software had no end time after midnight. One checkbox, "this session ends the next day", fixed it for every gym.**
+
+<Details>
+
+It's Ramadan in Saudi Arabia. Gyms open after iftar and run late into the night.
+
+A gym wanted a class from 11:30 PM to 12:30 AM. To the software, 12:30 AM came before 11:30 PM, so there was no end time to pick. The gyms asked us for it.
+
+Building it was hard for the engineers, so I kept the design to one checkbox.
 
 Once the admin picks an 11:30 PM start, every end time before it is disabled. The latest end time that day is 11:45 PM.
 
@@ -83,27 +120,7 @@ Below it sits one checkbox: this session ends the next day. Tick it, and the end
 
 One checkbox fixed it. Gyms that never run past midnight never need to touch it. And because every feature went to every gym, it shipped to all of them.
 
-That fixed the schedule. The people working from it every day sat at the front desk.
-
-</Details>
-
-## 2. Put the front desk on one screen
-
-**A member at the desk wants to book a class, another asks if a trainer is free on Thursday, a third wants to cancel. The receptionist now handles all three from one calendar.**
-
-<Shot src="/assets/work/gymnago-calendar.webp" alt="Animated recording of the Gymnago admin calendar: a column per trainer, classes, courses and services in colour, and a booking panel opening over the day view" caption="The calendar: one column per trainer, so who's free is visible from the desk. This recording is already public on gymnago.com, Gymnago's live website. I can't share the internal tool itself." />
-
-<Details>
-
-The receptionist spends most of the day on one page: the calendar.
-
-A member walks in and asks to book a class. Another asks if a trainer is free on Thursday. A third wants to cancel.
-
-I designed the calendar so all of that happens in one place. From the same screen, the receptionist can book a class, a service, a one-to-one session or a course. They can see when a trainer is available, and cancel a booking.
-
-They never have to switch pages while someone is standing at the desk.
-
-The owner had the opposite problem. Their information was spread across every page.
+That fixed the schedule. The owner had a different problem: their information was spread across every page.
 
 </Details>
 

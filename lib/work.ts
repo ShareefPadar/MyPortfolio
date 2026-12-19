@@ -331,7 +331,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       title: "Gymnago · gym management",
       category: "B2B SaaS",
       badge: "Live",
-      description: "A Saudi gym needs a Ramadan class that ends after midnight, and the software can't save it. We took Gymnago from 7 gyms to 24, with me as its only designer.",
+      description: "To book half an hour with a trainer, the front desk ticked two of 24 boxes, one trainer per screen. As Gymnago's only designer, I put every trainer on one calendar, and we grew from 7 gyms to 24.",
       thumbnail: "/assets/work/thumb-gymnago.webp",
     },
     domain: "BOOKING",
