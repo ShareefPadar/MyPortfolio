@@ -16,11 +16,22 @@
     "v": "Designer and builder"
    },
    {
+    "k": "Team",
+    "v": "Just me, my own system"
+   },
+   {
     "k": "Type",
     "v": "Own design system"
+   },
+   {
+    "k": "Period",
+    "v": "2026, ongoing"
+   },
+   {
+    "k": "Tools",
+    "v": "HTML · CSS · JavaScript"
    }
   ],
-  "lead": "Designer and builder · Own design system",
   "statement": "People run their work from these screens all day. They deserve the same care as the customer app."
  },
  "blocks": [

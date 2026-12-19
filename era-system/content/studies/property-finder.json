@@ -12,6 +12,14 @@
   "title": "Property Finder: showing which listings are still available",
   "meta": [
    {
+    "k": "My role",
+    "v": "Product Designer"
+   },
+   {
+    "k": "Team",
+    "v": "Just me, an unsolicited concept"
+   },
+   {
     "k": "Type",
     "v": "Unsolicited concept"
    },
@@ -20,8 +28,8 @@
     "v": "2026"
    },
    {
-    "k": "My role",
-    "v": "Product Designer"
+    "k": "Tools",
+    "v": "Next.js · React"
    }
   ],
   "statement": "An unsolicited concept. Not affiliated with Property Finder, and not client work."

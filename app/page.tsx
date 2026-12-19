@@ -6,6 +6,7 @@ import PixelIcon from "@/components/px/PixelIcon";
 import DinoRunner from "@/components/px/DinoRunner";
 import BookPlate from "@/components/BookPlate";
 import SystemPlate from "@/components/SystemPlate";
+import BuiltPlate from "@/components/BuiltPlate";
 import { featured } from "@/lib/work";
 
 /**
@@ -60,6 +61,13 @@ export default function Home() {
         <div id="mizan" className="mt-48 md:mt-64">
           <Reveal>
             <SystemPlate />
+          </Reveal>
+        </div>
+
+        {/* DESIGNED, BUILT & LIVE. Proof behind "Design Engineer" (19 Dec 2026). */}
+        <div id="built" data-guide-id="live" className="mt-48 md:mt-64">
+          <Reveal>
+            <BuiltPlate />
           </Reveal>
         </div>
 

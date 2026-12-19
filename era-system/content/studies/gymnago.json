@@ -10,8 +10,28 @@
   "number": "",
   "label": "",
   "title": "Gymnago: gym management software and its member app",
-  "meta": [],
-  "lead": "Shipped. 24 gyms on version 2 when I left, up from 7 on version 1. The member app is live in both app stores.",
+  "meta": [
+   {
+    "k": "My role",
+    "v": "Product Designer, then Senior Product Designer (the only designer)"
+   },
+   {
+    "k": "Team",
+    "v": "Only designer in a team of about 10 (engineers and testers), no product manager; I worked directly with the CEO"
+   },
+   {
+    "k": "Type",
+    "v": "Shipped product, client work under NDA"
+   },
+   {
+    "k": "Period",
+    "v": "2023 to 2025"
+   },
+   {
+    "k": "Tools",
+    "v": "Figma"
+   }
+  ],
   "statement": "Every request came from one gym. How do I design it so it works for every gym?"
  },
  "blocks": [

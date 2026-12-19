@@ -67,9 +67,9 @@ const PAGES = {
       c.nda.label, c.nda.text, c.nda.link.label,
       c.playbook.label, c.playbook.title, c.playbook.text, c.playbook.meta, c.playbook.read.label, c.playbook.download.label, c.playbook.credit.label, c.writing.label,
       c.system.label, c.system.title, c.system.text, c.system.meta, c.system.read.label, c.system.open.label, c.system.video.play, c.system.video.soundOn, c.system.video.soundOff,
-      ...(c.live.items.length ? [c.live.heading, ...c.live.items.flatMap(l => [l.tag, l.status, l.title, l.meta, l.summary]), c.ui.caseStudy, c.ui.launchApp] : []),
+      ...(c.live.items.length ? [c.live.heading, ...c.live.items.flatMap(l => [l.tag, l.status, l.title, l.meta, l.summary, l.caseStudy && c.ui.caseStudy, l.launch && (l.launchLabel || c.ui.launchApp)])] : []),
       c.ui.readCaseStudy],
-    hrefs: [c.ctas.primary.href, ...c.selectedWork.items.map(w => w.href), c.nda.link.href, c.playbook.read.href, c.playbook.download.href, c.playbook.credit.href, c.writing.href, c.system.read.href, c.system.open.href, ...c.live.items.flatMap(l => [l.caseStudy, l.launch])],
+    hrefs: [c.ctas.primary.href, ...c.selectedWork.items.map(w => w.href), c.nda.link.href, c.playbook.read.href, c.playbook.download.href, c.playbook.credit.href, c.writing.href, c.system.read.href, c.system.open.href, ...c.live.items.flatMap(l => [l.caseStudy, l.launch]).filter(Boolean)],
     images: [...c.selectedWork.items.map(w => w.image), c.playbook.cover, c.system.image, c.system.video.mp4, c.system.video.webm],
   },
   work: {
@@ -112,7 +112,7 @@ for (const f of files) {
   const texts = [...chrome.texts, ...spec.texts.filter(t => t !== c.guide.sections.hero), ...guideTexts, ...(kind === 'home' ? gameSpec(f.replace('.html', '')) : [])], hrefs = [...chrome.hrefs, ...spec.hrefs], images = spec.images;
   const html = fs.readFileSync(path.join(dir, f), 'utf8');
   const text = visibleText(html);
-  const missingText = texts.filter(t => !text.includes(t.replace(/\s+/g, ' ')));
+  const missingText = texts.filter(Boolean).filter(t => !text.includes(t.replace(/\s+/g, ' ')));
   const missingHref = hrefs.filter(h => !html.includes(`href="${h.replace(/&/g, '&amp;')}"`) && !html.includes(`href="${h}"`));
   const missingImg = images.filter(i => !html.includes(i));
   // the helper's name: shown, or at least its label (2002's Clippy, like Office's, has no title on his balloon)

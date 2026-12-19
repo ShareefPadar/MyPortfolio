@@ -33,8 +33,8 @@ export default function render(args) {
         <p class="meta">${esc(l.meta)}</p>
         <p class="summary">${esc(l.summary)}</p>
         <div class="links">
-          <a href="${esc(l.caseStudy)}">${esc(c.ui.caseStudy)}</a>
-          <a href="${esc(l.launch)}" target="_blank" rel="noopener">${esc(c.ui.launchApp)}</a>
+          ${l.caseStudy ? `<a href="${esc(l.caseStudy)}">${esc(c.ui.caseStudy)}</a>` : ''}
+          ${l.launch ? `<a href="${esc(l.launch)}" target="_blank" rel="noopener">${esc(l.launchLabel || c.ui.launchApp)}</a>` : ''}
         </div>
       </article>`).join('');
   const liveSection = c.live.items.length ? `<section class="section" data-guide-id="live" aria-labelledby="l-h">

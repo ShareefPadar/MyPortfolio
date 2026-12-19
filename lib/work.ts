@@ -80,6 +80,8 @@ export interface CaseStudy {
   /** Overrides the meta/OG/Twitter description. See the note on `description`. */
   metaDescription?: string;
   role: string;
+  /** Who I worked with, in one line (header "Team"). */
+  team?: string;
   type: string;
   duration: string;
   outcome: string;
@@ -182,10 +184,11 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription:
       "Shipped work on Cargoz, a two-sided warehouse marketplace in the UAE and KSA: prices in the buyer's size and units, search with no dead ends, trust pages that answer a broker's questions, an estimate built for the approver, and Arabic right to left.",
     role: "Senior Product Designer",
+    team: "Only designer, with sales, marketing and a remote engineering team; I reported to the engineering manager and the CTO",
     type: "Shipped product",
     duration: "2025 to now",
     outcome: "Live on cargoz.com and cargoz.sa. The team reported more and better leads, more sales, and fewer support questions.",
-    stack: "Figma",
+    stack: "Figma · Claude Code",
     imageUrl: "/assets/work/cargoz-cover.webp",
     bgColor: "#F5F3FF",
     card: {
@@ -211,6 +214,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaTitle: "Trust the listing before you enquire | Property Finder concept",
     metaDescription: "An unsolicited concept for Property Finder on supply quality at scale: freshness as liquidity, and the agent loop that keeps listings true. Not client work.",
     role: "Product Designer",
+    team: "Just me, an unsolicited concept",
     type: "Unsolicited concept",
     duration: "2026",
     outcome: "A clickable concept of both sides. Not shipped, no interviews, not user-tested.",
@@ -245,6 +249,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription:
       "Co-founded a UK tax app for freelancers: turning a prototype into a calm product, leaving payroll out, an AI copilot that never gives a verdict, and why it stopped.",
     role: "Co-founder, Design & Engineering",
+    team: "Two co-founders: he built the first prototype and tested; I designed and built the product",
     type: "Launched product, stopped",
     duration: "2026",
     outcome: "Built and launched in beta, with MTD submission tested in HMRC's sandbox. Launched weeks late, no sign-ups, stopped.",
@@ -311,6 +316,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaTitle: "Gymnago | Gym management software and member app, shipped",
     metaDescription: "Sole designer on Gymnago, gym management software used mostly in Saudi Arabia. Version 2 grew from 7 to 24 gyms. The member app is live on the App Store and Google Play.",
     role: "Product Designer, then Senior Product Designer (the only designer)",
+    team: "Only designer in a team of about 10 (engineers and testers), no product manager; I worked directly with the CEO",
     type: "Shipped product, client work under NDA",
     duration: "2023 to 2025",
     outcome: "Shipped. 24 gyms on version 2 when I left, up from 7 on version 1. The member app is live in both app stores.",
@@ -417,6 +423,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaTitle: "Mizan | A design system for professional B2B products",
     metaDescription: "Mizan is Shareef Padar's own design system for professional B2B products: English and Arabic, light and dark, tokens in one file, and automatic checks. Version 0.1.",
     role: "Designer and builder",
+    team: "Just me, my own system",
     type: "Own design system",
     duration: "2026, ongoing",
     outcome: "Live beta, version 0.1: one professional theme, demo screens in English and Arabic, in active development, not yet used by a team.",
@@ -429,7 +436,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     card: {
       headline: "Mizan: a design system for professional B2B products",
       title: "Mizan · design system",
-      category: "Design system",
+      category: "Own project",
       badge: "Live",
       description: "The tools people work in all day usually get built last. My own design system for professional B2B products, with English and Arabic from the first line and every rule checked. Version 0.1.",
       thumbnail: "/assets/work/thumb-mizan.webp",

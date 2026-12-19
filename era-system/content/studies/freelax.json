@@ -12,16 +12,24 @@
   "title": "Freelax: a UK tax app for freelancers, which I co-founded",
   "meta": [
    {
-    "k": "Period",
-    "v": "2026"
-   },
-   {
     "k": "My role",
     "v": "Co-founder, Design & Engineering"
    },
    {
+    "k": "Team",
+    "v": "Two co-founders: he built the first prototype and tested; I designed and built the product"
+   },
+   {
     "k": "Type",
     "v": "Launched product, stopped"
+   },
+   {
+    "k": "Period",
+    "v": "2026"
+   },
+   {
+    "k": "Tools",
+    "v": "Next.js · TypeScript · Supabase · Tailwind · Stripe · Claude API · HMRC MTD API"
    }
   ],
   "statement": "Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build."

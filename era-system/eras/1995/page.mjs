@@ -33,8 +33,8 @@ export default function render(args) {
           <p class="mono">${esc(l.meta)}</p>
           <p class="summary">${esc(l.summary)}</p>
           <div class="row">
-            <a class="go" href="${esc(l.caseStudy)}">${esc(c.ui.caseStudy)} ${ic('arrowR')}</a>
-            <a class="go" href="${esc(l.launch)}" target="_blank" rel="noopener">${esc(c.ui.launchApp)} ${ic('external')}</a>
+            ${l.caseStudy ? `<a class="go" href="${esc(l.caseStudy)}">${esc(c.ui.caseStudy)} ${ic('arrowR')}</a>` : ''}
+            ${l.launch ? `<a class="go" href="${esc(l.launch)}" target="_blank" rel="noopener">${esc(l.launchLabel || c.ui.launchApp)} ${ic('external')}</a>` : ''}
           </div>
         </div>
       </article>`).join('');
