@@ -74,25 +74,31 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "Most companies put their design effort into what customers see first."
-  },
-  {
-   "type": "p",
-   "html": "The tools people work in all day, the portals, back offices and dashboards, usually get built last, by whoever is free."
-  },
-  {
-   "type": "p",
-   "html": "You can tell. Crowded tables. Colour on every status, so nothing stands out. Arabic added at the end by flipping the English."
-  },
-  {
-   "type": "p",
-   "html": "But people run their business from those screens. A seller who can't find the next order, or doesn't trust the payout number, stops putting effort in."
-  },
-  {
-   "type": "quote",
-   "html": "What would a work tool look like if it got the same care as the customer app?",
-   "rule": "lime"
+   "type": "details",
+   "summary": "Read the story",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Most companies put their design effort into what customers see first."
+    },
+    {
+     "type": "p",
+     "html": "The tools people work in all day, the portals, back offices and dashboards, usually get built last, by whoever is free."
+    },
+    {
+     "type": "p",
+     "html": "You can tell. Crowded tables. Colour on every status, so nothing stands out. Arabic added at the end by flipping the English."
+    },
+    {
+     "type": "p",
+     "html": "But people run their business from those screens. A seller who can't find the next order, or doesn't trust the payout number, stops putting effort in."
+    },
+    {
+     "type": "quote",
+     "html": "What would a work tool look like if it got the same care as the customer app?",
+     "rule": "lime"
+    }
+   ]
   },
   {
    "type": "h2",
@@ -134,24 +140,30 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "Most of the screen is grey. Colour appears only for the one main action, a status, a link or a focused field."
-  },
-  {
-   "type": "p",
-   "html": "Red only ever means a problem. So when the deal badge on a discounted product kept reading as an error, it got its own colour."
-  },
-  {
-   "type": "p",
-   "html": "Numbers got the same discipline. Every number goes through one formatter, with tabular figures, two decimals for money and one for percentages. Two payout figures are never formatted two ways."
-  },
-  {
-   "type": "p",
-   "html": "Whoever works in it sees what needs attention at a glance, and trusts the numbers."
-  },
-  {
-   "type": "p",
-   "html": "In the Gulf, that person is often reading them in two languages."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Most of the screen is grey. Colour appears only for the one main action, a status, a link or a focused field."
+    },
+    {
+     "type": "p",
+     "html": "Red only ever means a problem. So when the deal badge on a discounted product kept reading as an error, it got its own colour."
+    },
+    {
+     "type": "p",
+     "html": "Numbers got the same discipline. Every number goes through one formatter, with tabular figures, two decimals for money and one for percentages. Two payout figures are never formatted two ways."
+    },
+    {
+     "type": "p",
+     "html": "Whoever works in it sees what needs attention at a glance, and trusts the numbers."
+    },
+    {
+     "type": "p",
+     "html": "In the Gulf, that person is often reading them in two languages."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -173,35 +185,41 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "People in the Gulf move between Arabic and English in the same day, often on the same screen. So every component was built for both from the start."
-  },
-  {
-   "type": "p",
-   "html": "Layout uses start and end instead of left and right, so right to left needs no second stylesheet."
-  },
-  {
-   "type": "p",
-   "html": "The text is real Arabic. Instrument Sans and IBM Plex Sans Arabic sit side by side, with no letter-spacing in Arabic, because it's a joined script. Money stays in Western digits, with the dirham written as \"د.إ\" in the right place."
-  },
-  {
-   "type": "p",
-   "html": "The Arabic lab page tests the details that usually break: mixed-direction lines, prices inside Arabic sentences, dates that must not wrap, and icons that should and shouldn't mirror."
-  },
-  {
-   "type": "figure",
-   "images": [
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
     {
-     "src": "/assets/work/mizan-arabic-lab.png",
-     "alt": "The Arabic lab: Arabic and English text, prices and dates set side by side"
+     "type": "p",
+     "html": "People in the Gulf move between Arabic and English in the same day, often on the same screen. So every component was built for both from the start."
+    },
+    {
+     "type": "p",
+     "html": "Layout uses start and end instead of left and right, so right to left needs no second stylesheet."
+    },
+    {
+     "type": "p",
+     "html": "The text is real Arabic. Instrument Sans and IBM Plex Sans Arabic sit side by side, with no letter-spacing in Arabic, because it's a joined script. Money stays in Western digits, with the dirham written as \"د.إ\" in the right place."
+    },
+    {
+     "type": "p",
+     "html": "The Arabic lab page tests the details that usually break: mixed-direction lines, prices inside Arabic sentences, dates that must not wrap, and icons that should and shouldn't mirror."
+    },
+    {
+     "type": "figure",
+     "images": [
+      {
+       "src": "/assets/work/mizan-arabic-lab.png",
+       "alt": "The Arabic lab: Arabic and English text, prices and dates set side by side"
+      }
+     ],
+     "caption": "The Arabic lab, where the hard bilingual cases live on one page.",
+     "zoom": true
+    },
+    {
+     "type": "p",
+     "html": "A kit in two languages is still only a kit, though. It has to hold up on real work."
     }
-   ],
-   "caption": "The Arabic lab, where the hard bilingual cases live on one page.",
-   "zoom": true
-  },
-  {
-   "type": "p",
-   "html": "A kit in two languages is still only a kit, though. It has to hold up on real work."
+   ]
   },
   {
    "type": "h2",
@@ -212,32 +230,38 @@
    "html": "<strong>A component kit looks fine until someone tries to create an offer or read an order timeline. So I tested Mizan on a full partner portal: orders, listings, offers and reviews.</strong>"
   },
   {
-   "type": "p",
-   "html": "The components are general. To test them, the demo screens are one kind of B2B product, a partner portal: a home, orders, listings, adding a product, creating an offer and reading reviews."
-  },
-  {
-   "type": "p",
-   "html": "The parts a generic kit doesn't have are the ones daily work leans on. Money with small decimals. A listing card. A deal badge. A countdown for offers. An order timeline."
-  },
-  {
-   "type": "p",
-   "html": "Three patterns hold the screens together."
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>One main action per page.</strong> The page header holds the actions for the record you're on.",
-    "<strong>A list leads to a record, and a record opens a drawer for one task.</strong> Creating an offer happens in a drawer on Listings. It really publishes, and it can be undone.",
-    "<strong>Every record shows one named owner,</strong> so people always know who to ask."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "The components are general. To test them, the demo screens are one kind of B2B product, a partner portal: a home, orders, listings, adding a product, creating an offer and reading reviews."
+    },
+    {
+     "type": "p",
+     "html": "The parts a generic kit doesn't have are the ones daily work leans on. Money with small decimals. A listing card. A deal badge. A countdown for offers. An order timeline."
+    },
+    {
+     "type": "p",
+     "html": "Three patterns hold the screens together."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "<strong>One main action per page.</strong> The page header holds the actions for the record you're on.",
+      "<strong>A list leads to a record, and a record opens a drawer for one task.</strong> Creating an offer happens in a drawer on Listings. It really publishes, and it can be undone.",
+      "<strong>Every record shows one named owner,</strong> so people always know who to ask."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "Behaviour has its own standard too. Menus open on press. Escape closes one layer at a time. Toasts offer Undo. Loading placeholders wait about 300 ms, so nothing flickers."
+    },
+    {
+     "type": "p",
+     "html": "All of that only stays true if the values underneath can't drift."
+    }
    ]
-  },
-  {
-   "type": "p",
-   "html": "Behaviour has its own standard too. Menus open on press. Escape closes one layer at a time. Toasts offer Undo. Loading placeholders wait about 300 ms, so nothing flickers."
-  },
-  {
-   "type": "p",
-   "html": "All of that only stays true if the values underneath can't drift."
   },
   {
    "type": "h2",
@@ -248,28 +272,34 @@
    "html": "<strong>Rules drift when the same value is typed in ten places. So every value lives once, in one token file, and a theme swaps colour roles without touching a line of component code.</strong>"
   },
   {
-   "type": "p",
-   "html": "Every value is written once, in one token file in the W3C format, and the CSS is generated from it."
-  },
-  {
-   "type": "p",
-   "html": "A theme swaps colour roles only. Not one line of component code changes."
-  },
-  {
-   "type": "p",
-   "html": "Today there's one theme: professional, for B2B work. The plan is a second, playful theme for customer-facing products, with a switch so any product can pick one. Writing every value once is what makes that switch possible to build."
-  },
-  {
-   "type": "p",
-   "html": "Every edge sits on a 4px grid. Every control is 32, 36 or 40px tall, so a button, an input and a select of the same size line up without nudging."
-  },
-  {
-   "type": "p",
-   "html": "There's one focus ring, defined once: 2px, in the text colour. I tried coral first. A coral ring looked like an error, so it went."
-  },
-  {
-   "type": "p",
-   "html": "Rules on paper drift as a system grows, so every one of them is checked."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Every value is written once, in one token file in the W3C format, and the CSS is generated from it."
+    },
+    {
+     "type": "p",
+     "html": "A theme swaps colour roles only. Not one line of component code changes."
+    },
+    {
+     "type": "p",
+     "html": "Today there's one theme: professional, for B2B work. The plan is a second, playful theme for customer-facing products, with a switch so any product can pick one. Writing every value once is what makes that switch possible to build."
+    },
+    {
+     "type": "p",
+     "html": "Every edge sits on a 4px grid. Every control is 32, 36 or 40px tall, so a button, an input and a select of the same size line up without nudging."
+    },
+    {
+     "type": "p",
+     "html": "There's one focus ring, defined once: 2px, in the text colour. I tried coral first. A coral ring looked like an error, so it went."
+    },
+    {
+     "type": "p",
+     "html": "Rules on paper drift as a system grows, so every one of them is checked."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -291,21 +321,27 @@
    "zoom": true
   },
   {
-   "type": "ul",
-   "items": [
-    "<strong>Tokens:</strong> no raw colour or pixel value inside a component.",
-    "<strong>Translation:</strong> no visible text without Arabic. The build fails if a word is missing.",
-    "<strong>Look:</strong> every page in English and Arabic, at desktop, tablet and phone sizes, checked for clipped text and overflow.",
-    "<strong>Keyboard:</strong> tab order, one visible focus ring, and Escape closing the top layer only."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      "<strong>Tokens:</strong> no raw colour or pixel value inside a component.",
+      "<strong>Translation:</strong> no visible text without Arabic. The build fails if a word is missing.",
+      "<strong>Look:</strong> every page in English and Arabic, at desktop, tablet and phone sizes, checked for clipped text and overflow.",
+      "<strong>Keyboard:</strong> tab order, one visible focus ring, and Escape closing the top layer only."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "For the details a script can't judge, a \"Show the craft\" switch draws the grid and spacing over any screen, so you can check them by eye."
+    },
+    {
+     "type": "p",
+     "html": "The system stays consistent as it grows, and a theme can change without anyone touching component code."
+    }
    ]
-  },
-  {
-   "type": "p",
-   "html": "For the details a script can't judge, a \"Show the craft\" switch draws the grid and spacing over any screen, so you can check them by eye."
-  },
-  {
-   "type": "p",
-   "html": "The system stays consistent as it grows, and a theme can change without anyone touching component code."
   },
   {
    "type": "h2",
@@ -319,12 +355,18 @@
    "type": "hr"
   },
   {
-   "type": "p",
-   "html": "I built Mizan with AI coding tools. The rules, the decisions and the review are mine."
-  },
-  {
-   "type": "p",
-   "html": "The thirteen icons Mizan draws itself were drawn as code to my grid, then checked by eye and redrawn where they read wrong."
+   "type": "details",
+   "summary": "How I built it",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "I built Mizan with AI coding tools. The rules, the decisions and the review are mine."
+    },
+    {
+     "type": "p",
+     "html": "The thirteen icons Mizan draws itself were drawn as code to my grid, then checked by eye and redrawn where they read wrong."
+    }
+   ]
   },
   {
    "type": "h2",

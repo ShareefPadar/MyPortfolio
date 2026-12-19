@@ -97,16 +97,22 @@
    ]
   },
   {
-   "type": "p",
-   "html": "Steps 1, 2, 3 and 5 are what I saw on the live site. Step 4 is the part the product can't see."
-  },
-  {
-   "type": "p",
-   "html": "Property Finder already does a lot of the hard trust work. Agent ratings. \"Usually responds within …\". A Verified badge."
-  },
-  {
-   "type": "p",
-   "html": "Every one of those is about the agent. The seeker's question is about the home: is it free today, at this price?"
+   "type": "details",
+   "summary": "Read the story",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Steps 1, 2, 3 and 5 are what I saw on the live site. Step 4 is the part the product can't see."
+    },
+    {
+     "type": "p",
+     "html": "Property Finder already does a lot of the hard trust work. Agent ratings. \"Usually responds within …\". A Verified badge."
+    },
+    {
+     "type": "p",
+     "html": "Every one of those is about the agent. The seeker's question is about the home: is it free today, at this price?"
+    }
+   ]
   },
   {
    "type": "h2",
@@ -117,20 +123,26 @@
    "html": "<strong>One home let last week, still looking available, takes the enquiry meant for a real one. A few of those, and the seeker starts doubting every listing.</strong>"
   },
   {
-   "type": "p",
-   "html": "A home let last week that still looks available takes an enquiry meant for a real one."
-  },
-  {
-   "type": "p",
-   "html": "A seeker who hits a few of those starts discounting every listing, the true ones included."
-  },
-  {
-   "type": "p",
-   "html": "A paid Spotlight slot that can hold a stale ad is worth less to every agency that buys one."
-  },
-  {
-   "type": "p",
-   "html": "So freshness is a liquidity problem. A mature marketplace is only as liquid as the share of its listings someone can actually rent."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "A home let last week that still looks available takes an enquiry meant for a real one."
+    },
+    {
+     "type": "p",
+     "html": "A seeker who hits a few of those starts discounting every listing, the true ones included."
+    },
+    {
+     "type": "p",
+     "html": "A paid Spotlight slot that can hold a stale ad is worth less to every agency that buys one."
+    },
+    {
+     "type": "p",
+     "html": "So freshness is a liquidity problem. A mature marketplace is only as liquid as the share of its listings someone can actually rent."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -157,31 +169,37 @@
    "rule": "lime"
   },
   {
-   "type": "p",
-   "html": "Beyond the enquiry above, on the public, logged-out product. It may have changed since."
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>Search.</strong> No filter for Verified, SuperAgent or freshness. The filter panel ends at Live Viewings.",
-    "<strong>Licences.</strong> The broker and agent licence details sit near the bottom of the listing page.",
-    "<strong>After the tap.</strong> Once Call or WhatsApp opens, nothing on Property Finder shows whether the agent replied."
-   ]
-  },
-  {
-   "type": "figure",
-   "images": [
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
     {
-     "src": "/assets/work/pf-live-report.jpg",
-     "alt": "Property Finder's Login to Report Property window, asking for a WhatsApp number, email, Google or Facebook before a listing can be reported"
+     "type": "p",
+     "html": "Beyond the enquiry above, on the public, logged-out product. It may have changed since."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "<strong>Search.</strong> No filter for Verified, SuperAgent or freshness. The filter panel ends at Live Viewings.",
+      "<strong>Licences.</strong> The broker and agent licence details sit near the bottom of the listing page.",
+      "<strong>After the tap.</strong> Once Call or WhatsApp opens, nothing on Property Finder shows whether the agent replied."
+     ]
+    },
+    {
+     "type": "figure",
+     "images": [
+      {
+       "src": "/assets/work/pf-live-report.jpg",
+       "alt": "Property Finder's Login to Report Property window, asking for a WhatsApp number, email, Google or Facebook before a listing can be reported"
+      }
+     ],
+     "caption": "The live site. Reporting a dead listing starts with a login.",
+     "zoom": true
+    },
+    {
+     "type": "p",
+     "html": "Agents had no reason to keep listings true, and seekers had no way to tell when they weren't. That turned the brief into one question."
     }
-   ],
-   "caption": "The live site. Reporting a dead listing starts with a login.",
-   "zoom": true
-  },
-  {
-   "type": "p",
-   "html": "Agents had no reason to keep listings true, and seekers had no way to tell when they weren't. That turned the brief into one question."
+   ]
   },
   {
    "type": "h2",
@@ -203,39 +221,45 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "A seeker could see a Verified badge but couldn't filter for it, ask for recently confirmed homes, or find out what it checked."
-  },
-  {
-   "type": "p",
-   "html": "So search gets three filters: Verified, SuperAgent and Confirmed this week, plus a sort by latest confirmation."
-  },
-  {
-   "type": "p",
-   "html": "Every card shows the listed date beside the last-confirmed date. Tapping a badge opens what was checked, when, and what it doesn't promise."
-  },
-  {
-   "type": "p",
-   "html": "Spotlight stays at the top of search, in its own tray, labelled as paid."
-  },
-  {
-   "type": "figure",
-   "images": [
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
     {
-     "src": "/assets/work/pf-search.png",
-     "alt": "Concept search for Dubai rentals, with Verified, Confirmed this week, and SuperAgent filters, and a separate Spotlight tray"
+     "type": "p",
+     "html": "A seeker could see a Verified badge but couldn't filter for it, ask for recently confirmed homes, or find out what it checked."
+    },
+    {
+     "type": "p",
+     "html": "So search gets three filters: Verified, SuperAgent and Confirmed this week, plus a sort by latest confirmation."
+    },
+    {
+     "type": "p",
+     "html": "Every card shows the listed date beside the last-confirmed date. Tapping a badge opens what was checked, when, and what it doesn't promise."
+    },
+    {
+     "type": "p",
+     "html": "Spotlight stays at the top of search, in its own tray, labelled as paid."
+    },
+    {
+     "type": "figure",
+     "images": [
+      {
+       "src": "/assets/work/pf-search.png",
+       "alt": "Concept search for Dubai rentals, with Verified, Confirmed this week, and SuperAgent filters, and a separate Spotlight tray"
+      }
+     ],
+     "caption": "Paid Spotlight sits in its own labelled tray above the recently confirmed list.",
+     "zoom": true
+    },
+    {
+     "type": "p",
+     "html": "Fewer wasted enquiries should lift enquiry-to-viewing. Filterable badges give agents a reason to earn them."
+    },
+    {
+     "type": "p",
+     "html": "But a confirmed date is only as honest as the agent who confirms it, and agents still had no reason to."
     }
-   ],
-   "caption": "Paid Spotlight sits in its own labelled tray above the recently confirmed list.",
-   "zoom": true
-  },
-  {
-   "type": "p",
-   "html": "Fewer wasted enquiries should lift enquiry-to-viewing. Filterable badges give agents a reason to earn them."
-  },
-  {
-   "type": "p",
-   "html": "But a confirmed date is only as honest as the agent who confirms it, and agents still had no reason to."
+   ]
   },
   {
    "type": "h2",
@@ -257,32 +281,38 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "Keeping a listing accurate earned an agent no visible credit, because seekers couldn't see when it was last re-confirmed."
-  },
-  {
-   "type": "p",
-   "html": "So I designed a short weekly queue."
-  },
-  {
-   "type": "p",
-   "html": "One tap confirms a home is still available and refreshes its card in search. Another marks it rented and takes it out."
-  },
-  {
-   "type": "p",
-   "html": "Seeker reports land in the same queue."
-  },
-  {
-   "type": "p",
-   "html": "A listing nobody confirms for 14 days gets a warning: it will pause, and lose its Spotlight boost."
-  },
-  {
-   "type": "p",
-   "html": "That is the incentive. The cheapest way to keep a paid slot is to keep the listing true."
-  },
-  {
-   "type": "p",
-   "html": "Search stays honest now. The seeker is still lost the moment she taps WhatsApp."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Keeping a listing accurate earned an agent no visible credit, because seekers couldn't see when it was last re-confirmed."
+    },
+    {
+     "type": "p",
+     "html": "So I designed a short weekly queue."
+    },
+    {
+     "type": "p",
+     "html": "One tap confirms a home is still available and refreshes its card in search. Another marks it rented and takes it out."
+    },
+    {
+     "type": "p",
+     "html": "Seeker reports land in the same queue."
+    },
+    {
+     "type": "p",
+     "html": "A listing nobody confirms for 14 days gets a warning: it will pause, and lose its Spotlight boost."
+    },
+    {
+     "type": "p",
+     "html": "That is the incentive. The cheapest way to keep a paid slot is to keep the listing true."
+    },
+    {
+     "type": "p",
+     "html": "Search stays honest now. The seeker is still lost the moment she taps WhatsApp."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -304,24 +334,30 @@
    "zoom": true
   },
   {
-   "type": "p",
-   "html": "Call and WhatsApp take the conversation off the marketplace. I kept both."
-  },
-  {
-   "type": "p",
-   "html": "Before either opens, one sheet names the unit reference, the building and the advertised price. Optional pills add a move-in date and a budget. All of it goes into the message."
-  },
-  {
-   "type": "p",
-   "html": "The next day, the seeker gets one question: did the agent confirm that unit, at that price?"
-  },
-  {
-   "type": "p",
-   "html": "Those answers make the dead-lead rate measurable, and let the marketplace follow an enquiry toward a viewing."
-  },
-  {
-   "type": "p",
-   "html": "One gap was left. A seeker who finds a dead listing still has to log in to say so."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Call and WhatsApp take the conversation off the marketplace. I kept both."
+    },
+    {
+     "type": "p",
+     "html": "Before either opens, one sheet names the unit reference, the building and the advertised price. Optional pills add a move-in date and a budget. All of it goes into the message."
+    },
+    {
+     "type": "p",
+     "html": "The next day, the seeker gets one question: did the agent confirm that unit, at that price?"
+    },
+    {
+     "type": "p",
+     "html": "Those answers make the dead-lead rate measurable, and let the marketplace follow an enquiry toward a viewing."
+    },
+    {
+     "type": "p",
+     "html": "One gap was left. A seeker who finds a dead listing still has to log in to say so."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -332,16 +368,22 @@
    "html": "<strong>A seeker who finds a dead listing shouldn't need an account to say so. Report now opens straight away, and the listing pauses if the agent doesn't confirm within 24 hours.</strong>"
   },
   {
-   "type": "p",
-   "html": "Report opens straight away, with four reasons and an optional line of text."
-  },
-  {
-   "type": "p",
-   "html": "A tracker then shows that it arrived, that the agent has 24 hours to confirm, and that the listing pauses if they don't."
-  },
-  {
-   "type": "p",
-   "html": "Reports feed the weekly queue from decision 2, so a stale home leaves search sooner."
+   "type": "details",
+   "summary": "Read the details",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Report opens straight away, with four reasons and an optional line of text."
+    },
+    {
+     "type": "p",
+     "html": "A tracker then shows that it arrived, that the agent has 24 hours to confirm, and that the listing pauses if they don't."
+    },
+    {
+     "type": "p",
+     "html": "Reports feed the weekly queue from decision 2, so a stale home leaves search sooner."
+    }
+   ]
   },
   {
    "type": "h2",
@@ -369,33 +411,45 @@
    "type": "hr"
   },
   {
-   "type": "p",
-   "html": "Every one of these moves a cost onto someone."
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>Freshness in search.</strong> Some paid clicks could move to confirmed listings. The commercial team carries that risk and would have to agree to the test.",
-    "<strong>The weekly tap.</strong> Agents take on a weekly task. Agencies that let listings go stale lose impressions they paid for.",
-    "<strong>The pinned unit.</strong> One extra step before the chat, so raw enquiry volume may dip. Agents also lose some room to redirect a lead to another unit.",
-    "<strong>Anonymous reports.</strong> They invite bad faith. Honest agents pay for it unless reports are capped and a listing moves only when several seekers agree."
+   "type": "details",
+   "summary": "Who pays for each decision",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "Every one of these moves a cost onto someone."
+    },
+    {
+     "type": "ul",
+     "items": [
+      "<strong>Freshness in search.</strong> Some paid clicks could move to confirmed listings. The commercial team carries that risk and would have to agree to the test.",
+      "<strong>The weekly tap.</strong> Agents take on a weekly task. Agencies that let listings go stale lose impressions they paid for.",
+      "<strong>The pinned unit.</strong> One extra step before the chat, so raw enquiry volume may dip. Agents also lose some room to redirect a lead to another unit.",
+      "<strong>Anonymous reports.</strong> They invite bad faith. Honest agents pay for it unless reports are capped and a listing moves only when several seekers agree."
+     ]
+    },
+    {
+     "type": "callout",
+     "rule": "lime",
+     "label": "The tension to watch",
+     "paras": [
+      "Freshness and paid placement pull against each other, and short-term clicks may fall first. I would agree that in advance and judge the test on viewings, renewals and first-week seeker return."
+     ]
+    }
    ]
   },
   {
-   "type": "callout",
-   "rule": "lime",
-   "label": "The tension to watch",
-   "paras": [
-    "Freshness and paid placement pull against each other, and short-term clicks may fall first. I would agree that in advance and judge the test on viewings, renewals and first-week seeker return."
-   ]
-  },
-  {
-   "type": "ul",
-   "items": [
-    "<strong>Dead-lead rate first.</strong> The share of next-day answers that come back as already rented or at a different price, watched beside the answer rate, since a skipped question is missing data.",
-    "<strong>Enquiry-to-viewing.</strong> Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing.",
-    "<strong>Confirmed share of supply.</strong> Active listings confirmed within 7 days, and how long a rented home takes to leave search.",
-    "<strong>Agent renewal and Spotlight value.</strong> Whether agencies renew and keep buying Spotlight once stale ads can pause."
+   "type": "details",
+   "summary": "How I'd judge it",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      "<strong>Dead-lead rate first.</strong> The share of next-day answers that come back as already rented or at a different price, watched beside the answer rate, since a skipped question is missing data.",
+      "<strong>Enquiry-to-viewing.</strong> Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing.",
+      "<strong>Confirmed share of supply.</strong> Active listings confirmed within 7 days, and how long a rented home takes to leave search.",
+      "<strong>Agent renewal and Spotlight value.</strong> Whether agencies renew and keep buying Spotlight once stale ads can pause."
+     ]
+    }
    ]
   },
   {

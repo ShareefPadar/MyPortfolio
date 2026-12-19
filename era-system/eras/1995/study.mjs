@@ -3,7 +3,7 @@
  * overview header (label, title, meta grid, lead, outcome), statement quote, then the body blocks
  * from content/studies/<id>.json, an optional "See it live" ending, and Next story.
  *
- * Block types: p · h2 · h3 · hr · quote · callout · short · figure · prototype · video · ul · ol · pre
+ * Block types: p · h2 · h3 · hr · quote · callout · short · figure · prototype · video · ul · ol · pre · details · cards
  * Prototype: the real site mounts the live React prototype; previews show a capture.
  */
 import { shell, esc, STYLES } from './layout.mjs';
@@ -19,6 +19,8 @@ export default function render(args) {
 
   const block = b => {
     switch (b.type) {
+      case 'details': return `<details class="sfold"><summary>${esc(b.summary)}</summary><div class="sfold-body">${b.blocks.map(block).join('\n')}</div></details>`;
+      case 'cards': return `<figure class="scards"><ul>${b.items.map(i => `<li class="scard ${i.dir}"><span class="sdir" aria-label="${i.dir === 'up' ? 'Went up' : 'Went down'}">${i.dir === 'up' ? '↑' : '↓'}</span><strong>${esc(i.label)}</strong><span class="snote">${esc(i.note)}</span></li>`).join('')}</ul>${b.caption ? `<figcaption>${b.caption}</figcaption>` : ''}</figure>`;
       case 'p': return `<p class="sp">${b.html}</p>`;
       case 'h2': return `<h2 class="sh2">${esc(b.text)}</h2>`;
       case 'h3': return `<h3 class="sh3">${esc(b.text)}</h3>`;

@@ -549,3 +549,17 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 /* Home: the top-bar Résumé appears once the hero's Résumé scrolls away (heroResumeJS, Shareef's call, Dec 2026). */
 header .resume { transition: opacity .2s ease, visibility .2s ease; }
 [data-hero-res="in"] header .resume { opacity: 0; visibility: hidden; }
+
+/* fold + result cards (case studies) */
+.sfold { margin: 4px 0 28px; }
+.sfold > summary { display: inline-block; padding: 8px 16px; background: #fff; color: var(--action); font: 500 14px var(--era-body); text-transform: uppercase; letter-spacing: .04em; cursor: pointer; list-style: none; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.18); }
+.sfold > summary::-webkit-details-marker { display: none; }
+.sfold > summary::before { content: "+ "; } .sfold[open] > summary::before { content: "− "; }
+.sfold-body { margin-top: 18px; }
+.scards { margin: 32px 0; }
+.scards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
+.scard { display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #fff; border-top: 4px solid var(--line); box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.18); }
+.scard.up { border-top-color: var(--accent); }
+.scard .sdir { font-size: 24px; line-height: 1; color: var(--text-muted); } .scard.up .sdir { color: var(--action); }
+.scard strong { font-size: 16px; line-height: 1.3; } .scard .snote { font-size: 14px; color: var(--text-muted); }
+.scards figcaption { margin-top: 10px; font-size: 14px; color: var(--text-muted); }
