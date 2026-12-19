@@ -38,7 +38,7 @@
   {
    "type": "short",
    "tab": "At a glance",
-   "note": "90 sec scan · 7 min full read",
+   "note": "90 sec scan · 9 min full read",
    "rows": [
     {
      "k": "The problem",
@@ -50,7 +50,7 @@
     },
     {
      "k": "Result",
-     "v": "Shipped. 24 gyms used version 2 when I left, up from 7, and the website I designed went from 0 to 8 inbound leads a month. The member app is live on the App Store and Google Play. The admin screens shown are the ones Gymnago publishes on its own website."
+     "v": "Shipped. 24 gyms used version 2 when I left, up from 7, and the website I designed went from 0 to 8 inbound leads a month. The member app is live on the App Store and Google Play. The admin screens shown are the ones Gymnago publishes on its own website, plus two calendar diagrams I redrew."
     }
    ]
   },
@@ -550,7 +550,7 @@
    "rule": "blue",
    "label": "Under NDA",
    "paras": [
-    "The admin software is under NDA. I only show the admin screens Gymnago itself publishes on <a href=\"https://gymnago.com\">gymnago.com</a>, and the member app screens from its public App Store listing. All of them are my design. The product has had updates since I left, so the live version may differ."
+    "The admin software is under NDA. I only show the admin screens Gymnago itself publishes on <a href=\"https://gymnago.com\">gymnago.com</a>, the member app screens from its public App Store listing, and two diagrams of the calendar that I redrew from how it worked. All of them are my design. The product has had updates since I left, so the live version may differ."
    ]
   },
   {
