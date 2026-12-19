@@ -120,7 +120,7 @@
   },
   {
    "type": "p",
-   "html": "<strong>A discounted product's deal badge kept reading as an error, because red was everywhere. So most of the screen went grey, red now only means a problem, and the badge got its own colour.</strong>"
+   "html": "<strong>Someone scanning orders should see a problem in red and nothing else in red. So most of the screen is grey, and when the deal badge on a discounted product kept reading as an error, it got its own colour.</strong>"
   },
   {
    "type": "figure",

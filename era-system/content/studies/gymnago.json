@@ -18,7 +18,7 @@
   {
    "type": "short",
    "tab": "At a glance",
-   "note": "90 sec scan · 9 min full read",
+   "note": "90 sec scan · 7 min full read",
    "rows": [
     {
      "k": "The problem",
@@ -75,7 +75,12 @@
   },
   {
    "type": "p",
-   "html": "<strong>Pixelmind had about 10 people, no product team and one designer: me. So I did the product work too, working directly with the CEO.</strong>"
+   "html": "<strong>Pixelmind had about 10 people and one designer: me. With no product manager, I did the product work too, and when gym owners weren't comfortable in English, our CEO joined my calls.</strong>"
+  },
+  {
+   "type": "quote",
+   "html": "Every request came from one gym. How do I design it so it works for every gym?",
+   "rule": "lime"
   },
   {
    "type": "p",
@@ -90,29 +95,12 @@
    "html": "And the architecture had one rule: every feature went to every gym. Nothing was built for one customer. When one gym asked for something, it had to work for all of them."
   },
   {
-   "type": "h2",
-   "text": "Listening to gyms, sometimes through the CEO"
-  },
-  {
-   "type": "p",
-   "html": "<strong>Many gym owners weren't comfortable in English, so our CEO joined my calls to bridge the language. Whatever one gym asked for had to work for all of them.</strong>"
-  },
-  {
-   "type": "quote",
-   "html": "Every request came from one gym. How do I design it so it works for every gym?",
-   "rule": "lime"
-  },
-  {
    "type": "p",
    "html": "I studied Glofox, Mindbody and several other gym and salon management products. For each feature, I asked whether our gyms really needed it."
   },
   {
    "type": "p",
-   "html": "Then I talked to the people who'd use ours: gym owners, managers and operations staff."
-  },
-  {
-   "type": "p",
-   "html": "Many of them weren't comfortable in English. So I set up the calls with our CEO, who joined to bridge the language. I took what they told us back into the design."
+   "html": "Then I talked to the people who'd use ours: gym owners, managers and operations staff. Many of them weren't comfortable in English. So I set up the calls with our CEO, who joined to bridge the language. I took what they told us back into the design."
   },
   {
    "type": "h2",
