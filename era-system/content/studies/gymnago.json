@@ -96,6 +96,10 @@
     },
     {
      "type": "p",
+     "html": "And the screen did two things: book a slot or cancel it. There was no rescheduling. To move a booking, the receptionist cancelled it and booked the new time from scratch."
+    },
+    {
+     "type": "p",
      "html": "The grid was cluttered and hard to scan. And the receptionist spent most of the day on it."
     }
    ]
@@ -173,6 +177,10 @@
    "blocks": [
     {
      "type": "p",
+     "html": "I chose a calendar because people already use one every day, in tools like Google Calendar. A receptionist opening it for the first time already knows how to read it."
+    },
+    {
+     "type": "p",
      "html": "The receptionist spends most of the day on this page, so I made one calendar do four jobs."
     },
     {
@@ -189,7 +197,7 @@
     },
     {
      "type": "p",
-     "html": "And it makes changes quick. To move a booking, drag it to a new time. To make a session longer, drag its bottom edge. In version 1, both were hard."
+     "html": "And it makes changes quick. To move a booking, drag it to a new time, instead of cancelling and booking again. To make a session longer, drag its bottom edge."
     },
     {
      "type": "figure",
@@ -201,6 +209,10 @@
      ],
      "caption": "The real calendar: a column per trainer, each with their status, and a class dragged to a new time. This recording is already public on gymnago.com, Gymnago's live website. I can't share the internal tool itself.",
      "zoom": true
+    },
+    {
+     "type": "p",
+     "html": "A big gym has more trainers than fit on one screen. A filter at the top picks which trainers to show, and the calendar scrolls sideways to the rest."
     },
     {
      "type": "p",
