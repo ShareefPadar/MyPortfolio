@@ -255,7 +255,7 @@
    "showOnHome": false,
    "domain": "Design system",
    "relevant": true,
-   "status": "Design system · Live",
+   "status": "Own project · Live",
    "title": "Mizan: a design system for professional B2B products",
    "meta": "Partner portals · English and Arabic",
    "href": "/work/mizan",
@@ -346,7 +346,33 @@
  },
  "live": {
   "heading": "Designed, built & live",
-  "items": []
+  "items": [
+   {
+    "tag": "Marketplace",
+    "status": "Live",
+    "title": "cargoz.com and its Google Ads landing pages",
+    "meta": "Designed the site · designed and coded the landing pages with Claude Code",
+    "summary": "I designed the new cargoz.com and cargoz.sa, then designed, coded and shipped the Google Ads landing pages myself. Fewer leads came in, and far more were worth a sales call.",
+    "caseStudy": "/work/cargoz",
+    "launch": "https://www.cargoz.com",
+    "launchLabel": "Visit cargoz.com"
+   },
+   {
+    "tag": "Fintech",
+    "status": "Stopped",
+    "title": "Freelax, a UK tax app",
+    "meta": "Next.js · Supabase · Tailwind · Stripe · Claude API",
+    "summary": "I turned my co-founder's prototype into the product: invoicing, a live tax figure, an AI copilot and HMRC submission tested in its sandbox. It launched in beta, then stopped.",
+    "caseStudy": "/work/freelax"
+   },
+   {
+    "tag": "Portfolio",
+    "status": "Live",
+    "title": "This site, in five eras",
+    "meta": "Next.js · Tailwind · Remotion films",
+    "summary": "Five designs, one for each year, all built from one shared content file, with the case-study films made in code."
+   }
+  ]
  },
  "games": {
   "_note": "One easter-egg game per era at the end of the home page, except Now, which has none. It has no box: the page background is its sky and the footer's top edge is its floor, like live's Dino Runner. 1995 is live's own game.",

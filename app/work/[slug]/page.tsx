@@ -59,10 +59,11 @@ export async function generateMetadata({
   };
 }
 
-type MetaKey = "role" | "type" | "duration" | "stack";
+type MetaKey = "role" | "team" | "type" | "duration" | "stack";
 
 const META_LABEL: Record<MetaKey, string> = {
   role: "My role",
+  team: "Team",
   type: "Type",
   duration: "Period",
   stack: "Tools",
@@ -82,15 +83,16 @@ type HeaderShape = {
  * block; tools, including any AI assistant, sit in the study as a footnote.
  */
 const HEADER: Record<string, HeaderShape> = {
-  freelax: { layout: "grid", fields: ["duration", "role", "type"], outcome: "omit" },
+  freelax: { layout: "grid", fields: ["role", "team", "type", "duration", "stack"], outcome: "omit" },
   sanad: { layout: "line", fields: ["role", "type", "duration"], outcome: "omit" },
   wio: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
   "almosafer-audit": { layout: "line", fields: ["type", "role", "duration"], outcome: "omit" },
   "google-maps-route-pass": { layout: "line", fields: ["duration", "role", "type"], outcome: "omit" },
-  "property-finder": { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
+  "property-finder": { layout: "grid", fields: ["role", "team", "type", "duration", "stack"], outcome: "omit" },
   partyplatform: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
-  cargoz: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
-  mizan: { layout: "line", fields: ["role", "type"], outcome: "omit" },
+  cargoz: { layout: "grid", fields: ["role", "team", "type", "duration", "stack"], outcome: "omit" },
+  gymnago: { layout: "grid", fields: ["role", "team", "type", "duration", "stack"], outcome: "omit" },
+  mizan: { layout: "grid", fields: ["role", "team", "type", "duration", "stack"], outcome: "omit" },
 };
 
 const DEFAULT_HEADER: HeaderShape = {
@@ -103,6 +105,8 @@ function metaValue(project: CaseStudy, key: MetaKey): string | undefined {
   switch (key) {
     case "role":
       return project.role;
+    case "team":
+      return project.team;
     case "type":
       return project.type;
     case "duration":
@@ -112,8 +116,8 @@ function metaValue(project: CaseStudy, key: MetaKey): string | undefined {
   }
 }
 
-const Meta = ({ label, value }: { label: string; value: string }) => (
-  <div>
+const Meta = ({ label, value, wide = false }: { label: string; value: string; wide?: boolean }) => (
+  <div className={wide ? "col-span-2 sm:col-span-full" : undefined}>
     <dt className="font-mono text-[9px] tracking-[0.02em] text-mute">{label}</dt>
     <dd className="mt-4 font-sans text-[14px] leading-[1.5] text-ink">{value}</dd>
   </div>
@@ -136,7 +140,7 @@ export default async function WorkItem({
     return value ? [{ key, value }] : [];
   });
   const gridCols =
-    fields.length >= 4 ? "sm:grid-cols-4" : fields.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
+    fields.filter((f) => f.key !== "team").length >= 4 ? "sm:grid-cols-4" : fields.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2";
 
   return (
     <article>
@@ -165,7 +169,7 @@ export default async function WorkItem({
           {header.layout === "grid" ? (
             <dl className={`mb-32 grid grid-cols-2 gap-24 border-y border-line py-24 ${gridCols}`}>
               {fields.map(({ key, value }) => (
-                <Meta key={key} label={META_LABEL[key]} value={value} />
+                <Meta key={key} label={META_LABEL[key]} value={value} wide={key === "team"} />
               ))}
             </dl>
           ) : (

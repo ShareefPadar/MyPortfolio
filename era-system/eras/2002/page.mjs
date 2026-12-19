@@ -39,8 +39,8 @@ export default function render(args) {
             <p class="meta">${esc(l.meta)}</p>
             <p class="summary">${esc(l.summary)}</p>
             <div class="links">
-              <a class="more" href="${esc(l.caseStudy)}">${esc(c.ui.caseStudy)}</a>
-              <a class="more" href="${esc(l.launch)}" target="_blank" rel="noopener">${esc(c.ui.launchApp)}</a>
+              ${l.caseStudy ? `<a class="more" href="${esc(l.caseStudy)}">${esc(c.ui.caseStudy)}</a>` : ''}
+              ${l.launch ? `<a class="more" href="${esc(l.launch)}" target="_blank" rel="noopener">${esc(l.launchLabel || c.ui.launchApp)}</a>` : ''}
             </div>
           </div>
         </article>`; }).join('');

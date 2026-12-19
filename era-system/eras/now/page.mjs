@@ -28,7 +28,7 @@ export default function render(args) {
         <h3>${esc(l.title)}</h3>
         <p class="meta">${esc(l.meta)}</p>
         <p>${esc(l.summary)}</p>
-        <div class="links"><a href="${esc(l.caseStudy)}">${esc(c.ui.caseStudy)}</a><a href="${esc(l.launch)}" target="_blank" rel="noopener">${esc(c.ui.launchApp)}</a></div>
+        <div class="links">${l.caseStudy ? `<a href="${esc(l.caseStudy)}">${esc(c.ui.caseStudy)}</a>` : ''}${l.launch ? `<a href="${esc(l.launch)}" target="_blank" rel="noopener">${esc(l.launchLabel || c.ui.launchApp)}</a>` : ''}</div>
       </article>`).join('');
   const liveSection = c.live.items.length ? `<section data-guide-id="live" aria-labelledby="live-h">
     <h2 class="title2" id="live-h">${esc(c.live.heading)}</h2>
