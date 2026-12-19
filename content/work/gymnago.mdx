@@ -2,11 +2,13 @@ import Callout from "@/components/Callout";
 import Summary from "@/components/Summary";
 import Flow from "@/components/Flow";
 import Shot from "@/components/Shot";
+import ResultCards from "@/components/ResultCards";
+import Details from "@/components/Details";
 
 
 <Summary
   title="At a glance"
-  readTime="9 min"
+  readTime="90 sec scan · 9 min full"
   rows={[
     {
       label: "The problem",
@@ -23,7 +25,19 @@ import Shot from "@/components/Shot";
   ]}
 />
 
+<ResultCards
+  source="Gymnago's customer count and website leads, from my time at Pixelmind."
+  items={[
+    { dir: "up", label: "7 → 24 gyms", note: "On version 2 when I left, up from 7 on version 1." },
+    { dir: "up", label: "0 → 8 inbound leads a month", note: "From the Gymnago website I designed and wrote." },
+  ]}
+/>
+
 ## A class that ends tomorrow
+
+**It's Ramadan in Saudi Arabia, and a gym wants a class from 11:30 PM to 12:30 AM. The software can't hold it. Gymnago had to fit how gyms really run, not how a calendar is drawn.**
+
+<Details summary="Read the story">
 
 It's Ramadan in Saudi Arabia. Gyms open after iftar and run late into the night.
 
@@ -33,7 +47,13 @@ The gyms asked us for it. The class was real. The software couldn't hold it.
 
 That request is a fair picture of the whole job. Gymnago had to fit how gyms actually run, not how a calendar is drawn.
 
+</Details>
+
 ## One designer, no product manager
+
+**Pixelmind had about 10 people, no product team and one designer: me. So I did the product work too, working directly with the CEO.**
+
+<Details>
 
 Pixelmind had a team of about 10, with me as the only designer. There was no product team. I worked directly with the CEO.
 
@@ -41,7 +61,15 @@ So I did the product work too. When I joined, 7 gyms used version 1. Gymnago's o
 
 And the architecture had one rule: every feature went to every gym. Nothing was built for one customer. When one gym asked for something, it had to work for all of them.
 
+</Details>
+
 ## Listening to gyms, sometimes through the CEO
+
+**Many gym owners weren't comfortable in English, so our CEO joined my calls to bridge the language. Whatever one gym asked for had to work for all of them.**
+
+> Every request came from one gym. How do I design it so it works for every gym?
+
+<Details>
 
 I studied Glofox, Mindbody and several other gym and salon management products. For each feature, I asked whether our gyms really needed it.
 
@@ -49,9 +77,13 @@ Then I talked to the people who'd use ours: gym owners, managers and operations 
 
 Many of them weren't comfortable in English. So I set up the calls with our CEO, who joined to bridge the language. I took what they told us back into the design.
 
-> Every request came from one gym. How do I design it so it works for every gym?
+</Details>
 
 ## 1. Let a session cross midnight
+
+**The admin picks an 11:30 PM start and finds no end time after midnight. One checkbox, "this session ends the next day", fixed it for every gym.**
+
+<Details>
 
 This was the Ramadan request. It was hard for the engineers, so the design had to be simple.
 
@@ -63,7 +95,15 @@ One checkbox fixed it. Gyms that never run past midnight never need to touch it.
 
 That fixed the schedule. The people working from it every day sat at the front desk.
 
+</Details>
+
 ## 2. Put the front desk on one screen
+
+**A member at the desk wants to book a class, another asks if a trainer is free on Thursday, a third wants to cancel. The receptionist now handles all three from one calendar.**
+
+<Shot src="/assets/work/gymnago-calendar.webp" alt="Animated recording of the Gymnago admin calendar: a column per trainer, classes, courses and services in colour, and a booking panel opening over the day view" caption="The calendar: one column per trainer, so who's free is visible from the desk. This recording is already public on gymnago.com, Gymnago's live website. I can't share the internal tool itself." />
+
+<Details>
 
 The receptionist spends most of the day on one page: the calendar.
 
@@ -73,11 +113,15 @@ I designed the calendar so all of that happens in one place. From the same scree
 
 They never have to switch pages while someone is standing at the desk.
 
-<Shot src="/assets/work/gymnago-calendar.webp" alt="Animated recording of the Gymnago admin calendar: a column per trainer, classes, courses and services in colour, and a booking panel opening over the day view" caption="The calendar: one column per trainer, so who's free is visible from the desk. This recording is already public on gymnago.com, Gymnago's live website. I can't share the internal tool itself." />
-
 The owner had the opposite problem. Their information was spread across every page.
 
+</Details>
+
 ## 3. Pull the numbers onto one page
+
+**An owner who wanted to know how the gym was doing had to visit every page and add it up. My first design caused that, so I pulled it all onto one analytics page.**
+
+<Details>
 
 My first design got this wrong.
 
@@ -89,9 +133,11 @@ So I made one analytics page. Revenue, how the gym is performing, best-selling p
 
 The gym's side was now in one place. The members still had to call the gym.
 
+</Details>
+
 ## 4. Book without calling the gym
 
-In the member app, a member can buy or renew a membership and book a class, a session or a course without calling anyone.
+**A member who wanted a class had to call the gym. Now they buy or renew a membership and book a class, a session or a course in the app.**
 
 <Flow
   caption="Booking a class, the member's bookings, and checking in at the gym. These screens are already public on Gymnago's App Store listing."
@@ -102,21 +148,21 @@ In the member app, a member can buy or renew a membership and book a class, a se
   ]}
 />
 
+<Details>
+
+In the member app, a member can buy or renew a membership and book a class, a session or a course without calling anyone.
+
 The class list shows what the member has booked, what they're waiting for and how many free classes are left this month. Full classes have a waitlist.
 
 Bookings for classes, courses and one-to-one sessions sit in one list, each labelled with its type, and unpaid ones are marked.
 
 That gets members through the door. The next problem was getting them to come back.
 
+</Details>
+
 ## 5. Give members a reason to come back
 
-I designed a progress tracker, so a member sees how their weight and fitness change over time.
-
-On top of it I designed game mechanics. Go seven days in a row and you earn a seven-day streak. A leaderboard ranks members of the same gym, and challenges let them compete with each other.
-
-I handed these designs to engineering before I left. I can't confirm they're live today, so I don't show them here.
-
-The app also has a shop. If a gym sells shakers, whey protein or its own T-shirts, members can buy them in the app. Each gym chooses delivery, pickup or both.
+**Getting a member through the door is half the job. I designed a progress tracker, streaks, a leaderboard and the gym's own shop to give them a reason to come back.**
 
 <Flow
   caption="The home screen with the membership reminder, the gym's shop, and a workout plan. Also from Gymnago's public App Store listing."
@@ -127,13 +173,29 @@ The app also has a shop. If a gym sells shakers, whey protein or its own T-shirt
   ]}
 />
 
+<Details>
+
+I designed a progress tracker, so a member sees how their weight and fitness change over time.
+
+On top of it I designed game mechanics. Go seven days in a row and you earn a seven-day streak. A leaderboard ranks members of the same gym, and challenges let them compete with each other.
+
+I handed these designs to engineering before I left. I can't confirm they're live today, so I don't show them here.
+
+The app also has a shop. If a gym sells shakers, whey protein or its own T-shirts, members can buy them in the app. Each gym chooses delivery, pickup or both.
+
 All of this costs money, and the gym needed a way to collect it.
+
+</Details>
 
 ## 6. Let members pay in parts
 
-At the desk, staff sell through a point of sale. In the app, members pay by card or Apple Pay, through gateways such as PayTabs.
+**Not every member can pay for a membership at once. So it can be paid in instalments, set up in the app or at the desk, and a missed payment freezes entry until it's paid.**
 
 <Shot src="/assets/work/gymnago-pos.webp" alt="Animated recording of the Gymnago point of sale: a grid of the gym's products with prices in SAR, stock left, discounts and a cart" caption="The point of sale: each product shows its price, discount and how many are left. This recording is already public on gymnago.com. I can't share the internal tool itself." />
+
+<Details>
+
+At the desk, staff sell through a point of sale. In the app, members pay by card or Apple Pay, through gateways such as PayTabs.
 
 A membership can be paid at once or in instalments. A member can choose instalments in the app, or the admin can set them up for them. Each payment has a due date, and the member sees the price broken down.
 
@@ -145,7 +207,13 @@ Members can download their invoices and see their own payment history, and nobod
 
 Every gym set these rules its own way. The app had to look like each gym's own, too.
 
+</Details>
+
 ## 7. One app, every gym's brand
+
+**Each gym wanted its members to open an app with its own name on it. One themed design gave every gym its own colours and logo, and about a dozen are on the App Store today.**
+
+<Details>
 
 I designed the member app to be themed. Each gym gets its own colours and logo on the same design. I did the theming for each customer.
 
@@ -153,16 +221,20 @@ Members download their own gym's app. Each gym publishes it under its own name, 
 
 One design to maintain, and every gym still opens an app with its own name on it.
 
+</Details>
+
 ---
 
-## What it cost
+<Details summary="What it cost">
 
 - **One product for every gym** meant saying no to custom work. A gym that wanted something only for itself got it only if it made sense for everyone.
 - **Payroll and staff performance stayed out.** We left them out on purpose, to keep the product focused on running the gym.
 - **The midnight session** was hard for the engineers to build.
 - **Themes per gym** meant design time for each new customer, on top of the product work.
 
-## The rest of version 2
+</Details>
+
+<Details summary="The rest of version 2">
 
 The chapters above are the decisions with the clearest story. Version 2 had more. Some of it was new, and some I redesigned from version 1:
 
@@ -171,6 +243,8 @@ The chapters above are the decisions with the clearest story. Version 2 had more
 - **Entry by face recognition**, so members get in at any branch.
 - **Equipment and maintenance** tracking.
 - **Expenses, offers and profit and loss** for the owner.
+
+</Details>
 
 ## What happened
 
