@@ -157,6 +157,8 @@ a { color: inherit; }
 .portrait canvas { position: absolute; inset: 0; width: 100%; height: 100%; image-rendering: pixelated; }
 /* phones and small tablets: no portrait (Shareef's call, as on live, which drops it below 768px too) */
 @media (max-width: 767px) { .portrait { display: none; } }
+/* Laptop-height screens: a smaller portrait, so "Press start" and both buttons are on the first screen */
+@media (min-width: 768px) and (max-height: 1000px) { .title > .portrait { width: 144px; height: 216px; } }   /* 1.5×: exactly 3 screen pixels per art pixel on a 2× laptop screen */
 .portrait .p1 { position: absolute; left: -36px; top: 8px; font: 8px var(--era-px); color: var(--accent); }
 .title .eyebrow { margin-top: 4px; }
 
