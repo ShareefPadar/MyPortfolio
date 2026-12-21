@@ -93,11 +93,11 @@ a { color: var(--action); }
 .panel-body { padding: 18px; }
 
 /* intro */
-.b-intro { padding: 28px 24px 26px; border-radius: 12px; background: linear-gradient(180deg, #F7FAFE, #FFFFFF 40%); border: 1px solid var(--line); }
+.b-intro { padding: 28px 18px 26px; border-radius: 12px; background: linear-gradient(180deg, #F7FAFE, #FFFFFF 40%); border: 1px solid var(--line); }
 .eyebrow { margin: 0 0 10px; font: 700 13px var(--era-text); letter-spacing: .08em; text-transform: uppercase; color: var(--text-muted); }
 .b-intro h1 { margin: 0 0 16px; font: 800 clamp(34px, 5vw, 52px)/1.08 var(--era-round); letter-spacing: -.015em; }
 .b-intro h1 em { font-style: normal; color: var(--action); }
-.b-intro .lead { margin: 0 0 22px; font-size: 17.5px; color: var(--text-muted); max-width: 52ch; }
+.b-intro .lead { margin: 0 0 22px; font-size: 17.5px; color: var(--text-muted); }   /* the panel sets the width, so the intro ends where the text under it does */
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
 
 /* work items: thumbnail with a reflection, text beside it */
@@ -105,9 +105,9 @@ a { color: var(--action); }
 .item + .item { border-top: 1px dashed var(--line); }
 @media (max-width: 560px) { .item { grid-template-columns: minmax(0, 1fr); } }   /* minmax: a plain 1fr let the thumbnail push the column past the panel */
 .thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 6px; background: linear-gradient(180deg, #F4F6FB, #DFE5EF);
-  border: 1px solid #B8C3D2; display: grid; place-items: center; color: #4A5568; font: 12px system-ui; margin-bottom: 44px;
-  -webkit-box-reflect: below 3px linear-gradient(transparent 68%, rgba(255,255,255,.32)); }
-@media (max-width: 560px) { .thumb { aspect-ratio: 16 / 9; margin-bottom: 40px; } }   /* 4:3 made every item a screen tall on phones */
+  border: 1px solid #B8C3D2; display: grid; place-items: center; color: #4A5568; font: 12px system-ui; margin-bottom: 18px;
+  -webkit-box-reflect: below 3px linear-gradient(transparent 92%, rgba(255,255,255,.34)); }   /* only the bottom edge reflects: the thumbnails carry a line of text there, and a mirrored line reads as a glitch */
+@media (max-width: 560px) { .thumb { aspect-ratio: 16 / 10; margin-bottom: 16px; } }   /* 4:3 made every item a screen tall on phones */
 .thumb { overflow: visible; } .thumb img { width: 100%; height: 100%; object-fit: cover; object-position: center; border-radius: 5px; display: block; }
 .starburst { position: absolute; top: -12px; right: -12px; width: 56px; height: 56px; display: grid; place-items: center;
   font: 800 12px var(--era-round); color: #fff; transform: rotate(14deg);
@@ -225,7 +225,7 @@ a { color: var(--action); }
 @media (max-width: 560px) {
   .mast-row { padding: 16px 14px 12px; } .logo { font-size: 24px; }
   .tabs { padding: 0 10px; gap: 4px; } .tabs a { padding: 0 14px; font-size: 14px; }
-  .b-intro { padding: 22px 16px; }
+  .b-intro { padding: 22px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -331,7 +331,7 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .cv .meta { margin: 0 0 6px; }
 @media (max-width: 560px) { .cv li { grid-template-columns: minmax(0, 1fr); gap: 8px; } }
 .edu p { font-size: 14px; }
-.pull { margin: 0; position: relative; padding: 26px 26px 26px 64px; border-radius: 12px; border: 1px solid #A9C2E4;
+.pull { margin: 0; position: relative; padding: 26px 26px 26px 58px; border-radius: 12px; border: 1px solid #A9C2E4;
   background: linear-gradient(180deg, #F3F8FF, #E3EEFB); box-shadow: 0 4px 12px rgba(18,50,100,.1); }
 .pull::before { content: "“"; position: absolute; left: 14px; top: 6px; font: 800 64px/1 Georgia, serif; color: #1A5DBF; }
 .pull blockquote { margin: 0; }
@@ -348,14 +348,14 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .sarticle .panel-head { display: flex; align-items: center; gap: 10px; }
 .snum { display: inline-grid; place-items: center; min-width: 30px; height: 26px; padding: 0 8px; border-radius: 999px; color: #fff; font: 800 13px var(--era-round);
   text-shadow: 0 -1px 0 rgba(0,0,0,.3); background: var(--gloss), var(--gel-blue); border: 1px solid #0F3F86; }
-.sinner { max-width: 760px; margin: 0 auto; padding: 28px 24px 36px; }
-@media (max-width: 560px) { .sinner { padding: 22px 16px 28px; } }
+.sinner { max-width: 640px; margin: 0 auto; padding: 28px 18px 36px; }   /* 18px = the title bar, so on a narrow window the article sits under it */
+@media (max-width: 560px) { .sinner { padding: 22px 18px 28px; } }
 .shead h1 { margin: 0 0 20px; font: 800 clamp(28px, 4vw, 40px)/1.12 var(--era-round); letter-spacing: -.01em; }
 .details { margin: 0 0 22px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
 .details div { display: grid; grid-template-columns: 140px minmax(0, 1fr); }
 .details div + div { border-top: 1px solid var(--line); }
-.details dt { padding: 8px 12px; font: 700 13px var(--era-text); color: var(--text-muted); background: linear-gradient(180deg, #FFFFFF, #EEF2F8); border-right: 1px solid var(--line); }
-.details dd { margin: 0; padding: 8px 12px; font-size: 14.5px; }
+.details dt { padding: 8px 16px; font: 700 13px var(--era-text); color: var(--text-muted); background: linear-gradient(180deg, #FFFFFF, #EEF2F8); border-right: 1px solid var(--line); }
+.details dd { margin: 0; padding: 8px 16px; font-size: 14.5px; }
 .slead { margin: 0 0 20px; font-size: 18px; line-height: 1.6; color: var(--text); }
 .soutcome { align-items: flex-start; flex-wrap: nowrap; }
 .soutcome p { margin: 0; }
@@ -368,7 +368,7 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
   border-bottom: 2px solid transparent; border-image: linear-gradient(90deg, #1A5DBF, rgba(26,93,191,0) 70%) 1; }
 .sh3 { margin: 28px 0 10px; font: 800 19px/1.3 var(--era-round); color: var(--action); }
 .shr { border: 0; border-top: 1px dashed var(--line); margin: 36px 0; }
-.squote { position: relative; margin: 28px 0; padding: 18px 20px 18px 56px; border-radius: 12px; border: 1px solid #A9C2E4; background: linear-gradient(180deg, #F3F8FF, #E3EEFB); }
+.squote { position: relative; margin: 28px 0; padding: 18px 20px 18px 58px; border-radius: 12px; border: 1px solid #A9C2E4; background: linear-gradient(180deg, #F3F8FF, #E3EEFB); }
 .squote::before { content: "“"; position: absolute; left: 14px; top: 4px; font: 800 52px/1 Georgia, serif; color: #1A5DBF; }
 /* my own line (rule "lime" in the content) vs a quoted customer: silver vs blue. Lime is kept for the Copied state and small details only */
 .squote.lime { border-color: #C5CEDB; background: linear-gradient(180deg, #FFFFFF, #EEF2F8); }
@@ -573,7 +573,7 @@ section[id] { scroll-margin-top: 16px; }
 .sfold-body { margin-top: 14px; }
 .scards { margin: 26px 0; }
 .scards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; }
-.scard { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(180deg, #FFFFFF, #EEF2F8); }
+.scard { display: flex; flex-direction: column; gap: 4px; padding: 12px 16px; border-radius: 10px; border: 1px solid var(--line); background: linear-gradient(180deg, #FFFFFF, #EEF2F8); }
 .scard .sdir { font-size: 16px; color: var(--text-muted); } .scard.up .sdir { color: #1E8E3E; }
 .scard strong { font-size: 14.5px; line-height: 1.3; } .scard .snote { font-size: 13px; color: var(--text-muted); }
 .scards figcaption { margin-top: 8px; font-size: 13px; color: var(--text-muted); }
