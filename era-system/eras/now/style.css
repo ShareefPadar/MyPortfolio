@@ -530,14 +530,14 @@ section[id] { scroll-margin-top: 96px; }
    controls layer, and bending the sky behind every big panel would cost frames on phones. */
 :root { --lg-blur: 2.5px; --spec: rgba(255, 255, 255, .95); --spec-lo: rgba(255, 255, 255, .22); --sheen: rgba(255, 255, 255, .5); }
 [data-sky="night"] { --spec: rgba(255, 255, 255, .55); --spec-lo: rgba(255, 255, 255, .08); --sheen: rgba(255, 255, 255, .14); }
-.glass, .tag, .group, .footer, .stats, .soutcome, .scallout, .sshort, .sending, .snext, .spre, .mwin, .work { isolation: isolate; }
-.glass::before, .tag::before, .group::before, .footer::before, .stats::before, .soutcome::before, .scallout::before, .sshort::before,
+.glass, .tag, .btn.bordered, .group, .footer, .stats, .soutcome, .scallout, .sshort, .sending, .snext, .spre, .mwin, .work { isolation: isolate; }
+.glass::before, .tag::before, .btn.bordered::before, .group::before, .footer::before, .stats::before, .soutcome::before, .scallout::before, .sshort::before,
 .sending::before, .snext::before, .spre::before, .mwin::before, .work::before {
   content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
   background: linear-gradient(var(--la, 160deg), var(--spec), var(--spec-lo) 32%, transparent 50%, var(--spec-lo) 72%, var(--spec));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
           mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-.glass::after, .tag::after {
+.glass::after, .tag::after, .btn.bordered::after {
   content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
   background: radial-gradient(120% 140% at var(--lx, 30%) var(--ly, -20%), var(--sheen), transparent 55%); opacity: .7; }
 .group::after, .footer::after, .stats::after, .soutcome::after, .scallout::after, .sshort::after, .sending::after, .snext::after, .spre::after, .mwin::after, .work::after {
@@ -554,5 +554,35 @@ section[id] { scroll-margin-top: 96px; }
 .glass[data-tone="light"] {
   --glass: rgba(255, 255, 255, .52); --text: #1D1D1F; --text-muted: rgba(60, 60, 67, .7); --action: #0066CC; --fill: rgba(118, 118, 128, .14);
   --glass-rim: rgba(255, 255, 255, .95); --glass-edge: rgba(0, 0, 0, .07); --spec: rgba(255, 255, 255, .95); --spec-lo: rgba(255, 255, 255, .22); --sheen: rgba(255, 255, 255, .5); }
-.glass[data-tone] { color: var(--text); transition: background-color .35s var(--era-ease), color .35s var(--era-ease); }
+.glass[data-tone] { color: var(--text); transition: background-color .35s var(--era-ease), color .35s var(--era-ease), scale .45s cubic-bezier(.3, 1.5, .5, 1); }
 @media (prefers-reduced-motion: reduce) { .glass[data-tone] { transition: none; } }
+
+/* 3. the grey buttons are glass buttons, as in iOS 26: the lime one stays solid, it's the main action */
+.btn.bordered { position: relative; background: color-mix(in srgb, var(--glass) 85%, transparent); color: var(--text);
+  -webkit-backdrop-filter: blur(8px) saturate(1.8) brightness(1.04); backdrop-filter: blur(8px) saturate(1.8) brightness(1.04);
+  box-shadow: inset 0 0 0 .5px var(--glass-edge), 0 6px 18px -8px rgba(0, 0, 0, .25); }
+.lg-lens .btn.bordered { --lg-blur: 4px; }
+/* 2. press: what you touch swells a little and lights up, then springs back (the lens bends harder too, layout.mjs) */
+.glass, .btn.bordered { transition-property: scale, background-color, color, box-shadow; transition-duration: .45s; transition-timing-function: cubic-bezier(.3, 1.5, .5, 1); }
+.glass:active, .btn.bordered:active { scale: 1.04; }
+.glass:active::after, .btn.bordered:active::after { opacity: 1; }
+.glass:active::before, .btn.bordered:active::before { --spec-lo: var(--spec); }
+.btn.bordered:active { transform: none; }
+/* 4. the tab bar's selection: a glass droplet that slides between tabs (on arrival) and stretches as it goes */
+.tab[aria-current="page"] { background: none; }
+.tab { position: relative; z-index: 1; }
+.drop { position: absolute; z-index: 0; top: 5px; left: 5px; bottom: 5px; border-radius: 999px; pointer-events: none;
+  background: rgba(255, 255, 255, .62); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 .5px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .08); }
+[data-sky="night"] .drop, .glass[data-tone="dark"] .drop { background: rgba(255, 255, 255, .16); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .3), inset 0 0 0 .5px rgba(255, 255, 255, .08); }
+.glass[data-tone="light"] .drop { background: rgba(255, 255, 255, .62); box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 0 0 .5px rgba(0, 0, 0, .06), 0 2px 8px rgba(0, 0, 0, .08); }
+.drop.go { transition: transform .5s cubic-bezier(.3, 1.25, .45, 1), width .5s cubic-bezier(.3, 1.25, .45, 1), scale .3s cubic-bezier(.3, 1.5, .5, 1), background-color .35s; }
+.drop.stretch { scale: 1.18 1.06; }
+.tabbar:active .drop { scale: 1.08; }
+/* 1. the Work filter's thumb is a glass bead: lifted above the labels, clear, swollen and magnifying while it slides */
+.seg .lens { transition: transform .42s cubic-bezier(.3, 1.2, .45, 1), width .42s cubic-bezier(.3, 1.2, .45, 1), scale .3s cubic-bezier(.3, 1.5, .5, 1), background-color .2s, box-shadow .2s; }
+.seg.moving .lens { z-index: 2; scale: 1.14 1.32; background: rgba(255, 255, 255, .08);
+  -webkit-backdrop-filter: blur(.3px) saturate(1.5); backdrop-filter: var(--lg-f, blur(0)) saturate(1.5);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95), inset 0 -1px 0 rgba(255, 255, 255, .35), inset 0 0 0 .5px rgba(0, 0, 0, .1), 0 6px 16px rgba(0, 0, 0, .16); }
+@media (min-width: 700px) { .seg { overflow: visible; } }   /* room for the bead to swell; phones keep the sideways scroll */
+@media (prefers-reduced-motion: reduce) { .glass, .btn.bordered, .drop, .seg .lens { transition: none !important; } .glass:active, .btn.bordered:active { scale: none; } }
+@media (prefers-reduced-transparency: reduce) { .btn.bordered { background: var(--surface); -webkit-backdrop-filter: none; backdrop-filter: none; } .btn.bordered::before, .btn.bordered::after { display: none; } }

@@ -231,9 +231,9 @@ ${compactFooter ? `  <footer class="footer compact">
   const lensOK = !!window.chrome && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches;
   const NS = 'http://www.w3.org/2000/svg', box = document.getElementById('lenses');
-  const glass = () => [...document.querySelectorAll('.glass, .tag')];
+  const glass = () => [...document.querySelectorAll('.glass, .tag, .btn.bordered, .seg .lens')];
   // the map: R and G push each pixel along the rim's inward normal; 128 means "leave it"
-  function map(w, h, r) {
+  function map(w, h, r, mag) {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
     const g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data;
     const bez = Math.min(r, 24);
@@ -242,6 +242,7 @@ ${compactFooter ? `  <footer class="footer compact">
       const dx = px - cx, dy = py - cy, len = Math.hypot(dx, dy), edge = r - len;
       let vx = 0, vy = 0;
       if (len > 0 && edge < bez) { const t = 1 - Math.max(0, edge) / bez, m = t * t * t; vx = -dx / len * m; vy = -dy / len * m; }
+      if (mag) { vx = Math.max(-1, Math.min(1, vx - (px - w / 2) / (w / 2) * mag)); vy = Math.max(-1, Math.min(1, vy - (py - h / 2) / (h / 2) * mag)); }   // the bead magnifies what it passes over
       const i = (y * w + x) * 4; d[i] = 128 + vx * 127; d[i + 1] = 128 + vy * 127; d[i + 2] = 128; d[i + 3] = 255;
     }
     g.putImageData(img, 0, 0); return c.toDataURL();
@@ -251,24 +252,49 @@ ${compactFooter ? `  <footer class="footer compact">
     const w = Math.round(node.offsetWidth), h = Math.round(node.offsetHeight);
     if (!w || !h || (node._lens === w + 'x' + h)) return;
     node._lens = w + 'x' + h;
-    const r = Math.min(parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0, w / 2, h / 2), S = Math.min(44, r * 1.3 + 6), id = 'lg' + i;
+    const bead = node.classList.contains('lens'), r = Math.min(parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0, w / 2, h / 2), S = bead ? 26 : Math.min(44, r * 1.3 + 6), id = 'lg' + i;
+    node._lg = id;
     const chan = (k, sc, keep) => [
-      el('feDisplacementMap', { in: 'SourceGraphic', in2: 'm', scale: sc, xChannelSelector: 'R', yChannelSelector: 'G', result: 'd' + k }),
+      el('feDisplacementMap', { in: 'SourceGraphic', in2: 'm', scale: sc, 'data-s': sc, xChannelSelector: 'R', yChannelSelector: 'G', result: 'd' + k }),
       el('feColorMatrix', { in: 'd' + k, type: 'matrix', values: keep, result: 'c' + k })];
     const f = el('filter', { id, x: 0, y: 0, width: w, height: h, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, [
-      el('feImage', { href: map(w, h, r), x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'm' }),
+      el('feImage', { href: map(w, h, r, bead ? .45 : 0), x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'm' }),
       ...chan('r', S, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'),
       ...chan('g', S * .97, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'),
       ...chan('b', S * .94, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0'),
       el('feBlend', { in: 'cr', in2: 'cg', mode: 'screen', result: 'rg' }),
       el('feBlend', { in: 'rg', in2: 'cb', mode: 'screen' })]);
     document.getElementById(id)?.remove(); box.appendChild(f);
-    node.style.backdropFilter = 'blur(var(--lg-blur)) url(#' + id + ') saturate(1.8) brightness(1.05)';
+    if (bead) node.style.setProperty('--lg-f', 'url(#' + id + ')');   // the bead bends only while it moves (style.css)
+    else node.style.backdropFilter = 'blur(var(--lg-blur)) url(#' + id + ') saturate(1.8) brightness(1.05)';
   }
   if (lensOK) {
     root.classList.add('lg-lens');
     const all = glass(), ro = new ResizeObserver(es => requestAnimationFrame(() => es.forEach(e => lens(e.target, all.indexOf(e.target)))));
     all.forEach((n, i) => { lens(n, i); ro.observe(n); });
+  }
+  // press: glass you touch swells and glows (style.css) and, where it bends, bends harder until you let go
+  const SEL = '.glass, .btn.bordered', squeeze = (n, k) => n && n._lg && document.querySelectorAll('#' + n._lg + ' feDisplacementMap').forEach(d => d.setAttribute('scale', d.dataset.s * k));
+  let held = null;
+  addEventListener('pointerdown', e => { held = e.target.closest?.(SEL); squeeze(held, 1.6); }, { passive: true });
+  ['pointerup', 'pointercancel', 'blur'].forEach(t => addEventListener(t, () => { squeeze(held, 1); held = null; }, { passive: true }));
+  document.addEventListener('touchstart', () => {}, { passive: true });   // so :active fires on iPhone
+  // the tab bar's selection is a glass droplet. Each tab is its own page, so it can't slide on the click without holding
+  // the page back: it slides on arrival instead, from the tab you came from to this one, stretching as it goes
+  const bar = document.getElementById('tabbar'), drop = bar && document.createElement('span');
+  if (drop) {
+    drop.className = 'drop'; drop.setAttribute('aria-hidden', 'true'); bar.prepend(drop);
+    const tabs = [...bar.querySelectorAll('.tab')], cur = tabs.findIndex(t => t.hasAttribute('aria-current'));
+    const at = t => { drop.style.width = t.offsetWidth + 'px'; drop.style.transform = 'translateX(' + (t.offsetLeft - 5) + 'px)'; };
+    const from = +sessionStorage.getItem('now-tab'), prev = tabs[from];
+    if (cur < 0) drop.hidden = true;
+    else if (prev && from !== cur && !still) {
+      at(prev); drop.getBoundingClientRect(); drop.classList.add('go', 'stretch');
+      requestAnimationFrame(() => { at(tabs[cur]); setTimeout(() => drop.classList.remove('stretch'), 260); });
+    } else { at(tabs[cur]); requestAnimationFrame(() => drop.classList.add('go')); }
+    sessionStorage.removeItem('now-tab');
+    tabs.forEach((t, i) => t.addEventListener('click', () => { if (cur >= 0) sessionStorage.setItem('now-tab', cur); }));
+    new ResizeObserver(() => cur >= 0 && at(tabs[cur])).observe(bar);   // follows the bar as it shrinks
   }
   // adaptive glass, as on iOS: a control reads what's under it and turns dark over dark content, light over light,
   // so its labels stay legible over a purple screenshot as much as over a pale sky. It looks at a few points across
@@ -284,7 +310,7 @@ ${compactFooter ? `  <footer class="footer compact">
         const b = e.getBoundingClientRect(), sx = (x - b.left) / b.width * e.naturalWidth, sy = (y - b.top) / b.height * e.naturalHeight;
         try { pg.clearRect(0, 0, 1, 1); pg.drawImage(e, Math.max(0, sx - 8), Math.max(0, sy - 8), 16, 16, 0, 0, 1, 1); const d = pg.getImageData(0, 0, 1, 1).data; return lum(d[0], d[1], d[2]); } catch (_) { continue; }
       }
-      const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+      const m = getComputedStyle(e).backgroundColor.match(/[0-9.]+/g);
       if (m && (m[3] === undefined || +m[3] >= .3)) return lum(+m[0], +m[1], +m[2]);
     }
     return root.dataset.sky === 'night' ? .08 : .9;
@@ -304,9 +330,11 @@ ${compactFooter ? `  <footer class="footer compact">
   document.addEventListener('load', e => { if (e.target.tagName === 'IMG') toneSoon(); }, true);
   new MutationObserver(toneSoon).observe(document.getElementById('yearmenu') || document.body, { attributes: true, attributeFilter: ['hidden'] });
   tone();
+  addEventListener('click', () => setTimeout(toneSoon, 450));   // a filter or menu can move what's under a control without a scroll
+  setInterval(() => { if (!document.hidden) toneSoon(); }, 1200);   // and so can lazy images, reveals and the shrinking tab bar
   // the light: the rim's bright edge turns toward the pointer, like a highlight sliding over glass as you tilt a phone
   if (!still) {
-    const lit = () => [...document.querySelectorAll('.glass, .tag, .group, .footer, .stats, .soutcome, .scallout, .sshort, .sending, .snext, .spre, .mwin, .work')];
+    const lit = () => [...document.querySelectorAll('.glass, .tag, .btn.bordered, .group, .footer, .stats, .soutcome, .scallout, .sshort, .sending, .snext, .spre, .mwin, .work')];
     let raf = 0, px = innerWidth / 2, py = 0;
     addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(() => { raf = 0;
       for (const n of lit()) { const b = n.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) continue;

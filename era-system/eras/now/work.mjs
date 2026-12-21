@@ -54,8 +54,12 @@ export default function render(args) {
   ${filterJS}
   // the segmented control's thumb slides under the chosen segment
   const wp = document.querySelector('.workpage'), seg = wp.querySelector('.seg'), lens = wp.querySelector('.lens'), shown = document.getElementById('shown');
+  // the thumb is a glass bead: while it slides it lifts above the labels, turns clear, swells and magnifies what it
+  // passes over, then settles back into a white thumb under the chosen one (iOS 26)
+  let beadT, last = null;
   const moveLens = () => { const on = seg.querySelector('[aria-pressed="true"]'); if (!on) return;
-    lens.style.width = on.offsetWidth + 'px'; lens.style.transform = 'translateX(' + on.offsetLeft + 'px)'; };
+    if (last && last !== on && !matchMedia('(prefers-reduced-motion: reduce)').matches) { seg.classList.add('moving'); clearTimeout(beadT); beadT = setTimeout(() => seg.classList.remove('moving'), 420); }
+    last = on; lens.style.width = on.offsetWidth + 'px'; lens.style.transform = 'translateX(' + on.offsetLeft + 'px)'; };
   wp.addEventListener('filter', e => { shown.textContent = e.detail.shown; moveLens(); const on = seg.querySelector('[aria-pressed="true"]'); on && on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); });
   addEventListener('resize', moveLens);
   workFilter(wp);
