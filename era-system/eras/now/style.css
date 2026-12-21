@@ -520,3 +520,30 @@ section[id] { scroll-margin-top: 96px; }
   .topbar > a.cap { transition: opacity .2s ease, visibility .2s ease, transform .25s var(--era-ease); }
   [data-reading] .topbar > a.cap { opacity: 0; visibility: hidden; transform: translateY(-12px); }
 }
+
+/* ── Liquid Glass, the iOS 26 way (Dec 2026) ──────────────────────────────────────────────────────────
+   Three layers on every glass surface, after Apple's own breakdown of the material:
+   1. lensing: the sky bends at the curved rim (layout.mjs draws a lens per control; Chromium only)
+   2. a specular rim: a 1px edge, bright where the light hits and faint opposite, turning toward the pointer
+   3. a soft sheen inside, where the light falls
+   Controls get all three. Content panels get the rim and the sheen, never the lens: Apple keeps lensing for the
+   controls layer, and bending the sky behind every big panel would cost frames on phones. */
+:root { --lg-blur: 2.5px; --spec: rgba(255, 255, 255, .95); --spec-lo: rgba(255, 255, 255, .22); --sheen: rgba(255, 255, 255, .5); }
+[data-sky="night"] { --spec: rgba(255, 255, 255, .55); --spec-lo: rgba(255, 255, 255, .08); --sheen: rgba(255, 255, 255, .14); }
+.glass, .tag, .group, .footer, .stats, .soutcome, .scallout, .sshort, .sending, .snext, .spre, .mwin, .work { isolation: isolate; }
+.glass::before, .tag::before, .group::before, .footer::before, .stats::before, .soutcome::before, .scallout::before, .sshort::before,
+.sending::before, .snext::before, .spre::before, .mwin::before, .work::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+  background: linear-gradient(var(--la, 160deg), var(--spec), var(--spec-lo) 32%, transparent 50%, var(--spec-lo) 72%, var(--spec));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+          mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+.glass::after, .tag::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(120% 140% at var(--lx, 30%) var(--ly, -20%), var(--sheen), transparent 55%); opacity: .7; }
+.group::after, .footer::after, .stats::after, .soutcome::after, .scallout::after, .sshort::after, .sending::after, .snext::after, .spre::after, .mwin::after, .work::after {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; pointer-events: none;
+  background: radial-gradient(80% 60% at var(--lx, 20%) var(--ly, -10%), var(--sheen), transparent 60%); opacity: .35; }
+.group, .footer, .stats, .soutcome, .scallout, .sshort, .sending, .snext, .spre, .mwin, .work { position: relative; }
+/* with the lens on, the controls can be clearer: less frost, so you see the sky bend instead of a blur */
+.lg-lens .glass, .lg-lens .tag { background: color-mix(in srgb, var(--glass) 78%, transparent); }
+@media (prefers-reduced-transparency: reduce) { .glass::before, .glass::after, .tag::before, .tag::after { display: none; } }

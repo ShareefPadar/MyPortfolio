@@ -60,6 +60,7 @@ ${skyMarkup(quietSky)}
     <feDisplacementMap in="SourceGraphic" in2="nb" scale="18" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
 </svg>
+<svg id="lenses" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 
 <div class="edge" aria-hidden="true"></div>
 <header class="topbar">
@@ -218,6 +219,67 @@ ${compactFooter ? `  <footer class="footer compact">
   document.getElementById('who').addEventListener('click', () => brain.poke());
   document.getElementById('cpill').addEventListener('click', () => box.dataset.state === 'away' ? brain.wake() : brain.poke());
   box.querySelector('.cclose').addEventListener('click', () => brain.dismiss());
+})();
+</script>
+<script>
+// Liquid Glass, the iOS 26 way: every control is a lens. Each gets its own displacement map, drawn to its exact shape,
+// that bends the sky behind it at the curved rim (flat in the middle, steepest at the edge), with the colours splitting
+// a little there, as real glass does. Only Chromium can put an SVG filter on backdrop-filter; Safari and Firefox keep
+// the blur, the rim and the light below, which is still the glass, minus the bending.
+(() => {
+  const root = document.documentElement;
+  const lensOK = !!window.chrome && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches;
+  const NS = 'http://www.w3.org/2000/svg', box = document.getElementById('lenses');
+  const glass = () => [...document.querySelectorAll('.glass, .tag')];
+  // the map: R and G push each pixel along the rim's inward normal; 128 means "leave it"
+  function map(w, h, r) {
+    const c = document.createElement('canvas'); c.width = w; c.height = h;
+    const g = c.getContext('2d'), img = g.createImageData(w, h), d = img.data;
+    const bez = Math.min(r, 24);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const px = x + .5, py = y + .5, cx = Math.max(r, Math.min(w - r, px)), cy = Math.max(r, Math.min(h - r, py));
+      const dx = px - cx, dy = py - cy, len = Math.hypot(dx, dy), edge = r - len;
+      let vx = 0, vy = 0;
+      if (len > 0 && edge < bez) { const t = 1 - Math.max(0, edge) / bez, m = t * t * t; vx = -dx / len * m; vy = -dy / len * m; }
+      const i = (y * w + x) * 4; d[i] = 128 + vx * 127; d[i + 1] = 128 + vy * 127; d[i + 2] = 128; d[i + 3] = 255;
+    }
+    g.putImageData(img, 0, 0); return c.toDataURL();
+  }
+  const el = (tag, at, kids = []) => { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); kids.forEach(k => e.appendChild(k)); return e; };
+  function lens(node, i) {
+    const w = Math.round(node.offsetWidth), h = Math.round(node.offsetHeight);
+    if (!w || !h || (node._lens === w + 'x' + h)) return;
+    node._lens = w + 'x' + h;
+    const r = Math.min(parseFloat(getComputedStyle(node).borderTopLeftRadius) || 0, w / 2, h / 2), S = Math.min(44, r * 1.3 + 6), id = 'lg' + i;
+    const chan = (k, sc, keep) => [
+      el('feDisplacementMap', { in: 'SourceGraphic', in2: 'm', scale: sc, xChannelSelector: 'R', yChannelSelector: 'G', result: 'd' + k }),
+      el('feColorMatrix', { in: 'd' + k, type: 'matrix', values: keep, result: 'c' + k })];
+    const f = el('filter', { id, x: 0, y: 0, width: w, height: h, filterUnits: 'userSpaceOnUse', primitiveUnits: 'userSpaceOnUse', 'color-interpolation-filters': 'sRGB' }, [
+      el('feImage', { href: map(w, h, r), x: 0, y: 0, width: w, height: h, preserveAspectRatio: 'none', result: 'm' }),
+      ...chan('r', S, '1 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0'),
+      ...chan('g', S * .97, '0 0 0 0 0  0 1 0 0 0  0 0 0 0 0  0 0 0 1 0'),
+      ...chan('b', S * .94, '0 0 0 0 0  0 0 0 0 0  0 0 1 0 0  0 0 0 1 0'),
+      el('feBlend', { in: 'cr', in2: 'cg', mode: 'screen', result: 'rg' }),
+      el('feBlend', { in: 'rg', in2: 'cb', mode: 'screen' })]);
+    document.getElementById(id)?.remove(); box.appendChild(f);
+    node.style.backdropFilter = 'blur(var(--lg-blur)) url(#' + id + ') saturate(1.8) brightness(1.05)';
+  }
+  if (lensOK) {
+    root.classList.add('lg-lens');
+    const all = glass(), ro = new ResizeObserver(es => requestAnimationFrame(() => es.forEach(e => lens(e.target, all.indexOf(e.target)))));
+    all.forEach((n, i) => { lens(n, i); ro.observe(n); });
+  }
+  // the light: the rim's bright edge turns toward the pointer, like a highlight sliding over glass as you tilt a phone
+  if (!still) {
+    const lit = () => [...document.querySelectorAll('.glass, .tag, .group, .footer, .stats, .soutcome, .scallout, .sshort, .sending, .snext, .spre, .mwin, .work')];
+    let raf = 0, px = innerWidth / 2, py = 0;
+    addEventListener('pointermove', e => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(() => { raf = 0;
+      for (const n of lit()) { const b = n.getBoundingClientRect(); if (b.bottom < 0 || b.top > innerHeight) continue;
+        const a = Math.atan2(py - (b.top + b.height / 2), px - (b.left + b.width / 2)) * 180 / Math.PI + 90;
+        n.style.setProperty('--la', a.toFixed(1) + 'deg');
+        n.style.setProperty('--lx', ((px - b.left) / b.width * 100).toFixed(1) + '%'); n.style.setProperty('--ly', ((py - b.top) / b.height * 100).toFixed(1) + '%'); } }); }, { passive: true });
+  }
 })();
 </script>
 ${current === '/' ? heroResumeJS(c.ctas.resume.href) : ''}
