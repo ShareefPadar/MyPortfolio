@@ -52,7 +52,7 @@ export default function render(args) {
       <nav class="crumbs" aria-label="Breadcrumb"><a href="${esc(home.href)}">${esc(home.label)}</a><span aria-hidden="true"> » </span><a href="/work">${esc(c.workIndex.heading)}</a><span aria-hidden="true"> » </span><span aria-current="page">${esc(H.label)}</span></nav>
 
       <article class="panel sarticle">
-        <h2 class="panel-head"><span class="snum">${esc(H.number)}</span> ${esc(H.label)}</h2>
+        <h2 class="panel-head">${H.number ? `<span class="snum">${esc(H.number)}</span> ` : ''}${esc(H.label || c.ui.caseStudy)}</h2>
         <div class="sinner">
           <header class="shead" data-part="head">
             <h1>${esc(H.title)}</h1>
