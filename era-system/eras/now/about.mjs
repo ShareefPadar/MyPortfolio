@@ -13,7 +13,7 @@ export default function render(args) {
   const main = `  <section class="hero" aria-labelledby="a-title">
     <div>
       <h1 class="large" id="a-title">${esc(A.heading)}</h1>
-      <p class="lead">${esc(A.lead)}</p>
+      <p class="lead wide">${esc(A.lead)}</p>
     </div>
   </section>
 

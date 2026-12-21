@@ -180,6 +180,7 @@ button { font: inherit; color: inherit; }
 @media (max-width: 600px) { .page { gap: 64px; padding-top: calc(88px + env(safe-area-inset-top, 0px)); } }
 .large { margin: 0; font: 700 clamp(44px, 7vw, 80px)/1.03 var(--era-display); letter-spacing: -.015em; text-wrap: balance; }
 .lead { margin: 22px 0 0; max-width: 38ch; font-size: clamp(19px, 1.9vw, 22px); line-height: 1.42; color: var(--text-muted); }
+.lead.wide { max-width: 54ch; }   /* About's long intro: as wide as the prose under it (62ch at 19px), not the home hero's two short lines */
 .title2 { margin: 0 0 22px; font: 700 clamp(28px, 3.2vw, 34px)/1.15 var(--era-display); letter-spacing: -.01em; }
 .byline { margin: 20px 0 0; font-size: 15px; color: var(--text-muted); }
 .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-bottom: 8px; font-size: 17px; }
@@ -429,10 +430,11 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 20
    in the header). Tap it and the five years open upward; years only, no
    era names, like the rail. Whatever already lived in that corner moves up. */
 @media (max-width: 1279px) {
-  .eraswitch { position: fixed; z-index: 60; right: 16px; bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+  /* same row as the tab bar: 28px = the bar's 18px inset + half the height difference (64px bar, 44px pill) */
+  .eraswitch { position: fixed; z-index: 60; right: 16px; bottom: calc(28px + env(safe-area-inset-bottom, 0px)); }
   .eraswitch .cap .nm, .eraswitch .yearmenu .nm { display: none; }
   .eraswitch .yearmenu { top: auto; left: auto; right: 0; bottom: calc(100% + 8px); width: auto; min-width: 150px; transform-origin: bottom right; }
-  .cpill { bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  .cpill { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); }
 }
 @media (max-width: 700px) {
   .tabbar { left: 16px; transform: none; }   /* the tab bar steps left so the pill has the corner */
@@ -465,10 +467,13 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 20
    letter joins, so Arabic glyphs fall to an Arabic face; Latin keeps the era's mono. */
 :not(pre) > code { font-family: ui-monospace, Menlo, Consolas, "Geeza Pro", "Noto Naskh Arabic", "Noto Sans Arabic", monospace; letter-spacing: 0; }
 
-/* Under 400px the stepped-left tab bar reaches the corner, so the year pill rises above it instead of covering About. */
+/* Under 400px the tabs narrow so the tab bar and the year pill still share one row (Shareef's call, Dec 2026):
+   3 × 64px tabs + the 91px pill fit a 375px phone, and 3 × 56px fit a 320px one. */
 @media (max-width: 400px) {
-  .eraswitch { bottom: calc(86px + env(safe-area-inset-bottom, 0px)); }
-  .cpill { bottom: calc(148px + env(safe-area-inset-bottom, 0px)); }   /* and Shareef's pill rises above the year pill */
+  .tab { min-width: 64px; padding-left: 12px; padding-right: 12px; }
+}
+@media (max-width: 360px) {
+  .tab { min-width: 56px; padding-left: 10px; padding-right: 10px; }
 }
 
 /* In-page jumps (e.g. the hero's Playbook link) clear the floating Résumé button and toolbar. */
