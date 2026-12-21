@@ -41,7 +41,7 @@ export function shell({ content: c, pageUrl = '/', study = null, assetBase = '',
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 ${headMeta({ content: c, pageUrl, study, assetBase })}
-<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('now-glass')==='tinted')document.documentElement.dataset.glass='tinted'}catch(e){}</script>
+<script>document.documentElement.classList.add('js');</script>
 ${arriveHeadJS}
 ${skyHeadJS}
 <style>
@@ -76,7 +76,6 @@ ${skyMarkup(quietSky)}
   <ul>
   ${eraItems(c, pageUrl, 'now').map(e => `<li><a data-era="${e.id}" href="${esc(e.href)}"${e.current ? ' aria-current="true"' : ''}><b>${esc(e.year)}</b><span class="nm">${esc(e.name)}</span>${e.current ? `<span class="chk" aria-hidden="true">${ic('check')}</span>` : ''}</a></li>`).join('\n        ')}
   </ul>
-    <div class="glassmode" role="group" aria-label="${esc(c.ui.glass.label)}"><span class="yearmenu-h" aria-hidden="true">${esc(c.ui.glass.label)}</span><span class="gm-seg"><button type="button" data-glass-set="clear" aria-pressed="true">${esc(c.ui.glass.clear)}</button><button type="button" data-glass-set="tinted" aria-pressed="false">${esc(c.ui.glass.tinted)}</button></span></div>
     <div class="shake" data-shake hidden><p data-shake-hint>${esc(c.eras.shake.hint)}</p></div>
   </div>
   </div>
@@ -84,7 +83,6 @@ ${skyMarkup(quietSky)}
     <ul>
       ${eraItems(c, pageUrl, 'now').map(e => `<li><a data-era="${e.id}" href="${esc(e.href)}"${e.current ? ' aria-current="true"' : ''}><b>${esc(e.year)}</b></a></li>`).join('\n      ')}
     </ul>
-    <button class="gm-one" type="button" data-glass-toggle data-clear="${esc(c.ui.glass.clear)}" data-tinted="${esc(c.ui.glass.tinted)}" aria-label="${esc(c.ui.glass.label)}: ${esc(c.ui.glass.clear)}">${esc(c.ui.glass.clear)}</button>
   </nav>
 
 <main id="main" class="page">
@@ -354,15 +352,6 @@ ${compactFooter ? `  <footer class="footer compact">
       if (live) loop = requestAnimationFrame(pull); else loop = 0; };
     new MutationObserver(() => { until = performance.now() + 380; if (!loop) loop = requestAnimationFrame(pull); }).observe(ttl, { attributes: true, attributeFilter: ['class'] });
   }
-  // 6. Clear or Tinted glass, the iOS 26.1 choice: tinted is denser and frostier. Remembered on this device
-  const setGlass = m => { if (m === 'tinted') root.dataset.glass = 'tinted'; else delete root.dataset.glass;
-    try { localStorage.setItem('now-glass', m); } catch (_) {}
-    document.querySelectorAll('[data-glass-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.glassSet === m));
-    document.querySelectorAll('[data-glass-toggle]').forEach(b => { const l = m === 'tinted' ? b.dataset.tinted : b.dataset.clear; b.textContent = l;
-      b.setAttribute('aria-label', b.getAttribute('aria-label').split(':')[0] + ': ' + l); b.setAttribute('aria-pressed', m === 'tinted'); }); };
-  setGlass(root.dataset.glass === 'tinted' ? 'tinted' : 'clear');
-  document.querySelectorAll('[data-glass-set]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setGlass(b.dataset.glassSet); }));
-  document.querySelectorAll('[data-glass-toggle]').forEach(b => b.addEventListener('click', () => setGlass(root.dataset.glass === 'tinted' ? 'clear' : 'tinted')));
   // adaptive glass, as on iOS: a control reads what's under it and turns dark over dark content, light over light,
   // so its labels stay legible over a purple screenshot as much as over a pale sky. It looks at a few points across
   // the control: an image gives the colour of its pixels there, a panel or page its background colour, else the sky

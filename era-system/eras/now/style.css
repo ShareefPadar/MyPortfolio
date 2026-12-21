@@ -9,7 +9,7 @@
    Shares only content (content/site.json) with the other eras.
    ═══════════════════════════════════════════════════════════════ */
 
-[data-era="now"] {
+html[data-era="now"] {   /* html only: the year links carry data-era="now" too, and must not get their own copy of these tokens */
   /* contract roles */
   --bg: #E4EFFA;            --bg-inverse: #000000;     /* the sky's middle: what shows on overscroll and in the arrival sheet */
   --surface: #FFFFFF;       --surface-sunk: #E9E9EE;
@@ -38,7 +38,7 @@
   color-scheme: light;
 }
 /* Night: when the visitor's clock says so (sky.mjs sets data-sky in <head>), not when the device is in dark mode. */
-[data-era="now"][data-sky="night"] {
+html[data-era="now"][data-sky="night"] {
   --bg: #080C1A; --surface: #1C1C1E; --surface-sunk: #2C2C2E; --line: rgba(84, 84, 88, .6); --outline: rgba(235, 235, 245, .3);
   --text: #F5F5F7; --text-muted: rgba(235, 235, 245, .64); --action: #2997FF; --focus: #2997FF; --selection: #1F4A7A; --on-selection: #FFFFFF;
   --error: #FF453A; --error-surface: #3A1414; --fill: rgba(118, 118, 128, .28); --thumb: #636366;
@@ -51,7 +51,7 @@
 }
 /* Without JavaScript there is no clock, so the device setting decides, as it used to. Keep this block the same as the one above. */
 @media (prefers-color-scheme: dark) {
-  [data-era="now"]:not([data-sky]) {
+  html[data-era="now"]:not([data-sky]) {
     --bg: #080C1A; --surface: #1C1C1E; --surface-sunk: #2C2C2E; --line: rgba(84, 84, 88, .6); --outline: rgba(235, 235, 245, .3);
     --text: #F5F5F7; --text-muted: rgba(235, 235, 245, .64); --action: #2997FF; --focus: #2997FF; --selection: #1F4A7A; --on-selection: #FFFFFF;
     --error: #FF453A; --error-surface: #3A1414; --fill: rgba(118, 118, 128, .28); --thumb: #636366;
@@ -617,20 +617,6 @@ section[id] { scroll-margin-top: 96px; }
 .neck[data-tone="dark"] { background: color-mix(in srgb, rgba(30, 30, 34, .5) 78%, transparent); }
 @media (min-width: 701px) { .neck { display: none; } }
 .neck { transition: scale .3s cubic-bezier(.5, 0, .3, 1.4), opacity .2s .1s; }
-/* 6. the glass switch: in the year menu (a small segmented control) and at the foot of the rail (one tap toggles) */
-.glassmode { margin: 4px 6px 6px; padding-top: 8px; border-top: .5px solid var(--line); }
-.glassmode .yearmenu-h { display: block; margin: 0 6px 6px; }
-.gm-seg { display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: var(--fill); }
-.gm-seg button { flex: 1; min-height: 36px; border: 0; border-radius: 999px; background: none; color: var(--text); font: 500 14px var(--era-text); cursor: pointer; }
-.gm-seg button[aria-pressed="true"] { background: var(--thumb); font-weight: 600; box-shadow: 0 2px 6px rgba(0, 0, 0, .12); }
-.gm-one { display: block; width: 100%; min-height: 36px; margin-top: 4px; padding: 0 4px; border: 0; border-top: .5px solid var(--line); border-radius: 0 0 22px 22px;
-  background: none; color: var(--text-muted); font: 600 11px var(--era-text); cursor: pointer; }
-.gm-one:hover { color: var(--text); }
-/* Tinted: denser, frostier glass everywhere */
-[data-glass="tinted"] .glass, [data-glass="tinted"] .btn.bordered, [data-glass="tinted"] .seg, [data-glass="tinted"] .neck { --lg-blur: 16px; background: color-mix(in srgb, var(--glass), var(--surface) 55%); }
-[data-glass="tinted"] :is(.group, .footer, .stats, .soutcome, .scallout, .sshort, .sending, .snext, .spre, .mwin, .work) { background: color-mix(in srgb, var(--pane), var(--surface) 50%);
-  -webkit-backdrop-filter: blur(22px) saturate(1.4); backdrop-filter: blur(22px) saturate(1.4); }
-[data-glass="tinted"] .glass[data-tone="dark"] { background: rgba(28, 28, 32, .82); }
 /* 2. card → case study: a cross-document view transition. The tapped card and its title carry these names (layout.mjs) */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }

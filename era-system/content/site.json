@@ -482,8 +482,7 @@
   "close": "Close",
   "viewFullSize": "View full size",
   "readingProgress": "Reading progress",
-  "fullSizeImage": "Full-size image",
-    "glass": { "_note": "Now only: iOS 26.1-style choice between clear glass and a more opaque tinted glass, in the year menu and on the year rail.", "label": "Glass", "clear": "Clear", "tinted": "Tinted" }
+  "fullSizeImage": "Full-size image"
  },
  "_todo": [
   "The nine case studies are not in content yet (PLAN 1.8)"

@@ -121,10 +121,16 @@ export default function EraSwitch({ label, items, shake, intro }: { label: strin
     root.current?.querySelector<HTMLAnchorElement>('a[aria-current="true"]')?.focus();
   }, [open]);
 
-  // outside clicks close
+  // outside clicks close, and only close: the tap must not also press the link or button under it
   useEffect(() => {
     if (!open) return;
-    const down = (e: PointerEvent) => { if (!root.current?.contains(e.target as Node)) (introState === "open" ? fold() : setOpen(false)); };
+    const swallow = (e: MouseEvent) => { e.preventDefault(); e.stopPropagation(); };
+    const down = (e: PointerEvent) => {
+      if (root.current?.contains(e.target as Node)) return;
+      (introState === "open" ? fold() : setOpen(false));
+      document.addEventListener("click", swallow, { capture: true, once: true });
+      setTimeout(() => document.removeEventListener("click", swallow, { capture: true }), 600);   // a drag never clicks
+    };
     document.addEventListener("pointerdown", down);
     return () => document.removeEventListener("pointerdown", down);
   }, [open, introState, fold]);
