@@ -65,6 +65,27 @@ backdrop-filter  blur(12px) saturate(1.4)        no refraction: these are big an
 box-shadow       1px inset rim (so no panel changes size), soft drop; deeper drop on hover for cards that are links
 ```
 
+**Liquid Glass v2 (Dec 2026, Shareef's call: "make every component liquid glass, like iOS"):**
+
+- Controls: a real lens replaces the noise wobble. `layout.mjs` draws a displacement map per control, to its exact shape (flat middle, a cubic curve over the last 24px of the rim). It bends the sky inward at the edge, with a slight R/G/B split, and is redrawn when the control resizes. The blur is 2.5px and the tint is 78% of `--glass`, so the bending shows. Lower tints washed out the tab labels over the dark work cards. Chromium only: Safari and Firefox keep the blur, rim and sheen.
+- Every glass surface (controls and panels): a 1px specular rim (`::before`, a masked gradient) and a sheen (`::after`). Both turn toward the pointer through `--la`, `--lx` and `--ly`. They stay still on touch screens and with reduced motion.
+- Panels get no lens: Apple keeps lensing for controls, and big refracting panels cost frames on phones.
+- Adaptive glass, as on iOS: the controls (Résumé, year capsule, rail and menu, tab bar, guide capsule) sample five points under themselves on scroll, after the tab bar's shrink and on image load. An image gives its pixels' colour there, a panel or page its background, else the sky. They switch to a dark or light tone (`data-tone`) with hysteresis (dark below .40 luminance, light above .52), so they don't flicker at a boundary. This works in every browser, Safari included. It re-checks after clicks and every 1.2s, because filters, lazy images and reveals move content without a scroll. Never write `\d` in a regex inside a page template: the template eats the backslash, so use `[0-9]`.
+- The Work filter's thumb is a glass bead. While it slides it lifts above the labels, turns clear, swells (1.14 × 1.32) and magnifies what it passes over (a lens map with radial magnification), then settles back into the white thumb.
+- Press: any glass control, and the glass buttons, swell 4% with a springy curve, light up the rim and sheen, and bend 1.6× harder while held.
+- The grey (bordered) buttons are glass buttons: rim, sheen and a lens. The lime buttons stay solid; they're the main action.
+- The tab bar's selection is a glass droplet. Each tab is its own page, so it slides on arrival, from the tab you came from (sessionStorage) to this one, stretching 1.18× and overshooting slightly. It follows the bar as it shrinks.
+
+**iOS 26 behaviours (Dec 2026, Shareef's call: "do all"):**
+
+- The year capsule melts into its menu and back: the glass stretches from the capsule's shape to the menu's, and the rows fade in. The shared switcher only flips `menu.hidden`, so Now wraps that property and animates around it. Menus are denser glass than bars, so their rows read over a dark card.
+- Work card → case study is a cross-document view transition. The tapped card and its title are named `zoom-card` and `zoom-title`; the study's `.shead` and `h1` carry the same names. Going back, the matching card is named on `pagereveal`. It's off with reduced motion.
+- Every page except Home collapses its h1 into a glass title capsule at the top once the heading scrolls away (top centre; on phones, beside Résumé). Tapping it scrolls to the top.
+- A bottom scroll edge effect: content softens as it slides under the tab bar.
+- Merging glass, in motion only: on phones the title capsule buds out of Résumé with a neck of glass between them, which snaps as it settles. A permanent neck between the tab bar and the year capsule was tried and dropped, because they never come closer than 61px.
+- Clear or Tinted glass (iOS 26.1): a segmented control in the year menu and a one-tap toggle at the foot of the rail. Words are in `ui.glass`, and the choice is remembered per device (`now-glass`).
+- The Work filter now matches the controls: a 44px glass capsule track with a capsule thumb. It was a flat grey 10px-corner rectangle, 36px tall. On phones its right edge fades out to show it scrolls.
+
 A work card is a glass card with the screenshot inside it, corners concentric (32 − 10 = 22). A scroll edge effect blurs content as it slides under the top controls.
 
 ## 5a. The sky
