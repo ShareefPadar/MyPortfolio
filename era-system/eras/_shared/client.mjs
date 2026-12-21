@@ -85,7 +85,11 @@ function eraSwitch(root) {
     const to = { ArrowDown: i + 1, ArrowRight: i + 1, ArrowUp: i - 1, ArrowLeft: i - 1, Home: 0, End: links.length - 1 }[e.key];
     if (to === undefined) return; e.preventDefault(); links[(to + links.length) % links.length].focus();
   });
-  document.addEventListener('pointerdown', e => { if (!menu.hidden && !root.contains(e.target)) set(false); });
+  // a tap outside closes the menu and only that: it must not also press the card or link under it
+  const swallow = e => { e.preventDefault(); e.stopPropagation(); };
+  document.addEventListener('pointerdown', e => { if (menu.hidden || root.contains(e.target)) return; set(false);
+    document.addEventListener('click', swallow, { capture: true, once: true });
+    setTimeout(() => document.removeEventListener('click', swallow, { capture: true }), 600); });   // a drag never clicks
   root.addEventListener('focusout', e => { if (!menu.hidden && !root.contains(e.relatedTarget)) set(false); });
   links.forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('era', a.dataset.era); sessionStorage.setItem('era-arrive', a.dataset.era); sessionStorage.setItem('era-via', 'menu'); } catch (_) {} }));
   try { localStorage.setItem('era', document.documentElement.dataset.era); } catch (_) {}

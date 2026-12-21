@@ -83,7 +83,7 @@ box-shadow       1px inset rim (so no panel changes size), soft drop; deeper dro
 - Every page except Home collapses its h1 into a glass title capsule at the top once the heading scrolls away (top centre; on phones, beside Résumé). Tapping it scrolls to the top.
 - A bottom scroll edge effect: content softens as it slides under the tab bar.
 - Merging glass, in motion only: on phones the title capsule buds out of Résumé with a neck of glass between them, which snaps as it settles. A permanent neck between the tab bar and the year capsule was tried and dropped, because they never come closer than 61px.
-- Clear or Tinted glass (iOS 26.1): a segmented control in the year menu and a one-tap toggle at the foot of the rail. Words are in `ui.glass`, and the choice is remembered per device (`now-glass`).
+- One glass: Clear, the iOS 26 / macOS Tahoe default. A Clear/Tinted switch was tried and removed (Shareef's call): the year menu already holds enough choices.
 - The Work filter now matches the controls: a 44px glass capsule track with a capsule thumb. It was a flat grey 10px-corner rectangle, 36px tall. On phones its right edge fades out to show it scrolls.
 
 A work card is a glass card with the screenshot inside it, corners concentric (32 − 10 = 22). A scroll edge effect blurs content as it slides under the top controls.

@@ -104,6 +104,9 @@ a { color: var(--action); }
 .item { display: grid; grid-template-columns: 210px minmax(0, 1fr); gap: 20px; padding: 18px; position: relative; }
 .item + .item { border-top: 1px dashed var(--line); }
 @media (max-width: 560px) { .item { grid-template-columns: minmax(0, 1fr); } }   /* minmax: a plain 1fr let the thumbnail push the column past the panel */
+/* the panel's own width decides, not the screen's: on a tablet the sidebar leaves the panel ~430px, and a thumbnail
+   beside the text squeezed the title to two words a line */
+.panel:has(> .item) { container-type: inline-size; }
 .thumb { position: relative; aspect-ratio: 16 / 10; border-radius: 6px; background: linear-gradient(180deg, #F4F6FB, #DFE5EF);
   border: 1px solid #B8C3D2; display: grid; place-items: center; color: #4A5568; font: 12px system-ui; margin-bottom: 18px;
   -webkit-box-reflect: below 3px linear-gradient(transparent 92%, rgba(255,255,255,.34)); }   /* only the bottom edge reflects: the thumbnails carry a line of text there, and a mirrored line reads as a glitch */
@@ -577,3 +580,5 @@ section[id] { scroll-margin-top: 16px; }
 .scard .sdir { font-size: 16px; color: var(--text-muted); } .scard.up .sdir { color: #1E8E3E; }
 .scard strong { font-size: 14.5px; line-height: 1.3; } .scard .snote { font-size: 13px; color: var(--text-muted); }
 .scards figcaption { margin-top: 8px; font-size: 13px; color: var(--text-muted); }
+/* last, so it wins over .b-book / .b-sys columns: narrow panels stack (container set beside .item above) */
+@container (max-width: 520px) { .item, .b-book .item, .b-sys .item { grid-template-columns: minmax(0, 1fr); } .b-book .cover { max-width: 170px; } }
