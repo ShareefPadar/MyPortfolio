@@ -157,7 +157,7 @@ ${compactFooter ? `<footer class="foot dark compact"><div class="wrap">
   const put = (x, y, snap) => { pos = { x, y }; ch.classList.toggle('snap', !!snap); ch.style.setProperty('--hx', x + 'px'); ch.style.setProperty('--hy', y + 'px'); };
   const toSide = () => { const right = pos.x + S / 2 > innerWidth / 2; ch.dataset.side = right ? 'right' : 'left';
     put(right ? rightEdge() : 10, Math.max(76, Math.min(pos.y, innerHeight - S - 96)), true); };
-  put(rightEdge(), Math.round(innerHeight * .52), false);
+  put(rightEdge(), Math.round(innerHeight * .74), false);   // low on the edge: at .52 its first bubble opened on the hero portrait's face
   const open = () => { ch.dataset.state = 'talk'; ch.classList.remove('unread'); clearTimeout(settle); settle = setTimeout(() => { ch.dataset.state = 'idle'; }, 6500); };
   const ui = {
     say(text) { ctext.textContent = text; open(); return 6500; },
