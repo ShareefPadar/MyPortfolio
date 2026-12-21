@@ -743,7 +743,7 @@ export default function PixelGuide() {
 
         <div>
           {/* Name tag while quiet, bubble while talking — never both, so the
-              cursor does not grow a second lime block beside the first. */}
+              cursor does not grow a second block beside the first. */}
           {open ? (
             <div style={{ animation: "guideIn calc(var(--f) * 4) steps(4, end) both" }}>
               <div className="guide-bubble">

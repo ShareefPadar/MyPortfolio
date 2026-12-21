@@ -533,13 +533,17 @@
 
   /* Name tag, shown while the guide is quiet. Same lime plate as the bubble so
      the two read as one object in two states. */
+  /* Clippy speaks on the pale yellow of a Windows 95 tooltip, not lime: lime made his bubble the
+     loudest thing on the first screen, louder than the headline (squint test, Dec 2026). */
+  :root { --guide-note: #FFFFE1; }
+
   .guide-name {
     display: inline-block;
-    background: var(--lime);
-    border: 3px solid var(--ink);
+    background: var(--guide-note);
+    border: 2px solid var(--ink);
     padding: 3px 7px 4px;
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 0.02em;
     line-height: 1;
     color: var(--ink);
@@ -549,8 +553,8 @@
   .guide-bubble {
     position: relative;
     max-width: 264px;
-    background: var(--lime);
-    border: 3px solid var(--ink);
+    background: var(--guide-note);
+    border: 2px solid var(--ink);
     padding: 10px 12px;
     clip-path: var(--notch);
   }
@@ -560,15 +564,14 @@
     height: 8px;
     margin-top: -4px;
     margin-left: 16px;
-    background: var(--lime);
-    border-left: 3px solid var(--ink);
-    border-right: 3px solid var(--ink);
-    border-bottom: 3px solid var(--ink);
+    background: var(--guide-note);
+    border-left: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
     clip-path: polygon(0 0, 100% 0, 40% 100%);
   }
 
-  /* Typing indicator: three 9px INK squares. Never lime — lime on lime
-     disappears (§4.5). */
+  /* Typing indicator: three 9px INK squares. */
   .guide-dot {
     width: 9px;
     height: 9px;
