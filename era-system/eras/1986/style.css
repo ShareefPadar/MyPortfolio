@@ -83,10 +83,10 @@ a { color: inherit; }
 .stage h3 { margin: 0; font: 600 18px/1.4 var(--era-read); }
 .stage .meta { margin: 0; font-family: var(--era-term); font-size: 19px; color: var(--text-muted); }
 .stage .summary { margin: 0; color: var(--text-muted); font-size: 15px; }
-.preview { aspect-ratio: 16 / 9; background: #EEEDF8; border: 4px solid var(--outline); box-shadow: 0 0 0 4px #000;
+.preview { aspect-ratio: 16 / 10; background: #EEEDF8; border: 4px solid var(--outline); box-shadow: 0 0 0 4px #000;
   display: grid; place-items: center; color: #55557A; font: 12px system-ui; }
 .preview { overflow: hidden; } .preview img { width: 100%; height: 100%; object-fit: cover; object-position: center; image-rendering: pixelated; }
-.enter { font: 16px var(--era-px); color: var(--action); text-transform: uppercase; }
+.enter { position: relative; margin-top: auto; padding-top: 8px; font: 16px var(--era-px); color: var(--action); text-transform: uppercase; }   /* last in every card, on one line across the row */
 .links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
 .links a { font: 14px/1 var(--era-px); color: var(--action); text-transform: uppercase; text-decoration: none; display: inline-flex; gap: 8px; align-items: center; min-height: 44px; }
 .links svg { width: 16px; height: 16px; }
@@ -267,7 +267,7 @@ html.era-arrive .arrive i { position: absolute; left: 0; right: 0; top: calc(50%
 
 /* WORLD 2: small stages, three across */
 @media (min-width: 900px) { .workpage .stages { grid-template-columns: repeat(3, 1fr); } }
-.stage.mini { gap: 10px; padding: 16px; }
+.stage.mini { gap: 10px; padding: 20px; }
 .stage.mini h3 { font-size: 16px; }
 .stage.mini .enter { font-size: 12px; margin-top: auto; }
 .preview.dither { display: grid; place-items: center; background-color: var(--surface);
@@ -288,14 +288,14 @@ html.era-arrive .arrive i { position: absolute; left: 0; right: 0; top: calc(50%
 .story p + p { margin-top: 16px; }
 
 .skills { display: grid; gap: 20px; }
-@media (min-width: 900px) { .skills { grid-template-columns: repeat(3, 1fr); } }
+@media (min-width: 760px) { .skills { grid-template-columns: repeat(2, 1fr); } }   /* four skills: two rows of two, never three and an orphan */
 .skill { display: flex; flex-direction: column; gap: 10px; }
 .skill .lv { align-self: flex-start; font: 16px var(--era-px); background: var(--accent); color: var(--on-accent); padding: 8px 12px; }
 .skill h3 { margin: 0; font: 600 17px/1.4 var(--era-read); }
 .skill p { margin: 0; color: var(--text-muted); font-size: 15px; }
 
 /* quest log: a dotted pixel trail down the left, dates on lime tags */
-.quests { list-style: none; margin: 0; padding: 0 0 0 28px; display: grid; gap: 24px; position: relative; }
+.quests { list-style: none; margin: 0; padding: 0 0 0 24px; display: grid; gap: 24px; position: relative; }
 .quests::before { content: ""; position: absolute; left: 8px; top: 8px; bottom: 8px; width: 4px;
   background: repeating-linear-gradient(180deg, var(--accent) 0 8px, transparent 8px 16px); }
 .quest { position: relative; }
@@ -307,7 +307,7 @@ html.era-arrive .arrive i { position: absolute; left: 0; right: 0; top: calc(50%
 .savedata { margin: 28px 0 0; font-family: var(--era-term); font-size: 20px; color: var(--text-muted); }
 .savedata span { color: var(--accent); text-transform: uppercase; }
 
-.dialogue-quote { margin: 56px 16px 0; padding: 28px 28px 36px; }
+.dialogue-quote { margin: 56px 16px 0; padding: 28px 20px 36px; }
 .dialogue-quote blockquote { margin: 0; }
 .dialogue-quote p { margin: 0; font: 600 19px/1.6 var(--era-read); }
 .dialogue-quote .more { position: absolute; right: 20px; bottom: 12px; color: var(--accent); font-size: 14px; animation: blink 1s steps(1, end) infinite; }
@@ -341,7 +341,7 @@ html.era-arrive .arrive i { position: absolute; left: 0; right: 0; top: calc(50%
 .stag { display: inline-block; margin: 0 0 10px; font: 12px var(--era-px); text-transform: uppercase; color: var(--on-accent); background: var(--accent); padding: 6px 8px; }
 .soutcome { border-color: var(--accent); }
 .soutcome p:last-child { margin: 0; }
-.sstatement { margin-top: 32px; padding: 24px 24px 32px; }
+.sstatement { margin-top: 32px; padding: 24px 20px 32px; }
 .sstatement blockquote { margin: 0; }
 .sstatement p { margin: 0; font: 600 18px/1.6 var(--era-read); }
 .sstatement .more { position: absolute; right: 18px; bottom: 10px; color: var(--accent); animation: blink 1s steps(1, end) infinite; }
@@ -362,12 +362,12 @@ html.era-arrive .arrive i { position: absolute; left: 0; right: 0; top: calc(50%
 .scallout.blue { border-color: var(--action); }
 .scallout p:not(.stag) { margin: 0 0 12px; font-size: 15px; line-height: 1.7; }
 .scallout p:last-child { margin-bottom: 0; }
-.slist { margin: 0 auto 24px; padding: 0 0 0 28px; list-style: none; }
+.slist { margin: 0 auto 24px; padding: 0 0 0 24px; list-style: none; }
 .slist li { position: relative; margin: 0 0 10px; line-height: 1.7; }
 .slist li::before { content: "▶"; position: absolute; left: -24px; top: 2px; font-size: 10px; color: var(--accent); }
 .slist.ordered { counter-reset: n; }
 .slist.ordered li { counter-increment: n; }
-.slist.ordered li::before { content: counter(n) "."; font: 12px/1.8 var(--era-px); top: 2px; left: -28px; }
+.slist.ordered li::before { content: counter(n) "."; font: 12px/1.8 var(--era-px); top: 2px; left: -24px; }
 .spre { margin: 24px auto; overflow-x: auto; background: var(--surface-sunk); clip-path: none; }
 .spre code { font: 20px/1.3 var(--era-term); color: var(--text); white-space: pre; }
 .sshort { margin: 32px auto; }
@@ -452,7 +452,7 @@ figcaption { font: 19px/1.3 var(--era-term); color: var(--text-muted); }
    no fade-in on every section, small labels in normal case. Headings and buttons stay in caps: that's the pixel font. */
 .title h1 em { color: inherit; }
 .byline { margin: 18px 0 0; font-family: var(--era-term); font-size: 20px; color: var(--text-muted); }
-.enter > span[aria-hidden] { visibility: hidden; }
+.enter > span[aria-hidden] { visibility: hidden; position: absolute; right: 100%; padding-right: 2px; }   /* the ▶ hangs in the margin, so the words line up with the text above */
 a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] { visibility: visible; }
 .js .reveal, .js .reveal.in { opacity: 1; animation: none; }
 .yr span, .count, .quest .when, .savedata span, .snote, .sgal-label, .arcade-hint, .say-sub, .stats dt, .sshort dt { text-transform: none; letter-spacing: .02em; }
@@ -501,7 +501,7 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 .title .credit { margin: -12px auto 24px; font-family: var(--era-term); font-size: 20px; }
 .title .credit a { color: var(--accent); text-decoration: none; }
 .title .credit a:hover { text-decoration: underline; }
-.book { display: grid; gap: 24px; padding: 24px; }
+.book { display: grid; gap: 24px; padding: 20px; }
 @media (min-width: 760px) { .book { grid-template-columns: 200px 1fr; align-items: start; } }
 .book .cover { max-width: 200px; border: 4px solid var(--outline); box-shadow: 0 0 0 4px #000; }
 .book .cover img { display: block; width: 100%; height: auto; }
@@ -551,7 +551,7 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 .sfold-body { margin-top: 16px; }
 .scards { margin: 28px auto; }
 .scards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 14px; margin: 0; padding: 0; list-style: none; }
-.scard { display: flex; flex-direction: column; gap: 6px; padding: 14px; }
+.scard { display: flex; flex-direction: column; gap: 6px; padding: 20px; }
 .scard .sdir { font: 12px var(--era-px); color: var(--text-muted); } .scard.up .sdir { color: var(--action); }
 .scard strong { font-size: 15px; line-height: 1.35; } .scard .snote { font-size: 13px; color: var(--text-muted); }
 .scards figcaption { margin-top: 10px; font-size: 13px; color: var(--text-muted); }
