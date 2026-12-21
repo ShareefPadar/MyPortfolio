@@ -41,7 +41,7 @@ export function shell({ content: c, pageUrl = '/', study = null, assetBase = '',
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 ${headMeta({ content: c, pageUrl, study, assetBase })}
-<script>document.documentElement.classList.add('js')</script>
+<script>document.documentElement.classList.add('js');try{if(localStorage.getItem('now-glass')==='tinted')document.documentElement.dataset.glass='tinted'}catch(e){}</script>
 ${arriveHeadJS}
 ${skyHeadJS}
 <style>
@@ -63,6 +63,9 @@ ${skyMarkup(quietSky)}
 <svg id="lenses" width="0" height="0" style="position:absolute" aria-hidden="true"></svg>
 
 <div class="edge" aria-hidden="true"></div>
+<div class="edge edge-b" aria-hidden="true"></div>
+<button class="ttl glass" type="button" tabindex="-1" aria-hidden="true"></button>
+<span class="neck" aria-hidden="true"></span>
 <header class="topbar">
   <a class="cap glass" href="${esc(c.ctas.resume.href)}">${esc(c.ctas.resume.label)} ${ic('download')}</a>
 </header>
@@ -73,6 +76,7 @@ ${skyMarkup(quietSky)}
   <ul>
   ${eraItems(c, pageUrl, 'now').map(e => `<li><a data-era="${e.id}" href="${esc(e.href)}"${e.current ? ' aria-current="true"' : ''}><b>${esc(e.year)}</b><span class="nm">${esc(e.name)}</span>${e.current ? `<span class="chk" aria-hidden="true">${ic('check')}</span>` : ''}</a></li>`).join('\n        ')}
   </ul>
+    <div class="glassmode" role="group" aria-label="${esc(c.ui.glass.label)}"><span class="yearmenu-h" aria-hidden="true">${esc(c.ui.glass.label)}</span><span class="gm-seg"><button type="button" data-glass-set="clear" aria-pressed="true">${esc(c.ui.glass.clear)}</button><button type="button" data-glass-set="tinted" aria-pressed="false">${esc(c.ui.glass.tinted)}</button></span></div>
     <div class="shake" data-shake hidden><p data-shake-hint>${esc(c.eras.shake.hint)}</p></div>
   </div>
   </div>
@@ -80,6 +84,7 @@ ${skyMarkup(quietSky)}
     <ul>
       ${eraItems(c, pageUrl, 'now').map(e => `<li><a data-era="${e.id}" href="${esc(e.href)}"${e.current ? ' aria-current="true"' : ''}><b>${esc(e.year)}</b></a></li>`).join('\n      ')}
     </ul>
+    <button class="gm-one" type="button" data-glass-toggle data-clear="${esc(c.ui.glass.clear)}" data-tinted="${esc(c.ui.glass.tinted)}" aria-label="${esc(c.ui.glass.label)}: ${esc(c.ui.glass.clear)}">${esc(c.ui.glass.clear)}</button>
   </nav>
 
 <main id="main" class="page">
@@ -230,8 +235,9 @@ ${compactFooter ? `  <footer class="footer compact">
   const root = document.documentElement;
   const lensOK = !!window.chrome && !matchMedia('(prefers-reduced-transparency: reduce)').matches;
   const still = matchMedia('(prefers-reduced-motion: reduce)').matches || matchMedia('(hover: none)').matches;
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;   // motion off; still = no light-follows-pointer either (touch)
   const NS = 'http://www.w3.org/2000/svg', box = document.getElementById('lenses');
-  const glass = () => [...document.querySelectorAll('.glass, .tag, .btn.bordered, .seg .lens')];
+  const glass = () => [...document.querySelectorAll('.glass, .tag, .btn.bordered, .seg .lens, .seg')];
   // the map: R and G push each pixel along the rim's inward normal; 128 means "leave it"
   function map(w, h, r, mag) {
     const c = document.createElement('canvas'); c.width = w; c.height = h;
@@ -288,7 +294,7 @@ ${compactFooter ? `  <footer class="footer compact">
     const at = t => { drop.style.width = t.offsetWidth + 'px'; drop.style.transform = 'translateX(' + (t.offsetLeft - 5) + 'px)'; };
     const from = +sessionStorage.getItem('now-tab'), prev = tabs[from];
     if (cur < 0) drop.hidden = true;
-    else if (prev && from !== cur && !still) {
+    else if (prev && from !== cur && !calm) {
       at(prev); drop.getBoundingClientRect(); drop.classList.add('go', 'stretch');
       requestAnimationFrame(() => { at(tabs[cur]); setTimeout(() => drop.classList.remove('stretch'), 260); });
     } else { at(tabs[cur]); requestAnimationFrame(() => drop.classList.add('go')); }
@@ -296,11 +302,72 @@ ${compactFooter ? `  <footer class="footer compact">
     tabs.forEach((t, i) => t.addEventListener('click', () => { if (cur >= 0) sessionStorage.setItem('now-tab', cur); }));
     new ResizeObserver(() => cur >= 0 && at(tabs[cur])).observe(bar);   // follows the bar as it shrinks
   }
+  // ── iOS 26 behaviours (Dec 2026) ──
+  // 1. the year capsule melts into its menu and back: the glass stretches from the capsule's shape to the menu's,
+  //    the years fade in once it's open. The shared switcher only flips menu.hidden, so Now animates around that flag
+  const ymenu = document.getElementById('yearmenu'), ybtn = document.querySelector('[data-era-toggle]');
+  if (ymenu && ybtn && !calm) {
+    const H = Object.getOwnPropertyDescriptor(HTMLElement.prototype, 'hidden'); let shut = ymenu.hidden, anim;
+    const from = () => { const c = ybtn.getBoundingClientRect(), m = ymenu.getBoundingClientRect();
+      return 'translate(' + (c.left - m.left) + 'px,' + (c.top - m.top) + 'px) scale(' + c.width / m.width + ',' + c.height / m.height + ')'; };
+    const kids = () => [...ymenu.children];
+    Object.defineProperty(ymenu, 'hidden', { configurable: true, get: () => shut, set(v) {
+      v = !!v; if (v === shut) return; shut = v; anim?.cancel();
+      if (!v) { H.set.call(ymenu, false);
+        anim = ymenu.animate([{ transform: from(), borderRadius: '999px' }, { transform: 'none', borderRadius: '22px' }], { duration: 460, easing: 'cubic-bezier(.3, 1.18, .45, 1)' });
+        kids().forEach(k => k.animate([{ opacity: 0 }, { opacity: 0, offset: .3 }, { opacity: 1 }], { duration: 380, easing: 'ease-out' }));
+        ybtn.animate([{ scale: 1 }, { scale: 1.08 }, { scale: 1 }], { duration: 380, easing: 'ease-out' });
+      } else {
+        kids().forEach(k => k.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, fill: 'forwards' }));
+        anim = ymenu.animate([{ transform: 'none', borderRadius: '22px' }, { transform: from(), borderRadius: '999px', opacity: .4 }], { duration: 300, easing: 'cubic-bezier(.5, 0, .3, 1)' });
+        anim.onfinish = () => { if (shut) { H.set.call(ymenu, true); kids().forEach(k => k.getAnimations().forEach(a => a.cancel())); } };
+      }
+    } });
+  }
+  // 2. a work card zooms into its case study (and back): cross-document view transitions. The card you tap and its
+  //    title get the names the study's header and title carry (style.css), so the browser morphs one into the other
+  const name = (card, on) => { const t = card?.querySelector('h3, .rt'); if (!card) return;
+    card.style.viewTransitionName = on ? 'zoom-card' : ''; if (t) t.style.viewTransitionName = on ? 'zoom-title' : ''; };
+  document.addEventListener('click', e => { const a = e.target.closest?.('a.work, a.row'); if (a && !e.metaKey && !e.ctrlKey) name(a, true); }, true);
+  addEventListener('pageshow', () => document.querySelectorAll('a.work, a.row').forEach(a => name(a, false)));
+  addEventListener('pagereveal', e => { try { if (!e.viewTransition) return; const f = navigation.activation?.from?.url; if (!f) return;
+    const path = new URL(f).pathname, a = [...document.querySelectorAll('a.work, a.row')].find(x => new URL(x.href).pathname === path);
+    if (a) { name(a, true); e.viewTransition.finished.finally(() => name(a, false)); } } catch (_) {} });
+  // 3. the big title collapses into a glass title capsule at the top once it scrolls away (tap it: back to the top)
+  const h1 = ${JSON.stringify(current)} === '/' ? null : document.querySelector('main h1'), ttl = document.querySelector('.ttl');
+  if (h1 && ttl) { ttl.textContent = h1.textContent.trim();
+    const up = () => ttl.classList.toggle('on', h1.getBoundingClientRect().bottom < 64);
+    addEventListener('scroll', up, { passive: true }); up();
+    ttl.addEventListener('click', () => scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' })); }
+  // 5. glass that merges, as iOS 26 toolbars do: on phones the title capsule buds out of the Résumé capsule beside it.
+  //    While it grows and slides out, a neck of glass joins the two; when it settles the neck thins and snaps, like a
+  //    drop splitting off. Only in motion: two controls at rest stay two shapes
+  const neck = document.querySelector('.neck'), resCap = document.querySelector('.topbar > a.cap');
+  if (neck && ttl && resCap && !calm) {
+    let until = 0, loop = 0;
+    const pull = () => { const A = resCap.getBoundingClientRect(), B = ttl.getBoundingClientRect(), g = B.left - A.right;
+      const live = performance.now() < until, seen = A.width && getComputedStyle(resCap).visibility !== 'hidden' && +getComputedStyle(resCap).opacity > .5;
+      const k = live && seen && innerWidth <= 700 && g < 44 ? Math.max(0, 1 - g / 44) : 0;
+      neck.style.setProperty('--k', k.toFixed(3));
+      if (k > 0) { neck.style.left = (A.right - 14) + 'px'; neck.style.width = (Math.max(0, g) + 28) + 'px'; neck.style.top = ((A.top + A.bottom) / 2) + 'px'; neck.style.height = A.height + 'px';
+        neck.dataset.tone = ttl.dataset.tone || ''; }
+      if (live) loop = requestAnimationFrame(pull); else loop = 0; };
+    new MutationObserver(() => { until = performance.now() + 380; if (!loop) loop = requestAnimationFrame(pull); }).observe(ttl, { attributes: true, attributeFilter: ['class'] });
+  }
+  // 6. Clear or Tinted glass, the iOS 26.1 choice: tinted is denser and frostier. Remembered on this device
+  const setGlass = m => { if (m === 'tinted') root.dataset.glass = 'tinted'; else delete root.dataset.glass;
+    try { localStorage.setItem('now-glass', m); } catch (_) {}
+    document.querySelectorAll('[data-glass-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.glassSet === m));
+    document.querySelectorAll('[data-glass-toggle]').forEach(b => { const l = m === 'tinted' ? b.dataset.tinted : b.dataset.clear; b.textContent = l;
+      b.setAttribute('aria-label', b.getAttribute('aria-label').split(':')[0] + ': ' + l); b.setAttribute('aria-pressed', m === 'tinted'); }); };
+  setGlass(root.dataset.glass === 'tinted' ? 'tinted' : 'clear');
+  document.querySelectorAll('[data-glass-set]').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); setGlass(b.dataset.glassSet); }));
+  document.querySelectorAll('[data-glass-toggle]').forEach(b => b.addEventListener('click', () => setGlass(root.dataset.glass === 'tinted' ? 'clear' : 'tinted')));
   // adaptive glass, as on iOS: a control reads what's under it and turns dark over dark content, light over light,
   // so its labels stay legible over a purple screenshot as much as over a pale sky. It looks at a few points across
   // the control: an image gives the colour of its pixels there, a panel or page its background colour, else the sky
-  const ctl = () => [...document.querySelectorAll('.topbar .cap, .yearrail, .yearmenu, .tabbar, .cpill')].filter(n => n.offsetWidth);
-  const skip = n => n.closest('.glass, .edge, .collab, .arrive, .sky, #lenses, .topbar, .tabbar');
+  const ctl = () => [...document.querySelectorAll('.topbar .cap, .yearrail, .yearmenu, .tabbar, .cpill, .ttl, .eraswitch .cap')].filter(n => n.offsetWidth);
+  const skip = n => n.closest('.glass, .edge, .collab, .arrive, .sky, #lenses, .topbar, .tabbar, .neck, .eraswitch');
   const px1 = document.createElement('canvas'); px1.width = px1.height = 1; const pg = px1.getContext('2d', { willReadFrequently: true });
   const lum = (r, g, b) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
   function under(x, y) {

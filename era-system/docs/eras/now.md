@@ -76,6 +76,16 @@ box-shadow       1px inset rim (so no panel changes size), soft drop; deeper dro
 - The grey (bordered) buttons are glass buttons: rim, sheen and a lens. The lime buttons stay solid; they're the main action.
 - The tab bar's selection is a glass droplet. Each tab is its own page, so it slides on arrival, from the tab you came from (sessionStorage) to this one, stretching 1.18× and overshooting slightly. It follows the bar as it shrinks.
 
+**iOS 26 behaviours (Dec 2026, Shareef's call: "do all"):**
+
+- The year capsule melts into its menu and back: the glass stretches from the capsule's shape to the menu's, and the rows fade in. The shared switcher only flips `menu.hidden`, so Now wraps that property and animates around it. Menus are denser glass than bars, so their rows read over a dark card.
+- Work card → case study is a cross-document view transition. The tapped card and its title are named `zoom-card` and `zoom-title`; the study's `.shead` and `h1` carry the same names. Going back, the matching card is named on `pagereveal`. It's off with reduced motion.
+- Every page except Home collapses its h1 into a glass title capsule at the top once the heading scrolls away (top centre; on phones, beside Résumé). Tapping it scrolls to the top.
+- A bottom scroll edge effect: content softens as it slides under the tab bar.
+- Merging glass, in motion only: on phones the title capsule buds out of Résumé with a neck of glass between them, which snaps as it settles. A permanent neck between the tab bar and the year capsule was tried and dropped, because they never come closer than 61px.
+- Clear or Tinted glass (iOS 26.1): a segmented control in the year menu and a one-tap toggle at the foot of the rail. Words are in `ui.glass`, and the choice is remembered per device (`now-glass`).
+- The Work filter now matches the controls: a 44px glass capsule track with a capsule thumb. It was a flat grey 10px-corner rectangle, 36px tall. On phones its right edge fades out to show it scrolls.
+
 A work card is a glass card with the screenshot inside it, corners concentric (32 − 10 = 22). A scroll edge effect blurs content as it slides under the top controls.
 
 ## 5a. The sky
