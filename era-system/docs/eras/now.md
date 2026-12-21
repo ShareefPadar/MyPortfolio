@@ -65,6 +65,13 @@ backdrop-filter  blur(12px) saturate(1.4)        no refraction: these are big an
 box-shadow       1px inset rim (so no panel changes size), soft drop; deeper drop on hover for cards that are links
 ```
 
+**Liquid Glass v2 (Dec 2026, Shareef's call: "make every component liquid glass, like iOS"):**
+
+- Controls: a real lens replaces the noise wobble. `layout.mjs` draws a displacement map per control, to its exact shape (flat middle, a cubic curve over the last 24px of the rim). It bends the sky inward at the edge, with a slight R/G/B split, and is redrawn when the control resizes. The blur is 2.5px and the tint is 78% of `--glass`, so the bending shows. Lower tints washed out the tab labels over the dark work cards. Chromium only: Safari and Firefox keep the blur, rim and sheen.
+- Every glass surface (controls and panels): a 1px specular rim (`::before`, a masked gradient) and a sheen (`::after`). Both turn toward the pointer through `--la`, `--lx` and `--ly`. They stay still on touch screens and with reduced motion.
+- Panels get no lens: Apple keeps lensing for controls, and big refracting panels cost frames on phones.
+- Possible next step: adaptive glass that darkens over dark content, as iOS does.
+
 A work card is a glass card with the screenshot inside it, corners concentric (32 − 10 = 22). A scroll edge effect blurs content as it slides under the top controls.
 
 ## 5a. The sky
