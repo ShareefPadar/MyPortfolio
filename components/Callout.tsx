@@ -15,13 +15,13 @@ const Callout = ({ children, label, tone = "note" }: CalloutProps) => {
   const isFlag = tone === "flag";
   return (
     <aside
-      className={`not-prose my-32 max-w-prose border-l-[6px] p-16 md:p-24 ${
+      className={`not-prose my-32 max-w-read border-l-[6px] p-16 pl-[18px] md:p-24 md:pl-[18px] ${
         isFlag ? "border-blue bg-panel" : "border-lime bg-panel"
       }`}
     >
       {label && (
         <p
-          className={`mb-8 font-mono text-[9px] tracking-[0.02em] ${
+          className={`mb-8 font-mono text-[11px] tracking-[0.02em] ${
             isFlag ? "text-blue" : "text-mute"
           }`}
         >

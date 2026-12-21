@@ -55,13 +55,13 @@ const WorkCard = ({ study, featured = false, compact = false }: Props) => {
       </div>
 
       <div className="card-body m-[10px] flex flex-col p-16">
-        <p className="mb-8 font-mono text-[9px] tracking-[0.02em] text-mute">
+        <p className="mb-8 font-mono text-[11px] tracking-[0.02em] text-mute">
           {card.category} · {card.badge}
         </p>
         <h3 className="mb-4 font-sans text-[19px] font-medium leading-[1.4] text-ink">
           {card.headline}
         </h3>
-        <p className="mb-12 font-mono text-[9px] tracking-[0.02em] text-mute">
+        <p className="mb-12 font-mono text-[11px] tracking-[0.02em] text-mute">
           {card.title}
         </p>
         {!compact && (

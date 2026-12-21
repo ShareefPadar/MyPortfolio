@@ -36,7 +36,7 @@ export default function Home() {
       </div>
 
       {/* SELECTED WORK */}
-      <section id="work" data-guide-id="work" className="mx-auto w-full max-w-wide px-16 pt-64 pb-96 md:pt-96 md:pb-128">
+      <section id="work" data-guide-id="work" className="mx-auto w-full max-w-wide px-16 pt-32 pb-96 md:pt-96 md:pb-128">
         <SectionMarker title="SELECTED WORK" />
 
         <div className="grid gap-32 md:grid-cols-2 md:gap-48">
@@ -84,13 +84,13 @@ export default function Home() {
         <div data-guide-id="nda" className="mt-48 md:mt-64">
           <Reveal>
             <div className="sp sp-neutral-4 sp-s4 sp-sunk p-24 md:p-32">
-              <p className="mb-12 flex items-center gap-8 font-mono text-[9px] tracking-[0.02em] text-mute">
+              <p className="mb-12 flex items-center gap-8 font-mono text-[11px] tracking-[0.02em] text-mute">
                 <PixelIcon name="info" size={8} />
                 Under NDA
               </p>
 
               <div className="flex flex-col items-start gap-16 sm:flex-row sm:items-end sm:justify-between sm:gap-32">
-                <p className="max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+                <p className="max-w-read font-sans text-[16px] leading-[1.7] text-ink">
                   This is the work I can show publicly. Seven years of production design for
                   marketplaces and B2B products, across logistics, healthcare and travel, sits
                   under NDA. Ask me about it on a call.

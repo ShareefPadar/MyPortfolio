@@ -32,7 +32,7 @@ const WorkFilter = ({ industries }: { industries: Industry[] }) => {
           type="button"
           onClick={() => set(null)}
           aria-pressed={!active}
-          className={`sp sp-neutral-3 sp-s3 ${!active ? "sp-sunk" : ""} inline-flex min-h-[44px] items-center px-12 font-mono text-[9px] uppercase tracking-[0.11em] ${
+          className={`sp sp-neutral-3 sp-s3 ${!active ? "sp-sunk" : ""} inline-flex min-h-[44px] items-center px-12 font-mono text-[11px] uppercase tracking-[0.11em] ${
             !active ? "text-ink" : "text-mute"
           }`}
         >
@@ -48,7 +48,7 @@ const WorkFilter = ({ industries }: { industries: Industry[] }) => {
               type="button"
               onClick={() => set(on ? null : d)}
               aria-pressed={on}
-              className={`sp sp-neutral-3 sp-s3 ${on ? "sp-sunk" : ""} inline-flex min-h-[44px] items-center gap-8 px-12 font-mono text-[9px] uppercase tracking-[0.11em] ${
+              className={`sp sp-neutral-3 sp-s3 ${on ? "sp-sunk" : ""} inline-flex min-h-[44px] items-center gap-8 px-12 font-mono text-[11px] uppercase tracking-[0.11em] ${
                 on ? "text-ink" : "text-mute"
               }`}
             >

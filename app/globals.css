@@ -77,8 +77,10 @@
   --spacing-128: 128px;
 
   /* containers — v4 reads --container-* for max-w-*, not --max-width-* */
-  --container-prose: 60ch;
-  --container-lead:  52ch;
+  /* One reading width for intro and body: 38rem = 608px, about 72 characters a line at 16px and 60 at 19px.
+     65ch (Tailwind's max-w-prose) measured the font's wide zero, so body text ran ~85 characters. */
+  --container-read:  38rem;   /* max-w-read. Not max-w-prose: Tailwind v4 hard-codes that one to 65ch */
+  --container-lead:  38rem;
   --container-col:   720px;
   --container-wide:  1100px;
 }
@@ -531,13 +533,17 @@
 
   /* Name tag, shown while the guide is quiet. Same lime plate as the bubble so
      the two read as one object in two states. */
+  /* Clippy speaks on the pale yellow of a Windows 95 tooltip, not lime: lime made his bubble the
+     loudest thing on the first screen, louder than the headline (squint test, Dec 2026). */
+  :root { --guide-note: #FFFFE1; }
+
   .guide-name {
     display: inline-block;
-    background: var(--lime);
-    border: 3px solid var(--ink);
+    background: var(--guide-note);
+    border: 2px solid var(--ink);
     padding: 3px 7px 4px;
     font-family: var(--font-mono);
-    font-size: 9px;
+    font-size: 11px;
     letter-spacing: 0.02em;
     line-height: 1;
     color: var(--ink);
@@ -547,8 +553,8 @@
   .guide-bubble {
     position: relative;
     max-width: 264px;
-    background: var(--lime);
-    border: 3px solid var(--ink);
+    background: var(--guide-note);
+    border: 2px solid var(--ink);
     padding: 10px 12px;
     clip-path: var(--notch);
   }
@@ -558,15 +564,14 @@
     height: 8px;
     margin-top: -4px;
     margin-left: 16px;
-    background: var(--lime);
-    border-left: 3px solid var(--ink);
-    border-right: 3px solid var(--ink);
-    border-bottom: 3px solid var(--ink);
+    background: var(--guide-note);
+    border-left: 2px solid var(--ink);
+    border-right: 2px solid var(--ink);
+    border-bottom: 2px solid var(--ink);
     clip-path: polygon(0 0, 100% 0, 40% 100%);
   }
 
-  /* Typing indicator: three 9px INK squares. Never lime — lime on lime
-     disappears (§4.5). */
+  /* Typing indicator: three 9px INK squares. */
   .guide-dot {
     width: 9px;
     height: 9px;
@@ -792,4 +797,10 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
   }
   .chapter.reader h3.sources + ul > li { font-size: 14px; line-height: 1.6; }
   .chapter.reader > :first-child { margin-top: 0; }
+}
+
+/* Small inline text links: on touch screens the hit area grows to 44px tall.
+   Inline padding does not move the line, so the layout is unchanged. */
+@media (pointer: coarse) {
+  a.tap { padding-block: 12px; }
 }

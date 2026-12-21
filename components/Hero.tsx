@@ -25,7 +25,7 @@ const Hero = () => (
         The old py-64/96 stacked a second full gap on top of that clearance,
         pushing the heading almost 300px below the nav for no reason. Bottom
         keeps its size since nothing below the hero clears anything. */}
-    <div className="mx-auto max-w-wide px-16 pb-64 pt-16 md:pb-96 md:pt-32">
+    <div className="mx-auto max-w-wide px-16 pb-48 pt-16 md:pb-96 md:pt-32">
       <div className="grid items-center gap-32 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <p className="mb-16 font-mono text-[11px] tracking-[0.02em] text-mute">
@@ -65,7 +65,7 @@ const Hero = () => (
               line under the CTAs rather than a third button competing with
               them. Geist, because it reads as a sentence. */}
           <p className="mt-24 font-sans text-[14px] leading-[1.6] text-ink">
-            <Link href="/playbook" className="prose-link">
+            <Link href="/playbook" className="tap prose-link">
               Author of The Marketplace UX Playbook
             </Link>
           </p>

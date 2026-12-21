@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const Marker = ({ n, title }: { n: string; title: string }) => (
   <div className="mb-24 flex items-baseline gap-12">
-    <span className="font-pix text-[20px] font-bold leading-none text-blue">{n}</span>
+    <span className="w-[2.4em] shrink-0 font-pix text-[20px] font-bold leading-none text-blue">{n}</span>
     <h2 className="font-pix text-[14px] leading-[1.8] tracking-[0.02em] text-ink">{title}</h2>
   </div>
 );
@@ -24,7 +24,7 @@ export default function About() {
         USUALLY THE ONLY DESIGNER
       </h1>
 
-      <div className="mb-64 max-w-prose space-y-16">
+      <div className="mb-64 max-w-read space-y-16">
         {BIO.map((para, i) => (
           <p
             key={i}
@@ -42,7 +42,7 @@ export default function About() {
       {/* 01 HOW I WORK */}
       <section className="mb-64">
         <Marker n="01" title="HOW I WORK" />
-        <div className="max-w-prose space-y-32">
+        <div className="max-w-read space-y-32">
           {PRINCIPLES.map((p) => (
             <Reveal key={p.title} variant="on">
               <h3 className="mb-8 font-sans text-[17px] font-semibold leading-[1.4] text-ink md:text-[19px]">
@@ -57,18 +57,18 @@ export default function About() {
       {/* 02 WHERE I'VE WORKED */}
       <section className="mb-64">
         <Marker n="02" title="WHERE I'VE WORKED" />
-        <div className="max-w-prose">
+        <div className="max-w-read">
           {JOBS.map((job) => (
             <div key={job.company} className="border-t border-line py-24 first:border-t-0 first:pt-0">
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-16 gap-y-4">
                 <h3 className="font-sans text-[17px] font-semibold leading-[1.4] text-ink">
                   {job.role}
                 </h3>
-                <span className="shrink-0 font-mono text-[9px] tracking-[0.02em] text-mute">
+                <span className="shrink-0 font-mono text-[11px] tracking-[0.02em] text-mute">
                   {job.period}
                 </span>
               </div>
-              <p className="mb-8 font-mono text-[9px] tracking-[0.02em] text-blue">
+              <p className="mb-8 font-mono text-[11px] tracking-[0.02em] text-blue">
                 {job.company}
               </p>
               <p className="font-sans text-[16px] leading-[1.7] text-ink">{job.desc}</p>
@@ -81,7 +81,7 @@ export default function About() {
       </section>
 
       {/* Philosophy — a lime callout, the one accent moment on the page. */}
-      <blockquote className="mb-64 max-w-prose border-l-[6px] border-lime pl-24">
+      <blockquote className="mb-64 max-w-read border-l-[6px] border-lime pl-[18px]">
         <p className="font-sans text-[19px] font-medium leading-[1.4] text-ink md:text-[23px]">
           {PHILOSOPHY}
         </p>

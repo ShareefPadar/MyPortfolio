@@ -68,7 +68,7 @@ const BeforeAfter = ({
                 className="object-cover object-top transition-transform duration-300 group-hover:scale-[1.03]"
               />
               <span className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/10" />
-              <span className="absolute bottom-8 right-8 flex items-center gap-4  bg-black/70 px-8 py-4 text-[9px] font-bold tracking-wide text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
+              <span className="absolute bottom-8 right-8 flex items-center gap-4  bg-black/70 px-8 py-4 text-[11px] font-bold tracking-wide text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100">
                 <PixelIcon name="search" size={8} /> View full size
               </span>
             </button>
@@ -79,7 +79,7 @@ const BeforeAfter = ({
         ))}
       </div>
       {caption && (
-        <figcaption className="mt-16 text-center text-sm text-mute font-sans">{caption}</figcaption>
+        <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">{caption}</figcaption>
       )}
 
       {lightbox && (

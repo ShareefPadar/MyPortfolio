@@ -33,14 +33,14 @@ const BookPlate = () => (
         />
       </div>
 
-      <div className="m-12 flex flex-col border-[3px] border-ink bg-paper p-16 md:p-24">
+      <div className="m-[10px] flex flex-col border-[3px] border-ink bg-paper p-16 md:p-24">
         <p className="mb-12 font-pix text-[11px] leading-[1.8] tracking-[0.02em] text-blue">
           THE PLAYBOOK
         </p>
         <h3 className="mb-12 font-sans text-[19px] font-semibold leading-[1.4] text-ink md:text-[23px]">
           The Marketplace UX Playbook
         </h3>
-        <p className="mb-24 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+        <p className="mb-24 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
           A practical guide to designing two-sided marketplaces: trust, liquidity, pricing,
           booking and payments, with 12 frameworks, a 72-item audit and printable worksheets.
         </p>
@@ -58,7 +58,7 @@ const BookPlate = () => (
         <p className="mt-24 font-sans text-[15px] leading-[1.6] text-ink">
           <a
             href={NEWSLETTER_HREF}
-            className="underline decoration-2 underline-offset-4 hover:text-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
+            className="tap underline decoration-2 underline-offset-4 hover:text-blue focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2"
           >
             Also writing: Other Side of the Marketplace, a newsletter on LinkedIn, every second
             Tuesday

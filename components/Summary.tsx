@@ -17,9 +17,9 @@ const Summary = ({ title, rows, readTime }: SummaryProps) => {
   return (
     <aside aria-label={title} className="card not-prose my-48 mt-[17px]">
       <span className="card-tab">{title}</span>
-      <div className="card-body m-[10px] p-16 md:p-24">
+      <div className="card-body m-[10px] p-16">
         {readTime && (
-          <p className="mb-16 font-mono text-[9px] tracking-[0.02em] text-mute">
+          <p className="mb-16 font-mono text-[11px] tracking-[0.02em] text-mute">
             {readTime} read
           </p>
         )}
@@ -29,7 +29,7 @@ const Summary = ({ title, rows, readTime }: SummaryProps) => {
               key={row.label}
               className="grid gap-4 py-16 first:pt-0 last:pb-0 md:grid-cols-[8rem_1fr] md:gap-32"
             >
-              <dt className="font-mono text-[9px] tracking-[0.02em] text-mute md:pt-4">
+              <dt className="font-mono text-[11px] tracking-[0.02em] text-mute md:pt-4">
                 {row.label}
               </dt>
               <dd className="font-sans text-[16px] leading-[1.7] text-ink">{row.text}</dd>
