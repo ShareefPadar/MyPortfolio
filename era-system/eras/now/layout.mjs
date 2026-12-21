@@ -270,6 +270,40 @@ ${compactFooter ? `  <footer class="footer compact">
     const all = glass(), ro = new ResizeObserver(es => requestAnimationFrame(() => es.forEach(e => lens(e.target, all.indexOf(e.target)))));
     all.forEach((n, i) => { lens(n, i); ro.observe(n); });
   }
+  // adaptive glass, as on iOS: a control reads what's under it and turns dark over dark content, light over light,
+  // so its labels stay legible over a purple screenshot as much as over a pale sky. It looks at a few points across
+  // the control: an image gives the colour of its pixels there, a panel or page its background colour, else the sky
+  const ctl = () => [...document.querySelectorAll('.topbar .cap, .yearrail, .yearmenu, .tabbar, .cpill')].filter(n => n.offsetWidth);
+  const skip = n => n.closest('.glass, .edge, .collab, .arrive, .sky, #lenses, .topbar, .tabbar');
+  const px1 = document.createElement('canvas'); px1.width = px1.height = 1; const pg = px1.getContext('2d', { willReadFrequently: true });
+  const lum = (r, g, b) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
+  function under(x, y) {
+    for (const e of document.elementsFromPoint(x, y)) {
+      if (skip(e)) continue;
+      if (e.tagName === 'IMG' && e.complete && e.naturalWidth) {
+        const b = e.getBoundingClientRect(), sx = (x - b.left) / b.width * e.naturalWidth, sy = (y - b.top) / b.height * e.naturalHeight;
+        try { pg.clearRect(0, 0, 1, 1); pg.drawImage(e, Math.max(0, sx - 8), Math.max(0, sy - 8), 16, 16, 0, 0, 1, 1); const d = pg.getImageData(0, 0, 1, 1).data; return lum(d[0], d[1], d[2]); } catch (_) { continue; }
+      }
+      const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+      if (m && (m[3] === undefined || +m[3] >= .3)) return lum(+m[0], +m[1], +m[2]);
+    }
+    return root.dataset.sky === 'night' ? .08 : .9;
+  }
+  function tone() {
+    for (const n of ctl()) {
+      const b = n.getBoundingClientRect(), tall = b.height > b.width, pts = [];
+      for (let k = 1; k <= 5; k++) pts.push(tall ? [b.left + b.width / 2, b.top + b.height * k / 6] : [b.left + b.width * k / 6, b.top + b.height / 2]);
+      const L = pts.reduce((a, [x, y]) => a + under(x, y), 0) / pts.length, was = n.dataset.tone;
+      const t = L < .4 ? 'dark' : L > .52 ? 'light' : (was || (L < .46 ? 'dark' : 'light'));
+      if (t !== was) n.dataset.tone = t;
+    }
+  }
+  let tq = 0; const toneSoon = () => { if (!tq) tq = requestAnimationFrame(() => { tq = 0; tone(); }); };
+  let tend; addEventListener('scroll', () => { toneSoon(); clearTimeout(tend); tend = setTimeout(toneSoon, 420); }, { passive: true });   // and once it settles: the tab bar shrinks after you scroll
+  document.getElementById('tabbar')?.addEventListener('transitionend', toneSoon); addEventListener('resize', toneSoon); addEventListener('load', toneSoon);
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG') toneSoon(); }, true);
+  new MutationObserver(toneSoon).observe(document.getElementById('yearmenu') || document.body, { attributes: true, attributeFilter: ['hidden'] });
+  tone();
   // the light: the rim's bright edge turns toward the pointer, like a highlight sliding over glass as you tilt a phone
   if (!still) {
     const lit = () => [...document.querySelectorAll('.glass, .tag, .group, .footer, .stats, .soutcome, .scallout, .sshort, .sending, .snext, .spre, .mwin, .work')];

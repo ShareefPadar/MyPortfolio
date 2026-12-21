@@ -70,7 +70,7 @@ box-shadow       1px inset rim (so no panel changes size), soft drop; deeper dro
 - Controls: a real lens replaces the noise wobble. `layout.mjs` draws a displacement map per control, to its exact shape (flat middle, a cubic curve over the last 24px of the rim). It bends the sky inward at the edge, with a slight R/G/B split, and is redrawn when the control resizes. The blur is 2.5px and the tint is 78% of `--glass`, so the bending shows. Lower tints washed out the tab labels over the dark work cards. Chromium only: Safari and Firefox keep the blur, rim and sheen.
 - Every glass surface (controls and panels): a 1px specular rim (`::before`, a masked gradient) and a sheen (`::after`). Both turn toward the pointer through `--la`, `--lx` and `--ly`. They stay still on touch screens and with reduced motion.
 - Panels get no lens: Apple keeps lensing for controls, and big refracting panels cost frames on phones.
-- Possible next step: adaptive glass that darkens over dark content, as iOS does.
+- Adaptive glass, as on iOS: the controls (Résumé, year capsule, rail and menu, tab bar, guide capsule) sample five points under themselves on scroll, after the tab bar's shrink and on image load. An image gives its pixels' colour there, a panel or page its background, else the sky. They switch to a dark or light tone (`data-tone`) with hysteresis (dark below .40 luminance, light above .52), so they don't flicker at a boundary. This works in every browser, Safari included.
 
 A work card is a glass card with the screenshot inside it, corners concentric (32 − 10 = 22). A scroll edge effect blurs content as it slides under the top controls.
 

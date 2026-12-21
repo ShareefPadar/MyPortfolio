@@ -126,7 +126,7 @@ button { font: inherit; color: inherit; }
   display: flex; gap: 2px; padding: 5px; border-radius: 999px; }
 .tab { display: grid; justify-items: center; gap: 1px; min-width: 84px; max-width: 140px; padding: 7px 16px 6px; border-radius: 999px; overflow: hidden; white-space: nowrap;
   color: var(--text); font-size: 11px; font-weight: 600; text-decoration: none;
-  transition: min-width .35s var(--era-ease), max-width .35s var(--era-ease), padding .35s var(--era-ease), opacity .25s, visibility .25s; }
+  transition: min-width .35s var(--era-ease), max-width .35s var(--era-ease), padding .35s var(--era-ease), opacity .25s, visibility .25s, color .35s var(--era-ease), background-color .35s var(--era-ease); }
 .tab:hover { text-decoration: none; }
 .tab svg { width: 24px; height: 24px; }
 .tab[aria-current="page"] { color: var(--action); background: var(--fill); }
@@ -545,5 +545,14 @@ section[id] { scroll-margin-top: 96px; }
   background: radial-gradient(80% 60% at var(--lx, 20%) var(--ly, -10%), var(--sheen), transparent 60%); opacity: .35; }
 .group, .footer, .stats, .soutcome, .scallout, .sshort, .sending, .snext, .spre, .mwin, .work { position: relative; }
 /* with the lens on, the controls can be clearer: less frost, so you see the sky bend instead of a blur */
-.lg-lens .glass, .lg-lens .tag { background: color-mix(in srgb, var(--glass) 78%, transparent); }
+.lg-lens .glass { background: color-mix(in srgb, var(--glass) 78%, transparent); }   /* not the guide's bubble: it keeps its denser glass, it sits over anything */
 @media (prefers-reduced-transparency: reduce) { .glass::before, .glass::after, .tag::before, .tag::after { display: none; } }
+/* adaptive glass: layout.mjs sets data-tone from what's under each control, whatever the sky */
+.glass[data-tone="dark"] {
+  --glass: rgba(30, 30, 34, .5); --text: #F5F5F7; --text-muted: rgba(235, 235, 245, .66); --action: #4DA3FF; --fill: rgba(118, 118, 128, .34);
+  --glass-rim: rgba(255, 255, 255, .28); --glass-edge: rgba(255, 255, 255, .08); --spec: rgba(255, 255, 255, .6); --spec-lo: rgba(255, 255, 255, .1); --sheen: rgba(255, 255, 255, .16); }
+.glass[data-tone="light"] {
+  --glass: rgba(255, 255, 255, .52); --text: #1D1D1F; --text-muted: rgba(60, 60, 67, .7); --action: #0066CC; --fill: rgba(118, 118, 128, .14);
+  --glass-rim: rgba(255, 255, 255, .95); --glass-edge: rgba(0, 0, 0, .07); --spec: rgba(255, 255, 255, .95); --spec-lo: rgba(255, 255, 255, .22); --sheen: rgba(255, 255, 255, .5); }
+.glass[data-tone] { color: var(--text); transition: background-color .35s var(--era-ease), color .35s var(--era-ease); }
+@media (prefers-reduced-motion: reduce) { .glass[data-tone] { transition: none; } }
