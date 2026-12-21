@@ -95,7 +95,7 @@ a { color: inherit; }
 .eyebrow { font: 400 15px var(--era-label); letter-spacing: .16em; text-transform: uppercase; color: var(--text-inverse-muted); margin: 0 0 20px; }
 .hero h1 { margin: 0 0 24px; font: 300 clamp(34px, 5vw, 60px)/1.14 var(--era-head); text-transform: uppercase; letter-spacing: .01em; }
 .hero h1 em { font-style: normal; font-weight: 600; color: var(--accent); }
-.hero .lead { margin: 0 0 36px; max-width: 46ch; font-size: 18px; color: var(--text-inverse-muted); }
+.hero .lead { margin: 0 0 36px; max-width: 46ch; font-size: 18px; color: var(--text-inverse-muted); text-wrap: pretty; }   /* no last word alone on a line */
 .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 .avatar-col { display: grid; justify-items: center; gap: 28px; }
 .avatar { width: min(320px, 70vw); aspect-ratio: 1; border-radius: 50%; overflow: hidden; background: var(--action);
@@ -341,7 +341,8 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .btn-ink:hover { background: #37474F; }
 
 /* ═══ Case study: a Material article ═══ */
-.study .col { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+.study .col { max-width: 1140px; margin: 0 auto; padding: 0 24px; }   /* the page's own grid, so the article starts on the header's left edge */
+.study .col > * { max-width: 712px; }   /* and reads at a 712px measure */
 .lprogress { position: sticky; top: 64px; z-index: 85; height: 4px; background: rgba(205,242,43,.25); }
 .lprogress i { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--accent); transition: width .15s linear; }
 .shead .wrap { display: block; padding-top: 40px; padding-bottom: 56px; }
@@ -369,7 +370,7 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .sh2::after { content: ""; position: absolute; left: 0; bottom: 0; width: 48px; height: 5px; background: var(--accent); }
 .sh3 { margin: 36px 0 12px; font: 600 20px/1.35 var(--era-body, 'Open Sans', sans-serif); }
 .shr { border: 0; height: 1px; background: var(--line); margin: 48px 0; }
-.squote { margin: 36px 0; padding: 4px 0 4px 24px; border-left: 6px solid var(--accent); }
+.squote { margin: 36px 0; padding: 4px 0 4px 18px; border-left: 6px solid var(--accent); }   /* 6 + 18: text 24px in, like lists, cards and the short version */
 .squote p { margin: 0; font: 300 clamp(20px, 2.2vw, 24px)/1.45 var(--era-head); color: var(--text); }
 .squote .scite { margin-top: 12px; font: 400 14px var(--era-label); letter-spacing: .1em; text-transform: uppercase; color: var(--text-muted); }
 .scallout { margin: 32px 0; padding: 20px 24px; background: #fff; border-top: 4px solid var(--accent); box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.18); }
@@ -385,10 +386,10 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .spre { margin: 24px 0; padding: 18px 20px; overflow-x: auto; background: #263238; color: #ECEFF1; border-radius: 2px; }
 .spre code { font: 14px/1.7 'Roboto Mono', Menlo, Consolas, monospace; white-space: pre; }
 .sshort { margin: 32px 0; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.18); }
-.sshort-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px 20px; background: var(--action); color: #fff;
+.sshort-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; padding: 14px 24px; background: var(--action); color: #fff;
   font: 400 15px var(--era-label); letter-spacing: .14em; text-transform: uppercase; }
 .sshort .snote { color: #CFE0F8; }
-.sshort dl { margin: 0; padding: 4px 20px 8px; }
+.sshort dl { margin: 0; padding: 4px 24px 8px; }
 .sshort dl div { display: grid; grid-template-columns: 150px minmax(0, 1fr); gap: 16px; padding: 14px 0; }
 .sshort dl div + div { border-top: 1px solid var(--line); }
 .sshort dt { font: 400 14px var(--era-label); letter-spacing: .1em; text-transform: uppercase; color: var(--action); padding-top: 2px; }
@@ -558,8 +559,20 @@ header .resume { transition: opacity .2s ease, visibility .2s ease; }
 .sfold-body { margin-top: 18px; }
 .scards { margin: 32px 0; }
 .scards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin: 0; padding: 0; list-style: none; }
-.scard { display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #fff; border-top: 4px solid var(--line); box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.18); }
+.scard { display: flex; flex-direction: column; gap: 6px; padding: 20px 24px; background: #fff; border-top: 4px solid var(--line); box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.18); }
 .scard.up { border-top-color: var(--accent); }
 .scard .sdir { font-size: 24px; line-height: 1; color: var(--text-muted); } .scard.up .sdir { color: var(--action); }
 .scard strong { font-size: 16px; line-height: 1.3; } .scard .snote { font-size: 14px; color: var(--text-muted); }
 .scards figcaption { margin-top: 10px; font-size: 14px; color: var(--text-muted); }
+
+/* ── craft pass (Dec 2026) ── */
+/* Phones: the hero's two buttons stack at one width, not two different ones */
+@media (max-width: 560px) { .hero .row .btn { flex: 1 1 100%; } }
+/* Wide screens: each role reads as a row, date and title on the left, what I did on the right,
+   so the timeline fills the page instead of its left half, and the dates scan down one column */
+@media (min-width: 900px) {
+  .stepper { max-width: none; }
+  .step { display: grid; grid-template-columns: minmax(0, 320px) minmax(0, 62ch); column-gap: 56px; align-items: start; }
+  .step .when, .step h3, .step .where { grid-column: 1; }
+  .step .what { grid-column: 2; grid-row: 1 / span 3; padding-top: 2px; }
+}
