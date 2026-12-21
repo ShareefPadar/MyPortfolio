@@ -183,7 +183,7 @@ ${compactFooter ? `  <footer class="footer compact">
     const r = el.getBoundingClientRect();
     if (el.closest('.topbar')) return [scrollX + r.left + r.width * .4, scrollY + r.bottom - 8];
     if (seen(r)) { const rg = document.createRange(); rg.selectNodeContents(el); const rs = rg.getClientRects(), l = rs[rs.length - 1] || r;
-      return [scrollX + Math.min(l.right + 10, innerWidth - 60), scrollY + l.top + l.height * .55]; }
+      return [scrollX + Math.min(l.right + 10, innerWidth - 60), scrollY + l.top + l.height * .85]; }   // at the baseline: higher, its tag hung over the headline's last line
     if (sec) { const q = sec.getBoundingClientRect(); if (seen(q)) return [scrollX + q.left + q.width * .5, scrollY + Math.max(90, Math.min(q.top + 40, innerHeight * .45))]; }
     return null;
   }
