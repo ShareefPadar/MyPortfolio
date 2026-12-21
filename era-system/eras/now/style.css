@@ -179,8 +179,8 @@ button { font: inherit; color: inherit; }
 .page > *, .study > * { min-width: 0; }
 @media (max-width: 600px) { .page { gap: 64px; padding-top: calc(88px + env(safe-area-inset-top, 0px)); } }
 .large { margin: 0; font: 700 clamp(44px, 7vw, 80px)/1.03 var(--era-display); letter-spacing: -.015em; text-wrap: balance; }
-.lead { margin: 22px 0 0; max-width: 38ch; font-size: clamp(19px, 1.9vw, 22px); line-height: 1.42; color: var(--text-muted); }
-.lead.wide { max-width: 54ch; }   /* About's long intro: as wide as the prose under it (62ch at 19px), not the home hero's two short lines */
+.lead { margin: 22px 0 0; max-width: 54ch; font-size: clamp(19px, 1.9vw, 22px); line-height: 1.42; color: var(--text-muted); text-wrap: pretty; }
+/* 54ch at 22px = the prose's 62ch at 19px, so an intro is as wide as the body text under it; pretty wrapping keeps a last word from sitting alone */
 .title2 { margin: 0 0 22px; font: 700 clamp(28px, 3.2vw, 34px)/1.15 var(--era-display); letter-spacing: -.01em; }
 .byline { margin: 20px 0 0; font-size: 15px; color: var(--text-muted); }
 .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-bottom: 8px; font-size: 17px; }
