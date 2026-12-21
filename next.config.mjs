@@ -57,6 +57,11 @@ const nextConfig = {
         destination: '/work',
         permanent: true,
       },
+      // Sanad, Wio and the Almosafer audit were never published but went out on
+      // CVs (Dec 2026). Old links land on the homepage.
+      { source: '/work/sanad', destination: '/', permanent: true },
+      { source: '/work/wio', destination: '/', permanent: true },
+      { source: '/work/almosafer-audit', destination: '/', permanent: true },
     ]
   },
 }
