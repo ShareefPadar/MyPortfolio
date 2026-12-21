@@ -74,6 +74,7 @@ export default function render(args) {
 
   const main = `  <section class="hero" data-guide-id="hero" aria-labelledby="hero-title">
     <div>
+      <p class="byline">${esc(p.eyebrow)}</p>
       <h1 class="large" id="hero-title">${esc(p.statement.before)} ${esc(p.statement.accent)}</h1>
       <p class="lead">${esc(p.lead)}</p>
       <p class="credit"><a href="${esc(B.credit.href)}">${esc(B.credit.label)}</a></p>
@@ -81,7 +82,6 @@ export default function render(args) {
         <a class="btn prominent" href="${esc(c.ctas.primary.href)}">${esc(c.ctas.primary.label)}</a>
         <a class="btn bordered" href="${esc(c.ctas.resume.href)}">${esc(c.ctas.resume.label)}</a>
       </div>
-      <p class="byline">${esc(p.eyebrow)}</p>
     </div>
   </section>
 
