@@ -138,7 +138,7 @@ ${compactFooter ? `  <footer class="footer compact">
 
   // ── the tab bar shrinks to the current tab while you scroll down, comes back when you scroll up ──
   const bar = document.getElementById('tabbar'); let lastY = scrollY;
-  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastY) > 6) { bar.classList.toggle('min', y > lastY && y > 120); lastY = y; } }, { passive: true });
+  addEventListener('scroll', () => { const y = scrollY; if (Math.abs(y - lastY) > 6) { const down = y > lastY && y > 120; bar.classList.toggle('min', down); document.documentElement.toggleAttribute('data-reading', down); lastY = y; } }, { passive: true });
 
   // ── copy → copied: the button fills with the tint ──
   const live = document.getElementById('copied');

@@ -182,7 +182,7 @@ button { font: inherit; color: inherit; }
 .lead { margin: 22px 0 0; max-width: 54ch; font-size: clamp(19px, 1.9vw, 22px); line-height: 1.42; color: var(--text-muted); text-wrap: pretty; }
 /* 54ch at 22px = the prose's 62ch at 19px, so an intro is as wide as the body text under it; pretty wrapping keeps a last word from sitting alone */
 .title2 { margin: 0 0 22px; font: 700 clamp(28px, 3.2vw, 34px)/1.15 var(--era-display); letter-spacing: -.01em; }
-.byline { margin: 20px 0 0; font-size: 15px; color: var(--text-muted); }
+.byline { margin: 0 0 16px; font-size: 15px; color: var(--text-muted); }   /* who, above the claim: name and role lead, as they do on a business card */
 .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-bottom: 8px; font-size: 17px; }
 .back { gap: 6px; justify-self: start; }
 .back svg { width: 11px; height: 18px; }
@@ -211,24 +211,24 @@ button { font: inherit; color: inherit; }
 .work:hover .shotwell img { transform: scale(1.02); }
 .kicker { margin: 0; font-size: 14px; color: var(--text-muted); }
 .work h3 { margin: 2px 0 0; font: 600 22px/1.25 var(--era-display); text-wrap: balance; }
-.work .meta { margin: 0; font-size: 15px; color: var(--text-muted); }
+.work .meta { margin: 0; font-size: 14px; color: var(--text-muted); }
 .work .sum { margin: 0; font-size: 16px; color: var(--text-muted); max-width: 52ch; }
 
 /* grouped panels (Settings-style): NDA note, live products, lists */
-.group { background: var(--surface); border-radius: var(--r-panel); padding: 6px 24px; }
+.group { background: var(--surface); border-radius: var(--r-panel); padding: 6px 28px; }
 .row { display: grid; gap: 6px; padding: 18px 0; border-top: .5px solid var(--line); }
 .row:first-child { border-top: 0; }
 .row h3 { margin: 0; font: 600 20px/1.3 var(--era-display); }
-.row p { margin: 0; font-size: 16px; color: var(--text-muted); }
+.row p { margin: 0; font-size: 16px; color: var(--text-muted); max-width: 68ch; }   /* a panel is 1080px wide; a line stays readable */
 .row .kicker { margin: 0; font-size: 14px; color: var(--text-muted); }
 .row .meta { font-size: 15px; margin-top: -2px; }
 .row .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 6px; font-size: 16px; }
-.note { padding: 26px 28px; }
+.note { padding: 28px; }
 .note h2 { margin: 0 0 6px; font: 600 20px/1.3 var(--era-display); }
 .note p { margin: 0 0 12px; color: var(--text-muted); max-width: 60ch; }
 
 /* footer */
-.footer { background: var(--surface); border-radius: var(--r-panel); padding: 44px 32px 28px; display: grid; gap: 10px; }
+.footer { background: var(--surface); border-radius: var(--r-panel); padding: 44px 28px 28px; display: grid; gap: 10px; }
 .footer .where { margin: 0; font-size: 15px; color: var(--text-muted); }
 .footer h2 { margin: 0; font: 700 clamp(40px, 5.5vw, 64px)/1.05 var(--era-display); letter-spacing: -.015em; }
 .footer .intro { margin: 0; color: var(--text-muted); max-width: 40ch; font-size: 19px; }
@@ -284,32 +284,32 @@ button { font: inherit; color: inherit; }
 .shead { display: grid; }
 .shead .kicker { margin: 0 0 12px; font-size: 17px; }
 .shead .kicker .num { color: var(--text); font-weight: 600; margin-right: 6px; }
-.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 32px 0 0; background: var(--surface); border-radius: var(--r-panel); padding: 6px 12px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); margin: 32px 0 0; background: var(--surface); border-radius: var(--r-panel); padding: 6px 16px; }
 .stats div { padding: 14px 12px; }
 .stats dt { font-size: 13px; color: var(--text-muted); }
 .stats dd { margin: 2px 0 0; font-size: 17px; font-weight: 600; }
 .slead { margin: 28px 0 0; max-width: 46ch; font-size: clamp(19px, 2vw, 23px); line-height: 1.45; color: var(--text-muted); }
-.soutcome { margin-top: 24px; padding: 22px 24px; border-radius: var(--r-panel); background: var(--surface); max-width: 760px; }
+.soutcome { margin-top: 24px; padding: 24px 28px; border-radius: var(--r-panel); background: var(--surface); max-width: 760px; }
 .slab { margin: 0 0 6px; font-size: 15px; font-weight: 600; color: var(--text); }
 .soutcome p:last-child { margin: 0; color: var(--text-muted); }
 .sstatement { margin: 0; }
 .sstatement blockquote { margin: 0; }
 .sstatement p { margin: 0; max-width: 26ch; font: 600 clamp(28px, 4vw, 44px)/1.18 var(--era-display); letter-spacing: -.01em; text-wrap: balance; }
-.col { max-width: 700px; width: 100%; margin: 0 auto; }
+.col { max-width: 700px; width: 100%; margin: 0; }   /* left, on the same edge as the title and the facts: one axis down the whole page */
 .sp { margin: 0 0 20px; font-size: 19px; line-height: 1.6; }
 .sp strong, .sp b { font-weight: 600; }
 .sh2 { margin: 52px 0 16px; font: 700 clamp(26px, 3vw, 32px)/1.2 var(--era-display); letter-spacing: -.005em; }
 .sh3 { margin: 34px 0 10px; font: 600 21px/1.3 var(--era-display); }
 .shr { margin: 44px 0; border: 0; border-top: .5px solid var(--line); }
-.squote { margin: 34px 0; padding: 0 0 0 20px; border-left: 3px solid var(--line); }
+.squote { margin: 34px 0; padding: 0 0 0 25px; border-left: 3px solid var(--line); }
 .squote p { margin: 0; font: 500 22px/1.45 var(--era-display); }
 .squote .scite { margin-top: 10px; font: 15px var(--era-text); color: var(--text-muted); }
-.scallout { margin: 30px 0; padding: 22px 24px; border-radius: var(--r-panel); background: var(--surface); }
+.scallout { margin: 30px 0; padding: 24px 28px; border-radius: var(--r-panel); background: var(--surface); }
 .scallout p { margin: 0 0 10px; font-size: 17px; } .scallout p:last-child { margin: 0; }
-.slist { margin: 0 0 22px; padding-left: 22px; font-size: 19px; line-height: 1.6; }
+.slist { margin: 0 0 22px; padding-left: 28px; font-size: 19px; line-height: 1.6; }
 .slist li { margin-bottom: 8px; }
-.spre { margin: 26px 0; padding: 18px 20px; overflow-x: auto; border-radius: var(--r-inner); background: var(--surface); font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
-.sshort { margin: 32px 0; padding: 8px 24px 6px; border-radius: var(--r-panel); background: var(--surface); }
+.spre { margin: 26px 0; padding: 20px 28px; overflow-x: auto; border-radius: var(--r-inner); background: var(--surface); font: 14px/1.6 ui-monospace, "SF Mono", Menlo, monospace; }
+.sshort { margin: 32px 0; padding: 8px 28px 6px; border-radius: var(--r-panel); background: var(--surface); }
 .sshort-head { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; padding: 14px 0 10px; }
 .sshort-head .tab-l { font-weight: 600; }
 .snote { font-size: 14px; color: var(--text-muted); }
@@ -363,7 +363,7 @@ button { font: inherit; color: inherit; }
 /* a work card is a glass card now: the screenshot sits inside it, corners concentric (32 − 10 = 22) */
 .work { padding: 10px 10px 20px; border-radius: var(--r-panel); }
 .work .shotwell { border-radius: 22px; outline: .5px solid var(--line); outline-offset: -.5px; }   /* a hairline, or a white screenshot melts into the day glass */
-.work > p, .work > h3 { padding: 0 12px; }
+.work > p, .work > h3 { padding: 0 18px; }   /* 10px card inset + 18 = 28: card text starts where panel text does */
 /* cards that are links lift a little under the pointer */
 .work, .snext { transition: transform .5s var(--era-ease), box-shadow .5s var(--era-ease); }
 @media (hover: hover) {
@@ -502,8 +502,21 @@ section[id] { scroll-margin-top: 96px; }
 .sfold[open] > summary::before { content: "−"; }
 .sfold-body { margin-top: 18px; }
 .scards { margin: 32px 0; }
-.scards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
-.scard { display: flex; flex-direction: column; gap: 6px; padding: 18px; border-radius: var(--r-panel); background: var(--surface); }
+.scards ul { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; }
+.scard { display: flex; flex-direction: column; gap: 6px; padding: 22px 28px; border-radius: var(--r-panel); background: var(--surface); }
 .scard .sdir { font-size: 26px; line-height: 1; color: var(--text-muted); } .scard.up .sdir { color: var(--action); }
 .scard strong { font-size: 17px; line-height: 1.3; } .scard .snote { font-size: 14px; color: var(--text-muted); }
 .scards figcaption { margin-top: 10px; font-size: 14px; color: var(--text-muted); }
+
+/* ── craft pass (Dec 2026) ── */
+/* Tablets get a tablet margin, not a phone one */
+@media (min-width: 601px) and (max-width: 1160px) { .page { padding-left: 36px; padding-right: 36px; } }
+/* Text links on touch screens: a 44px target without moving the layout */
+@media (pointer: coarse) {
+  .credit a, .links a, .socials a, .note a, .also a, .mailrow a { padding-block: 10px; margin-block: -10px; }
+}
+/* Under 1280px the Résumé pill floats over the article: it steps aside while you read down, and comes back the moment you scroll up, with the tab bar */
+@media (max-width: 1279px) {
+  .topbar > a.cap { transition: opacity .2s ease, visibility .2s ease, transform .25s var(--era-ease); }
+  [data-reading] .topbar > a.cap { opacity: 0; visibility: hidden; transform: translateY(-12px); }
+}
