@@ -95,7 +95,7 @@ export default function Footer({ variant = "full" }: { variant?: "full" | "minim
         )}
 
         <div className="flex flex-wrap items-center justify-between gap-16 border-t border-nline pt-24">
-          <p className="font-mono text-[9px] tracking-[0.02em] text-ntext">
+          <p className="font-mono text-[11px] tracking-[0.02em] text-ntext">
             Designed &amp; built by Shareef Padar
           </p>
           <a

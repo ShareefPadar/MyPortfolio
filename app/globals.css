@@ -793,3 +793,9 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
   .chapter.reader h3.sources + ul > li { font-size: 14px; line-height: 1.6; }
   .chapter.reader > :first-child { margin-top: 0; }
 }
+
+/* Small inline text links: on touch screens the hit area grows to 44px tall.
+   Inline padding does not move the line, so the layout is unchanged. */
+@media (pointer: coarse) {
+  a.tap { padding-block: 12px; }
+}

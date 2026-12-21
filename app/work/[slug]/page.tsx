@@ -118,7 +118,7 @@ function metaValue(project: CaseStudy, key: MetaKey): string | undefined {
 
 const Meta = ({ label, value, wide = false }: { label: string; value: string; wide?: boolean }) => (
   <div className={wide ? "col-span-2 sm:col-span-full" : undefined}>
-    <dt className="font-mono text-[9px] tracking-[0.02em] text-mute">{label}</dt>
+    <dt className="font-mono text-[11px] tracking-[0.02em] text-mute">{label}</dt>
     <dd className="mt-4 font-sans text-[14px] leading-[1.5] text-ink">{value}</dd>
   </div>
 );
@@ -191,7 +191,7 @@ export default async function WorkItem({
         {/* Disclosure quote — the honesty note, before any of the work. */}
         {project.quote && (
           <Reveal variant="head" className="pb-48">
-            <blockquote className="border-l-[6px] border-blue pl-24">
+            <blockquote className="border-l-[6px] border-blue pl-[18px]">
               <p className="font-sans text-[19px] font-medium leading-[1.4] text-ink md:text-[23px]">
                 {project.quote}
               </p>
@@ -237,7 +237,7 @@ export default async function WorkItem({
           systems arguing (§7.4). */}
       <div className="study border-t-[3px] border-ink py-48">
         <Link href={`/work/${next.slug}`} className="group block">
-          <span className="font-mono text-[9px] tracking-[0.02em] text-mute">
+          <span className="font-mono text-[11px] tracking-[0.02em] text-mute">
             Next story
           </span>
           <span className="mt-8 block font-sans text-[23px] font-medium leading-[1.3] text-ink">

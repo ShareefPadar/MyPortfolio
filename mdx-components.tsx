@@ -55,7 +55,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
     /* Inline links are ink text with a blue rule underneath, never blue text
        (§8). Hover swaps the rule for a lime highlight. */
     a: (props: React.AnchorHTMLAttributes<HTMLAnchorElement>) => (
-      <a className="prose-link" {...props} />
+      <a className="tap prose-link" {...props} />
     ),
     /**
      * Blockquote carries two different things in this content, so it is
@@ -68,7 +68,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
      */
     blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
       <blockquote
-        className="my-32 max-w-prose border-l-[6px] border-lime pl-24
+        className="my-32 max-w-prose border-l-[6px] border-lime pl-[18px]
                    [&_p]:mb-12 [&_p]:font-sans [&_p]:text-[19px] [&_p]:font-medium
                    [&_p]:leading-[1.4] [&_p]:text-ink md:[&_p]:text-[23px]
                    [&_p:last-child]:mb-0

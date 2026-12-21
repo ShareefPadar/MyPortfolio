@@ -64,7 +64,7 @@ export default function KitchenSink() {
                         className={`sp sp-${name}-${scale} sp-s${scale} grid h-64 w-128 place-items-center`}
                       >
                         <span
-                          className={`font-mono text-[9px] uppercase tracking-[0.11em] ${dark ? "text-ntext" : "text-mute"}`}
+                          className={`font-mono text-[11px] uppercase tracking-[0.11em] ${dark ? "text-ntext" : "text-mute"}`}
                         >
                           s{scale}
                         </span>
@@ -73,7 +73,7 @@ export default function KitchenSink() {
                         className={`sp sp-${name}-${scale} sp-s${scale} sp-sunk grid h-64 w-128 place-items-center`}
                       >
                         <span
-                          className={`font-mono text-[9px] uppercase tracking-[0.11em] ${dark ? "text-ntext" : "text-mute"}`}
+                          className={`font-mono text-[11px] uppercase tracking-[0.11em] ${dark ? "text-ntext" : "text-mute"}`}
                         >
                           sunk
                         </span>
@@ -124,7 +124,7 @@ export default function KitchenSink() {
           {(Object.keys(ICONS) as IconName[]).map((n) => (
             <div key={n} className="flex flex-col items-center gap-8">
               <PixelIcon name={n} size={24} className="text-ink" />
-              <span className="font-mono text-[9px] uppercase tracking-[0.11em] text-mute">{n}</span>
+              <span className="font-mono text-[11px] uppercase tracking-[0.11em] text-mute">{n}</span>
             </div>
           ))}
         </div>
@@ -133,7 +133,7 @@ export default function KitchenSink() {
           {ICON_SIZES.map((s) => (
             <div key={s} className="flex flex-col items-center gap-8">
               <PixelIcon name="arrowR" size={s} className="text-blue" />
-              <span className="font-mono text-[9px] text-mute">{s}</span>
+              <span className="font-mono text-[11px] text-mute">{s}</span>
             </div>
           ))}
         </div>
@@ -237,7 +237,7 @@ export default function KitchenSink() {
             <p className="mt-8 font-mono text-[11px] leading-[1.5] tracking-[0.02em] text-mute">
               Shareef Padar · Dubai
             </p>
-            <p className="mt-4 font-mono text-[9px] leading-[1.4] tracking-[0.02em] text-mute">
+            <p className="mt-4 font-mono text-[11px] leading-[1.4] tracking-[0.02em] text-mute">
               Fintech · Live
             </p>
           </div>

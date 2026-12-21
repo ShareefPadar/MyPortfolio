@@ -29,7 +29,7 @@ const DeviceFrame = ({ children, url = "prototype", label, caption }: DeviceFram
       {label && (
         <div className="mb-12 flex items-center gap-8">
           <span className="led inline-block h-8 w-8 bg-lime" aria-hidden="true" />
-          <span className="font-mono text-[9px] tracking-[0.02em] text-mute">
+          <span className="font-mono text-[11px] tracking-[0.02em] text-mute">
             {label}
           </span>
         </div>
@@ -43,7 +43,7 @@ const DeviceFrame = ({ children, url = "prototype", label, caption }: DeviceFram
             <span className="h-8 w-8 bg-mute" />
             <span className="h-8 w-8 bg-mute" />
           </span>
-          <span className="mx-auto font-mono text-[9px] tracking-[0.08em] text-mute">
+          <span className="mx-auto font-mono text-[11px] tracking-[0.08em] text-mute">
             {url}
           </span>
           <span className="w-[26px]" aria-hidden="true" />

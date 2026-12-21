@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 const Marker = ({ n, title }: { n: string; title: string }) => (
   <div className="mb-24 flex items-baseline gap-12">
-    <span className="font-pix text-[20px] font-bold leading-none text-blue">{n}</span>
+    <span className="w-[2.4em] shrink-0 font-pix text-[20px] font-bold leading-none text-blue">{n}</span>
     <h2 className="font-pix text-[14px] leading-[1.8] tracking-[0.02em] text-ink">{title}</h2>
   </div>
 );
@@ -64,11 +64,11 @@ export default function About() {
                 <h3 className="font-sans text-[17px] font-semibold leading-[1.4] text-ink">
                   {job.role}
                 </h3>
-                <span className="shrink-0 font-mono text-[9px] tracking-[0.02em] text-mute">
+                <span className="shrink-0 font-mono text-[11px] tracking-[0.02em] text-mute">
                   {job.period}
                 </span>
               </div>
-              <p className="mb-8 font-mono text-[9px] tracking-[0.02em] text-blue">
+              <p className="mb-8 font-mono text-[11px] tracking-[0.02em] text-blue">
                 {job.company}
               </p>
               <p className="font-sans text-[16px] leading-[1.7] text-ink">{job.desc}</p>
@@ -81,7 +81,7 @@ export default function About() {
       </section>
 
       {/* Philosophy — a lime callout, the one accent moment on the page. */}
-      <blockquote className="mb-64 max-w-prose border-l-[6px] border-lime pl-24">
+      <blockquote className="mb-64 max-w-prose border-l-[6px] border-lime pl-[18px]">
         <p className="font-sans text-[19px] font-medium leading-[1.4] text-ink md:text-[23px]">
           {PHILOSOPHY}
         </p>

@@ -18,7 +18,7 @@ const SystemPlate = () => (
         <FilmVideo film={MIZAN_VIDEO} />
       </div>
 
-      <div className="m-12 flex flex-col border-[3px] border-ink bg-paper p-16 md:p-24">
+      <div className="m-[10px] flex flex-col border-[3px] border-ink bg-paper p-16 md:p-24">
         <p className="mb-12 font-pix text-[11px] leading-[1.8] tracking-[0.02em] text-blue">
           THE DESIGN SYSTEM
         </p>

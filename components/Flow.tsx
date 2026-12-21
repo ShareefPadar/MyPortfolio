@@ -59,7 +59,7 @@ const Flow = ({ steps, caption, aspect = "aspect-[9/19.5]" }: FlowProps) => {
               <span className="absolute left-8 top-8 flex h-24 w-24 items-center justify-center  bg-night/80 text-[11px] font-bold text-white">
                 {step.number}
               </span>
-              <span className="absolute bottom-8 right-8 flex items-center gap-4  bg-black/70 px-8 py-4 text-[9px] font-bold tracking-wide text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:px-8">
+              <span className="absolute bottom-8 right-8 flex items-center gap-4  bg-black/70 px-8 py-4 text-[11px] font-bold tracking-wide text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 md:px-8">
                 <PixelIcon name="search" size={8} />
               </span>
             </button>
@@ -70,7 +70,7 @@ const Flow = ({ steps, caption, aspect = "aspect-[9/19.5]" }: FlowProps) => {
         ))}
       </div>
       {caption && (
-        <figcaption className="mt-16 text-center text-sm text-mute font-sans">{caption}</figcaption>
+        <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">{caption}</figcaption>
       )}
 
       {lightbox && (

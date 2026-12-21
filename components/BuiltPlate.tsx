@@ -18,12 +18,12 @@ const BuiltPlate = () => (
           {(b.caseStudy || b.launch) && (
             <div className="mt-8 flex flex-wrap gap-16 font-mono text-[12px]">
               {b.caseStudy && (
-                <Link href={b.caseStudy} className="text-blue underline underline-offset-4">
+                <Link href={b.caseStudy} className="tap text-blue underline underline-offset-4">
                   Case study
                 </Link>
               )}
               {b.launch && (
-                <a href={b.launch} target="_blank" rel="noopener" className="text-blue underline underline-offset-4">
+                <a href={b.launch} target="_blank" rel="noopener" className="tap text-blue underline underline-offset-4">
                   {b.launchLabel ?? "Launch app"}
                 </a>
               )}
