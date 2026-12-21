@@ -46,7 +46,7 @@ export default function KitchenSink() {
 
       {/* ── sprites ─────────────────────────────────────────────── */}
       <Section n="01" title="SPRITES">
-        <p className="mb-32 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+        <p className="mb-32 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
           One 6×6 map per palette, stretched with <span className="font-mono text-[0.88em]">border-image</span>.
           Raised means interactive or containing; sunk means pressed, recessed, current, or an input.
           There is no third meaning.
@@ -89,7 +89,7 @@ export default function KitchenSink() {
 
       {/* ── buttons ─────────────────────────────────────────────── */}
       <Section n="02" title="BUTTONS">
-        <p className="mb-32 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+        <p className="mb-32 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
           Four levels, one primary per view. Hover lightens the face, press sinks the bevel.
           Every one is at least 44px tall.
         </p>
@@ -115,7 +115,7 @@ export default function KitchenSink() {
 
       {/* ── icons ───────────────────────────────────────────────── */}
       <Section n="03" title="ICONS">
-        <p className="mb-32 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+        <p className="mb-32 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
           Twenty 8×8 maps as inline SVG so they inherit{" "}
           <span className="font-mono text-[0.88em]">currentColor</span>. Sizes are a closed set:
           8, 16, 24, 32, 48. Anything else is a type error.
@@ -141,7 +141,7 @@ export default function KitchenSink() {
 
       {/* ── type ────────────────────────────────────────────────── */}
       <Section n="04" title="TYPE">
-        <p className="mb-32 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+        <p className="mb-32 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
           The face is chosen by what a string <em>is</em>, not by its heading level. A statement
           is Silkscreen, a label is mono, and anything read as a sentence is Geist — even at 40px.
           Eleven sizes total, three per face plus responsive pairs. Mono is uppercase only on
@@ -183,19 +183,19 @@ export default function KitchenSink() {
         <div className="mt-12 space-y-24">
           <div>
             <Label>h1 · 40px / 28px mobile · 500 · 1.15 / −0.022em</Label>
-            <p className="mt-8 max-w-prose font-sans text-[40px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
+            <p className="mt-8 max-w-read font-sans text-[40px] font-medium leading-[1.15] tracking-[-0.022em] text-ink">
               Making business verification feel fast without making it less rigorous.
             </p>
           </div>
           <div>
             <Label>h2 · 26px / 21px mobile · 500 · 1.3 / −0.016em</Label>
-            <p className="mt-8 max-w-prose font-sans text-[26px] font-medium leading-[1.3] tracking-[-0.016em] text-ink">
+            <p className="mt-8 max-w-read font-sans text-[26px] font-medium leading-[1.3] tracking-[-0.016em] text-ink">
               The problem, in customers&apos; own words
             </p>
           </div>
           <div>
             <Label>quote · 23px / 19px mobile · 500 · 1.4</Label>
-            <p className="mt-8 max-w-prose font-sans text-[23px] font-medium leading-[1.4] text-ink">
+            <p className="mt-8 max-w-read font-sans text-[23px] font-medium leading-[1.4] text-ink">
               The bank knew the stage the whole time. Everything the customer needed already existed internally and never reached the screen.
             </p>
           </div>
@@ -207,7 +207,7 @@ export default function KitchenSink() {
           </div>
           <div>
             <Label>body · 16px · 400 · 1.7 · max 60ch</Label>
-            <p className="mt-8 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+            <p className="mt-8 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
               Anything read as a sentence is Geist. Silkscreen is capped at five words because a
               72-character heading typed at 45ms per character is three seconds before the visitor
               can read your title.
@@ -215,7 +215,7 @@ export default function KitchenSink() {
           </div>
           <div>
             <Label>small · 14px · 400 · 1.5–1.6 · card copy, meta values, captions</Label>
-            <p className="mt-8 max-w-prose font-sans text-[14px] leading-[1.6] text-ink">
+            <p className="mt-8 max-w-read font-sans text-[14px] leading-[1.6] text-ink">
               One size for everything that used to split 14.5px from 13px — the eye never saw
               the difference, only the codebase did.
             </p>
@@ -246,7 +246,7 @@ export default function KitchenSink() {
 
       {/* ── motion ──────────────────────────────────────────────── */}
       <Section n="05" title="MOTION">
-        <p className="mb-32 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+        <p className="mb-32 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
           Everything is <span className="font-mono text-[0.88em]">steps()</span>. Nothing eases.
           Scroll each block into view: it fires once and never re-triggers on the way back up.
           Toggle Reduce Motion and every one of these renders at its final state instead.
@@ -265,7 +265,7 @@ export default function KitchenSink() {
           <div>
             <Label>scanline, 4 frames · Geist headings</Label>
             <Reveal variant="head">
-              <p className="mt-8 max-w-prose font-sans text-[26px] font-medium leading-[1.3] tracking-[-0.016em] text-ink">
+              <p className="mt-8 max-w-read font-sans text-[26px] font-medium leading-[1.3] tracking-[-0.016em] text-ink">
                 A sentence-length heading always scans, never types.
               </p>
             </Reveal>
@@ -316,7 +316,7 @@ export default function KitchenSink() {
 
       {/* ── portrait ────────────────────────────────────────────── */}
       <Section n="06" title="PORTRAIT">
-        <p className="mb-32 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+        <p className="mb-32 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
           A 46×38 grid quantised to four discrete levels, drawn as rectangles rather than
           block glyphs so it can never shear on a font fallback. Lime lands only on the
           top level. Hover it: proximity boosts brightness, and the boost steps too.

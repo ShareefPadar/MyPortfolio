@@ -14,7 +14,7 @@ const BuiltPlate = () => (
           </p>
           <h3 className="mt-4 font-sans text-[18px] font-medium leading-[1.3] text-ink">{b.title}</h3>
           <p className="mt-4 font-mono text-[11px] tracking-[0.02em] text-mute">{b.meta}</p>
-          <p className="mt-8 max-w-prose font-sans text-[15px] leading-[1.65] text-ink">{b.summary}</p>
+          <p className="mt-8 max-w-read font-sans text-[15px] leading-[1.65] text-ink">{b.summary}</p>
           {(b.caseStudy || b.launch) && (
             <div className="mt-8 flex flex-wrap gap-16 font-mono text-[12px]">
               {b.caseStudy && (

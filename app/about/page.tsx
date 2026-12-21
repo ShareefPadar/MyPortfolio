@@ -24,7 +24,7 @@ export default function About() {
         USUALLY THE ONLY DESIGNER
       </h1>
 
-      <div className="mb-64 max-w-prose space-y-16">
+      <div className="mb-64 max-w-read space-y-16">
         {BIO.map((para, i) => (
           <p
             key={i}
@@ -42,7 +42,7 @@ export default function About() {
       {/* 01 HOW I WORK */}
       <section className="mb-64">
         <Marker n="01" title="HOW I WORK" />
-        <div className="max-w-prose space-y-32">
+        <div className="max-w-read space-y-32">
           {PRINCIPLES.map((p) => (
             <Reveal key={p.title} variant="on">
               <h3 className="mb-8 font-sans text-[17px] font-semibold leading-[1.4] text-ink md:text-[19px]">
@@ -57,7 +57,7 @@ export default function About() {
       {/* 02 WHERE I'VE WORKED */}
       <section className="mb-64">
         <Marker n="02" title="WHERE I'VE WORKED" />
-        <div className="max-w-prose">
+        <div className="max-w-read">
           {JOBS.map((job) => (
             <div key={job.company} className="border-t border-line py-24 first:border-t-0 first:pt-0">
               <div className="mb-4 flex flex-wrap items-baseline justify-between gap-x-16 gap-y-4">
@@ -81,7 +81,7 @@ export default function About() {
       </section>
 
       {/* Philosophy — a lime callout, the one accent moment on the page. */}
-      <blockquote className="mb-64 max-w-prose border-l-[6px] border-lime pl-[18px]">
+      <blockquote className="mb-64 max-w-read border-l-[6px] border-lime pl-[18px]">
         <p className="font-sans text-[19px] font-medium leading-[1.4] text-ink md:text-[23px]">
           {PHILOSOPHY}
         </p>

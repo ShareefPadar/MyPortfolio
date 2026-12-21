@@ -40,7 +40,7 @@ const BookPlate = () => (
         <h3 className="mb-12 font-sans text-[19px] font-semibold leading-[1.4] text-ink md:text-[23px]">
           The Marketplace UX Playbook
         </h3>
-        <p className="mb-24 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+        <p className="mb-24 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
           A practical guide to designing two-sided marketplaces: trust, liquidity, pricing,
           booking and payments, with 12 frameworks, a 72-item audit and printable worksheets.
         </p>

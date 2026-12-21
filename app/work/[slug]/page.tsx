@@ -182,7 +182,7 @@ export default async function WorkItem({
               (Shareef, 19 Dec 2026). project.description still feeds the meta and share text. */}
 
           {header.outcome === "plain" && project.outcome && (
-            <p className="mt-16 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+            <p className="mt-16 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
               {project.outcome}
             </p>
           )}

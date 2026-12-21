@@ -25,7 +25,7 @@ const SystemPlate = () => (
         <h3 className="mb-12 font-sans text-[19px] font-semibold leading-[1.4] text-ink md:text-[23px]">
           Mizan, a design system for B2B products
         </h3>
-        <p className="mb-24 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+        <p className="mb-24 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
           My own design system for professional B2B products: calm screens, English and Arabic
           from the first line, and automatic checks on every release. A playful theme for
           customer-facing products comes next.

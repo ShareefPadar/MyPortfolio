@@ -145,14 +145,14 @@ export default function Playbook() {
               DOWNLOAD PDF
             </Button>
           </div>
-          <p className="max-w-prose font-sans text-[14px] leading-[1.6] text-mute">{HONESTY}</p>
+          <p className="max-w-read font-sans text-[14px] leading-[1.6] text-mute">{HONESTY}</p>
         </div>
       </header>
 
       {/* ── 01 Who it's for ────────────────────────────────────── */}
       <section className="mb-64">
         <Marker n="01" title="WHO IT'S FOR" />
-        <ul className="max-w-prose list-none space-y-12 pl-0">
+        <ul className="max-w-read list-none space-y-12 pl-0">
           {AUDIENCE.map((line) => (
             <li
               key={line}
@@ -204,7 +204,7 @@ export default function Playbook() {
       {/* ── 04 Chapter 8 ───────────────────────────────────────── */}
       <section className="mb-64">
         <Marker n="04" title="A CHAPTER TO START WITH" id="chapter-8" />
-        <p className="mb-32 max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+        <p className="mb-32 max-w-read font-sans text-[16px] leading-[1.7] text-ink">
           Chapter 8 in full, as it appears in the book. It covers the three booking models, when
           to take payment, business approvals and the moment of commitment. Every other chapter is
           free to read online too.
@@ -222,7 +222,7 @@ export default function Playbook() {
             KEEP READING
           </p>
           <div className="flex flex-col items-start gap-24 sm:flex-row sm:items-end sm:justify-between sm:gap-32">
-            <p className="max-w-prose font-sans text-[16px] leading-[1.7] text-ink">
+            <p className="max-w-read font-sans text-[16px] leading-[1.7] text-ink">
               The whole book is free: all twelve chapters, the 72-item audit and nine printable
               worksheets, online or as a PDF.
             </p>

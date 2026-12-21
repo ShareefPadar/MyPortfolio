@@ -32,15 +32,15 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
       />
     ),
     p: (props: React.HTMLAttributes<HTMLParagraphElement>) => (
-      <p className="mb-16 max-w-prose font-sans text-[16px] leading-[1.7] text-ink" {...props} />
+      <p className="mb-16 max-w-read font-sans text-[16px] leading-[1.7] text-ink" {...props} />
     ),
     /* Bullets are squares, never discs (§8). */
     ul: (props: React.HTMLAttributes<HTMLUListElement>) => (
-      <ul className="mb-32 max-w-prose list-none space-y-12 pl-0" {...props} />
+      <ul className="mb-32 max-w-read list-none space-y-12 pl-0" {...props} />
     ),
     /* Ordered lists use leading zeros, matching the section markers (§8). */
     ol: (props: React.HTMLAttributes<HTMLOListElement>) => (
-      <ol className="prose-ol mb-32 max-w-prose list-none space-y-12 pl-0" {...props} />
+      <ol className="prose-ol mb-32 max-w-read list-none space-y-12 pl-0" {...props} />
     ),
     li: (props: React.HTMLAttributes<HTMLLIElement>) => (
       <li
@@ -68,7 +68,7 @@ export function useMDXComponents(components: MDXComponents): MDXComponents {
      */
     blockquote: (props: React.HTMLAttributes<HTMLQuoteElement>) => (
       <blockquote
-        className="my-32 max-w-prose border-l-[6px] border-lime pl-[18px]
+        className="my-32 max-w-read border-l-[6px] border-lime pl-[18px]
                    [&_p]:mb-12 [&_p]:font-sans [&_p]:text-[19px] [&_p]:font-medium
                    [&_p]:leading-[1.4] [&_p]:text-ink md:[&_p]:text-[23px]
                    [&_p:last-child]:mb-0

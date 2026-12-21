@@ -15,7 +15,7 @@ const Callout = ({ children, label, tone = "note" }: CalloutProps) => {
   const isFlag = tone === "flag";
   return (
     <aside
-      className={`not-prose my-32 max-w-prose border-l-[6px] p-16 pl-[18px] md:p-24 md:pl-[18px] ${
+      className={`not-prose my-32 max-w-read border-l-[6px] p-16 pl-[18px] md:p-24 md:pl-[18px] ${
         isFlag ? "border-blue bg-panel" : "border-lime bg-panel"
       }`}
     >
