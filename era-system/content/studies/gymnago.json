@@ -310,9 +310,8 @@
   {
    "type": "callout",
    "rule": "blue",
-   "label": "",
+   "label": "Under NDA",
    "paras": [
-    "Under NDA",
     "The admin software is under NDA. I only show the admin screens Gymnago itself publishes on <a href=\"https://gymnago.com\">gymnago.com</a>, the member app screens from its public App Store listing, and two calendar diagrams I redrew. All of them are my design. The product has had updates since I left, so the live version may differ."
    ]
   },

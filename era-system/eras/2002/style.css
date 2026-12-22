@@ -582,3 +582,7 @@ section[id] { scroll-margin-top: 16px; }
 .scards figcaption { margin-top: 8px; font-size: 13px; color: var(--text-muted); }
 /* last, so it wins over .b-book / .b-sys columns: narrow panels stack (container set beside .item above) */
 @container (max-width: 520px) { .item, .b-book .item, .b-sys .item { grid-template-columns: minmax(0, 1fr); } .b-book .cover { max-width: 170px; } }
+
+/* the live prototype (/prototypes/<id>) in this era's frame: the same height as 1995's well */
+.proto-live { display: block; width: 100%; height: 600px; border: 0; background: #fff; }
+@media (min-width: 768px) { .proto-live { height: 680px; } }

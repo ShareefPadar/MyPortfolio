@@ -55,7 +55,7 @@
 | **About content (bio, principles, timeline, quote) lives in `content.about`** | Every era renders the same About; check-content enforces it |
 | **1995 mobile burger is a plain icon** | Matches live; it had a sprite frame |
 | **Case studies are content blocks synced from live** (`sync-studies.py`) | 445 blocks across 9 studies; hand-copying would drift. Types: p, h2, h3, hr, quote (+cite), callout (+label, paragraphs), short-version card, figure, gallery (cols, badges, labels, max-width), prototype, ul, ol, pre |
-| **Prototypes are referenced, not rebuilt** | The real site keeps mounting Shareef's React prototypes; era previews show a still captured from live |
+| **Prototypes are referenced, not rebuilt** | Every era loads the same live prototype (/prototypes/<id>) in its own frame (Shareef, 22 Dec 2026: every era has the same content, only the look differs). The captured still is only a fallback for the file previews and studies without one |
 | **Case-study pages use the compact footer** (changed Dec 2026, Shareef's call) | Matches live: status, credit, and now one line plus the email (`footer.studyPrompt`). Before, a reader who finished a study had no way to reach out without going back home |
 | **Live quirks kept:** invisible section dividers, unpinned progress bar | 1995 matches live exactly |
 | **UI labels live in content too** (`content.ui`: Read case study, Case study, Launch app, Copy email, Back to top) | Typed into templates, they drift — one era says "Launch", another "Launch app" |

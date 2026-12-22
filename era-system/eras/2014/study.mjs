@@ -5,7 +5,7 @@
  * figures → cards with captions and a dark-scrim lightbox; prototype → a browser card with a blue app bar; next story → a raised card.
  */
 import { shell, esc } from './layout.mjs';
-import { renderBlocks, imgSrc, studyJS } from '../_shared/study.mjs';
+import { renderBlocks, imgSrc, studyJS, protoScreen } from '../_shared/study.mjs';
 import { filmJS } from '../_shared/client.mjs';
 export const meta = { id: '2014', title: '2014 — Case study' };
 
@@ -41,7 +41,7 @@ export default function render(args) {
         <div class="pcard browser">
           <div class="browser-bar"><span class="browser-dot" aria-hidden="true"></span><span class="browser-label">${esc(b.label)}</span></div>
           <div class="browser-url">${esc(b.url)}</div>
-          <img src="captures/${esc(st.id)}-prototype.png" alt="${esc(b.label)}" loading="lazy">
+          ${protoScreen(b, st)}
         </div>
         <figcaption>${esc(b.caption)}</figcaption></figure>`,
   };
