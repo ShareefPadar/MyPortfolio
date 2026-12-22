@@ -182,12 +182,12 @@ export const CASE_STUDIES: CaseStudy[] = [
       "UAE businesses still find warehouses through a broker on WhatsApp. I designed Cargoz, the two-sided marketplace built to replace that deal, live in the UAE and Saudi Arabia.",
     metaTitle: "Find a warehouse without finding a broker | Cargoz",
     metaDescription:
-      "Shipped work on Cargoz, a two-sided warehouse marketplace in the UAE and KSA: prices in the buyer's size and units, search with no dead ends, trust pages that answer a broker's questions, an estimate built for the approver, and Arabic right to left.",
+      "Shipped work on Cargoz, a warehouse marketplace in the UAE and KSA: a website that won more and better leads, landing pages that cut junk leads, Cargoz Connect for storage within 24 hours, and the Crate design system.",
     role: "Senior Product Designer",
     team: "Only designer, with sales, marketing and a remote engineering team; I reported to the engineering manager and the CTO",
     type: "Shipped product",
     duration: "2025 to now",
-    outcome: "Live on cargoz.com and cargoz.sa. The team reported more and better leads, more sales, and fewer support questions.",
+    outcome: "Live. The team reported more and better leads, more sales and fewer support questions. Connect gets businesses into storage within 24 hours, and the product is being rebuilt on Crate.",
     stack: "Figma · Claude Code",
     imageUrl: "/assets/work/cargoz-cover.webp",
     bgColor: "#F5F3FF",
@@ -197,7 +197,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       category: "Marketplace",
       badge: "Live",
       description:
-        "UAE businesses find warehouses through brokers who take 5 to 10% at signing and are gone by month six. I designed Cargoz, the marketplace that has to win that deal on a website.",
+        "UAE businesses find warehouses through brokers who take 5 to 10% and are gone by month six. As Cargoz's only product designer, I designed the website, storage within 24 hours and the design system.",
       thumbnail: "/assets/work/thumb-cargoz.webp",
     },
     domain: "TRUST",
