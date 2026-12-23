@@ -792,7 +792,6 @@ Open in a browser to see any component rendered live:
 | `chat-bubble-lime.html` | Bubbles, tails, typing |
 | `prose-kit.html` | Links, lists, quotes, rail, progress |
 | `motion-by-face.html` | Motion mapping with replay controls |
-| `sanad-case-study-template.html` | Full case study page |
 | `work-index.html` | Index with filtering |
 | `footer-dark.html` | Footer |
 | `share-cards.html` | OG templates + feed test |

@@ -4,7 +4,7 @@
  "slug": "cargoz",
  "url": "/work/cargoz",
  "pageTitle": "Find a warehouse without finding a broker | Cargoz | Shareef Padar",
- "description": "Shipped work on Cargoz, a warehouse marketplace in the UAE and KSA: a website that won more and better leads, landing pages that cut junk leads, Cargoz Connect for storage within 24 hours, and the Crate design system.",
+ "description": "Shipped work on Cargoz, a warehouse marketplace in the UAE and KSA: the new website, Google Ads landing pages, Cargoz Connect for storage within 24 hours, and the Crate design system.",
  "ogImage": "https://www.shareefpadar.com/assets/work/cargoz-cover.webp",
  "head": {
   "number": "",
@@ -45,11 +45,11 @@
     },
     {
      "k": "What I did",
-     "v": "As the only product designer, I designed the new cargoz.com and cargoz.sa, the Google Ads landing pages (which I also coded), Cargoz Connect for storage within 24 hours, and Crate, the design system the product is now being rebuilt on."
+     "v": "As the only product designer, I designed the new cargoz.com and cargoz.sa, the Google Ads landing pages (which I also coded), Cargoz Connect for storage within 24 hours, and Crate, the design system for our internal and customer-facing tools."
     },
     {
      "k": "Result",
-     "v": "All four are live or in use. Against the old site, qualified leads are up about 33% and sales about 12%. The landing pages cut the cost of a qualified lead by about 30%. Instant storage now brings 10 to 20 leads a month. Built on Crate, front-end work takes about half as long, by the team's estimate."
+     "v": "All four are live or in use. Against the old site, qualified leads are up about 33% and sales about 12%. The landing pages cut the cost of a qualified lead by about 30%. Instant storage now brings 10 to 20 leads a month. With Crate, front-end work on those tools takes about half as long, by the team's estimate."
     }
    ]
   },
@@ -118,7 +118,7 @@
   },
   {
    "type": "p",
-   "html": "I followed that customer from finding Cargoz to moving in. Each step became a project, and a design system let the team build the next one faster."
+   "html": "I followed that customer from finding Cargoz to moving in. Each step became a project. The last one is a design system that helps the team build our tools faster."
   },
   {
    "type": "h2",
@@ -342,7 +342,7 @@
   },
   {
    "type": "h2",
-   "text": "5. Crate: one system the whole product is built on"
+   "text": "5. Crate: the design system for our internal and customer-facing tools"
   },
   {
    "type": "p",
@@ -369,7 +369,7 @@
   },
   {
    "type": "p",
-   "html": "I applied Crate to the customer dashboard prototype, and the product is now being rebuilt on it."
+   "html": "I applied Crate to the customer dashboard prototype."
   },
   {
    "type": "p",

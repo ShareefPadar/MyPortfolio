@@ -22,7 +22,7 @@ export const BUILT: BuiltItem[] = [
     status: "Live",
     title: "cargoz.com and its Google Ads landing pages",
     meta: "Designed the site · designed and coded the landing pages with Claude Code",
-    summary: "I designed the new cargoz.com and cargoz.sa, then designed, coded and shipped the Google Ads landing pages myself. Fewer leads came in, and far more were worth a sales call.",
+    summary: "I designed the new cargoz.com and cargoz.sa, then designed, coded and shipped the Google Ads landing pages myself. The marketing team reported fewer leads, and a higher share of them qualified.",
     caseStudy: "/work/cargoz",
     launch: "https://www.cargoz.com",
     launchLabel: "Visit cargoz.com",
@@ -32,7 +32,7 @@ export const BUILT: BuiltItem[] = [
     status: "Stopped",
     title: "Freelax, a UK tax app",
     meta: "Next.js · Supabase · Tailwind · Stripe · Claude API",
-    summary: "I turned my co-founder's prototype into the product: invoicing, a live tax figure, an AI copilot and HMRC submission tested in its sandbox. It launched in beta, then stopped.",
+    summary: "I turned my co-founder's prototype into the product: invoicing, a live tax figure, an AI copilot and HMRC submission tested in its sandbox. It launched, then stopped.",
     caseStudy: "/work/freelax",
   },
   {

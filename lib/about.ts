@@ -28,7 +28,7 @@ export const JOBS: Job[] = [
     role: "UX Designer",
     company: "Illuminz · India",
     period: "2022",
-    desc: "Sole UX lead across two mobile apps at once, grounding features in personas and journey maps and using rapid prototyping to shorten feedback loops.",
+    desc: "Sole UX designer on a multi-sport mobile app, using personas, journey maps and rapid prototyping, plus early research for a pet-care app.",
   },
   {
     role: "UX Designer",

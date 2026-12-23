@@ -17,8 +17,8 @@ from playwright.async_api import async_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 JS = open(os.path.join(ROOT, 'scripts', 'lib', 'extract-study.js')).read()
-SLUGS = {'cargoz': 'cargoz', 'gymnago': 'gymnago', 'property-finder': 'property-finder', 'partyplatform': 'partyplatform', 'sanad': 'sanad', 'freelax': 'freelax', 'wio': 'wio',
-         'almosafer-audit': 'almosafer', 'mizan': 'mizan', 'google-maps-route-pass': 'google-maps'}
+SLUGS = {'cargoz': 'cargoz', 'gymnago': 'gymnago', 'property-finder': 'property-finder', 'partyplatform': 'partyplatform', 'freelax': 'freelax',
+         'mizan': 'mizan', 'google-maps-route-pass': 'google-maps'}
 # Hidden projects (site.json "hidden": true) have no page, so skip them.
 _HIDDEN = {k for k, v in json.load(open(os.path.join(ROOT, 'content', 'site.json')))['projects'].items() if v.get('hidden')}
 SLUGS = {s: p for s, p in SLUGS.items() if p not in _HIDDEN}
