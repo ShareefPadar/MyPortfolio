@@ -32,7 +32,7 @@
     "v": "Next.js · TypeScript · Supabase · Tailwind · Stripe · Claude API · HMRC MTD API"
    }
   ],
-  "statement": "Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build."
+  "statement": "When tax software is wrong, the letter goes to the user, not to us."
  },
  "blocks": [
   {
@@ -138,7 +138,7 @@
   },
   {
    "type": "p",
-   "html": "<strong>When tax software is wrong, the letter from HMRC goes to the user, not to us. So everything the AI copilot says carries a flag asking the user to check it.</strong>"
+   "html": "<strong>Everything the AI copilot says carries a flag asking the user to check it.</strong>"
   },
   {
    "type": "figure",

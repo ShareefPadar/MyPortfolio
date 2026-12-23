@@ -251,7 +251,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     duration: "2026",
     outcome: "Built and launched, with MTD submission tested in HMRC's sandbox. Launched weeks late, no sign-ups, stopped.",
     quote:
-      "Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build.",
+      "When tax software is wrong, the letter goes to the user, not to us.",
     stack: "Next.js · TypeScript · Supabase · Tailwind · Stripe · Claude API · HMRC MTD API",
     imageUrl: "/assets/work/freelax-thumb.webp",
     bgColor: "#EDF2EE",
