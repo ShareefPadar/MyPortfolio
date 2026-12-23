@@ -207,48 +207,6 @@
    "image": "/assets/work/thumb-freelax.webp",
    "summary": "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax and designed and built the app that shows it all year."
   },
-  "sanad": {
-   "id": "sanad",
-   "hidden": true,
-   "industry": "Fintech",
-   "showOnHome": true,
-   "domain": "Onboarding",
-   "relevant": true,
-   "status": "Fintech · Concept",
-   "title": "Sanad: a six-screen business verification flow for a UAE bank",
-   "meta": "Sanad · KYB verification",
-   "href": "/work/sanad",
-   "image": "/assets/work/thumb-sanad.webp",
-   "summary": "The verification every marketplace runs before a seller’s first payout, and the point where people quit. A six-screen KYB flow, built as a working prototype and audited against its own promises."
-  },
-  "wio": {
-   "id": "wio",
-   "hidden": true,
-   "industry": "Fintech",
-   "showOnHome": false,
-   "domain": "Payments",
-   "relevant": true,
-   "status": "Fintech · Concept",
-   "title": "Business banking: status updates for a frozen account",
-   "meta": "Business banking · account-hold communication",
-   "href": "/work/wio",
-   "image": "/assets/work/thumb-wio.webp",
-   "summary": "A business account frozen for a month, and the same answer on every call. I designed what the customer sees during the hold, the wait a seller also faces when a payout is held."
-  },
-  "almosafer": {
-   "id": "almosafer",
-   "hidden": true,
-   "industry": "Marketplaces",
-   "showOnHome": false,
-   "domain": "Booking",
-   "relevant": false,
-   "status": "Marketplace · Concept",
-   "title": "Almosafer: a UX audit of the booking funnel",
-   "meta": "Almosafer · UX audit",
-   "href": "/work/almosafer-audit",
-   "image": "/assets/work/thumb-almosafer.webp",
-   "summary": "Almosafer’s homepage showed Flights, Stays and Activities three times above the fold. Two booking screens reworked with layout alone, inside the existing brand."
-  },
   "mizan": {
    "id": "mizan",
    "industry": "Design system",
@@ -518,10 +476,7 @@
     "heading": "Everything else",
     "compact": true,
     "ids": [
-     "sanad",
-     "wio",
      "partyplatform",
-     "almosafer",
      "google-maps"
     ]
    }

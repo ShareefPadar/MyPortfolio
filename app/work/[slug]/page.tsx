@@ -14,10 +14,7 @@ import { getStudy, nextStory, slugs, type CaseStudy } from "@/lib/work";
 const mdxMap: Record<string, React.ComponentType> = {
   cargoz: dynamic(() => import("@/content/work/cargoz.mdx")),
   "google-maps-route-pass": dynamic(() => import("@/content/work/google-maps-route-pass.mdx")),
-  "almosafer-audit": dynamic(() => import("@/content/work/almosafer-audit.mdx")),
   "freelax": dynamic(() => import("@/content/work/freelax.mdx")),
-  "sanad": dynamic(() => import("@/content/work/sanad.mdx")),
-  "wio": dynamic(() => import("@/content/work/wio.mdx")),
   "property-finder": dynamic(() => import("@/content/work/property-finder.mdx")),
   partyplatform: dynamic(() => import("@/content/work/partyplatform.mdx")),
   mizan: dynamic(() => import("@/content/work/mizan.mdx")),
@@ -84,9 +81,6 @@ type HeaderShape = {
  */
 const HEADER: Record<string, HeaderShape> = {
   freelax: { layout: "grid", fields: ["role", "team", "type", "duration", "stack"], outcome: "omit" },
-  sanad: { layout: "line", fields: ["role", "type", "duration"], outcome: "omit" },
-  wio: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },
-  "almosafer-audit": { layout: "line", fields: ["type", "role", "duration"], outcome: "omit" },
   "google-maps-route-pass": { layout: "line", fields: ["duration", "role", "type"], outcome: "omit" },
   "property-finder": { layout: "grid", fields: ["role", "team", "type", "duration", "stack"], outcome: "omit" },
   partyplatform: { layout: "grid", fields: ["type", "duration", "role"], outcome: "omit" },

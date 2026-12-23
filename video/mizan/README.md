@@ -78,17 +78,16 @@ When Mizan's screens change, run sync, capture and render again. If a capture's 
 
 ## The case-study films
 
-Seven shorter films, 14 to 21 seconds each, sit at the top of the other case studies: Almosafer, Wio, Sanad, Property Finder, The PartyPlatform, Route Pass and Freelax. Each one walks the study's own screens: what was there before (only Almosafer has real "before" screens; the others open on the problem as a line of type), what changed, marked in the site's blue, and an end card that says plainly what the project is (concept, audit, live beta). They use the portfolio's own look: Geist, paper `#F0EFF4`, ink `#14140F`, blue `#1E45FB`.
+Four shorter films, 14 to 21 seconds each, sit at the top of the other case studies: Property Finder, The PartyPlatform, Route Pass and Freelax. Each one walks the study's own screens: the problem as a line of type, what changed, marked in the site's blue, and an end card that says plainly what the project is (concept, or launched then stopped). They use the portfolio's own look: Geist, paper `#F0EFF4`, ink `#14140F`, blue `#1E45FB`.
 
-- `src/cases/Almosafer.tsx`: the first one, made by hand.
-- `src/cases/Film.tsx`: the template the others use. A film is a list of scenes: a title, shots (a screen, its caption, numbered marks, an optional push-in or wipe) and an end card.
+- `src/cases/Film.tsx`: the template they use. A film is a list of scenes: a title, shots (a screen, its caption, numbered marks, an optional push-in or wipe) and an end card.
 - `src/cases/films.ts`: each film's scenes. Mark boxes are in the screen's own pixels.
 - `public/work` links to the site's `public/assets/work`, so the films read the same screenshots the studies show.
 
 Sound: `scripts/case-cues.mjs` reads every film's scenes into `out/case-cues.json`, and `scripts/case_audio.py` composes each film's music (soft pad, felt piano and a low pulse, each film in its own key, a whole number of bars so the loop is seamless) and small effects on those cues: air when a screen arrives, a tick and a note on each mark, a whoosh on a wipe, a chime on the end card. The render brings it to -18 LUFS, quieter than the Mizan film.
 
 ```bash
-node scripts/render-cases.mjs              # all seven → ../../public/assets/work/<slug>-film.{mp4,webm} + <slug>-film-poster.jpg
-node scripts/render-cases.mjs Sanad Wio    # just these
-COMP=Sanad node scripts/stills.mjs 60 200  # chosen frames as PNGs in out/stills
+node scripts/render-cases.mjs              # all four → ../../public/assets/work/<slug>-film.{mp4,webm} + <slug>-film-poster.jpg
+node scripts/render-cases.mjs Freelax     # just these
+COMP=Freelax node scripts/stills.mjs 60 200  # chosen frames as PNGs in out/stills
 ```

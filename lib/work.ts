@@ -4,8 +4,8 @@
  * Replaces app/work/data.ts (untyped, forced seven `as any` casts) and
  * app/work/workList.ts, which duplicated title/headline/description with
  * DIFFERENT values in each file. Rather than pick a winner, the card is
- * modelled as its own artifact: "Almosafer UX Audit" is a page title,
- * "Almosafer · UX audit" is a card title, and both are correct in place.
+ * modelled as its own artifact: "Gymnago: gym management software" is a page title,
+ * "Gymnago · gym management" is a card title, and both are correct in place.
  */
 
 /**
@@ -164,9 +164,6 @@ const film = (slug: string, label: string): Film => ({
 /** The short films at the top of the other studies, made in video/mizan (src/cases). */
 export const CASE_FILMS: Record<string, Film> = {
   cargoz: film("cargoz", "Cargoz in 31 seconds, with music you can turn on: the old homepage wiping to the new one, monthly prices with the total in sight, a card that answers your size, searches with no dead ends, the Verified checks, and cargoz.sa in Arabic, right to left"),
-  "almosafer-audit": film("almosafer-audit", "The audit in 14 seconds, with music you can turn on: Almosafer's homepage with three ways into a flight search, then the reworked homepage with one; a room card with two red buttons, then one"),
-  wio: film("wio", "The concept in 20 seconds, with music you can turn on: where the review is, a clock that can't quietly reset, a missed estimate said first, and what still works during the hold"),
-  sanad: film("sanad", "The concept in 20 seconds, with music you can turn on: the whole path and its times up front, the reason beside a sensitive field, a document added later, and a rejection that names one file"),
   "property-finder": film("property-finder", "The concept in 20 seconds, with music you can turn on: freshness in search and a filter for it, the confirmed date on a listing, and an agent's weekly tap"),
   partyplatform: film("partyplatform", "The concept in 17 seconds, with music you can turn on: a host's request with four facts, every request's status side by side, and the brief a vendor sees with a one-tap quote"),
   "google-maps-route-pass": film("google-maps-route-pass", "The concept in 16 seconds, with music you can turn on: the passenger shares the route as a QR, the pass hides the final stop, and the driver sees every stop in one scan"),
@@ -342,80 +339,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     nextOrder: 0,
   },
   {
-    slug: "sanad",
-    hidden: true,
-    title: "Sanad: KYB Onboarding",
-    headline: "Sanad: a six-screen business verification flow for a UAE bank",
-    // Reordered so the real experience leads and the invented wrapper follows
-    // as a clarification, not the headline fact. Every existing disclosure
-    // (Companies House, the concept-brand admission, the rigor rule) is kept
-    // verbatim — nothing here is new copy, only resequenced.
-    description: "Business verification that people start and abandon. I designed a six-screen KYB flow for Sanad, a concept UAE business bank, and built it as a working React prototype without making it less rigorous.",
-    // Ticket's literal replacement runs 181 characters — 21 over the 160-char
-    // truncation point the ticket itself cites as the reason this field
-    // exists. Trimmed to the same claim at 139 chars so it actually stops
-    // truncating rather than moving the cutoff.
-    metaTitle: "Making KYB verification feel fast without weakening it",
-    metaDescription: "A six-screen KYB onboarding flow for a concept UAE business bank, built as a working prototype and audited twice against its own claims.",
-    role: "Product Designer & Builder",
-    type: "Product concept",
-    duration: "2026",
-    outcome: "A working six-screen prototype, audited twice against its own claims. A concept: design intent, not results.",
-    quote:
-      "A real problem, a concept product. The frustration, the research, and the working prototype are all real. Sanad, the business-banking brand they're wrapped in, is the part I invented so I could solve the whole problem.",
-    stack: "React · Custom CSS",
-    imageUrl: "/assets/work/sanad-thumb.png",
-    bgColor: "#EEF0FD",
-    card: {
-      headline: "Sanad: a six-screen business verification flow for a UAE bank",
-      title: "Sanad · KYB verification",
-      category: "Fintech",
-      badge: "Concept",
-      description: "The verification every marketplace runs before a seller’s first payout, and the point where people quit. A six-screen KYB flow, built as a working prototype and audited against its own promises.",
-      thumbnail: "/assets/work/thumb-sanad.webp",
-    },
-    domain: "ONBOARDING",
-    industry: "FINTECH",
-    tier: 2,
-    showOnHome: false,
-    order: 4,
-    nextOrder: 4,
-  },
-  {
-    slug: "wio",
-    hidden: true,
-    // The SEO-facing title lives in metaTitle. The concept bank's prototype files
-    // are named "harbor-*" (Harbor Business); "Mizan" is Shareef's design system.
-    title: "When the Bank Knows and the Customer Doesn't",
-    headline: "Business banking: status updates for a frozen account",
-    description: "When a business account is frozen for review, support says “another 24 hours” on every call while the POS stops settling. I designed and prototyped what the customer is told during the wait.",
-    metaTitle: "When the bank knows and the customer doesn't | Business account holds",
-    metaDescription: "A concept communication layer for business accounts frozen mid-review: stage, clock, honest slips and a scope that keeps the business trading. Designed against dated public reviews.",
-    role: "Product Designer & Builder",
-    type: "Product concept",
-    duration: "2026",
-    outcome: "A working, untested concept prototype: stage, running clock, admitted slips, one-time requests and a published access scope.",
-    quote:
-      "Several of the causes here cannot be designed away: mandatory holds, external registry timelines, reasons the bank is not allowed to give. What can be designed is what the customer is told while they wait.",
-    stack: "React · Custom CSS",
-    imageUrl: "/assets/work/harbor-thumb.png",
-    bgColor: "#F7F7F5",
-    card: {
-      headline: "Business banking: status updates for a frozen account",
-      title: "Business banking · account-hold communication",
-      category: "Fintech",
-      badge: "Concept",
-      description: "A business account frozen for a month, and the same answer on every call. I designed what the customer sees during the hold, the wait a seller also faces when a payout is held.",
-      thumbnail: "/assets/work/thumb-wio.webp",
-    },
-    domain: "PAYMENTS",
-    industry: "FINTECH",
-    tier: 2,
-    showOnHome: false,
-    order: 5,
-    nextOrder: 5,
-  },
-  {
     slug: "mizan",
     title: "Mizan, a design system for B2B products",
     headline: "Mizan: a design system for professional B2B products",
@@ -447,35 +370,6 @@ export const CASE_STUDIES: CaseStudy[] = [
     showOnHome: false,
     order: 1,
     nextOrder: 1,
-  },
-  {
-    slug: "almosafer-audit",
-    hidden: true,
-    title: "Almosafer UX Audit",
-    headline: "Almosafer: a UX audit of the booking funnel",
-    description: "A self-initiated UX audit of two screens in Almosafer's booking funnel: one search on the homepage and one primary button per room card, using layout alone inside the existing design system.",
-    role: "Product Designer",
-    type: "Self-initiated UX audit",
-    duration: "1 week",
-    outcome:
-      "Two booking-funnel fixes with no brand changes; an unshipped concept, though the homepage has since moved the same way.",
-    quote: "On a travel marketplace, every room card is a supplier competing for one tap, so the hierarchy decides which offer wins.",
-    imageUrl: "/assets/almosafer-preview.png",
-    bgColor: "#FEFCE8",
-    card: {
-      headline: "Almosafer: a UX audit of the booking funnel",
-      title: "Almosafer · UX audit",
-      category: "Marketplace",
-      badge: "Concept",
-      description: "Almosafer’s homepage showed Flights, Stays and Activities three times above the fold. Two booking screens reworked with layout alone, inside the existing brand.",
-      thumbnail: "/assets/work/thumb-almosafer.webp",
-    },
-    domain: "BOOKING",
-    industry: "MARKETPLACES",
-    tier: 2,
-    showOnHome: false,
-    order: 7,
-    nextOrder: 7,
   },
   {
     slug: "google-maps-route-pass",

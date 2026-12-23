@@ -3,63 +3,6 @@
 // Mark boxes are in the image's own pixels.
 import { FilmSpec } from './Film';
 
-export const WIO: FilmSpec = {
-  id: 'Wio',
-  scenes: [
-    { type: 'title', len: 72, tag: 'Wio Business · an account on hold', lines: ['“Please wait', 'another 24 hours.”'], sub: ['What businesses with frozen accounts report hearing, again and again.'] },
-    {
-      type: 'shot', len: 118, img: { src: 'work/harbor-thumb.png', w: 1588, h: 992 }, tag: 'The review, on screen',
-      lines: ['Where the review', 'actually is.'], sub: ['Its stage, who holds it,', 'and when it last moved.'],
-      marks: [{ b: { x: 432, y: 608, w: 946, h: 345 }, at: 26, n: '1' }, { b: { x: 432, y: 352, w: 946, h: 223 }, at: 48, n: '2' }],
-      then: { at: 66, lines: ['Paused, and it', 'says on whom.'] },
-    },
-    {
-      type: 'shot', len: 84, img: { src: 'work/harbor-clock.png', w: 1080, h: 96 }, tag: 'On every screen',
-      lines: ["A clock that can't", 'quietly reset.'], marks: [{ b: { x: 40, y: 18, w: 372, h: 60 }, at: 24, pulse: true }], radius: 18,
-    },
-    {
-      type: 'shot', len: 124, img: { src: 'work/harbor-slipped.png', w: 920, h: 790 }, tag: 'When the estimate slips',
-      lines: ['Missed it?', 'Say so first.'], sub: ['The new range, what was', 'wrong before, the owner,', 'the next update.'],
-      marks: [{ b: { x: 40, y: 40, w: 772, h: 82 }, at: 24, n: '1' }, { b: { x: 40, y: 304, w: 840, h: 358 }, at: 50, n: '2' }],
-      push: { b: { x: 40, y: 304, w: 840, h: 358 }, at: 66, z: 1.35 },
-    },
-    {
-      type: 'shot', len: 96, img: { src: 'work/wio-access.png', w: 640, h: 354 }, tag: 'During the hold',
-      lines: ['What still works,', 'said up front.'], sub: ['And what is restricted,', 'before anyone has to ask.'],
-      marks: [{ b: { x: 6, y: 4, w: 628, h: 168 }, at: 26 }, { b: { x: 6, y: 176, w: 628, h: 172 }, at: 44, dashed: true }],
-    },
-    { type: 'end', len: 96, lines: ['Stage. Clock. Log.', 'One clear request.'], sub: 'Only the communication around the freeze was mine to change.', tag: 'Wio · a clickable concept by Shareef Padar, not Wio’s product. No users behind it yet.' },
-  ],
-};
-
-export const SANAD: FilmSpec = {
-  id: 'Sanad',
-  scenes: [
-    { type: 'title', len: 72, tag: 'Sanad · verifying a business (KYB)', lines: ['Halfway through,', 'one document short.'], sub: ['Business verification that people start, then abandon.'] },
-    {
-      type: 'shot', len: 112, img: { src: 'work/sanad-overview.png', w: 1724, h: 2022 }, tag: 'Before the first field',
-      lines: ['The whole path,', 'up front.'], sub: ['Every step, its time,', 'and the wait after.'],
-      marks: [{ b: { x: 357, y: 739, w: 1010, h: 603 }, at: 22, n: '1' }, { b: { x: 1231, y: 739, w: 136, h: 603 }, at: 40, n: '2', dashed: true }, { b: { x: 357, y: 1392, w: 1010, h: 147 }, at: 58, n: '3' }],
-    },
-    {
-      type: 'shot', len: 100, img: { src: 'work/sanad-why.png', w: 1724, h: 1896 }, tag: 'A sensitive request',
-      lines: ['Why, right beside', 'what it asks.'], sub: ['The reason sits next to', 'the field that worries people.'],
-      marks: [{ b: { x: 640, y: 1010, w: 1005, h: 123 }, at: 22, pulse: true }], push: { b: { x: 640, y: 1010, w: 1005, h: 123 }, at: 40, z: 1.6 },
-    },
-    {
-      type: 'shot', len: 110, img: { src: 'work/sanad-documents.png', w: 1724, h: 1578 }, tag: 'A missing document',
-      lines: ['Missing one?', 'Add it later.'], sub: ['A reminder by email, and', 'the path forward stays open.'],
-      marks: [{ b: { x: 640, y: 623, w: 1005, h: 180 }, at: 22, n: '1' }, { b: { x: 1305, y: 1298, w: 340, h: 81 }, at: 48, n: '2', pulse: true }],
-    },
-    {
-      type: 'shot', len: 110, img: { src: 'work/sanad-rejection.png', w: 1724, h: 1514 }, tag: 'A rejection',
-      lines: ['Rejection, as', 'a small task.'], sub: ['The exact document, why,', 'and everything else saved.'],
-      marks: [{ b: { x: 409, y: 867, w: 906, h: 130 }, at: 22, n: '1' }, { b: { x: 635, y: 758, w: 683, h: 42 }, at: 42, n: '2', dashed: true }],
-    },
-    { type: 'end', len: 96, lines: ['Fast and clear,', 'and still rigorous.'], sub: 'A six-screen KYB flow, built as a working React prototype.', tag: 'Sanad · a concept UAE business bank. Design intent, not results.' },
-  ],
-};
-
 export const PROPERTY_FINDER: FilmSpec = {
   id: 'PropertyFinder',
   scenes: [
@@ -155,4 +98,4 @@ export const FREELAX: FilmSpec = {
   ],
 };
 
-export const FILMS: FilmSpec[] = [WIO, SANAD, PROPERTY_FINDER, PARTY_PLATFORM, ROUTE_PASS, FREELAX];
+export const FILMS: FilmSpec[] = [PROPERTY_FINDER, PARTY_PLATFORM, ROUTE_PASS, FREELAX];

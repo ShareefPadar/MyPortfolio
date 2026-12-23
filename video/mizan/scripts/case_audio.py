@@ -27,8 +27,8 @@ def hp(x, hz): return sosfilt(butter(2, hz, 'high', fs=SR, output='sos'), x, axi
 def bp(x, lo, hi): return sosfilt(butter(2, [lo, hi], 'band', fs=SR, output='sos'), x, axis=0)
 
 # each film: a key (MIDI root) and a four-chord loop, as scale degrees of a major key
-KEYS = {'Almosafer': 62, 'Wio': 57, 'Sanad': 60, 'PropertyFinder': 64, 'PartyPlatform': 65, 'RoutePass': 59, 'Freelax': 55}
-PROGS = {'Almosafer': [1, 6, 4, 5], 'Wio': [6, 4, 1, 5], 'Sanad': [1, 4, 6, 5], 'PropertyFinder': [1, 5, 6, 4],
+KEYS = {'PropertyFinder': 64, 'PartyPlatform': 65, 'RoutePass': 59, 'Freelax': 55}
+PROGS = {'PropertyFinder': [1, 5, 6, 4],
          'PartyPlatform': [1, 6, 2, 5], 'RoutePass': [4, 1, 5, 6], 'Freelax': [1, 3, 4, 5]}
 SCALE = [0, 2, 4, 5, 7, 9, 11]
 def chord(root, deg):  # a seventh chord on a scale degree, as MIDI notes

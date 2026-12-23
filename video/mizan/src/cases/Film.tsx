@@ -1,4 +1,4 @@
-// One template for the case-study films, in the style of the Almosafer film: a problem line, then the
+// One template for the case-study films: a problem line, then the
 // project's own screens with marks, push-ins and wipes, then an end card that says what the project is.
 // A film is a list of scenes (see films.ts); each scene runs in its own Sequence, so its frames start at 0.
 import React from 'react';

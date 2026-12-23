@@ -9,7 +9,7 @@ import { resolve } from 'node:path';
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const OUT = resolve('..', '..', 'public', 'assets', 'work');
 // composition id → the study's slug
-const SLUG = { Almosafer: 'almosafer-audit', Wio: 'wio', Sanad: 'sanad', PropertyFinder: 'property-finder', PartyPlatform: 'partyplatform', RoutePass: 'google-maps-route-pass', Freelax: 'freelax' };
+const SLUG = { PropertyFinder: 'property-finder', PartyPlatform: 'partyplatform', RoutePass: 'google-maps-route-pass', Freelax: 'freelax' };
 const run = (cmd, args) => execFileSync(cmd, args, { stdio: 'inherit' });
 const only = process.argv.slice(2).filter((a) => !a.startsWith('--'));
 const films = only.length ? only : Object.keys(SLUG);

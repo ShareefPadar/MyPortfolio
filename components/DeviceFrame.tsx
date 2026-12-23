@@ -17,7 +17,7 @@ interface DeviceFrameProps {
  * — the previous `width:100vw; margin-left:calc(50% - 50vw)` also overflowed
  * by the scrollbar's width on browsers that reserve space for one.
  *
- * The `.iso` wrapper is load-bearing. SanadPrototype and HarborPrototype are
+ * The `.iso` wrapper is load-bearing. The embedded prototypes are
  * mocks of OTHER companies' products with their own scoped design systems.
  * They set fonts on their own roots but inherit everything else, so without
  * this boundary any inherited property from the 8-bit system leaks into two
