@@ -22,6 +22,12 @@ export function renderBlocks(era, blocks, R) {
   }).join('\n');
 }
 
+// The prototype itself: content, so every era shows the same live one (/prototypes/<id>, the page 1995 mounts).
+// Each era styles .proto-live in its own frame. A study with no live prototype falls back to the captured still.
+const escA = v => String(v).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+export const protoScreen = (b, st) => /^prototypes\/[a-z0-9-]+$/.test(b.url || '')
+  ? `<iframe class="proto-live" src="/${escA(b.url)}" title="${escA(b.label)}" loading="lazy"></iframe>`
+  : `<img src="captures/${escA(st.id)}-prototype.png" alt="${escA(b.label)}" loading="lazy">`;
 export const imgSrc = (assetBase, s) => /^https?:/.test(s) || s.startsWith('captures/') ? s : assetBase + s;
 
 export const studyJS = `

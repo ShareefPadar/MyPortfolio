@@ -5,7 +5,7 @@
  * prototype → an Aqua window with traffic-light buttons; next story → a big gel button.
  */
 import { shell, esc } from './layout.mjs';
-import { renderBlocks, imgSrc, studyJS } from '../_shared/study.mjs';
+import { renderBlocks, imgSrc, studyJS, protoScreen } from '../_shared/study.mjs';
 import { filmJS } from '../_shared/client.mjs';
 export const meta = { id: '2002', title: '2002 — Case study' };
 
@@ -42,7 +42,7 @@ export default function render(args) {
         <div class="aqua">
           <div class="aqua-bar"><span class="lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="aqua-title">${esc(b.label)}</span></div>
           <div class="aqua-url"><span>${esc(b.url)}</span></div>
-          <img src="captures/${esc(st.id)}-prototype.png" alt="${esc(b.label)}" loading="lazy">
+          ${protoScreen(b, st)}
         </div>
         <figcaption>${esc(b.caption)}</figcaption></figure>`,
   };

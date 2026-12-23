@@ -1,10 +1,10 @@
 import Shot from "@/components/Shot";
 import Summary from "@/components/Summary";
+import Storyboard from "@/components/Storyboard";
 import FilmVideo from "@/components/FilmVideo";
 import BeforeAfter from "@/components/BeforeAfter";
 import { CASE_FILMS } from "@/lib/work";
 import AnnotatedShot from "@/components/AnnotatedShot";
-import PageOneGrid from "@/components/PageOneGrid";
 import ResultCards from "@/components/ResultCards";
 import Details from "@/components/Details";
 
@@ -13,19 +13,19 @@ import Details from "@/components/Details";
 
 <Summary
   title="At a glance"
-  readTime="90 sec scan · 7 min full"
+  readTime="60 sec scan · 6 min full"
   rows={[
     {
       label: "The problem",
-      text: "UAE businesses find warehouses through brokers: 12-month leases, 5 to 10% at signing, and nobody to call in month six. Cargoz has to win that deal on a website.",
+      text: "Businesses in the UAE and Saudi Arabia rent warehouse space through brokers on WhatsApp. Cargoz had to win those customers online, get them into a warehouse fast, and grow with one product designer.",
     },
     {
       label: "What I did",
-      text: "As Senior Product Designer, I designed the new cargoz.com: search and listings, the price display, the no-dead-end search, the trust pages, the estimate, and cargoz.sa in Arabic, right to left. I also designed and coded the Google Ads landing pages.",
+      text: "As the only product designer, I designed the new cargoz.com and cargoz.sa, the Google Ads landing pages (which I also coded), Cargoz Connect for storage within 24 hours, and Crate, the design system the product is now being rebuilt on.",
     },
     {
       label: "Result",
-      text: "Live on cargoz.com and cargoz.sa. The team reported more leads, better leads and more sales than the old site, and far fewer people asking if Cargoz owns the warehouses. The landing pages brought fewer leads, but far more that sales could close.",
+      text: "All four are live or in use. The team reported more leads, better leads and more sales from the new website, and fewer people asking whether Cargoz owns the warehouses. The landing pages brought fewer leads, but far more that sales could close.",
     },
   ]}
 />
@@ -39,190 +39,148 @@ import Details from "@/components/Details";
   </figcaption>
 </figure>
 
-
 <ResultCards
-  source="Reported by the Cargoz marketing and customer teams. Direction only: I don't have exact figures to publish."
+  source="Reported by the Cargoz marketing, sales and customer teams. Direction only: I don't have exact figures I can publish."
   items={[
     { dir: "up", label: "Qualified leads and sales", note: "From the new cargoz.com, against the old site." },
     { dir: "down", label: "Junk leads", note: "From the new landing pages, even as total leads fell." },
     { dir: "down", label: "\"Do you own the warehouses?\"", note: "Fewer of these questions for the customer team." },
-    { dir: "up", label: "AI search visibility", note: "Cargoz appears more often in AI search answers." },
+    { dir: "up", label: "AI search visibility", note: "Cargoz shows up more often in AI search answers." },
   ]}
 />
 
-
-
-
-
 ## Nobody to call in month six
 
-**A business finds a warehouse through a broker on WhatsApp. He takes 5 to 10% at signing, and by month six he's gone. Cargoz had to beat that deal on a website, and visitors to the old one thought Cargoz owned the warehouses.**
+**A business needs a warehouse. Someone messages a broker on WhatsApp, signs a 12-month lease, and the broker takes 5 to 10% on the spot. Six months later, the business has a problem with the warehouse, and the broker is gone.**
 
-> The broker sets the bar. If a buyer would still need to call someone, the page isn't finished.
+Cargoz is a marketplace that sits in the middle on purpose. Businesses find and book storage. Warehouse owners list their spare space. Cargoz holds the contract, sends one invoice and stays for the whole stay.
 
-<BeforeAfter before="/assets/work/cz-old-home.webp" after="/assets/work/cz-home.webp" beforeLabel="cargoz.com, August 2025" afterLabel="cargoz.com today" aspect="aspect-[1440/860]" caption="The old homepage sold storage in general. The new one names the broker it replaces and puts search and Get matched side by side." />
+That's a better deal than the broker's. But a business had to believe it, find a warehouse and move in, without anyone calling them first.
 
-<Details summary="Read the story">
+> The broker sets the bar. If a buyer still needs to call someone, the page isn't finished.
 
-A business needs warehouse space. Someone in operations messages a broker on WhatsApp and gets a rate per square foot.
+I followed that customer from finding Cargoz to moving in. Each step became a project, and a design system let the team build the next one faster.
 
-The broker closes a 12-month lease and takes 5 to 10% at signing. Then the broker's job is done.
+## 1. A website that answers what a broker would
 
-Six months in, the business has a question about the warehouse. There's nobody to call.
+**The old website sold "storage" in general. Many visitors thought Cargoz owned the warehouses, so the customer team kept explaining the business before it could help anyone book.**
 
-Cargoz is a two-sided marketplace that sits in the middle on purpose. **Businesses**, mostly SMEs, find, compare and book space, from small lockable units to whole floors. **Warehouse owners** list spare space for free and are paid on the 8th of every month.
+<BeforeAfter before="/assets/work/cz-old-home.webp" after="/assets/work/cz-home.webp" beforeLabel="cargoz.com, August 2025" afterLabel="cargoz.com today" aspect="aspect-[1440/860]" caption="The old homepage sold storage in general. The new one names the broker it replaces and puts search first." />
 
-Cargoz holds one standard contract, sends one invoice and handles disputes. In the words of its Why Cargoz page, it's paid by the warehouse over the life of the contract, not once at signing. So Cargoz stays for the whole stay. The website had to make that visible before anyone signed.
+I designed the new cargoz.com, and cargoz.sa in Arabic RTL for Saudi Arabia. I talked to sales, marketing, business owners and warehouse partners first, to learn what a buyer asks a broker on that first call.
 
-The old site didn't. Many visitors thought Cargoz owned the warehouses, and the support team kept explaining the model before it could help anyone book.
+Three questions came up again and again. Each one now has an answer on the site.
 
-I learned how buyers and owners think by interviewing business owners and warehouse partners, and I tested designs with them before build.
-
-A first-time buyer has questions a broker answers in a call: what will this cost in total, is there anything in my area, who checked this warehouse, who helps when something goes wrong, and how do I get my manager to sign off. Each answer below has its own public page.
-
-</Details>
-
-## 1. Price the size you asked for
-
-**A buyer budgets by the month, but every listing quoted per square foot. So each card now prices the size they asked for, monthly first, with the full total right under it.**
+**What will it cost me?** Warehouses are priced per square foot, but businesses plan their budget by the month. So every card shows the monthly price first, with the full total right under it.
 
 <AnnotatedShot
   src="/assets/work/cz-card.webp"
   alt="A cargoz.com listing card: AED 5,010 per month for 334 CBM as the headline, AED 60,120 for 12 months beneath it, and AED 15.00 per CBM per month at the bottom"
   markers={[
     { x: 80.5, y: 20, label: "The monthly price for the size you searched, first, because buyers budget by the month." },
-    { x: 79, y: 48, label: "The total for your term right under it, so there's no surprise later." },
-    { x: 25.5, y: 78, label: "The per-unit rate last. That's how owners think, not buyers." },
-    { x: 51.5, y: 19, label: "Verified, backed by a public page on what it took." },
+    { x: 79, y: 48, label: "The total for the whole lease right under it, so there's no surprise later." },
+    { x: 25.5, y: 78, label: "The price per unit last. That's how owners think, not buyers." },
   ]}
 />
 
-<Details>
+**Is there anything near me?** A search with zero results sends the buyer straight back to a broker. So the search never stops at zero. It suggests nearby areas, and as a last step, a person who sends two or three options.
 
-Warehouse rates are quoted per square foot. That's how owners think. Buyers budget by the month. A big total on the first screen scares people off, so the monthly price leads and the term total sits beneath it.
+<Shot src="/assets/work/cz-nearby.webp" alt="cargoz.com search in Ajman with no results: Nothing in Ajman right now, 37 similar options 20 to 30 minutes away with the same filters, a Switch Emirates button, and nearby warehouses listed" caption="Nothing in Ajman, so the page offers the same search 20 to 30 minutes away." />
 
-Square feet isn't everyone's unit either. A food distributor thinks in pallets, and a business shipping containers thinks in cubic metres. Search works in square feet, CBM or pallets, with a one-line conversion under the fields. Units that don't apply are switched off: choose an open yard and the CBM and pallet fields are disabled.
+**Can I trust this?** Every warehouse with a Verified tick links to a page that explains the checks behind it. A comparison table shows Cargoz next to a broker and a direct deal, on fees, contracts and what happens when something goes wrong.
 
-<Shot src="/assets/work/cz-mobile.webp" alt="cargoz.com search results on a phone: each card shows the requested size, 334 CBM or 167 pallets, the total for 12 months, and the monthly price" caption="On a phone, each card repeats the size you asked for, in that warehouse's unit." />
+<Shot src="/assets/work/cz-compare.webp" alt="Comparison table on cargoz.com: traditional broker, direct with the warehouse, and Cargoz, across fees, contracts, disputes, scaling, exit and continuity" caption="Cargoz against the deal the buyer already knows." />
 
-</Details>
+The result, as the team reported it: more leads, better leads and more sales than the old site. Fewer people asked whether Cargoz owns the warehouses, which gave the customer team time back. And because AI search tools read pages like these, Cargoz started showing up more often in their answers.
 
-## 2. Never stop at zero
+One page still worked against the buyer: the list of results.
 
-**Freezer space in Ajman: zero results, and the buyer is back on WhatsApp with a broker. So the search never stops at zero.**
+## 2. A proposal: list warehouses, not storage options
 
-<Shot src="/assets/work/cz-nearby.webp" alt="cargoz.com search in Ajman with no results: Nothing in Ajman right now, 37 similar options 20 to 30 minutes away with the same filters, a Switch Emirates button, and nearby warehouses listed" caption="Nothing in Ajman, so the page offers the same filters 20 to 30 minutes away." />
+**The results page showed every storage option as its own card. Sort by rating, and one top-rated warehouse could fill the whole first page.**
 
-<Details>
+<Shot src="/assets/work/cz-page-one.webp" alt="Two lists of page one sorted by rating. On the left, the live design: six cards that are all Warehouse A in Jebel Ali, as Rack A, Rack B, Rack C, Unit 1, Unit 2 and Floor 1, plus 8 more cards of the same warehouse. On the right, the proposal: six different warehouses, each card showing how many options it has, plus 8 more warehouses." caption="Same search, same sort. Only what counts as a result changes. Example names." />
 
-It switches off units that don't apply, then suggests another unit, then nearby emirates. The last step is **Get matched**: a person sends two or three options in about two hours. When there's only one match, the site says so plainly and offers that person.
+The results page is where a buyer first decides to enquire. Leadership wanted every storage option listed as its own result. I disagreed.
 
-<Shot src="/assets/work/cz-thin.webp" alt="A thin search result on cargoz.com: one verified warehouse matches, the network has no more, and a Get matched instead button" caption="One match: the site admits it and offers a person to find more." />
-
-The other side of the marketplace sees the same demand. The warehouse owners' page shows incoming enquiries against listed warehouses, area by area. On the day I checked, one industrial area in Dubai had 56 enquiries in three months and no warehouses listed.
-
-<Shot src="/assets/work/cz-demand.webp" alt="The cargoz.com warehouse owners' page: a table of areas with inquiries in the last three months against verified warehouses listed, each marked High gap" caption="A failed search on one side becomes the reason to list on the other." />
-
-</Details>
-
-## 3. Answer every question in public
-
-**"Who checked this warehouse? Who do I call in month six?" A buyer used to ask a broker. Now every answer has a public page, and the "do you own the warehouses?" questions dropped.**
-
-<Shot src="/assets/work/cz-compare.webp" alt="Comparison table on cargoz.com: traditional broker, direct with the warehouse, and Cargoz, across fees, contracts, disputes, scaling, exit and continuity" caption="Fees, contracts, disputes and exit, against the deal the buyer already knows." />
-
-<Details>
-
-**Who checked it?** A Verified tick, backed by a how-we-verify page: documents checked against UAE registries, a site visit with a checklist of 60 or more items, and re-checks on a rolling basis.
-
-<Shot src="/assets/work/cz-verify.webp" alt="The how-we-verify page on cargoz.com: four steps, application, document review, on-site inspection, approved and listed" caption="What the Verified tick took, in four steps." />
-
-**Who helps in month six?** Cargoz Care puts one named account manager, one contract, one invoice and one desk for issues on every booking, at no extra cost. It also says plainly what it doesn't cover.
-
-<Shot src="/assets/work/cz-care.webp" alt="Cargoz Care on cargoz.com: a named account manager, one contract, one invoice, and one desk for issues" caption="The answer to month six: a named person." />
-
-The person searching is rarely the person who signs, so the free estimate breaks the cost down, VAT included, needs no login, and is easy to forward to a manager.
-
-Contact is split by job: WhatsApp for speed, a phone call for a conversation, email for a paper trail.
-
-All of this makes for a content-heavy site, which goes against the instinct to keep everything short. For a first-time buyer spending a real budget, the answers are the product. It paid off twice: questions about whether Cargoz owns the warehouses dropped sharply, and the team saw Cargoz appear more often in answers from AI search tools, which read exactly this kind of page.
-
-</Details>
-
-## 4. cargoz.sa, right to left
-
-**A buyer in Riyadh thinks in square metres and riyals, and reads right to left. So cargoz.sa opens in Arabic, with every filter and card mirrored.**
-
-<Shot src="/assets/work/cz-sa-ar.webp" alt="cargoz.sa search results in Arabic, right to left: filters on the right, prices on the left, the same cards mirrored" caption="Filters move to the right, prices to the left, and the cards mirror." />
-
-<Details>
-
-The right-to-left experience is mine. The Arabic copy came from a translator.
-
-<Shot src="/assets/work/cz-sa-en.webp" alt="cargoz.sa search results in English: sizes in square metres and prices in riyals" caption="The same search in English: square metres and riyals." />
-
-</Details>
-
-## 5. A proposal: list warehouses, not storage options
-
-**Leadership wanted every storage option listed. I showed my manager page one sorted by rating: one warehouse, 14 times. "Now this makes sense," he said.**
-
-<PageOneGrid />
-
-<Details summary="Read the argument">
-
-The listing page is the first place a buyer converts. The live site shows every storage option as its own result, and leadership wanted to keep it that way. I disagreed.
-
-With no filters, the count should be close to the number of warehouses. In my example, 400 warehouses showed as 700 to 800 results, and a buyer starts to doubt the number.
-
-Airbnb and Booking.com work the same way. They list the hotel, not every room in it.
+With no filters, the result count should be close to the number of warehouses. In my example, 400 warehouses showed up as 700 to 800 results, and a buyer starts to doubt the number. Airbnb and Booking.com list the hotel, not every room in it.
 
 My manager said no at first. Then I showed him page one sorted by rating, with one warehouse filling it. "Now this makes sense," he said.
 
-It's a proposal for the next version of the listing page. The live site still lists storage options.
+It's a proposal for the next version. The live site still lists storage options.
 
-</Details>
+Meanwhile, more visitors brought a new problem: a lot of the leads from ads were never going to book.
 
-## 6. Landing pages that turn away the wrong leads
+## 3. Landing pages that turn away the wrong leads
 
-**Google Ads brought in plenty of leads who would never book, and sales had to call them all. I designed and coded new landing pages, and the junk dropped away.**
+**Google Ads brought in plenty of enquiries, and sales had to call every one. Many were people who would never rent a warehouse.**
 
-> Fewer leads, better leads. Sales spent its time on people who were ready to book.
+I designed new landing pages for the ads, and wrote and shipped their code myself. When a form needed a field the back end didn't have, I worked with the engineers to add it.
 
-<Details>
+> Fewer leads, better leads. Sales spent its time on people ready to book.
 
-Google Ads brought plenty of enquiries to the old landing pages. Too many were junk: people who'd never book, taking sales calls from people who would. After the new pages, total leads went down. That was the point. The marketing team reported far fewer junk leads, and far more of the leads that came in turned into qualified marketing and sales leads.
+After the change, total leads went down. That was the point. The marketing team reported far fewer junk leads, and many more of the leads that came in became qualified leads for sales.
 
-</Details>
+A qualified lead still had to wait to move in. That was the next gap.
 
-## The slowest step was checking space with the warehouse
+## 4. Cargoz Connect: storage within 24 hours
 
-**The buyer clicks Book, and then waits on a warehouse they never meet. I mapped that wait, step by step, to find where bookings stall.**
+**A business that needs space this week can't wait days for a custom setup. A customised space at Cargoz takes about 3 to 5 days.**
 
-<Shot src="/assets/work/cz-blueprint.webp" alt="A service blueprint of a Cargoz storage booking in seven stages, from discover to renew or leave. Rows show what the business does and sees, then, below a dashed line of visibility, what the Cargoz team and the warehouse do." caption="Everything under the dashed line is work the customer never sees, and every booking depends on it." />
+Cargoz Connect is instant storage. A business picks a lockable unit or a fixed area inside a shared warehouse and can start storing its goods within 24 hours.
 
-<Details>
+<Storyboard
+  title="Instant storage, from both sides"
+  steps={[
+    "A lead tells sales they need space now. Sales sends them a private link.",
+    "Their details are already filled in. They pick what they need and a warehouse.",
+    "The warehouse partner gets the order in the Connect app, on their phone, and accepts it.",
+    "The partner checks the goods in, and later out, in the same app. Bills live there too.",
+    "The business is storing goods within 24 hours.",
+  ]}
+/>
 
-Every customer step waits on a partner step. The business pays Cargoz and Cargoz pays the warehouse, so a booking can only start once the warehouse accepts it. The map made one thing plain: the slowest part of a booking wasn't a screen. It was checking space and price with the warehouse.
+I took it from research and wireframes to the live product, for both sides: the business booking the space and the warehouse partner running it. Both work in English and Arabic.
 
-[Open the full blueprint](/assets/work/cargoz-blueprint.html), with every stage, the public promise behind it and where it can break.
+The lead's details arrive already filled in, so the booking only asks what's left: what they need, and which warehouse.
 
-</Details>
+For the business, Connect is a second product to sell: same marketplace, a much faster way in. It's not public, so I can't show its screens here.
 
-See it live: [cargoz.com](https://www.cargoz.com) · [for warehouse owners](https://www.cargoz.com/partners) · [cargoz.sa](https://www.cargoz.sa)
+The product kept growing, and the next part of it started as a quick prototype.
+
+## 5. Crate: one system the whole product is built on
+
+**Cargoz's customer dashboard was first built as a fast prototype with AI tools. It worked, but it had no shared foundation: nothing tied one page's buttons, colours and spacing to the next.**
+
+I designed Crate, Cargoz's design system, and wrote its production code. A design system is a shared kit of colours, type, buttons and patterns, so every screen is built from the same parts.
+
+What's in it:
+
+- **About 428 design tokens**, the named colours, spacing and type sizes
+- **77 components**, like buttons, forms and tables
+- **157 icons**
+- **99 prototype pages**
+- **Arabic RTL** built in, plus templates for emails and PDFs
+- **Automatic tests**, so a change doesn't quietly break a screen
+
+I applied Crate to the customer dashboard prototype, and the product is now being rebuilt on it. Anyone in the team can put together a working prototype from real parts and test it with customers.
+
+That matters most for a small team. One designer can't draw every screen. A shared system means the next screen starts finished.
+
+See it live: [cargoz.com](https://www.cargoz.com) · [cargoz.sa](https://www.cargoz.sa)
 
 ---
 
 <Details summary="Who pays for each decision">
 
-- **Pricing pays in first impressions.** Any total looks more expensive than a competitor who only shows a per-square-foot rate. Monthly first keeps the first look calm, and the total keeps it honest.
-- **The operations team pays for Get matched.** It's people's time, so it stays the safety net. Self-serve search comes first.
-- **The site pays in length.** Answering every broker question in public makes the pages long.
-- **The estimate can be shopped around.** The bet is that a transparent quote wins more often than it gets shopped.
-- **Every feature ships twice.** Each new feature has to be built and checked right to left for cargoz.sa.
+- **The site pays in length.** Answering every broker question in public makes the pages long. For a buyer spending a real budget, the answers are the product.
+- **Sales pays for fewer leads.** The landing pages bring in fewer enquiries, on purpose. The bet is that sales time is worth more than lead count.
+- **Connect trades choice for speed.** Instant storage offers only two kinds of space. Anything custom still takes days.
+- **Crate costs time up front.** Building the system came before building new screens.
+- **Every feature ships twice.** Each one has to work in Arabic RTL for cargoz.sa.
 
 </Details>
 
 ## What this is, and what it isn't
 
-This is shipped work at Cargoz. It covers only what anyone can see on cargoz.com and cargoz.sa, and the sites may have changed since. Cargoz's own public figures (800+ warehouses, 2,000+ businesses served, AED 60M+ paid to warehouse owners) describe the marketplace. They aren't results I'm claiming for my design.
+This is shipped work at Cargoz, from 2025 to now. I show only what's public on cargoz.com and cargoz.sa. Connect and Crate are internal, so they're described in words, not screens. The engineering team built the website and Connect. Cargoz's own public figures (800+ warehouses, 2,000+ businesses served) describe the marketplace. They aren't results I'm claiming for my design.

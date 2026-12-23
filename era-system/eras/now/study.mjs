@@ -5,7 +5,7 @@
  * The article's paragraphs sit straight on the sky and never move; figures and panels rise in once as you reach them.
  */
 import { shell, esc, BACK } from './layout.mjs';
-import { renderBlocks, imgSrc, studyJS } from '../_shared/study.mjs';
+import { renderBlocks, imgSrc, studyJS, protoScreen } from '../_shared/study.mjs';
 import { filmJS } from '../_shared/client.mjs';
 export const meta = { id: 'now', title: 'Now · Case study' };
 
@@ -40,7 +40,7 @@ export default function render(args) {
     prototype: b => `<figure class="sproto">
         <div class="mwin">
           <div class="mwin-bar"><span class="mdots" aria-hidden="true"><i></i><i></i><i></i></span><span class="murl">${esc(b.url)}</span><span class="mlabel">${esc(b.label)}</span></div>
-          <img src="captures/${esc(st.id)}-prototype.png" alt="${esc(b.label)}" loading="lazy">
+          ${protoScreen(b, st)}
         </div>
         <figcaption>${esc(b.caption)}</figcaption></figure>`,
   };

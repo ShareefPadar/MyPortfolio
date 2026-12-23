@@ -6,7 +6,7 @@
  * Flavour ("XP", "Stats", "Bonus", "Next level") is aria-hidden ornament.
  */
 import { shell, esc } from './layout.mjs';
-import { renderBlocks, imgSrc, studyJS } from '../_shared/study.mjs';
+import { renderBlocks, imgSrc, studyJS, protoScreen } from '../_shared/study.mjs';
 import { filmJS } from '../_shared/client.mjs';
 export const meta = { id: '1986', title: '1986 — Case study' };
 
@@ -40,7 +40,7 @@ export default function render(args) {
       </div>${b.caption ? `<figcaption>${b.caption}</figcaption>` : ''}</figure>`,
     prototype: b => `<figure class="box sproto">
         <div class="sproto-top"><b class="led" aria-hidden="true"></b><span class="stag">${esc(b.label)}</span><span class="sproto-url">${esc(b.url)}</span></div>
-        <div class="bezel"><img src="captures/${esc(st.id)}-prototype.png" alt="${esc(b.label)}" loading="lazy"></div>
+        <div class="bezel">${protoScreen(b, st)}</div>
         <figcaption>${esc(b.caption)}</figcaption></figure>`,
   };
 

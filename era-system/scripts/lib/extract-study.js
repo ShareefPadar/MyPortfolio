@@ -92,7 +92,9 @@
     if (t === 'FIGURE') {
       const iso = el.querySelector('.iso');
       if (iso) return blocks.push({ type: 'prototype', label: T(el.querySelector(':scope > div span:last-child')),
-        url: T([...el.querySelectorAll('span')].find(s => /\.[a-z]{2,}\//.test(s.textContent) && s.children.length === 0)), caption: T(el.querySelector('figcaption')) });
+        url: T([...el.querySelectorAll('span')].find(s => /\.[a-z]{2,}\/|^prototypes\//.test(s.textContent.trim()) && s.children.length === 0)),
+        // ^ prototypes/<id> is the live prototype, which every era loads
+        caption: T(el.querySelector('figcaption')) });
       const imgs = [...el.querySelectorAll('img')];
       // gallery: a grid of framed screens, each with an optional number badge and a label underneath
       const grid = el.querySelector(':scope > div[style*="grid-template-columns"], :scope > div');
@@ -113,7 +115,7 @@
     }
     if (t === 'PRE') return blocks.push({ type: 'pre', text: el.textContent.replace(/\n$/, '') });
     if (t === 'ASIDE' && cs.borderLeftWidth === '6px') { const kids = [...el.children];
-      const hasLabel = kids.length > 1 && kids[0].tagName === 'P' && getComputedStyle(kids[0]).fontSize === '9px';
+      const hasLabel = kids.length > 1 && kids[0].tagName === 'P' && kids[0].classList.contains('font-mono');
       const rest = kids.slice(hasLabel ? 1 : 0);
       const paras = rest.flatMap(k => k.tagName === 'P' ? [k] : [...k.querySelectorAll(':scope > p')].length ? [...k.querySelectorAll(':scope > p')] : [k]);
       return blocks.push({ type: 'callout', rule: cs.borderLeftColor === 'rgb(30, 69, 251)' ? 'blue' : 'lime', label: hasLabel ? T(kids[0]) : '', paras: paras.map(p => inline(p).trim()) }); }
