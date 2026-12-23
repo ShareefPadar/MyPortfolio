@@ -571,3 +571,10 @@ a:hover .enter > span[aria-hidden], a:focus-visible .enter > span[aria-hidden] {
 /* the live prototype (/prototypes/<id>) in this era's frame: the same height as 1995's well */
 .proto-live { display: block; width: 100%; height: 600px; border: 0; background: #fff; }
 @media (min-width: 768px) { .proto-live { height: 680px; } }
+/* results cards: one column on phones; five cards sit as 2 + 3, never 4 + 1 */
+@media (max-width: 559px) { .scards ul { grid-template-columns: minmax(0, 1fr); } }
+@media (min-width: 560px) {
+  .scards ul:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .scards ul:has(> li:nth-child(5):last-child) > li { grid-column: span 2; }
+  .scards ul:has(> li:nth-child(5):last-child) > li:nth-child(-n+2) { grid-column: span 3; }
+}

@@ -4,12 +4,20 @@ interface Result {
   note: string;
 }
 
+// Columns follow the count, so no card is left alone on a row: 3 in a row; 4 as 2 + 2, then a row;
+// 5 as 2 + 3 (a row of five is too narrow for the notes).
+const GRID: Record<number, string> = {
+  3: "sm:grid-cols-3",
+  5: "sm:grid-cols-6",
+};
+const span = (n: number, i: number) => (n === 5 ? (i < 2 ? "sm:col-span-3" : "sm:col-span-2") : "");
+
 // Reported outcomes as scannable cards. Direction only: no invented figures.
 const ResultCards = ({ items, source }: { items: Result[]; source: string }) => (
   <figure className="not-prose wide my-32">
-    <div className="grid gap-12 sm:grid-cols-2 md:grid-cols-4">
-      {items.map((r) => (
-        <div key={r.label} className="card flex flex-col">
+    <div className={`grid gap-12 ${GRID[items.length] ?? "sm:grid-cols-2 md:grid-cols-4"}`}>
+      {items.map((r, i) => (
+        <div key={r.label} className={`card flex flex-col ${span(items.length, i)}`}>
           <div className="card-body m-[10px] flex-1 p-16">
             <span
               aria-label={r.dir === "up" ? "Went up" : "Went down"}
