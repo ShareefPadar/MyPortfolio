@@ -25,7 +25,7 @@ import Details from "@/components/Details";
     },
     {
       label: "Result",
-      text: "All four are live or in use. The team reported more leads, better leads and more sales from the new website, and fewer people asking whether Cargoz owns the warehouses. The landing pages brought fewer leads, but far more that sales could close. Built on Crate, front-end work takes about half as long, by the team's estimate.",
+      text: "All four are live or in use. Against the old site, qualified leads are up about 33% and sales about 12%, and the share of visitors who enquire went from 1.2% to 2.3%. The landing pages cut the cost of a qualified lead by about 30%. Instant storage now brings 10 to 20 leads a month. Built on Crate, front-end work takes about half as long, by the team's estimate.",
     },
   ]}
 />
@@ -40,12 +40,13 @@ import Details from "@/components/Details";
 </figure>
 
 <ResultCards
-  source="Reported by the Cargoz marketing, sales, customer and engineering teams. Directions and team estimates only: I don't have exact figures I can publish."
+  source="Reported by the Cargoz marketing team, new site against the old one, rounded. Build time is the engineering team's estimate."
   items={[
-    { dir: "up", label: "Qualified leads and sales", note: "From the new cargoz.com, against the old site." },
-    { dir: "down", label: "Junk leads", note: "From the new landing pages, even as total leads fell." },
-    { dir: "down", label: "\"Do you own the warehouses?\"", note: "Fewer of these questions for the customer team." },
-    { dir: "up", label: "AI search visibility", note: "Cargoz shows up more often in AI search answers." },
+    { dir: "up", label: "About 33% more qualified leads", note: "From the new cargoz.com." },
+    { dir: "up", label: "About 12% more sales", note: "From those leads." },
+    { dir: "up", label: "Enquiry rate almost doubled", note: "From 1.2% to 2.3% of visitors." },
+    { dir: "down", label: "Fewer visitors leave after one page", note: "Bounce rate from 65% to 48%, from new pages and cleaned-up warehouse data together." },
+    { dir: "down", label: "About 30% lower cost per qualified lead", note: "From the landing pages, with 20 to 30% fewer leads in total." },
     { dir: "down", label: "Front-end build time", note: "About four weeks to about two with Crate, by the team's estimate." },
   ]}
 />
@@ -92,7 +93,7 @@ Three questions came up again and again. Each one now has an answer on the site.
 
 <Shot src="/assets/work/cz-compare.webp" alt="Comparison table on cargoz.com: traditional broker, direct with the warehouse, and Cargoz, across fees, contracts, disputes, scaling, exit and continuity" caption="Cargoz against the deal the buyer already knows." />
 
-The result, as the team reported it: more leads, better leads and more sales than the old site. Fewer people asked whether Cargoz owns the warehouses, which gave the customer team time back. And because AI search tools read pages like these, Cargoz started showing up more often in their answers.
+The result, as the marketing team reported it against the old site: about 33% more qualified leads and about 12% more sales. The share of visitors who send an enquiry went from 1.2% to 2.3%. The bounce rate, people who leave after one page, fell from 65% to 48%. That drop isn't the design alone: the team also cleaned up the warehouse data, so listings are current. Fewer people asked whether Cargoz owns the warehouses, which gave the customer team time back. And the new site is open to AI search tools, so they can read these answers too.
 
 One page still worked against the buyer: the list of results.
 
@@ -120,7 +121,9 @@ I designed new landing pages for the ads, and wrote and shipped their code mysel
 
 > Fewer leads, better leads. Sales spent its time on people ready to book.
 
-After the change, total leads went down. That was the point. The marketing team reported far fewer junk leads, and many more of the leads that came in became qualified leads for sales.
+The form now asks what the business needs to store, not just a name and a company, so sales starts each call already knowing the requirement. People looking for a job, who used to fill in the sales form, now go to the careers page.
+
+After the change, total leads went down by 20 to 30%. That was the point. More of the leads that came in were qualified, and the cost of each qualified lead fell by about 30%.
 
 A qualified lead still had to wait to move in. That was the next gap.
 
@@ -145,7 +148,7 @@ I took it from research and wireframes to the live product, for both sides: the 
 
 The lead's details arrive already filled in, so the booking only asks what's left: what they need, and which warehouse.
 
-For the business, Connect is a second product to sell: same marketplace, a much faster way in. It's not public, so I can't show its screens here.
+For the business, Connect is a second product to sell: same marketplace, a much faster way in. The old website never offered instant storage. The new one does, and it now brings in 10 to 20 instant storage leads a month, and 31 in one month with Google Ads behind it. The Connect app itself isn't public, so I can't show its screens here.
 
 The product kept growing, and the next part of it started as a quick prototype.
 

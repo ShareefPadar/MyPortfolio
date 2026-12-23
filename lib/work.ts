@@ -187,7 +187,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     team: "Only designer, with sales, marketing and a remote engineering team; I reported to the engineering manager and the CTO",
     type: "Shipped product",
     duration: "2025 to now",
-    outcome: "Live. The team reported more and better leads, more sales and fewer support questions. Connect gets businesses into storage within 24 hours, and the product is being rebuilt on Crate.",
+    outcome: "Live. Qualified leads up about 33%, sales up about 12%, and cost per qualified lead down about 30%. Instant storage brings 10 to 20 leads a month, and front-end work takes about half as long on Crate.",
     stack: "Figma · Claude Code",
     imageUrl: "/assets/work/cargoz-cover.webp",
     bgColor: "#F5F3FF",
