@@ -38,19 +38,19 @@
   {
    "type": "short",
    "tab": "At a glance",
-   "note": "90 sec scan · 6 min full read",
+   "note": "3 min read",
    "rows": [
     {
      "k": "The problem",
-     "v": "B2B tools, the portals and dashboards people run their work from all day, often get built last: crowded tables, colour on every status, and Arabic added at the end by flipping the English."
+     "v": "The tools people work in all day often get built last: crowded tables, colour on every status, and Arabic added at the end by flipping the English."
     },
     {
      "k": "What I did",
-     "v": "I designed and built Mizan, my own design system for professional B2B products. English and Arabic, light and dark, with automatic checks. I built it with AI coding tools; the rules, decisions and review are mine."
+     "v": "I designed and built Mizan, my own design system for B2B products, in English and Arabic, light and dark, with automatic checks."
     },
     {
      "k": "Result",
-     "v": "Live, so you can use every component and screen yourself. Version 0.1, with one professional theme, in active development and not yet used by a team."
+     "v": "Live at version 0.1, so you can use every component yourself. No team has built on it yet."
     }
    ]
   },
@@ -63,7 +63,7 @@
    "play": "Play the video",
    "soundOn": "Sound on",
    "soundOff": "Sound off",
-   "caption": "Watch the full stops: each one grows into the control its word names. The sizes, corners and colours are Mizan’s own."
+   "caption": "Watch the full stops: each one grows into the control its word names."
   },
   {
    "type": "h2",
@@ -71,7 +71,7 @@
   },
   {
    "type": "p",
-   "html": "<strong>Someone opens their work portal to find the next order and meets a crowded table with colour on every status. The tools people work in all day usually get built last, so I built a system that gives them the care a customer app gets.</strong>"
+   "html": "<strong>Someone opens their work portal to find the next order and meets a crowded table with colour on every status. So I built a system that gives these tools the care a customer app gets.</strong>"
   },
   {
    "type": "figure",
@@ -85,51 +85,16 @@
    "zoom": true
   },
   {
-   "type": "details",
-   "summary": "Read the story",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "Most companies put their design effort into what customers see first."
-    },
-    {
-     "type": "p",
-     "html": "The tools people work in all day, the portals, back offices and dashboards, usually get built last, by whoever is free."
-    },
-    {
-     "type": "p",
-     "html": "You can tell. Crowded tables. Colour on every status, so nothing stands out. Arabic added at the end by flipping the English."
-    },
-    {
-     "type": "p",
-     "html": "But people run their business from those screens. A seller who can't find the next order, or doesn't trust the payout number, stops putting effort in."
-    },
-    {
-     "type": "quote",
-     "html": "What would a work tool look like if it got the same care as the customer app?",
-     "rule": "lime"
-    }
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "Ten rules, and the three that settle arguments"
-  },
-  {
    "type": "p",
-   "html": "<strong>When two good options argue on a screen, someone has to decide. Mizan (ميزان) means balance, and three of its ten rules settle most of those arguments.</strong>"
+   "html": "Mizan (ميزان) means balance. It has ten rules, and three settle most arguments:"
   },
   {
    "type": "ul",
    "items": [
     "<strong>Neutral first.</strong> Colour needs a reason.",
     "<strong>Numbers read the same everywhere.</strong>",
-    "<strong>The minimal option wins.</strong> When in doubt, do what the calmest good products do, Linear and Stripe, in Mizan's own look. Then remove one more thing."
+    "<strong>The minimal option wins.</strong> Then remove one more thing."
    ]
-  },
-  {
-   "type": "p",
-   "html": "The first rule gets tested on every screen."
   },
   {
    "type": "h2",
@@ -151,32 +116,6 @@
    "zoom": true
   },
   {
-   "type": "details",
-   "summary": "Read the details",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "Most of the screen is grey. Colour appears only for the one main action, a status, a link or a focused field."
-    },
-    {
-     "type": "p",
-     "html": "Red only ever means a problem. So when the deal badge on a discounted product kept reading as an error, it got its own colour."
-    },
-    {
-     "type": "p",
-     "html": "Numbers got the same discipline. Every number goes through one formatter, with tabular figures, two decimals for money and one for percentages. Two payout figures are never formatted two ways."
-    },
-    {
-     "type": "p",
-     "html": "Whoever works in it sees what needs attention at a glance, and trusts the numbers."
-    },
-    {
-     "type": "p",
-     "html": "In the Gulf, that person is often reading them in two languages."
-    }
-   ]
-  },
-  {
    "type": "h2",
    "text": "2. Arabic from the first line"
   },
@@ -196,129 +135,40 @@
    "zoom": true
   },
   {
-   "type": "details",
-   "summary": "Read the details",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "People in the Gulf move between Arabic and English in the same day, often on the same screen. So every component was built for both from the start."
-    },
-    {
-     "type": "p",
-     "html": "Layout uses start and end instead of left and right, so right to left needs no second stylesheet."
-    },
-    {
-     "type": "p",
-     "html": "The text is real Arabic. Instrument Sans and IBM Plex Sans Arabic sit side by side, with no letter-spacing in Arabic, because it's a joined script. Money stays in Western digits, with the dirham written as \"د.إ\" in the right place."
-    },
-    {
-     "type": "p",
-     "html": "The Arabic lab page tests the details that usually break: mixed-direction lines, prices inside Arabic sentences, dates that must not wrap, and icons that should and shouldn't mirror."
-    },
-    {
-     "type": "figure",
-     "images": [
-      {
-       "src": "/assets/work/mizan-arabic-lab.png",
-       "alt": "The Arabic lab: Arabic and English text, prices and dates set side by side"
-      }
-     ],
-     "caption": "The Arabic lab, where the hard bilingual cases live on one page.",
-     "zoom": true
-    },
-    {
-     "type": "p",
-     "html": "A kit in two languages is still only a kit, though. It has to hold up on real work."
-    }
-   ]
+   "type": "p",
+   "html": "One page, the Arabic lab, tests what usually breaks: mixed-direction lines, prices inside Arabic sentences, and icons that should and shouldn't mirror."
   },
   {
    "type": "h2",
-   "text": "3. Test it on real work"
+   "text": "3. Tested on real work"
   },
   {
    "type": "p",
    "html": "<strong>A component kit looks fine until someone tries to create an offer or read an order timeline. So I tested Mizan on a full partner portal: orders, listings, offers and reviews.</strong>"
   },
   {
-   "type": "details",
-   "summary": "Read the details",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "The components are general. To test them, the demo screens are one kind of B2B product, a partner portal: a home, orders, listings, adding a product, creating an offer and reading reviews."
-    },
-    {
-     "type": "p",
-     "html": "The parts a generic kit doesn't have are the ones daily work leans on. Money with small decimals. A listing card. A deal badge. A countdown for offers. An order timeline."
-    },
-    {
-     "type": "p",
-     "html": "Three patterns hold the screens together."
-    },
-    {
-     "type": "ul",
-     "items": [
-      "<strong>One main action per page.</strong> The page header holds the actions for the record you're on.",
-      "<strong>A list leads to a record, and a record opens a drawer for one task.</strong> Creating an offer happens in a drawer on Listings. It really publishes, and it can be undone.",
-      "<strong>Every record shows one named owner,</strong> so people always know who to ask."
-     ]
-    },
-    {
-     "type": "p",
-     "html": "Behaviour has its own standard too. Menus open on press. Escape closes one layer at a time. Toasts offer Undo. Loading placeholders wait about 300 ms, so nothing flickers."
-    },
-    {
-     "type": "p",
-     "html": "All of that only stays true if the values underneath can't drift."
-    }
-   ]
+   "type": "p",
+   "html": "Every page has one main action, and every record shows one named owner, so people always know who to ask. Creating an offer really publishes, and it can be undone."
   },
   {
    "type": "h2",
-   "text": "4. Write every value once"
+   "text": "4. Every value written once"
   },
   {
    "type": "p",
-   "html": "<strong>Rules drift when the same value is typed in ten places. So every value lives once, in one token file, and a theme swaps colour roles without touching a line of component code.</strong>"
+   "html": "<strong>Rules drift when the same value is typed in ten places. So every value lives in one token file, and a theme swaps colours without touching a line of component code.</strong>"
   },
   {
-   "type": "details",
-   "summary": "Read the details",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "Every value is written once, in one token file in the W3C format, and the CSS is generated from it."
-    },
-    {
-     "type": "p",
-     "html": "A theme swaps colour roles only. Not one line of component code changes."
-    },
-    {
-     "type": "p",
-     "html": "Today there's one theme: professional, for B2B work. The plan is a second, playful theme for customer-facing products, with a switch so any product can pick one. Writing every value once is what makes that switch possible to build."
-    },
-    {
-     "type": "p",
-     "html": "Every edge sits on a 4px grid. Every control is 32, 36 or 40px tall, so a button, an input and a select of the same size line up without nudging."
-    },
-    {
-     "type": "p",
-     "html": "There's one focus ring, defined once: 2px, in the text colour. I tried coral first. A coral ring looked like an error, so it went."
-    },
-    {
-     "type": "p",
-     "html": "Rules on paper drift as a system grows, so every one of them is checked."
-    }
-   ]
+   "type": "p",
+   "html": "There's one focus ring, defined once. I tried coral first. It looked like an error, so it went."
   },
   {
    "type": "h2",
-   "text": "5. Check every rule, automatically"
+   "text": "5. Every rule checked automatically"
   },
   {
    "type": "p",
-   "html": "<strong>A missing Arabic word or a raw colour slips in at midnight before a release. So four checks run before every release, and any failure stops it.</strong>"
+   "html": "<strong>A missing Arabic word or a raw colour slips in at midnight before a release. So four checks run before every release, and any failure stops it: tokens, translation, look and keyboard.</strong>"
   },
   {
    "type": "figure",
@@ -328,12 +178,31 @@
      "alt": "A Mizan screen with the spacing grid and measurements drawn over it"
     }
    ],
-   "caption": "Show the craft: the grid and spacing drawn over the live screen.",
+   "caption": "For what a script can't judge, a switch draws the grid and spacing over the live screen.",
    "zoom": true
   },
   {
+   "type": "h2",
+   "text": "Try it"
+  },
+  {
+   "type": "p",
+   "html": "<strong>Mizan is plain HTML and CSS, with a little JavaScript and no framework.</strong> <a href=\"https://mizan.shareefpadar.com\">Open Mizan</a> to use every component and screen in English and Arabic."
+  },
+  {
+   "type": "hr"
+  },
+  {
+   "type": "h2",
+   "text": "What this is, and what it isn't"
+  },
+  {
+   "type": "p",
+   "html": "<strong>Mizan is my own system, at version 0.1, with one professional theme.</strong> I built it with AI coding tools. The rules, the decisions and the review are mine. Next: a playful theme for customer-facing products, and a Figma library linked to the same token file."
+  },
+  {
    "type": "details",
-   "summary": "Read the details",
+   "summary": "More detail: what the four checks catch",
    "blocks": [
     {
      "type": "ul",
@@ -343,53 +212,8 @@
       "<strong>Look:</strong> every page in English and Arabic, at desktop, tablet and phone sizes, checked for clipped text and overflow.",
       "<strong>Keyboard:</strong> tab order, one visible focus ring, and Escape closing the top layer only."
      ]
-    },
-    {
-     "type": "p",
-     "html": "For the details a script can't judge, a \"Show the craft\" switch draws the grid and spacing over any screen, so you can check them by eye."
-    },
-    {
-     "type": "p",
-     "html": "The system stays consistent as it grows, and a theme can change without anyone touching component code."
     }
    ]
-  },
-  {
-   "type": "h2",
-   "text": "Try it"
-  },
-  {
-   "type": "p",
-   "html": "Mizan is plain HTML and CSS, with a little JavaScript and no framework. <a href=\"https://mizan.shareefpadar.com\">Open Mizan</a> to use every component and screen in English and Arabic."
-  },
-  {
-   "type": "hr"
-  },
-  {
-   "type": "details",
-   "summary": "How I built it",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "I built Mizan with AI coding tools. The rules, the decisions and the review are mine."
-    },
-    {
-     "type": "p",
-     "html": "The thirteen icons Mizan draws itself were drawn as code to my grid, then checked by eye and redrawn where they read wrong."
-    }
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "What this is, and what it isn't"
-  },
-  {
-   "type": "p",
-   "html": "Mizan is my own system, at version 0.1, with one professional theme. It's live, and it changes every week. No team has built on it yet."
-  },
-  {
-   "type": "p",
-   "html": "Next: the playful theme and the switch between the two, a Figma library linked to the same token file, and more of the demo screens on tablet and phone."
   }
  ],
  "ending": null,

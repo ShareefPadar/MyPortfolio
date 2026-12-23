@@ -181,7 +181,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription:
       "Shipped work on Cargoz, a warehouse marketplace in the UAE and KSA: the new website, Google Ads landing pages, Cargoz Connect for storage within 24 hours, and the Crate design system.",
     role: "Senior Product Designer",
-    team: "Only designer, with sales, marketing and a remote engineering team; I reported to the engineering manager and the CTO",
+    team: "Only designer, with sales, marketing and a remote engineering team",
     type: "Shipped product",
     duration: "2025 to now",
     outcome: "Live. Qualified leads up about 33%, sales up about 12%, and cost per qualified lead down about 30%. Instant storage brings 10 to 20 leads a month, and front-end work on our tools takes about half as long with Crate.",
@@ -251,7 +251,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     duration: "2026",
     outcome: "Built and launched, with MTD submission tested in HMRC's sandbox. Launched weeks late, no sign-ups, stopped.",
     quote:
-      "Freelax tells you what you owe. Sometimes it will be wrong, and when it is wrong, the letter from HMRC arrives at the user's house, not ours. That fact sat with me the whole build.",
+      "When tax software is wrong, the letter goes to the user, not to us.",
     stack: "Next.js · TypeScript · Supabase · Tailwind · Stripe · Claude API · HMRC MTD API",
     imageUrl: "/assets/work/freelax-thumb.webp",
     bgColor: "#EDF2EE",
@@ -312,7 +312,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     description: "Gymnago runs gyms, most of them in Saudi Arabia. As its only designer, with no product manager, I took it from version 1 to version 2: the front desk, the owner's numbers and a member app each gym brands as its own.",
     metaTitle: "Gymnago | Gym management software and member app, shipped",
     metaDescription: "Sole designer on Gymnago, gym management software used mostly in Saudi Arabia. Version 2 grew from 7 to 24 gyms. The member app is live on the App Store and Google Play.",
-    role: "Product Designer, then Senior Product Designer (the only designer)",
+    role: "Product Designer, then Senior Product Designer",
     team: "Only designer in a team of about 10 (engineers and testers), no product manager; I worked directly with the CEO",
     type: "Shipped product, admin screens under NDA",
     duration: "2023 to 2025",

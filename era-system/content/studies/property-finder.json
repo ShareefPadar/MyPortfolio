@@ -38,19 +38,19 @@
   {
    "type": "short",
    "tab": "At a glance",
-   "note": "90 sec scan · 7 min full read",
+   "note": "3 min read",
    "rows": [
     {
      "k": "The problem",
-     "v": "Property Finder already has trust signals: Verified, SuperAgent, a listed date. A seeker still can't tell whether a home is free today, at this price."
+     "v": "Property Finder shows trust badges and a listed date. A seeker still can't tell whether a home is free today, at this price."
     },
     {
      "k": "What I did",
-     "v": "I went through Property Finder's public product, logged out. Then I built a clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, from both sides."
+     "v": "I went through the public product, logged out. Then I designed and built a clickable concept of both sides: the seeker and the agent."
     },
     {
      "k": "Result",
-     "v": "An unsolicited concept, so there's no data yet. Not shipped, no interviews, and not tested with renters or agents."
+     "v": "An unsolicited concept. Not shipped and not tested with renters or agents, so there's no data yet."
     }
    ]
   },
@@ -63,7 +63,7 @@
    "play": "Play the video",
    "soundOn": "Sound on",
    "soundOff": "Sound off",
-   "caption": "Freshness in search, the confirmed date on the listing, then the agent’s weekly tap."
+   "caption": "Freshness in search, the confirmed date on the listing, then the agent’s weekly tap, in 20 seconds."
   },
   {
    "type": "h2",
@@ -71,94 +71,7 @@
   },
   {
    "type": "p",
-   "html": "<strong>A seeker finds a Verified flat, messages the agent on WhatsApp, and hears it's gone. She tries to report it and is asked to log in, so she gives up, and the next seeker enquires about the same dead listing.</strong>"
-  },
-  {
-   "type": "short",
-   "tab": "One enquiry, through the public product",
-   "note": "",
-   "rows": [
-    {
-     "k": "01",
-     "v": "A seeker searches Dubai rentals. 122,082 results, with paid Spotlight and Premium ads on top."
-    },
-    {
-     "k": "02",
-     "v": "She opens a flat with a Verified badge and a first-listed date. She taps the badge. Nothing explains what it checked."
-    },
-    {
-     "k": "03",
-     "v": "She taps WhatsApp. From here, the conversation happens outside Property Finder."
-    },
-    {
-     "k": "04",
-     "v": "The agent replies that the flat has gone, and offers her a different one."
-    },
-    {
-     "k": "05",
-     "v": "She tries to report the listing. The report asks her to log in first."
-    },
-    {
-     "k": "06",
-     "v": "She gives up. Property Finder never learns the listing was dead, and the next seeker enquires about it too."
-    }
-   ]
-  },
-  {
-   "type": "details",
-   "summary": "Read the story",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "Steps 1, 2, 3 and 5 are what I saw on the live site. Step 4 is the part the product can't see."
-    },
-    {
-     "type": "p",
-     "html": "Property Finder already does a lot of the hard trust work. Agent ratings. \"Usually responds within …\". A Verified badge."
-    },
-    {
-     "type": "p",
-     "html": "Every one of those is about the agent. The seeker's question is about the home: is it free today, at this price?"
-    }
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "Why one stale listing costs everyone"
-  },
-  {
-   "type": "p",
-   "html": "<strong>One home let last week, still looking available, takes the enquiry meant for a real one. A few of those, and the seeker starts doubting every listing.</strong>"
-  },
-  {
-   "type": "details",
-   "summary": "Read the details",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "A home let last week that still looks available takes an enquiry meant for a real one."
-    },
-    {
-     "type": "p",
-     "html": "A seeker who hits a few of those starts discounting every listing, the true ones included."
-    },
-    {
-     "type": "p",
-     "html": "A paid Spotlight slot that can hold a stale ad is worth less to every agency that buys one."
-    },
-    {
-     "type": "p",
-     "html": "So freshness is a liquidity problem. A mature marketplace is only as liquid as the share of its listings someone can actually rent."
-    }
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "What I saw"
-  },
-  {
-   "type": "p",
-   "html": "<strong>Logged out on the live site, the first card is a paid ad with a Verified badge and only a listed date. Nothing says the home is still free.</strong>"
+   "html": "<strong>A seeker finds a Verified flat, messages the agent on WhatsApp, and hears it's gone. She tries to report it, is asked to log in, and gives up. The next seeker enquires about the same dead listing.</strong>"
   },
   {
    "type": "figure",
@@ -168,54 +81,24 @@
      "alt": "Property Finder's live search for Dubai rentals, logged out: 122,082 properties, and a first card marked Verified, Spotlight and Premium that says Listed 22 days ago"
     }
    ],
-   "caption": "The live site. A paid Spotlight ad on top, a Verified badge, and only a listed date. Nothing says the home is still free. The agent's name is blurred.",
+   "caption": "The live site: 122,082 results, a paid ad on top, a Verified badge and a listed date. Nothing says the home is still free. The agent's name is blurred.",
    "zoom": true
   },
   {
-   "type": "quote",
-   "html": "What if keeping a listing true were the cheapest way for an agent to keep paying for it?",
-   "rule": "lime"
-  },
-  {
-   "type": "details",
-   "summary": "Read the details",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "Beyond the enquiry above, on the public, logged-out product. It may have changed since."
-    },
-    {
-     "type": "ul",
-     "items": [
-      "<strong>Search.</strong> No filter for Verified, SuperAgent or freshness. The filter panel ends at Live Viewings.",
-      "<strong>Licences.</strong> The broker and agent licence details sit near the bottom of the listing page.",
-      "<strong>After the tap.</strong> Once Call or WhatsApp opens, nothing on Property Finder shows whether the agent replied."
-     ]
-    },
-    {
-     "type": "figure",
-     "images": [
-      {
-       "src": "/assets/work/pf-live-report.jpg",
-       "alt": "Property Finder's Login to Report Property window, asking for a WhatsApp number, email, Google or Facebook before a listing can be reported"
-      }
-     ],
-     "caption": "The live site. Reporting a dead listing starts with a login.",
-     "zoom": true
-    },
-    {
-     "type": "p",
-     "html": "Agents had no reason to keep listings true, and seekers had no way to tell when they weren't. That turned the brief into one question."
-    }
-   ]
-  },
-  {
-   "type": "h2",
-   "text": "1. Let seekers see freshness, and filter for it"
+   "type": "p",
+   "html": "The badge, the step to WhatsApp and the login are what I saw on the live site. It may have changed since. The agent's reply is the part the product can't see."
   },
   {
    "type": "p",
-   "html": "<strong>A seeker can see a Verified badge but can't filter for it or learn what it checked. So every card now shows when the home was last confirmed, and search can ask for it.</strong>"
+   "html": "One stale listing takes the enquiry meant for a real home. A few of those, and the seeker starts doubting every listing."
+  },
+  {
+   "type": "h2",
+   "text": "1. Seekers see when a home was last confirmed"
+  },
+  {
+   "type": "p",
+   "html": "<strong>A seeker can see a Verified badge but can't filter for it, or learn what it checked. So every card shows when the home was last confirmed, and search can ask for it.</strong>"
   },
   {
    "type": "figure",
@@ -229,53 +112,16 @@
    "zoom": true
   },
   {
-   "type": "details",
-   "summary": "Read the details",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "A seeker could see a Verified badge but couldn't filter for it, ask for recently confirmed homes, or find out what it checked."
-    },
-    {
-     "type": "p",
-     "html": "So search gets three filters: Verified, SuperAgent and Confirmed this week, plus a sort by latest confirmation."
-    },
-    {
-     "type": "p",
-     "html": "Every card shows the listed date beside the last-confirmed date. Tapping a badge opens what was checked, when, and what it doesn't promise."
-    },
-    {
-     "type": "p",
-     "html": "Spotlight stays at the top of search, in its own tray, labelled as paid."
-    },
-    {
-     "type": "figure",
-     "images": [
-      {
-       "src": "/assets/work/pf-search.png",
-       "alt": "Concept search for Dubai rentals, with Verified, Confirmed this week, and SuperAgent filters, and a separate Spotlight tray"
-      }
-     ],
-     "caption": "Paid Spotlight sits in its own labelled tray above the recently confirmed list.",
-     "zoom": true
-    },
-    {
-     "type": "p",
-     "html": "Fewer wasted enquiries should lift enquiry-to-viewing. Filterable badges give agents a reason to earn them."
-    },
-    {
-     "type": "p",
-     "html": "But a confirmed date is only as honest as the agent who confirms it, and agents still had no reason to."
-    }
-   ]
+   "type": "p",
+   "html": "Search gets three filters: Verified, SuperAgent and Confirmed this week. Tapping a badge shows what was checked, when, and what it doesn't promise. Paid ads stay on top, labelled as paid."
   },
   {
    "type": "h2",
-   "text": "2. Give agents one weekly tap"
+   "text": "2. Agents confirm a home with one weekly tap"
   },
   {
    "type": "p",
-   "html": "<strong>An agent who keeps a listing accurate gets no credit for it. So I gave them one weekly tap to confirm or mark rented, and a stale paid ad pauses after 14 days.</strong>"
+   "html": "<strong>An agent who keeps a listing accurate gets no credit for it. So one weekly tap confirms it or marks it rented, and a listing nobody confirms for 14 days pauses and loses its paid boost.</strong>"
   },
   {
    "type": "figure",
@@ -289,42 +135,13 @@
    "zoom": true
   },
   {
-   "type": "details",
-   "summary": "Read the details",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "Keeping a listing accurate earned an agent no visible credit, because seekers couldn't see when it was last re-confirmed."
-    },
-    {
-     "type": "p",
-     "html": "So I designed a short weekly queue."
-    },
-    {
-     "type": "p",
-     "html": "One tap confirms a home is still available and refreshes its card in search. Another marks it rented and takes it out."
-    },
-    {
-     "type": "p",
-     "html": "Seeker reports land in the same queue."
-    },
-    {
-     "type": "p",
-     "html": "A listing nobody confirms for 14 days gets a warning: it will pause, and lose its Spotlight boost."
-    },
-    {
-     "type": "p",
-     "html": "That is the incentive. The cheapest way to keep a paid slot is to keep the listing true."
-    },
-    {
-     "type": "p",
-     "html": "Search stays honest now. The seeker is still lost the moment she taps WhatsApp."
-    }
-   ]
+   "type": "quote",
+   "html": "The cheapest way to keep a paid slot is to keep the listing true.",
+   "rule": "lime"
   },
   {
    "type": "h2",
-   "text": "3. Pin the unit before WhatsApp"
+   "text": "3. Every enquiry names the home before WhatsApp"
   },
   {
    "type": "p",
@@ -342,72 +159,39 @@
    "zoom": true
   },
   {
-   "type": "details",
-   "summary": "Read the details",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "Call and WhatsApp take the conversation off the marketplace. I kept both."
-    },
-    {
-     "type": "p",
-     "html": "Before either opens, one sheet names the unit reference, the building and the advertised price. Optional pills add a move-in date and a budget. All of it goes into the message."
-    },
-    {
-     "type": "p",
-     "html": "The next day, the seeker gets one question: did the agent confirm that unit, at that price?"
-    },
-    {
-     "type": "p",
-     "html": "Those answers make the dead-lead rate measurable, and let the marketplace follow an enquiry toward a viewing."
-    },
-    {
-     "type": "p",
-     "html": "One gap was left. A seeker who finds a dead listing still has to log in to say so."
-    }
-   ]
+   "type": "p",
+   "html": "The next day, the seeker gets one question: did the agent confirm that unit, at that price? The answers let the marketplace measure how many enquiries hit a dead listing."
   },
   {
    "type": "h2",
-   "text": "4. Report without an account"
+   "text": "4. Anyone can report a dead listing"
   },
   {
    "type": "p",
-   "html": "<strong>A seeker who finds a dead listing shouldn't need an account to say so. Report now opens straight away, and the listing pauses if the agent doesn't confirm within 24 hours.</strong>"
+   "html": "<strong>A seeker shouldn't need an account to say a home is gone. Report opens straight away, and the listing pauses if the agent doesn't confirm within 24 hours.</strong>"
   },
   {
-   "type": "details",
-   "summary": "Read the details",
-   "blocks": [
+   "type": "figure",
+   "images": [
     {
-     "type": "p",
-     "html": "Report opens straight away, with four reasons and an optional line of text."
-    },
-    {
-     "type": "p",
-     "html": "A tracker then shows that it arrived, that the agent has 24 hours to confirm, and that the listing pauses if they don't."
-    },
-    {
-     "type": "p",
-     "html": "Reports feed the weekly queue from decision 2, so a stale home leaves search sooner."
+     "src": "/assets/work/pf-live-report.jpg",
+     "alt": "Property Finder's Login to Report Property window, asking for a WhatsApp number, email, Google or Facebook before a listing can be reported"
     }
-   ]
+   ],
+   "caption": "The live site today. Reporting a dead listing starts with a login.",
+   "zoom": true
   },
   {
    "type": "h2",
    "text": "Try both sides"
   },
   {
-   "type": "callout",
-   "rule": "blue",
-   "label": "About the prototype",
-   "paras": [
-    "My drawing of the flows, under a neutral name and palette. It holds eight sample listings, so the counts are tiny on purpose. Greyed-out header sections are outside the concept. The renter and agent views share the same listings."
-   ]
+   "type": "p",
+   "html": "<strong>Enquire about any home as a renter. Then switch to Agent, mark a home as rented, and switch back to see it gone from search.</strong>"
   },
   {
    "type": "p",
-   "html": "<strong>Where to start:</strong> search as a renter and lock an enquiry on any home, then switch to Agent, mark a home as rented, and switch back to see it gone from search. Or open <a href=\"/prototypes/property-finder\">the full prototype</a> on its own page."
+   "html": "It's my own drawing, under a neutral name, with eight sample listings. You can also open <a href=\"/prototypes/property-finder\">the full prototype</a> on its own page."
   },
   {
    "type": "prototype",
@@ -419,66 +203,40 @@
    "type": "hr"
   },
   {
-   "type": "details",
-   "summary": "Who pays for each decision",
-   "blocks": [
-    {
-     "type": "p",
-     "html": "Every one of these moves a cost onto someone."
-    },
-    {
-     "type": "ul",
-     "items": [
-      "<strong>Freshness in search.</strong> Some paid clicks could move to confirmed listings. The commercial team carries that risk and would have to agree to the test.",
-      "<strong>The weekly tap.</strong> Agents take on a weekly task. Agencies that let listings go stale lose impressions they paid for.",
-      "<strong>The pinned unit.</strong> One extra step before the chat, so raw enquiry volume may dip. Agents also lose some room to redirect a lead to another unit.",
-      "<strong>Anonymous reports.</strong> They invite bad faith. Honest agents pay for it unless reports are capped and a listing moves only when several seekers agree."
-     ]
-    },
-    {
-     "type": "callout",
-     "rule": "lime",
-     "label": "The tension to watch",
-     "paras": [
-      "Freshness and paid placement pull against each other, and short-term clicks may fall first. I would agree that in advance and judge the test on viewings, renewals and first-week seeker return."
-     ]
-    }
-   ]
-  },
-  {
-   "type": "details",
-   "summary": "How I'd judge it",
-   "blocks": [
-    {
-     "type": "ul",
-     "items": [
-      "<strong>Dead-lead rate first.</strong> The share of next-day answers that come back as already rented or at a different price, watched beside the answer rate, since a skipped question is missing data.",
-      "<strong>Enquiry-to-viewing.</strong> Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing.",
-      "<strong>Confirmed share of supply.</strong> Active listings confirmed within 7 days, and how long a rented home takes to leave search.",
-      "<strong>Agent renewal and Spotlight value.</strong> Whether agencies renew and keep buying Spotlight once stale ads can pause."
-     ]
-    }
-   ]
-  },
-  {
    "type": "h2",
    "text": "What this is, and what it isn't"
   },
   {
    "type": "p",
-   "html": "Nobody at Property Finder asked for this, and I have no connection to the company. I name it so each observation can be checked against the live product."
+   "html": "<strong>Nobody at Property Finder asked for this, and I have no connection to the company.</strong> I haven't interviewed renters or agents, so every decision here is a hypothesis. The weekly tap suits an agent with around 15 listings. An agency with 200 would need a bulk confirm or a CRM feed."
   },
   {
-   "type": "p",
-   "html": "None of it has shipped. I haven't interviewed renters or agents, and nobody has tested the flows, so every decision here is a hypothesis."
-  },
-  {
-   "type": "p",
-   "html": "The weekly tap suits an agent with around 15 listings. An agency with 200 would need a bulk confirm or a CRM feed."
-  },
-  {
-   "type": "p",
-   "html": "The next-day question only works if seekers answer it honestly."
+   "type": "details",
+   "summary": "More detail: who pays, and how I'd judge it",
+   "blocks": [
+    {
+     "type": "ul",
+     "items": [
+      "<strong>Freshness in search.</strong> Some paid clicks could move to confirmed listings, so the commercial team would have to agree to the test.",
+      "<strong>The weekly tap.</strong> Agents take on a weekly task, and agencies that let listings go stale lose impressions they paid for.",
+      "<strong>The extra step before WhatsApp.</strong> Raw enquiry numbers may dip.",
+      "<strong>Reports without an account.</strong> They invite bad faith, so they need a cap, and a listing should move only when several seekers agree."
+     ]
+    },
+    {
+     "type": "p",
+     "html": "I'd judge it by these, in this order:"
+    },
+    {
+     "type": "ul",
+     "items": [
+      "<strong>Dead-lead rate.</strong> How often the next-day answer is \"already rented\" or \"a different price\".",
+      "<strong>Enquiry to viewing.</strong> Enquiries that got a reply within 24 hours and led to a viewing.",
+      "<strong>Confirmed share.</strong> Active listings confirmed within 7 days.",
+      "<strong>Agent renewal.</strong> Whether agencies keep buying Spotlight once stale ads can pause."
+     ]
+    }
+   ]
   }
  ],
  "ending": null,

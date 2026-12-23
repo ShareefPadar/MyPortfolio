@@ -329,6 +329,7 @@ button { font: inherit; color: inherit; }
 .sgal { margin: 36px 0; }
 .sgal-grid { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 16px; margin: 0 auto; }
 @media (max-width: 600px) { .sgal-grid { grid-template-columns: 1fr !important; } }
+@media (max-width: 600px) { .sgal-grid[style*="--cols:3"] { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; gap: 8px; } }   /* phone screens stay side by side (tap to zoom), so three of them don't fill three screens */
 .sgal-item { display: grid; gap: 8px; }
 .sgal-label { font-size: 14px; color: var(--text-muted); }
 .sbadge { position: absolute; left: 10px; top: 10px; min-width: 26px; height: 26px; padding: 0 9px; display: grid; place-items: center; border-radius: 8px; font: 600 13px var(--era-text); background: var(--surface); color: var(--text); }
