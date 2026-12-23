@@ -49,7 +49,7 @@
     },
     {
      "k": "Result",
-     "v": "All four are live or in use. Against the old site, qualified leads are up about 33% and sales about 12%, and the share of visitors who enquire went from 1.2% to 2.3%. The landing pages cut the cost of a qualified lead by about 30%. Instant storage now brings 10 to 20 leads a month. Built on Crate, front-end work takes about half as long, by the team's estimate."
+     "v": "All four are live or in use. Against the old site, qualified leads are up about 33% and sales about 12%. The landing pages cut the cost of a qualified lead by about 30%. Instant storage now brings 10 to 20 leads a month. Built on Crate, front-end work takes about half as long, by the team's estimate."
     }
    ]
   },
@@ -76,11 +76,6 @@
      "dir": "up",
      "label": "About 12% more sales",
      "note": "From those leads."
-    },
-    {
-     "dir": "up",
-     "label": "Enquiry rate almost doubled",
-     "note": "From 1.2% to 2.3% of visitors."
     },
     {
      "dir": "down",
@@ -136,16 +131,19 @@
   {
    "type": "gallery",
    "cols": 2,
+   "maxWidth": null,
    "items": [
     {
      "src": "/assets/work/cz-old-home.webp",
      "alt": "cargoz.com, August 2025",
-     "label": "cargoz.com, August 2025"
+     "label": "cargoz.com, August 2025",
+     "badge": null
     },
     {
      "src": "/assets/work/cz-home.webp",
      "alt": "cargoz.com today",
-     "label": "cargoz.com today"
+     "label": "cargoz.com today",
+     "badge": null
     }
    ],
    "caption": "The old homepage sold storage in general. The new one names the broker it replaces and puts search first."
@@ -213,7 +211,7 @@
   },
   {
    "type": "p",
-   "html": "The result, as the marketing team reported it against the old site: about 33% more qualified leads and about 12% more sales. The share of visitors who send an enquiry went from 1.2% to 2.3%. The bounce rate, people who leave after one page, fell from 65% to 48%. That drop isn't the design alone: the team also cleaned up the warehouse data, so listings are current. Fewer people asked whether Cargoz owns the warehouses, which gave the customer team time back. And the new site is open to AI search tools, so they can read these answers too."
+   "html": "The result, as the marketing team reported it against the old site: about 33% more qualified leads and about 12% more sales. The bounce rate, people who leave after one page, fell from 65% to 48%. That drop isn't the design alone: the team also cleaned up the warehouse data, so listings are current. Fewer people asked whether Cargoz owns the warehouses, which gave the customer team time back. And the new site is open to AI search tools, so they can read these answers too."
   },
   {
    "type": "p",
