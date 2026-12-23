@@ -5,10 +5,11 @@ interface Result {
 }
 
 // Columns follow the count, so no card is left alone on a row: 3 in a row; 4 as 2 + 2, then a row;
-// 5 as 2 + 3 (a row of five is too narrow for the notes).
+// 5 as 2 + 3 (a row of five is too narrow for the notes); 6 as rows of 2, then rows of 3.
 const GRID: Record<number, string> = {
   3: "sm:grid-cols-3",
   5: "sm:grid-cols-6",
+  6: "sm:grid-cols-2 lg:grid-cols-3",
 };
 const span = (n: number, i: number) => (n === 5 ? (i < 2 ? "sm:col-span-3" : "sm:col-span-2") : "");
 

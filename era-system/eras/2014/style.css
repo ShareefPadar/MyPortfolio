@@ -601,3 +601,6 @@ header .resume { transition: opacity .2s ease, visibility .2s ease; }
   .scards ul:has(> li:nth-child(5):last-child) > li { grid-column: span 2; }
   .scards ul:has(> li:nth-child(5):last-child) > li:nth-child(-n+2) { grid-column: span 3; }
 }
+/* six results cards: rows of 2, then rows of 3 on wide screens */
+@media (min-width: 560px) { .scards ul:has(> li:nth-child(6):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .scards ul:has(> li:nth-child(6):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
