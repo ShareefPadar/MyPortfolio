@@ -1,7 +1,7 @@
 import type { IconSize } from "@/lib/tokens";
 
 /**
- * The icon set (spec §4.7). Twenty 8×8 pixel maps.
+ * The icon set (spec §4.7). Twenty-two 8×8 pixel maps.
  *
  * Rendered as inline SVG rects rather than PNG because icons must inherit
  * `currentColor`, which a raster cannot do. Server-renderable, no extra
@@ -28,6 +28,8 @@ export const ICONS = {
   copy:     ["..XXXXX.", "..X...X.", "XXXXX.X.", "X...X.X.", "X...XXX.", "X...X...", "X...X...", "XXXXX..."],
   grid:     ["XXX.XXX.", "XXX.XXX.", "XXX.XXX.", "........", "XXX.XXX.", "XXX.XXX.", "XXX.XXX.", "........"],
   menu:     ["........", "XXXXXXXX", "XXXXXXXX", "........", "XXXXXXXX", "XXXXXXXX", "........", "........"],
+  mute:     ["...X....", "..XX....", "XXXX.X.X", "XXXX..X.", "XXXX..X.", "XXXX.X.X", "..XX....", "...X...."],
+  sound:    ["...X..X.", "..XX...X", "XXXX.X.X", "XXXX.X.X", "XXXX.X.X", "XXXX.X.X", "..XX...X", "...X..X."],
 } as const;
 
 export type IconName = keyof typeof ICONS;

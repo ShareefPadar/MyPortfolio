@@ -526,6 +526,8 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 
 /* Mizan: the media card, with a landscape screen on the left */
 @media (min-width: 760px) { .card.book.sys { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); } }
+/* tablets: the film across the top, as on phones. Beside the text it floated in a tall empty column */
+@media (min-width: 760px) and (max-width: 1099px) { .card.book.sys { grid-template-columns: minmax(0, 1fr); } }
 .card.book.sys .cover { background: #ECEBE7; display: grid; place-items: center; }
 .card.book.sys .cover img { height: auto; object-fit: contain; }
 @media (max-width: 759px) { .card.book.sys .cover { padding: 0; } .card.book.sys .cover img { width: 100%; } }
@@ -545,6 +547,16 @@ html.era-arrive .arrive { display: block; position: fixed; inset: 0; z-index: 99
 .film-play[hidden] { display: none; }
 .film-sound { position: absolute; right: 16px; bottom: 16px; box-shadow: 0 2px 4px rgba(0,0,0,.24); }
 .film-sound[hidden] { display: none; }
+/* the Mizan film, when small (phones, the home card): the sound button is its icon alone, so it never covers the film's captions.
+   The words stay in the button for screen readers. */
+.film:has(video[poster*="mizan-video"]) { container: mizan-film / inline-size; }
+@container mizan-film (max-width: 560px) {
+  .film .film-sound { box-sizing: border-box; width: 44px; min-width: 0; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; font-size: 0; letter-spacing: 0; gap: 0; }
+  .film .film-sound[hidden] { display: none; }
+  .film-sound > span::before { content: ""; display: block; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--sound-icon) center / contain no-repeat; mask: var(--sound-icon) center / contain no-repeat; }
+  .film-sound > [data-sound-on] { --sound-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3 9.5v5h3.5L11 18.5v-13L6.5 9.5Z' fill='black' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='m15.5 9.5 5 5m0-5-5 5' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .film-sound > [data-sound-off] { --sound-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3 9.5v5h3.5L11 18.5v-13L6.5 9.5Z' fill='black' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M15 9.2a4 4 0 0 1 0 5.6M17.8 6.5a8 8 0 0 1 0 11' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+}
 
 /* Phones and touch screens: no helper, as in 1995 (Shareef's call, Dec 2026). The year switcher stays. */
 @media (max-width: 767px), (hover: none) { .chead { display: none !important; } }
