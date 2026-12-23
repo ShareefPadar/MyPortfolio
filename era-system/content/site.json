@@ -40,7 +40,7 @@
   "sections": {
    "hero": "It looks like you're viewing a portfolio. Shareef designs it and ships the code too.",
    "work": "It looks like you're browsing case studies. Click any card to dig in.",
-   "nda": "It looks like you're wondering what's missing. Seven years of it sits under NDA."
+   "nda": "It looks like you're wondering what's missing. Some of it sits under NDA."
   },
   "idle": [
    "It looks like you're reading. Would you like help reading?",
@@ -66,7 +66,7 @@
    "sections": {
     "hero": "You are standing in a portfolio. A designer is here. He ships the code too.",
     "work": "Four case studies lie ahead. Each one opens onto the full story.",
-    "nda": "A locked door. Seven years of client work sit behind it, under NDA."
+    "nda": "A locked door. More of his work sits behind it, under NDA."
    },
    "idle": [
     "Time passes.",
@@ -85,7 +85,7 @@
    "commands": {
     "label": "Type a command",
     "help": "Try LOOK, WORK, ABOUT, RESUME or INVENTORY.",
-    "inventory": "You carry seven years of B2B design, React, Tailwind and a stack of Figma files.",
+    "inventory": "You carry seven years of design, React, Tailwind and a stack of Figma files.",
     "unknown": "I don't know that word.",
     "going": "You walk on."
    }
@@ -287,7 +287,7 @@
  },
  "nda": {
   "label": "Under NDA",
-  "text": "This is the work I can show publicly. Seven years of production design for marketplaces and B2B products, across logistics, healthcare and travel, sits under NDA. Ask me about it on a call.",
+  "text": "This is the work I can show publicly. Much of my marketplace and B2B work sits under NDA. Ask me about it on a call.",
   "link": {
    "label": "View all work",
    "href": "/work"
@@ -352,7 +352,7 @@
     "status": "Live",
     "title": "cargoz.com and its Google Ads landing pages",
     "meta": "Designed the site · designed and coded the landing pages with Claude Code",
-    "summary": "I designed the new cargoz.com and cargoz.sa, then designed, coded and shipped the Google Ads landing pages myself. Fewer leads came in, and far more were worth a sales call.",
+    "summary": "I designed the new cargoz.com and cargoz.sa, then designed, coded and shipped the Google Ads landing pages myself. The marketing team reported fewer leads, and a higher share of them qualified.",
     "caseStudy": "/work/cargoz",
     "launch": "https://www.cargoz.com",
     "launchLabel": "Visit cargoz.com"
@@ -362,7 +362,7 @@
     "status": "Stopped",
     "title": "Freelax, a UK tax app",
     "meta": "Next.js · Supabase · Tailwind · Stripe · Claude API",
-    "summary": "I turned my co-founder's prototype into the product: invoicing, a live tax figure, an AI copilot and HMRC submission tested in its sandbox. It launched in beta, then stopped.",
+    "summary": "I turned my co-founder's prototype into the product: invoicing, a live tax figure, an AI copilot and HMRC submission tested in its sandbox. It launched, then stopped.",
     "caseStudy": "/work/freelax"
    },
    {
@@ -490,7 +490,7 @@
  "workIndex": {
   "title": "Work",
   "heading": "All work",
-  "intro": "Case studies, concepts, and live products. Seven years of client work stays under NDA.",
+  "intro": "Case studies, concepts, and live products. Some of my work stays under NDA.",
   "back": {
    "label": "Home",
    "href": "/"
@@ -575,7 +575,7 @@
      "role": "UX Designer",
      "dates": "2022",
      "company": "Illuminz · India",
-     "text": "Sole UX lead across two mobile apps at once, grounding features in personas and journey maps and using rapid prototyping to shorten feedback loops."
+     "text": "Sole UX designer on a multi-sport mobile app, using personas, journey maps and rapid prototyping, plus early research for a pet-care app."
     },
     {
      "role": "UX Designer",
@@ -603,7 +603,7 @@
   "icon": "/assets/icon.svg",
   "share": {
    "title": "Shareef Padar | Product Designer & Design Engineer",
-   "description": "Seven years designing marketplaces and B2B products, from research to shipped interfaces.",
+   "description": "Seven years in product design, now focused on marketplaces and B2B products.",
    "image": "/og/portfolio.jpg",
    "imageAlt": "My portfolio is a time machine: Shareef Padar's marketplace and B2B SaaS case studies, shown in the 1986, 1995, 2014 and Now eras of web design."
   },
@@ -618,7 +618,7 @@
    },
    "/about": {
     "title": "About Shareef Padar | Product Designer & Design Engineer",
-    "description": "Senior Product Designer & Design Engineer for marketplaces and B2B SaaS, seven years in B2B, usually the only designer in the room. Based in Dubai."
+    "description": "Senior Product Designer & Design Engineer for marketplaces and B2B SaaS, seven years in product design, usually the only designer in the room. Based in Dubai."
    }
   }
  },

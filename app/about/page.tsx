@@ -6,7 +6,7 @@ import { BIO, EDUCATION, JOBS, PHILOSOPHY, PRINCIPLES } from "@/lib/about";
 export const metadata: Metadata = {
   title: "About Shareef Padar | Product Designer & Design Engineer",
   description:
-    "Senior Product Designer & Design Engineer for marketplaces and B2B SaaS, seven years in B2B, usually the only designer in the room. Based in Dubai.",
+    "Senior Product Designer & Design Engineer for marketplaces and B2B SaaS, seven years in product design, usually the only designer in the room. Based in Dubai.",
 };
 
 const Marker = ({ n, title }: { n: string; title: string }) => (

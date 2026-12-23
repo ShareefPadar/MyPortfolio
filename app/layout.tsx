@@ -57,7 +57,7 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: 'Shareef Padar | Product Designer & Design Engineer',
-    description: 'Seven years designing marketplaces and B2B products, from research to shipped interfaces.',
+    description: 'Seven years in product design, now focused on marketplaces and B2B products.',
     url: 'https://www.shareefpadar.com', 
     siteName: 'Shareef Padar Portfolio',
     locale: 'en_US',
@@ -68,7 +68,7 @@ export const metadata: Metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Shareef Padar | Product Designer & Design Engineer',
-    description: 'Seven years designing marketplaces and B2B products, from research to shipped interfaces.',
+    description: 'Seven years in product design, now focused on marketplaces and B2B products.',
     images: [{ url: '/og/portfolio.jpg', alt: SHARE_ALT }],
   },
 };
