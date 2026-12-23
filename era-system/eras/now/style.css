@@ -486,7 +486,7 @@ section[id] { scroll-margin-top: 96px; }
 .film-play { position: absolute; left: 12px; bottom: 12px; }
 .film-play[hidden] { display: none; }
 .film-sound { position: absolute; right: 12px; bottom: 12px; }
-.film:has(video[poster*="mizan-video"]) .btn:is(.film-sound, .film-play) { position: absolute; } /* the glass .btn.bordered further down is relative, which pushed the button under the film */
+.film .btn:is(.film-sound, .film-play) { position: absolute; } /* the glass .btn.bordered further down is relative, which pushed the button under the film */
 .film-sound[hidden] { display: none; }
 /* the Mizan film, when small (phones, the home card): the sound button is its icon alone, so it never covers the film's captions.
    The words stay in the button for screen readers. */
