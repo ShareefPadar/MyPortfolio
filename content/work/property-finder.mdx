@@ -1,28 +1,25 @@
 import FilmVideo from "@/components/FilmVideo";
 import PropertyFinderEmbed from "@/components/property-finder/PropertyFinderEmbed";
 import Shot from "@/components/Shot";
-import Callout from "@/components/Callout";
 import Summary from "@/components/Summary";
-import Storyboard from "@/components/Storyboard";
 import Details from "@/components/Details";
 import { CASE_FILMS } from "@/lib/work";
 
-
 <Summary
   title="At a glance"
-  readTime="90 sec scan · 7 min full"
+  readTime="3 min"
   rows={[
     {
       label: "The problem",
-      text: "Property Finder already has trust signals: Verified, SuperAgent, a listed date. A seeker still can't tell whether a home is free today, at this price.",
+      text: "Property Finder shows trust badges and a listed date. A seeker still can't tell whether a home is free today, at this price.",
     },
     {
       label: "What I did",
-      text: "I went through Property Finder's public product, logged out. Then I built a clickable concept of search, listing, enquiry, reporting and a weekly agent check-in, from both sides.",
+      text: "I went through the public product, logged out. Then I designed and built a clickable concept of both sides: the seeker and the agent.",
     },
     {
       label: "Result",
-      text: "An unsolicited concept, so there's no data yet. Not shipped, no interviews, and not tested with renters or agents.",
+      text: "An unsolicited concept. Not shipped and not tested with renters or agents, so there's no data yet.",
     },
   ]}
 />
@@ -32,202 +29,76 @@ import { CASE_FILMS } from "@/lib/work";
     <FilmVideo film={CASE_FILMS["property-finder"]} />
   </div>
   <figcaption className="mt-12 border-t border-line pt-12 font-sans text-[14px] leading-[1.55] text-mute">
-    Freshness in search, the confirmed date on the listing, then the agent’s weekly tap.
+    Freshness in search, the confirmed date on the listing, then the agent’s weekly tap, in 20 seconds.
   </figcaption>
 </figure>
 
 ## The home was already gone
 
-**A seeker finds a Verified flat, messages the agent on WhatsApp, and hears it's gone. She tries to report it and is asked to log in, so she gives up, and the next seeker enquires about the same dead listing.**
+**A seeker finds a Verified flat, messages the agent on WhatsApp, and hears it's gone. She tries to report it, is asked to log in, and gives up. The next seeker enquires about the same dead listing.**
 
-<Storyboard
-  title="One enquiry, through the public product"
-  steps={[
-    "A seeker searches Dubai rentals. 122,082 results, with paid Spotlight and Premium ads on top.",
-    "She opens a flat with a Verified badge and a first-listed date. She taps the badge. Nothing explains what it checked.",
-    "She taps WhatsApp. From here, the conversation happens outside Property Finder.",
-    "The agent replies that the flat has gone, and offers her a different one.",
-    "She tries to report the listing. The report asks her to log in first.",
-    "She gives up. Property Finder never learns the listing was dead, and the next seeker enquires about it too.",
-  ]}
-/>
+<Shot src="/assets/work/pf-live-search.jpg" alt="Property Finder's live search for Dubai rentals, logged out: 122,082 properties, and a first card marked Verified, Spotlight and Premium that says Listed 22 days ago" caption="The live site: 122,082 results, a paid ad on top, a Verified badge and a listed date. Nothing says the home is still free. The agent's name is blurred." />
 
-<Details summary="Read the story">
+The badge, the step to WhatsApp and the login are what I saw on the live site. It may have changed since. The agent's reply is the part the product can't see.
 
-Steps 1, 2, 3 and 5 are what I saw on the live site. Step 4 is the part the product can't see.
+One stale listing takes the enquiry meant for a real home. A few of those, and the seeker starts doubting every listing.
 
-Property Finder already does a lot of the hard trust work. Agent ratings. "Usually responds within …". A Verified badge.
+## 1. Seekers see when a home was last confirmed
 
-Every one of those is about the agent. The seeker's question is about the home: is it free today, at this price?
-
-</Details>
-
-## Why one stale listing costs everyone
-
-**One home let last week, still looking available, takes the enquiry meant for a real one. A few of those, and the seeker starts doubting every listing.**
-
-<Details>
-
-A home let last week that still looks available takes an enquiry meant for a real one.
-
-A seeker who hits a few of those starts discounting every listing, the true ones included.
-
-A paid Spotlight slot that can hold a stale ad is worth less to every agency that buys one.
-
-So freshness is a liquidity problem. A mature marketplace is only as liquid as the share of its listings someone can actually rent.
-
-</Details>
-
-## What I saw
-
-**Logged out on the live site, the first card is a paid ad with a Verified badge and only a listed date. Nothing says the home is still free.**
-
-<Shot src="/assets/work/pf-live-search.jpg" alt="Property Finder's live search for Dubai rentals, logged out: 122,082 properties, and a first card marked Verified, Spotlight and Premium that says Listed 22 days ago" caption="The live site. A paid Spotlight ad on top, a Verified badge, and only a listed date. Nothing says the home is still free. The agent's name is blurred." />
-
-> What if keeping a listing true were the cheapest way for an agent to keep paying for it?
-
-<Details>
-
-Beyond the enquiry above, on the public, logged-out product. It may have changed since.
-
-- **Search.** No filter for Verified, SuperAgent or freshness. The filter panel ends at Live Viewings.
-- **Licences.** The broker and agent licence details sit near the bottom of the listing page.
-- **After the tap.** Once Call or WhatsApp opens, nothing on Property Finder shows whether the agent replied.
-
-<Shot src="/assets/work/pf-live-report.jpg" alt="Property Finder's Login to Report Property window, asking for a WhatsApp number, email, Google or Facebook before a listing can be reported" caption="The live site. Reporting a dead listing starts with a login." />
-
-Agents had no reason to keep listings true, and seekers had no way to tell when they weren't. That turned the brief into one question.
-
-</Details>
-
-## 1. Let seekers see freshness, and filter for it
-
-**A seeker can see a Verified badge but can't filter for it or learn what it checked. So every card now shows when the home was last confirmed, and search can ask for it.**
+**A seeker can see a Verified badge but can't filter for it, or learn what it checked. So every card shows when the home was last confirmed, and search can ask for it.**
 
 <Shot src="/assets/work/pf-listing.png" alt="Concept listing with the price, a confirmed-available date beside the listed date, and the licence summary next to the trust badges" caption="Listed and last confirmed side by side, with the licence summary beside the badges." />
 
-<Details>
+Search gets three filters: Verified, SuperAgent and Confirmed this week. Tapping a badge shows what was checked, when, and what it doesn't promise. Paid ads stay on top, labelled as paid.
 
-A seeker could see a Verified badge but couldn't filter for it, ask for recently confirmed homes, or find out what it checked.
+## 2. Agents confirm a home with one weekly tap
 
-So search gets three filters: Verified, SuperAgent and Confirmed this week, plus a sort by latest confirmation.
-
-Every card shows the listed date beside the last-confirmed date. Tapping a badge opens what was checked, when, and what it doesn't promise.
-
-Spotlight stays at the top of search, in its own tray, labelled as paid.
-
-<Shot src="/assets/work/pf-search.png" alt="Concept search for Dubai rentals, with Verified, Confirmed this week, and SuperAgent filters, and a separate Spotlight tray" caption="Paid Spotlight sits in its own labelled tray above the recently confirmed list." />
-
-Fewer wasted enquiries should lift enquiry-to-viewing. Filterable badges give agents a reason to earn them.
-
-But a confirmed date is only as honest as the agent who confirms it, and agents still had no reason to.
-
-</Details>
-
-## 2. Give agents one weekly tap
-
-**An agent who keeps a listing accurate gets no credit for it. So I gave them one weekly tap to confirm or mark rented, and a stale paid ad pauses after 14 days.**
+**An agent who keeps a listing accurate gets no credit for it. So one weekly tap confirms it or marks it rented, and a listing nobody confirms for 14 days pauses and loses its paid boost.**
 
 <Shot src="/assets/work/pf-agent.png" alt="Agent queue with one listing due, one flagged by a seeker, and a warning that a stale Spotlight ad will pause" caption="One queue for the week: what is due, what a seeker flagged, and which paid ad is about to pause." />
 
-<Details>
+> The cheapest way to keep a paid slot is to keep the listing true.
 
-Keeping a listing accurate earned an agent no visible credit, because seekers couldn't see when it was last re-confirmed.
-
-So I designed a short weekly queue.
-
-One tap confirms a home is still available and refreshes its card in search. Another marks it rented and takes it out.
-
-Seeker reports land in the same queue.
-
-A listing nobody confirms for 14 days gets a warning: it will pause, and lose its Spotlight boost.
-
-That is the incentive. The cheapest way to keep a paid slot is to keep the listing true.
-
-Search stays honest now. The seeker is still lost the moment she taps WhatsApp.
-
-</Details>
-
-## 3. Pin the unit before WhatsApp
+## 3. Every enquiry names the home before WhatsApp
 
 **The moment a seeker taps WhatsApp, the marketplace loses sight of her. So one sheet first names the unit, the building and the price, and it all goes into the message.**
 
 <Shot src="/assets/work/pf-handshake.png" alt="Enquiry sheet naming the unit reference, the building, and the advertised price before WhatsApp" caption="One step before WhatsApp pins down the unit, the reference and the price." />
 
-<Details>
+The next day, the seeker gets one question: did the agent confirm that unit, at that price? The answers let the marketplace measure how many enquiries hit a dead listing.
 
-Call and WhatsApp take the conversation off the marketplace. I kept both.
+## 4. Anyone can report a dead listing
 
-Before either opens, one sheet names the unit reference, the building and the advertised price. Optional pills add a move-in date and a budget. All of it goes into the message.
+**A seeker shouldn't need an account to say a home is gone. Report opens straight away, and the listing pauses if the agent doesn't confirm within 24 hours.**
 
-The next day, the seeker gets one question: did the agent confirm that unit, at that price?
-
-Those answers make the dead-lead rate measurable, and let the marketplace follow an enquiry toward a viewing.
-
-One gap was left. A seeker who finds a dead listing still has to log in to say so.
-
-</Details>
-
-## 4. Report without an account
-
-**A seeker who finds a dead listing shouldn't need an account to say so. Report now opens straight away, and the listing pauses if the agent doesn't confirm within 24 hours.**
-
-<Details>
-
-Report opens straight away, with four reasons and an optional line of text.
-
-A tracker then shows that it arrived, that the agent has 24 hours to confirm, and that the listing pauses if they don't.
-
-Reports feed the weekly queue from decision 2, so a stale home leaves search sooner.
-
-</Details>
+<Shot src="/assets/work/pf-live-report.jpg" alt="Property Finder's Login to Report Property window, asking for a WhatsApp number, email, Google or Facebook before a listing can be reported" caption="The live site today. Reporting a dead listing starts with a login." />
 
 ## Try both sides
 
-<Callout label="About the prototype" tone="flag">
+**Enquire about any home as a renter. Then switch to Agent, mark a home as rented, and switch back to see it gone from search.**
 
-My drawing of the flows, under a neutral name and palette. It holds eight sample listings, so the counts are tiny on purpose. Greyed-out header sections are outside the concept. The renter and agent views share the same listings.
-
-</Callout>
-
-**Where to start:** search as a renter and lock an enquiry on any home, then switch to Agent, mark a home as rented, and switch back to see it gone from search. Or open [the full prototype](/prototypes/property-finder) on its own page.
+It's my own drawing, under a neutral name, with eight sample listings. You can also open [the full prototype](/prototypes/property-finder) on its own page.
 
 <PropertyFinderEmbed />
 
 ---
 
-<Details summary="Who pays for each decision">
-
-Every one of these moves a cost onto someone.
-
-- **Freshness in search.** Some paid clicks could move to confirmed listings. The commercial team carries that risk and would have to agree to the test.
-- **The weekly tap.** Agents take on a weekly task. Agencies that let listings go stale lose impressions they paid for.
-- **The pinned unit.** One extra step before the chat, so raw enquiry volume may dip. Agents also lose some room to redirect a lead to another unit.
-- **Anonymous reports.** They invite bad faith. Honest agents pay for it unless reports are capped and a listing moves only when several seekers agree.
-
-<Callout label="The tension to watch" tone="note">
-
-Freshness and paid placement pull against each other, and short-term clicks may fall first. I would agree that in advance and judge the test on viewings, renewals and first-week seeker return.
-
-</Callout>
-
-</Details>
-
-<Details summary="How I'd judge it">
-
-- **Dead-lead rate first.** The share of next-day answers that come back as already rented or at a different price, watched beside the answer rate, since a skipped question is missing data.
-- **Enquiry-to-viewing.** Enquiries that passed the pinned-unit step, got a reply within 24 hours and led to a viewing.
-- **Confirmed share of supply.** Active listings confirmed within 7 days, and how long a rented home takes to leave search.
-- **Agent renewal and Spotlight value.** Whether agencies renew and keep buying Spotlight once stale ads can pause.
-
-</Details>
-
 ## What this is, and what it isn't
 
-Nobody at Property Finder asked for this, and I have no connection to the company. I name it so each observation can be checked against the live product.
+**Nobody at Property Finder asked for this, and I have no connection to the company.** I haven't interviewed renters or agents, so every decision here is a hypothesis. The weekly tap suits an agent with around 15 listings. An agency with 200 would need a bulk confirm or a CRM feed.
 
-None of it has shipped. I haven't interviewed renters or agents, and nobody has tested the flows, so every decision here is a hypothesis.
+<Details summary="More detail: who pays, and how I'd judge it">
 
-The weekly tap suits an agent with around 15 listings. An agency with 200 would need a bulk confirm or a CRM feed.
+- **Freshness in search.** Some paid clicks could move to confirmed listings, so the commercial team would have to agree to the test.
+- **The weekly tap.** Agents take on a weekly task, and agencies that let listings go stale lose impressions they paid for.
+- **The extra step before WhatsApp.** Raw enquiry numbers may dip.
+- **Reports without an account.** They invite bad faith, so they need a cap, and a listing should move only when several seekers agree.
 
-The next-day question only works if seekers answer it honestly.
+I'd judge it by these, in this order:
+
+- **Dead-lead rate.** How often the next-day answer is "already rented" or "a different price".
+- **Enquiry to viewing.** Enquiries that got a reply within 24 hours and led to a viewing.
+- **Confirmed share.** Active listings confirmed within 7 days.
+- **Agent renewal.** Whether agencies keep buying Spotlight once stale ads can pause.
+
+</Details>

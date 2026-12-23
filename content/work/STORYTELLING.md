@@ -6,6 +6,21 @@ The Property Finder study (`property-finder.mdx`) is the reference. When this gu
 
 ---
 
+## The short format (Shareef, 23 Dec 2026). This wins over anything longer below
+
+The public studies (Cargoz, Gymnago, Freelax, Property Finder, Mizan) are written for someone who scans for 60 seconds. Same order on every page:
+
+1. At a glance: three rows, one or two short lines each.
+2. The film, then the result cards if there are real numbers. Outside At a glance, each result appears once, in the cards.
+3. The hook: one heading, one bold line, a few short sentences.
+4. Numbered chapters. The heading says the outcome. One bold line, one visual if there is one, at most three or four short sentences.
+5. "What this is, and what it isn't", in a few lines.
+6. At most one fold, at the very end, with a specific label. Nothing essential goes in it. No folds inside chapters.
+
+Impact beats word count. Never trim a result, a decision with its reason, a disagreement, an honest failure or what he did alone. Cut repeats, background, feature lists and transition sentences. As a guide: Cargoz under 1,000 visible words, the others under 750. The honesty rules and the banned list below still apply in full.
+
+---
+
 ## Who reads it, and what they need
 
 Two people read every study.
