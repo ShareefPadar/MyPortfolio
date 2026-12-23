@@ -486,7 +486,18 @@ section[id] { scroll-margin-top: 96px; }
 .film-play { position: absolute; left: 12px; bottom: 12px; }
 .film-play[hidden] { display: none; }
 .film-sound { position: absolute; right: 12px; bottom: 12px; }
+.film .btn.film-sound, .film .btn.film-play { position: absolute; } /* the glass .btn.bordered further down is relative, which pushed the button under the film */
 .film-sound[hidden] { display: none; }
+/* a small film (phones, the home card): the sound button is its icon alone, so it never covers the film's captions.
+   The words stay in the button for screen readers. */
+.film { container-type: inline-size; }
+@container (max-width: 560px) {
+  .film .film-sound { box-sizing: border-box; width: 44px; min-width: 0; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; font-size: 0; letter-spacing: 0; gap: 0; }
+  .film .film-sound[hidden] { display: none; }
+  .film-sound > span::before { content: ""; display: block; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--sound-icon) center / contain no-repeat; mask: var(--sound-icon) center / contain no-repeat; }
+  .film-sound > [data-sound-on] { --sound-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3 9.5v5h3.5L11 18.5v-13L6.5 9.5Z' fill='black' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='m15.5 9.5 5 5m0-5-5 5' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+  .film-sound > [data-sound-off] { --sound-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none'%3E%3Cpath d='M3 9.5v5h3.5L11 18.5v-13L6.5 9.5Z' fill='black' stroke='black' stroke-width='1.6' stroke-linejoin='round'/%3E%3Cpath d='M15 9.2a4 4 0 0 1 0 5.6M17.8 6.5a8 8 0 0 1 0 11' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E"); }
+}
 
 /* Phones and touch screens: no helper, as in 1995 (Shareef's call, Dec 2026). The year switcher stays. */
 @media (max-width: 767px), (hover: none) { .collab { display: none !important; } }

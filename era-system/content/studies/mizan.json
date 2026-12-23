@@ -59,11 +59,11 @@
    "mp4": "/assets/work/mizan-video.mp4",
    "webm": "/assets/work/mizan-video.webm",
    "poster": "/assets/work/mizan-video-poster.jpg",
-   "label": "Mizan in 40 seconds, with music you can turn on: a dot becomes a button one token at a time, the button's states, Mizan's components, a full screen, then the same screen in Graphite, dark, Arabic, compact and stress mode, and its guides measuring a form",
+   "label": "Mizan in 35 seconds, with music you can turn on: big words whose full stops grow into Mizan's controls. A button's corner, grid, sizes and states, then a checkbox, radio, switch, segmented control and input, four controls lined up on one corner, and a form that turns to Arabic, then dark",
    "play": "Play the video",
    "soundOn": "Sound on",
    "soundOff": "Sound off",
-   "caption": "Every frame is Mizan itself: its own CSS, components and screens. Each setting is one Mizan offers in its View menu: theme, light or dark, English or Arabic, density and stress mode."
+   "caption": "Watch the full stops: each one grows into the control its word names. The sizes, corners and colours are Mizan’s own."
   },
   {
    "type": "h2",

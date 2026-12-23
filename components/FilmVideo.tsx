@@ -77,7 +77,7 @@ const FilmVideo = ({ film, className = "" }: { film: Film; className?: string })
   };
 
   return (
-    <div className={`relative ${className}`}>
+    <div className={`@container relative ${className}`}>
       <video
         ref={ref}
         muted
@@ -98,14 +98,16 @@ const FilmVideo = ({ film, className = "" }: { film: Film; className?: string })
         {near && <source src={film.webm} type="video/webm" />}
         {near && <source src={film.mp4} type="video/mp4" />}
       </video>
-      {/* The same secondary button, bottom right: it says what a press will do */}
+      {/* The same secondary button, bottom right: it says what a press will do. On a small film (phones, the home
+          plate) it shows its icon alone, so it never covers the film's captions; the words stay for screen readers */}
       <span className="focusable absolute bottom-12 right-12">
         <button
           type="button"
           onClick={toggleSound}
-          className="sp sp-neutral-4 sp-s4 inline-flex min-h-[44px] items-center gap-8 px-[13px] py-[8px] font-pix text-[11px] uppercase leading-none text-ink"
+          className="@max-[560px]:w-[44px] @max-[560px]:justify-center @max-[560px]:h-[44px] @max-[560px]:p-0 sp sp-neutral-4 sp-s4 inline-flex min-h-[44px] items-center gap-8 px-[13px] py-[8px] font-pix text-[11px] uppercase leading-none text-ink"
         >
-          {sound ? film.soundOff : film.soundOn}
+          <span className="hidden @max-[560px]:block"><PixelIcon name={sound ? "sound" : "mute"} size={16} /></span>
+          <span className="@max-[560px]:sr-only">{sound ? film.soundOff : film.soundOn}</span>
         </button>
       </span>
       {blocked && (

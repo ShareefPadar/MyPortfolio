@@ -6,7 +6,7 @@ import { mkdirSync } from 'node:fs';
 const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 const frames = process.argv.slice(2).map(Number);
 const dir = resolve(process.env.OUT_DIR || 'out/stills'); mkdirSync(dir, { recursive: true });
-const serveUrl = await bundle({ entryPoint: resolve('src/index.ts') });
+const serveUrl = await bundle({ entryPoint: resolve(process.env.ENTRY || 'src/index.ts') });
 const browser = await openBrowser('chrome', { browserExecutable: CHROME });
 const composition = await selectComposition({ serveUrl, id: process.env.COMP || 'Mizan', puppeteerInstance: browser });
 for (const f of frames) {

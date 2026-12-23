@@ -146,7 +146,7 @@ export const MIZAN_VIDEO: Film = {
   webm: "/assets/work/mizan-video.webm",
   poster: "/assets/work/mizan-video-poster.jpg",
   label:
-    "Mizan in 40 seconds, with music you can turn on: a dot becomes a button one token at a time, the button's states, Mizan's components, a full screen, then the same screen in Graphite, dark, Arabic, compact and stress mode, and its guides measuring a form",
+    "Mizan in 35 seconds, with music you can turn on: big words whose full stops grow into Mizan's controls. A button's corner, grid, sizes and states, then a checkbox, radio, switch, segmented control and input, four controls lined up on one corner, and a form that turns to Arabic, then dark",
   play: "Play the video",
   soundOn: "Sound on",
   soundOff: "Sound off",
