@@ -25,7 +25,7 @@ import Details from "@/components/Details";
     },
     {
       label: "Result",
-      text: "All four are live or in use. The team reported more leads, better leads and more sales from the new website, and fewer people asking whether Cargoz owns the warehouses. The landing pages brought fewer leads, but far more that sales could close.",
+      text: "All four are live or in use. The team reported more leads, better leads and more sales from the new website, and fewer people asking whether Cargoz owns the warehouses. The landing pages brought fewer leads, but far more that sales could close. Built on Crate, front-end work takes about half as long, by the team's estimate.",
     },
   ]}
 />
@@ -40,12 +40,13 @@ import Details from "@/components/Details";
 </figure>
 
 <ResultCards
-  source="Reported by the Cargoz marketing, sales and customer teams. Direction only: I don't have exact figures I can publish."
+  source="Reported by the Cargoz marketing, sales, customer and engineering teams. Directions and team estimates only: I don't have exact figures I can publish."
   items={[
     { dir: "up", label: "Qualified leads and sales", note: "From the new cargoz.com, against the old site." },
     { dir: "down", label: "Junk leads", note: "From the new landing pages, even as total leads fell." },
     { dir: "down", label: "\"Do you own the warehouses?\"", note: "Fewer of these questions for the customer team." },
     { dir: "up", label: "AI search visibility", note: "Cargoz shows up more often in AI search answers." },
+    { dir: "down", label: "Front-end build time", note: "About four weeks to about two with Crate, by the team's estimate." },
   ]}
 />
 
@@ -163,7 +164,9 @@ What's in it:
 - **Arabic RTL** built in, plus templates for emails and PDFs
 - **Automatic tests**, so a change doesn't quietly break a screen
 
-I applied Crate to the customer dashboard prototype, and the product is now being rebuilt on it. Anyone in the team can put together a working prototype from real parts and test it with customers.
+I applied Crate to the customer dashboard prototype, and the product is now being rebuilt on it.
+
+**What it changed:** front-end work on a feature used to take about four weeks. With Crate, the team estimates it takes about two, because engineers start from finished parts instead of building each one. Teammates who aren't engineers now build working prototypes from the same parts, so an idea gets tested with customers before anyone writes production code.
 
 That matters most for a small team. One designer can't draw every screen. A shared system means the next screen starts finished.
 

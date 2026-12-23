@@ -49,7 +49,7 @@
     },
     {
      "k": "Result",
-     "v": "All four are live or in use. The team reported more leads, better leads and more sales from the new website, and fewer people asking whether Cargoz owns the warehouses. The landing pages brought fewer leads, but far more that sales could close."
+     "v": "All four are live or in use. The team reported more leads, better leads and more sales from the new website, and fewer people asking whether Cargoz owns the warehouses. The landing pages brought fewer leads, but far more that sales could close. Built on Crate, front-end work takes about half as long, by the team's estimate."
     }
    ]
   },
@@ -86,9 +86,14 @@
      "dir": "up",
      "label": "AI search visibility",
      "note": "Cargoz shows up more often in AI search answers."
+    },
+    {
+     "dir": "down",
+     "label": "Front-end build time",
+     "note": "About four weeks to about two with Crate, by the team's estimate."
     }
    ],
-   "caption": "Reported by the Cargoz marketing, sales and customer teams. Direction only: I don't have exact figures I can publish."
+   "caption": "Reported by the Cargoz marketing, sales, customer and engineering teams. Directions and team estimates only: I don't have exact figures I can publish."
   },
   {
    "type": "h2",
@@ -357,7 +362,11 @@
   },
   {
    "type": "p",
-   "html": "I applied Crate to the customer dashboard prototype, and the product is now being rebuilt on it. Anyone in the team can put together a working prototype from real parts and test it with customers."
+   "html": "I applied Crate to the customer dashboard prototype, and the product is now being rebuilt on it."
+  },
+  {
+   "type": "p",
+   "html": "<strong>What it changed:</strong> front-end work on a feature used to take about four weeks. With Crate, the team estimates it takes about two, because engineers start from finished parts instead of building each one. Teammates who aren't engineers now build working prototypes from the same parts, so an idea gets tested with customers before anyone writes production code."
   },
   {
    "type": "p",
