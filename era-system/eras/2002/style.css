@@ -557,10 +557,10 @@ section[id] { scroll-margin-top: 16px; }
 .film-play[hidden] { display: none; }
 .film-sound { position: absolute; right: 10px; bottom: 10px; }
 .film-sound[hidden] { display: none; }
-/* a small film (phones, the home card): the sound button is its icon alone, so it never covers the film's captions.
+/* the Mizan film, when small (phones, the home card): the sound button is its icon alone, so it never covers the film's captions.
    The words stay in the button for screen readers. */
-.film { container-type: inline-size; }
-@container (max-width: 560px) {
+.film:has(video[poster*="mizan-video"]) { container: mizan-film / inline-size; }
+@container mizan-film (max-width: 560px) {
   .film .film-sound { box-sizing: border-box; width: 44px; min-width: 0; height: 44px; min-height: 0; padding: 0; display: grid; place-items: center; font-size: 0; letter-spacing: 0; gap: 0; }
   .film .film-sound[hidden] { display: none; }
   .film-sound > span::before { content: ""; display: block; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--sound-icon) center / contain no-repeat; mask: var(--sound-icon) center / contain no-repeat; }
