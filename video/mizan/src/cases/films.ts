@@ -151,7 +151,7 @@ export const FREELAX: FilmSpec = {
       lines: ['The AI suggests.', 'It never gives', 'a verdict.'],
       marks: [{ b: { x: 812, y: 92, w: 178, h: 21 }, at: 22, pulse: true }, { b: { x: 777, y: 126, w: 610, h: 700 }, at: 44, dashed: true }],
     },
-    { type: 'end', len: 96, lines: ['Built for one person', 'doing the work', 'and the books.'], sub: 'Live in beta. MTD submission awaits HMRC recognition.', tag: 'Freelax · co-founded, and I designed the whole product.' },
+    { type: 'end', len: 96, lines: ['Built for one person', 'doing the work', 'and the books.'], sub: 'Launched, then stopped.', tag: 'Freelax · co-founded, and I designed the whole product.' },
   ],
 };
 
