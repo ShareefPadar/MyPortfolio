@@ -141,6 +141,18 @@
   }
  },
  "projects": {
+  "food-nation": {
+   "id": "food-nation",
+   "industry": "Websites",
+   "showOnHome": false,
+   "domain": "Website",
+   "status": "Food supplier · Live + concept",
+   "title": "Food Nation: one supplier's website, designed twice",
+   "meta": "Food Nation · live website and new concept",
+   "href": "/work/food-nation",
+   "image": "/assets/work/thumb-food-nation.webp",
+   "summary": "A kitchen that needs twelve things has to type them all into an empty form. I designed the live site in 2024, then designed and built a new concept that writes the order."
+  },
   "cargoz": {
    "id": "cargoz",
    "industry": "Marketplaces",
@@ -459,7 +471,8 @@
    "Marketplaces",
    "Fintech",
    "Design system",
-   "Other"
+   "Other",
+   "Websites"
   ],
   "groups": [
    {
@@ -478,6 +491,12 @@
     "ids": [
      "partyplatform",
      "google-maps"
+    ]
+   },
+   {
+    "heading": "Websites",
+    "ids": [
+     "food-nation"
     ]
    }
   ]

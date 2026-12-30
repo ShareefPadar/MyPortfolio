@@ -20,10 +20,11 @@ export type Domain =
   | "BOOKING"
   | "PAYMENTS"
   | "SYSTEMS"
+  | "WEBSITE"
   | "OTHER";
 
 /** Filter order on /work: the order a deal moves through, not the order projects appear. */
-export const DOMAIN_ORDER: Domain[] = ["ONBOARDING", "DISCOVERY", "TRUST", "BOOKING", "PAYMENTS", "SYSTEMS", "OTHER"];
+export const DOMAIN_ORDER: Domain[] = ["ONBOARDING", "DISCOVERY", "TRUST", "BOOKING", "PAYMENTS", "SYSTEMS", "WEBSITE", "OTHER"];
 
 /** How each domain reads on a card tab. */
 export const DOMAIN_LABEL: Record<Domain, string> = {
@@ -33,6 +34,7 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
   BOOKING: "Booking",
   PAYMENTS: "Payments",
   SYSTEMS: "Design system",
+  WEBSITE: "Website",
   OTHER: "Other",
 };
 
@@ -41,9 +43,9 @@ export const DOMAIN_LABEL: Record<Domain, string> = {
  * not by deal stage. The domain still shows on each card's tab. Same four as the
  * other eras (era-system/content/site.json workIndex.filterOrder).
  */
-export type Industry = "MARKETPLACES" | "FINTECH" | "DESIGN SYSTEM" | "OTHER";
+export type Industry = "MARKETPLACES" | "FINTECH" | "DESIGN SYSTEM" | "OTHER" | "WEBSITES";
 
-export const INDUSTRY_ORDER: Industry[] = ["MARKETPLACES", "FINTECH", "DESIGN SYSTEM", "OTHER"];
+export const INDUSTRY_ORDER: Industry[] = ["MARKETPLACES", "FINTECH", "DESIGN SYSTEM", "OTHER", "WEBSITES"];
 
 /** ?filter= value for an industry: lower case, spaces as hyphens (fintech, design-system). */
 export const industrySlug = (i: Industry) => i.toLowerCase().replace(/\s+/g, "-");
@@ -107,7 +109,7 @@ export interface CaseStudy {
     /** The context a project sits in (Marketplace, Fintech…), shown in the status line. The tab shows the domain. */
     category: string;
     /** Status only — never a discipline or a work type. */
-    badge: "Concept" | "Live" | "Live beta" | "Stopped";
+    badge: "Concept" | "Live" | "Live beta" | "Stopped" | "Live + concept";
     description: string;
     thumbnail: string | null;
   };
@@ -399,6 +401,32 @@ export const CASE_STUDIES: CaseStudy[] = [
     showOnHome: false,
     order: 8,
     nextOrder: 8,
+  },
+];
+
+/**
+ * Website projects: their own group at the end of /work, and never on the homepage
+ * (Shareef, 30 Dec 2026). Each story lives on the project's own site: `href` is a short
+ * address that proxy.ts sends there. The other eras read the same words from
+ * era-system/content/site.json (projects, workIndex.groups): change both together.
+ */
+export type Website = Pick<CaseStudy, "slug" | "card" | "domain" | "industry"> & { href: string };
+
+export const WEBSITES: Website[] = [
+  {
+    slug: "food-nation",
+    href: "/work/food-nation",
+    card: {
+      headline: "Food Nation: one supplier's website, designed twice",
+      title: "Food Nation · live website and new concept",
+      category: "Food supplier",
+      badge: "Live + concept",
+      description:
+        "A kitchen that needs twelve things has to type them all into an empty form. I designed the live site in 2024, then designed and built a new concept that writes the order.",
+      thumbnail: "/assets/work/thumb-food-nation.webp",
+    },
+    domain: "WEBSITE",
+    industry: "WEBSITES",
   },
 ];
 

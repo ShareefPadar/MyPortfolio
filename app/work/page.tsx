@@ -6,7 +6,7 @@ import WorkFilter from "@/components/px/WorkFilter";
 import PixelIcon from "@/components/px/PixelIcon";
 import Button from "@/components/px/Button";
 import Reveal from "@/components/px/Reveal";
-import { allStudies, INDUSTRY_ORDER, industrySlug } from "@/lib/work";
+import { allStudies, INDUSTRY_ORDER, industrySlug, WEBSITES } from "@/lib/work";
 
 export const metadata: Metadata = {
   title: "Work | Shareef Padar, Senior Product Designer & Design Engineer",
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 /* Only industries that have a project, in a fixed order (the same tabs as the other eras). */
-const INDUSTRIES = INDUSTRY_ORDER.filter((i) => allStudies.some((s) => s.industry === i));
+const INDUSTRIES = INDUSTRY_ORDER.filter((i) => [...allStudies, ...WEBSITES].some((s) => s.industry === i));
 
 const Marker = ({ n, title }: { n: string; title: string }) => (
   <div className="mb-24 flex items-baseline gap-12">
@@ -36,6 +36,7 @@ export default async function WorkIndex({
   const visible = active ? allStudies.filter((s) => s.industry === active) : allStudies;
   const tier1 = visible.filter((s) => s.tier === 1);
   const tier2 = visible.filter((s) => s.tier === 2);
+  const websites = WEBSITES.filter((s) => !active || s.industry === active);
 
   return (
     <div className="mx-auto w-full max-w-wide px-16 py-48 md:py-64">
@@ -60,7 +61,7 @@ export default async function WorkIndex({
       </div>
 
       {/* Empty state (§7.2) */}
-      {visible.length === 0 && (
+      {visible.length + websites.length === 0 && (
         <div className="border-[3px] border-ink bg-panel p-48 text-center">
           <PixelIcon name="search" size={32} className="mx-auto mb-16 text-mute" />
           <p className="mb-24 font-sans text-[16px] leading-[1.7] text-ink">
@@ -92,6 +93,19 @@ export default async function WorkIndex({
             {tier2.map((s) => (
               <Reveal key={s.slug}>
                 <WorkCard study={s} compact />
+              </Reveal>
+            ))}
+          </div>
+        </section>
+      )}
+
+      {websites.length > 0 && (
+        <section className="mb-64">
+          <Marker n={String(1 + Number(tier1.length > 0) + Number(tier2.length > 0)).padStart(2, "0")} title="WEBSITES" />
+          <div className="grid gap-32 md:grid-cols-2 md:gap-48">
+            {websites.map((s) => (
+              <Reveal key={s.slug}>
+                <WorkCard study={s} featured />
               </Reveal>
             ))}
           </div>

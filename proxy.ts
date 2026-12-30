@@ -43,6 +43,11 @@ const fileFor = (pathname: string) => {
   return p.slice(1) + ".html"; // work, about, work/<slug>
 };
 
+// Website projects tell their story on their own site. Before any era rewrite: no era has a page for them.
+const WEBSITE_STORIES: Record<string, string> = {
+  "/work/food-nation": "https://food-nation-concept.vercel.app/case-study.html",
+};
+
 // Study pages that aren't published yet but already have links out in the
 // world. A temporary redirect, so nothing caches it once the page exists.
 const UNPUBLISHED_WORK = new Set<string>([]);
@@ -50,6 +55,7 @@ const UNPUBLISHED_WORK = new Set<string>([]);
 export function proxy(request: NextRequest) {
   const { nextUrl, cookies } = request;
   const path = nextUrl.pathname.replace(/\/+$/, "") || "/";
+  if (WEBSITE_STORIES[path]) return NextResponse.redirect(WEBSITE_STORIES[path], 307);
   if (RETIRED_WORK.has(path) || UNPUBLISHED_WORK.has(path)) {
     const url = nextUrl.clone();
     url.pathname = "/work";

@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { DOMAIN_LABEL, type CaseStudy } from "@/lib/work";
+import { DOMAIN_LABEL, type CaseStudy, type Website } from "@/lib/work";
 
 /**
  * Work card (spec §4.4).
@@ -14,7 +14,7 @@ import { DOMAIN_LABEL, type CaseStudy } from "@/lib/work";
  */
 
 type Props = {
-  study: CaseStudy;
+  study: CaseStudy | Website;
   /** Larger screenshot well for the featured grid. */
   featured?: boolean;
   /** Tier 2 on the work index: no description, so the tier reads as a tier. */
@@ -23,9 +23,11 @@ type Props = {
 
 const WorkCard = ({ study, featured = false, compact = false }: Props) => {
   const { card, slug } = study;
+  /* A website's story lives on another domain, behind a redirect the client router can't follow. */
+  const Tag = "href" in study ? "a" : Link;
 
   return (
-    <Link
+    <Tag
       href={`/work/${slug}`}
       aria-label={`Read the ${card.title} case study`}
       /* mt-17 makes room for the tab, which sits at top:-17px. The height has
@@ -73,7 +75,7 @@ const WorkCard = ({ study, featured = false, compact = false }: Props) => {
           READ CASE STUDY
         </span>
       </div>
-    </Link>
+    </Tag>
   );
 };
 
