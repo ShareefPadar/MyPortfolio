@@ -243,12 +243,12 @@ export const CASE_STUDIES: CaseStudy[] = [
     title: "Freelax: Tax That Stops Being a Surprise",
     headline: "Freelax: a UK tax app for freelancers, which I co-founded",
     description:
-      "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax, a tax app that shows the number all year, and designed and built everything the user sees.",
+      "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax, a tax app that shows the number all year, designed it, and built it with my co-founder.",
     metaTitle: "Building tax software for one person, not a small business",
     metaDescription:
       "Co-founded a UK tax app for freelancers: turning a prototype into a calm product, leaving payroll out, an AI copilot that never gives a verdict, and why it stopped.",
     role: "Co-founder, Design & Engineering",
-    team: "Two co-founders: he built the first prototype and tested; I designed and built the product",
+    team: "Two co-founders: he built the first prototype and tested; I designed the product; we built it together",
     type: "Launched product, stopped",
     duration: "2026",
     outcome: "Built and launched, with MTD submission tested in HMRC's sandbox. Launched weeks late, no sign-ups, stopped.",
@@ -263,7 +263,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       title: "Freelax · UK tax for freelancers",
       category: "Fintech",
       badge: "Stopped",
-      description: "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax and designed and built the app that shows it all year.",
+      description: "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax, designed the app that shows it all year, and built it with my co-founder.",
       thumbnail: "/assets/work/thumb-freelax.webp",
     },
     domain: "PAYMENTS",

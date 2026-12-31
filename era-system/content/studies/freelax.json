@@ -17,7 +17,7 @@
    },
    {
     "k": "Team",
-    "v": "Two co-founders: he built the first prototype and tested; I designed and built the product"
+    "v": "Two co-founders: he built the first prototype and tested; I designed the product; we built it together"
    },
    {
     "k": "Type",
@@ -46,7 +46,7 @@
     },
     {
      "k": "What I did",
-     "v": "I co-founded Freelax with a friend in the UK. He built a small first prototype. I designed the real product and wrote all the production code."
+     "v": "I co-founded Freelax with a friend in the UK. He built a small first prototype. I designed the real product, and we built it together."
     },
     {
      "k": "Result",
@@ -88,7 +88,7 @@
   },
   {
    "type": "p",
-   "html": "<strong>The prototype worked, but it looked like a hundred other AI-made apps, and nobody trusts a template with their tax. So I redesigned it like a serious B2B tool and built it, from the database to the screens.</strong>"
+   "html": "<strong>The prototype worked, but it looked like a hundred other AI-made apps, and nobody trusts a template with their tax. So I redesigned it like a serious B2B tool, and the two of us built it, from the database to the screens.</strong>"
   },
   {
    "type": "figure",
@@ -107,11 +107,15 @@
   },
   {
    "type": "h2",
-   "text": "2. No payroll, on purpose"
+   "text": "2. No payroll and no bank feeds, on purpose"
   },
   {
    "type": "p",
    "html": "<strong>Every accounting product grows by adding employees and payroll. We said no: the moment someone hires staff, they're no longer the person this product is for.</strong>"
+  },
+  {
+   "type": "p",
+   "html": "The hardest cut was connecting the bank account, because it would have delayed the launch. The first version used receipt scanning and expenses added by hand."
   },
   {
    "type": "h2",
@@ -157,44 +161,6 @@
   },
   {
    "type": "h2",
-   "text": "5. IR35 checked per client, not per person"
-  },
-  {
-   "type": "p",
-   "html": "<strong>IR35 decides if a contractor counts as self-employed. Someone with six clients can be inside it for one and outside for another, so the check lives on each project.</strong>"
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/freelax-ir35.webp",
-     "alt": "IR35 assessment questions each tagged HIGH or MED (personal service, substitution, mutuality and control weighted HIGH; equipment, exclusivity, financial risk and part-and-parcel weighted MED), sitting on a project page above that project's invoices"
-    }
-   ],
-   "caption": "Each question shows its weight, so you can see which answers decide the outcome.",
-   "zoom": true
-  },
-  {
-   "type": "h2",
-   "text": "6. A design system that guards itself"
-  },
-  {
-   "type": "p",
-   "html": "<strong>A soft palette breaks every time someone darkens one button to fix it. So I fixed readability once, in the system, and twelve checks fail the build if anyone goes around it. Including me, at midnight, in a hurry.</strong>"
-  },
-  {
-   "type": "figure",
-   "images": [
-    {
-     "src": "/assets/work/freelax-invoices.webp",
-     "alt": "The invoices list: nine invoices with draft, overdue and paid status pills, filter tabs across the top, and unpaid and paid totals"
-    }
-   ],
-   "caption": "Invoicing, with the state of every invoice readable at a glance.",
-   "zoom": true
-  },
-  {
-   "type": "h2",
    "text": "Why it stopped"
   },
   {
@@ -216,6 +182,42 @@
   {
    "type": "p",
    "html": "<strong>A side project I co-founded in 2026, launched and then stopped.</strong> It was never HMRC recognised, and it has no users. Everything shown was designed, built and working at launch."
+  },
+  {
+   "type": "details",
+   "summary": "More detail: the IR35 check and the design system",
+   "blocks": [
+    {
+     "type": "p",
+     "html": "<strong>IR35, checked per client.</strong> IR35 decides if a contractor counts as self-employed. Someone with six clients can be inside it for one and outside for another, so the check lives on each project."
+    },
+    {
+     "type": "figure",
+     "images": [
+      {
+       "src": "/assets/work/freelax-ir35.webp",
+       "alt": "IR35 assessment questions each tagged HIGH or MED (personal service, substitution, mutuality and control weighted HIGH; equipment, exclusivity, financial risk and part-and-parcel weighted MED), sitting on a project page above that project's invoices"
+      }
+     ],
+     "caption": "Each question shows its weight, so you can see which answers decide the outcome.",
+     "zoom": true
+    },
+    {
+     "type": "p",
+     "html": "<strong>A design system that guards itself.</strong> A soft palette breaks every time someone darkens one button to fix it. So I fixed readability once, in the system, and twelve checks fail the build if anyone goes around it. Including me, at midnight, in a hurry."
+    },
+    {
+     "type": "figure",
+     "images": [
+      {
+       "src": "/assets/work/freelax-invoices.webp",
+       "alt": "The invoices list: nine invoices with draft, overdue and paid status pills, filter tabs across the top, and unpaid and paid totals"
+      }
+     ],
+     "caption": "Invoicing, with the state of every invoice readable at a glance.",
+     "zoom": true
+    }
+   ]
   }
  ],
  "ending": null,

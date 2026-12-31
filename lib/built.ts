@@ -32,7 +32,7 @@ export const BUILT: BuiltItem[] = [
     status: "Stopped",
     title: "Freelax, a UK tax app",
     meta: "Next.js · Supabase · Tailwind · Stripe · Claude API",
-    summary: "I turned my co-founder's prototype into the product: invoicing, a live tax figure, an AI copilot and HMRC submission tested in its sandbox. It launched, then stopped.",
+    summary: "My co-founder and I turned his prototype into the product: invoicing, a live tax figure, an AI copilot and HMRC submission tested in its sandbox. It launched, then stopped.",
     caseStudy: "/work/freelax",
   },
   {

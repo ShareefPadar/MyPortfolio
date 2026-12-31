@@ -93,7 +93,11 @@
   },
   {
    "type": "p",
-   "html": "Every feature went to every gym, so I asked of each one: do our gyms really need this? We left payroll out on purpose, to stay focused on running the gym. And I built Gymnago its own design system, in English and Arabic from the start."
+   "html": "Every feature went to every gym, so I asked of each one: do our gyms really need this? I suggested switching a rare feature on only for the gym that asked for it. Separate versions were too hard for the engineers to maintain, so we kept one product for everyone. We also left payroll out on purpose, to stay focused on running the gym."
+  },
+  {
+   "type": "p",
+   "html": "I built Gymnago its own design system, in English and Arabic from the start."
   },
   {
    "type": "h2",
@@ -235,7 +239,7 @@
   },
   {
    "type": "p",
-   "html": "<strong>This is shipped work at Pixelmind, and the admin software is under NDA.</strong> I only show what Gymnago has made public, plus the two diagrams I redrew. I designed it in Figma, and the engineers built it. It has had updates since I left, so the live version may differ."
+   "html": "<strong>This is shipped work at Pixelmind, and the admin software is under NDA.</strong> I only show what Gymnago has made public, plus the two diagrams I redrew. I designed it in Figma, and the engineers built it. There was no written spec, so I explained to them how each feature should work and why, and set the rules the testers checked against. It has had updates since I left, so the live version may differ."
   },
   {
    "type": "p",
@@ -248,7 +252,6 @@
     {
      "type": "ul",
      "items": [
-      "<strong>One product for every gym</strong> meant saying no to custom work. A gym got a feature only if it made sense for everyone.",
       "<strong>Themes per gym</strong> meant design time for each new customer, on top of the product work.",
       "<strong>Progress tracker, streaks and a leaderboard.</strong> I designed these to bring members back and handed them to engineering before I left. I can't confirm they're live, so I don't show them."
      ]

@@ -160,7 +160,7 @@
   },
   {
    "type": "p",
-   "html": "There's one focus ring, defined once. I tried coral first. It looked like an error, so it went."
+   "html": "There's one focus ring, defined once. I tried coral first, but it looked like an error. Now it uses the text colour."
   },
   {
    "type": "h2",
@@ -198,7 +198,7 @@
   },
   {
    "type": "p",
-   "html": "<strong>Mizan is my own system, at version 0.1, with one professional theme.</strong> I built it with AI coding tools. The rules, the decisions and the review are mine. Next: a playful theme for customer-facing products, and a Figma library linked to the same token file."
+   "html": "<strong>Mizan is my own system, at version 0.1, with one professional theme.</strong> I built it with AI coding tools. The rules, the decisions and the review are mine. So far I've only tested it on my own demo screens. The real test is a team building with it. Next: a playful theme for customer-facing products, and a Figma library linked to the same token file."
   },
   {
    "type": "details",
