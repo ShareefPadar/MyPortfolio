@@ -21,6 +21,28 @@ Impact beats word count. Never trim a result, a decision with its reason, a disa
 
 ---
 
+## The framework (31 Dec 2026)
+
+What the story has to answer, based on Nielsen Norman Group and other case study guidance. The short format above decides the order and the length. This decides what goes in.
+
+| Part | The question it answers | Where it goes |
+|---|---|---|
+| Result and status | What changed, and is it live, stopped or a concept? | At a glance, result cards |
+| Problem | Who was stuck, and at what moment? | The hook |
+| Context | My role, the team, the limits | At a glance, "What this is" |
+| Three or four decisions | What was the problem, what else did we consider, why this one, how was it checked? | Numbered chapters |
+| The wrong turn | What did I try or suggest that didn't work out? | Inside the chapter it belongs to |
+| Proof | Where does each number come from? | Next to the number |
+| What I'd do differently | One specific thing. For a concept, "What I'd test first" | Its own short section before "What this is" |
+| Limits | What wasn't tested, measured or built by me? | "What this is, and what it isn't" |
+
+- Every study shows at least one option that was turned down, and who turned it down, if that really happened.
+- Say how a decision was checked: a test, a visit, a report from a team. If it wasn't checked, say so or leave it out.
+- The lesson must be Shareef's own. If there isn't one yet, ask. Don't write one for them.
+- Credit is exact: "I" for what Shareef did, "we" for shared work, and the other people named by role.
+
+---
+
 ## Who reads it, and what they need
 
 Two people read every study.
@@ -186,6 +208,8 @@ The sync needs Playwright (`pip install playwright && playwright install chromiu
 - [ ] Is every paragraph one idea, three sentences or fewer?
 - [ ] Does each chapter end by naming the next gap, at most once?
 - [ ] Is every fact, number, quote and wrong turn real?
+- [ ] Does it show an option that was turned down, how a decision was checked and one real lesson, or were they left out because there isn't a true one?
+- [ ] Does the credit say exactly who did what?
 - [ ] Is the concept status said once at the top and once at the end, no more?
 - [ ] No em dashes, antithesis lines or essay closers?
 - [ ] Something visual every 150 to 200 words, with captions that say what to notice?
