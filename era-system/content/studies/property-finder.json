@@ -148,6 +148,10 @@
    "html": "<strong>The moment a seeker taps WhatsApp, the marketplace loses sight of her. So one sheet first names the unit, the building and the price, and it all goes into the message.</strong>"
   },
   {
+   "type": "p",
+   "html": "I kept both Call and WhatsApp, and put one step before them."
+  },
+  {
    "type": "figure",
    "images": [
     {
@@ -198,6 +202,14 @@
    "label": "Live prototype · seeker and agent",
    "url": "prototypes/property-finder",
    "caption": "Search, the listing, the enquiry handshake, reporting and the agent check-in, with a sample of eight listings."
+  },
+  {
+   "type": "h2",
+   "text": "What I'd test first"
+  },
+  {
+   "type": "p",
+   "html": "<strong>The weekly tap, because everything else depends on it.</strong> I'd ask agents if they'd really do it every week. Then I'd ask renters to find a home that's free today, and watch whether they notice the confirmed date."
   },
   {
    "type": "hr"

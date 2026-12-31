@@ -217,7 +217,7 @@
    "meta": "Freelax · UK tax for freelancers",
    "href": "/work/freelax",
    "image": "/assets/work/thumb-freelax.webp",
-   "summary": "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax and designed and built the app that shows it all year."
+   "summary": "UK freelancers find out what they owe in January, often more than they saved. I co-founded Freelax, designed the app that shows it all year, and built it with my co-founder."
   },
   "mizan": {
    "id": "mizan",
@@ -332,7 +332,7 @@
     "status": "Stopped",
     "title": "Freelax, a UK tax app",
     "meta": "Next.js · Supabase · Tailwind · Stripe · Claude API",
-    "summary": "I turned my co-founder's prototype into the product: invoicing, a live tax figure, an AI copilot and HMRC submission tested in its sandbox. It launched, then stopped.",
+    "summary": "My co-founder and I turned his prototype into the product: invoicing, a live tax figure, an AI copilot and HMRC submission tested in its sandbox. It launched, then stopped.",
     "caseStudy": "/work/freelax"
    },
    {

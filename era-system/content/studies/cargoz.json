@@ -181,7 +181,11 @@
   },
   {
    "type": "p",
-   "html": "I designed cargoz.sa for Saudi Arabia too, in Arabic, right to left. Fewer people now ask whether Cargoz owns the warehouses, which gives the customer team time back."
+   "html": "I also designed a homepage full of listings, like most marketplaces. Leadership said no: buyers didn't know Cargoz yet, so trust had to come first. We went with trust."
+  },
+  {
+   "type": "p",
+   "html": "I designed cargoz.sa for Saudi Arabia too, in Arabic, right to left. The marketing team reports that far fewer people now ask whether Cargoz owns the warehouses, which gives the customer team time back."
   },
   {
    "type": "h2",
@@ -223,6 +227,10 @@
    "html": "I designed new landing pages, then wrote and shipped the code myself. The form now asks what the business needs to store, so sales starts each call already knowing, and spends its time on people ready to book. When it needed a field the back end didn't have, I worked with the engineers to add it."
   },
   {
+   "type": "p",
+   "html": "I also tested the form with one, two, three and five steps. One step felt cluttered, and five took too long. Three brought the most leads."
+  },
+  {
    "type": "h2",
    "text": "4. Cargoz Connect: storage within 24 hours"
   },
@@ -255,7 +263,7 @@
   },
   {
    "type": "p",
-   "html": "I took it from research and wireframes to the live product, for both the business and the warehouse partner, in English and Arabic."
+   "html": "Before designing the partner app, I visited warehouses. I took Connect from research and wireframes to the live product, for both the business and the warehouse partner, in English and Arabic."
   },
   {
    "type": "h2",
@@ -267,11 +275,19 @@
   },
   {
    "type": "p",
-   "html": "It has about 428 design tokens, 77 components, 157 icons and 99 prototype pages, with Arabic built in and automatic tests. I applied it to the dashboard prototype. Teammates who aren't engineers now build working prototypes from the same parts, so an idea can be tried out before anyone writes production code."
+   "html": "It has about 428 design tokens, 77 components, 157 icons and 99 prototype pages, with Arabic built in and automatic tests. I applied it to the dashboard prototype. Teammates who aren't engineers now build working prototypes from the same parts."
   },
   {
    "type": "p",
    "html": "See it live: <a href=\"https://www.cargoz.com\">cargoz.com</a> · <a href=\"https://www.cargoz.sa\">cargoz.sa</a>"
+  },
+  {
+   "type": "h2",
+   "text": "What I'd do differently"
+  },
+  {
+   "type": "p",
+   "html": "<strong>I'd test the homepage instead of arguing about it.</strong> Leadership had one opinion and I had another. Next time I'd suggest a small test with both versions, so the data decides."
   },
   {
    "type": "hr"
@@ -295,8 +311,7 @@
       "<strong>Sales gets fewer leads.</strong> The bet is that sales time is worth more than lead count.",
       "<strong>Connect trades choice for speed.</strong> It offers only two kinds of space. Anything custom still takes days.",
       "<strong>Crate costs time up front.</strong> Building the system came before building new screens.",
-      "<strong>Every feature ships twice.</strong> Each one has to work in Arabic for cargoz.sa.",
-      "<strong>AI search.</strong> The new site is open to AI search tools, so they can read its answers too."
+      "<strong>Every feature ships twice.</strong> Each one has to work in Arabic for cargoz.sa."
      ]
     }
    ]
